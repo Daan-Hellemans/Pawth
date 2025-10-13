@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Weather Dashboard</title>
+    <link rel="stylesheet" th:href="@{style/style.css}">
+    <script>
+        let mac = "";
+
+        async function refreshData() {
+            if (!mac) return;
+            try {
+                const res = await fetch(`/api/latest?mac=${encodeURIComponent(mac)}`);
+                const card = document.querySelector(".card");
+
+                if (!res.ok) {
+                    if (card) card.style.display = "none";
+                    console.warn("No data found for MAC:", mac);
+                    return;
+                }
+
+                const data = await res.json();
+                if (!data) {
+                    if (card) card.style.display = "none";
+                    return;
+                }
+
+                if (card) card.style.display = "block";
+
+                document.getElementById("temp").textContent = data.temperatureCelsius?.toFixed(2) + " °C";
+                document.getElementById("hum").textContent = data.humidityPercent?.toFixed(2) + " %";
+                document.getElementById("press").textContent = data.pressureHPa?.toFixed(2) + " hPa";
+                document.getElementById("gas").textContent = data.aqIndex?.toFixed(2);
+                document.getElementById("uv").textContent = data.uvIndex;
+                document.getElementById("alt").textContent = data.altitude?.toFixed(2) + " m";
+                document.getElementById("time").textContent = new Date(data.timestamp).toLocaleString();
+            } catch (e) {
+                console.error("Failed to refresh data:", e);
+                const card = document.querySelector(".card");
+                if (card) card.style.display = "none";
+            }
+        }
+
+        function setMac() {
+            mac = document.getElementById("macInput").value.trim();
+            refreshData();
+        }
+
+        setInterval(refreshData, 6000);
+    </script>
+</head>
+<body>
+<h1>Weather Dashboard</h1>
+
+<form onsubmit="setMac(); return false;">
+    <label for="macInput">Weather Station MAC:</label>
+    <input type="text" id="macInput" th:value="${mac}" placeholder="e.g. 8C:AA:B5:CE:F1:71">
+    <button type="submit">Load</button>
+</form>
+
+<div class="card" style="display:none;">
+    <h2>Latest Reading</h2>
+    <div class="field">Last updated: <span id="time"></span></div>
+    <div class="field">Temperature: <span id="temp"></span></div>
+    <div class="field">Humidity: <span id="hum"></span></div>
+    <div class="field">Pressure: <span id="press"></span></div>
+    <div class="field">Gas (Air Quality): <span id="gas"></span></div>
+    <div class="field">UV Index: <span id="uv"></span></div>
+    <div class="field">Altitude: <span id="alt"></span></div>
+</div>
+</body>
+</html>
