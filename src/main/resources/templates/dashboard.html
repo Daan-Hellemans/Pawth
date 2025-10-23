@@ -32,7 +32,6 @@
                 document.getElementById("press").textContent = data.pressureHPa?.toFixed(2) + " hPa";
                 document.getElementById("gas").textContent = data.aqIndex?.toFixed(2);
                 document.getElementById("uv").textContent = data.uvIndex;
-                document.getElementById("alt").textContent = data.altitude?.toFixed(2) + " m";
                 document.getElementById("time").textContent = new Date(data.timestamp).toLocaleString();
             } catch (e) {
                 console.error("Failed to refresh data:", e);
@@ -46,7 +45,7 @@
             refreshData();
         }
 
-        setInterval(refreshData, 6000);
+        setInterval(refreshData, 600000);
     </script>
 </head>
 <body>
@@ -66,7 +65,6 @@
     <div class="field">Pressure: <span id="press"></span></div>
     <div class="field">Gas (Air Quality): <span id="gas"></span></div>
     <div class="field">UV Index: <span id="uv"></span></div>
-    <div class="field">Altitude: <span id="alt"></span></div>
 </div>
 </body>
 </html>

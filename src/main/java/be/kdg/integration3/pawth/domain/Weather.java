@@ -6,27 +6,29 @@ import lombok.Data;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "weather_readings")
+@Table(name = "weather_records")
 @Data
 public class Weather {
     @Id
-    private Long id;
+    private Integer id;
 
     @Column(name = "temperature")
     private double temperatureCelsius;
 
     @Column(name = "humidity")
-    private double humidityPercent;
+    private int humidityPercent;
 
     @Column(name = "pressure")
     private double pressureHPa;
 
-    @Column(name = "gas_resistance")
-    private double aqIndex;
+    @Column(name = "air_quality")
+    private int aqIndex;
 
+    @Column(name = "uv_index")
     private double uvIndex;
+
+    @Column(name = "measured_at")
     private LocalDateTime timestamp;
-    private double altitude;
 
     @ManyToOne
     private WeatherStation station;

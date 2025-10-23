@@ -6,12 +6,14 @@ import jakarta.persistence.*;
 @Table(name = "weather_stations")
 public class WeatherStation {
     @Id
-    private Long id;
+    private Integer id;
 
     @Column(name = "mac_address")
     private String mac;
 
+    @Column
     private double latitude;
+
+    @Column
     private double longitude;
-    private String description;
 }
