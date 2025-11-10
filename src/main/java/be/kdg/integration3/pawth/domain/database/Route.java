@@ -15,19 +15,20 @@ public class Route {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
-    @ManyToOne
-    @JoinColumn(name = "user_id", nullable = false)
-    private UserProfile user;
+    //     @ManyToOne
+//     @JoinColumn(name = "user_id", nullable = false)
+//     private UserProfile user;
 
-    @Column(name = "started_at", nullable = false)
-    private LocalDateTime startedAt;
+//     @Column(name = "started_at", nullable = false)
+//     private LocalDateTime startedAt;
 
-    @Column(columnDefinition = "INTERVAL")
-    private Duration duration;
+//     @Column(columnDefinition = "INTERVAL")
+//     private Duration duration;
 
-    @Column(name = "is_satisfied")
-    private Boolean isSatisfied;
+//     @Column(name = "is_satisfied")
+//     private Boolean isSatisfied;
 
-    @Enumerated(EnumType.STRING)
-    private RouteCondition conditions;
+//     @Enumerated(EnumType.STRING)
+//     private RouteCondition conditions;
+
 }

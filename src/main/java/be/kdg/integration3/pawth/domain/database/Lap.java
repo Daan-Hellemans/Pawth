@@ -12,7 +12,7 @@ public class Lap {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
-    @ManyToOne
-    @JoinColumn(name = "route_id", nullable = false)
-    private Route route;
+//    @ManyToOne
+//    @JoinColumn(name = "route_id", nullable = false)
+//    private Route route;
 }
