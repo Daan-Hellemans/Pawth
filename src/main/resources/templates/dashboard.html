@@ -1,9 +1,27 @@
-<!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Weather Dashboard</title>
-    <link rel="stylesheet" th:href="@{style/style.css}">
+<body th:replace="~{layouts/layout :: layout(~{::content})}">
+<div th:fragment="content">
+
+    <h1>Weather Dashboard</h1>
+
+    <form onsubmit="setMac(); return false;" class="mb-4">
+        <label for="macInput" class="form-label">Weather Station MAC:</label>
+        <input type="text" id="macInput" class="form-control mb-2"
+               th:value="${mac}" placeholder="e.g. 8C:AA:B5:CE:F1:71">
+        <button type="submit" class="btn btn-primary">Load</button>
+    </form>
+
+    <div class="card" style="display:none;">
+        <div class="card-body">
+            <h5 class="card-title">Latest Reading</h5>
+            <p>Last updated: <span id="time"></span></p>
+            <p>Temperature: <span id="temp"></span></p>
+            <p>Humidity: <span id="hum"></span></p>
+            <p>Pressure: <span id="press"></span></p>
+            <p>Gas (Air Quality): <span id="gas"></span></p>
+            <p>UV Index: <span id="uv"></span></p>
+        </div>
+    </div>
+
     <script>
         let mac = "";
 
@@ -47,24 +65,6 @@
 
         setInterval(refreshData, 600000);
     </script>
-</head>
-<body>
-<h1>Weather Dashboard</h1>
 
-<form onsubmit="setMac(); return false;">
-    <label for="macInput">Weather Station MAC:</label>
-    <input type="text" id="macInput" th:value="${mac}" placeholder="e.g. 8C:AA:B5:CE:F1:71">
-    <button type="submit">Load</button>
-</form>
-
-<div class="card" style="display:none;">
-    <h2>Latest Reading</h2>
-    <div class="field">Last updated: <span id="time"></span></div>
-    <div class="field">Temperature: <span id="temp"></span></div>
-    <div class="field">Humidity: <span id="hum"></span></div>
-    <div class="field">Pressure: <span id="press"></span></div>
-    <div class="field">Gas (Air Quality): <span id="gas"></span></div>
-    <div class="field">UV Index: <span id="uv"></span></div>
 </div>
 </body>
-</html>
