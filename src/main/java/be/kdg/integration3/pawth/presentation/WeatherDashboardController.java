@@ -1,6 +1,6 @@
 package be.kdg.integration3.pawth.presentation;
 
-import be.kdg.integration3.pawth.domain.Weather;
+import be.kdg.integration3.pawth.domain.database.Weather;
 import be.kdg.integration3.pawth.service.WeatherService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;

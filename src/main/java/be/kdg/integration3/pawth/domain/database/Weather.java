@@ -1,4 +1,4 @@
-package be.kdg.integration3.pawth.domain;
+package be.kdg.integration3.pawth.domain.database;
 
 import jakarta.persistence.*;
 import lombok.Data;

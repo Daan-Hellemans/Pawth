@@ -1,7 +1,7 @@
 package be.kdg.integration3.pawth.service;
 
-import be.kdg.integration3.pawth.domain.Weather;
-import be.kdg.integration3.pawth.domain.WeatherStation;
+import be.kdg.integration3.pawth.domain.database.Weather;
+import be.kdg.integration3.pawth.domain.database.WeatherStation;
 import be.kdg.integration3.pawth.repository.WeatherRepository;
 import be.kdg.integration3.pawth.repository.WeatherStationRepository;
 import org.springframework.stereotype.Service;
