@@ -14,32 +14,38 @@ public class UserProfile {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
-//     @Column(nullable = false, unique = true, length = 100)
-//     private String username;
 
-//     @Column(nullable = false, unique = true, length = 255)
-//     private String email;
+    @Column(nullable = false, unique = true, length = 100)
+    private String username;
 
-//     @Column(name = "profile_picture")
-//     private String profilePicture;
+    @Column(nullable = false, unique = true, length = 255)
+    private String email;
 
-//     @Column(nullable = false)
-//     private String name;
+    @Column(name = "profile_picture")
+    private String profilePicture;
 
-//     private String bio;
+    @Column(name = "name")
+    private String name;
 
-//     @Column(name = "created_on", nullable = false, updatable = false)
-//     private LocalDateTime createdOn = LocalDateTime.now();
+    @Column(name = "bio")
+    private String bio;
 
-//     @Column(name = "is_active", nullable = false)
-//     private boolean isActive = true;
+    @Column(name = "created_on", nullable = false, updatable = false)
+    private LocalDateTime createdOn = LocalDateTime.now();
 
-//     @Enumerated(EnumType.STRING)
-//     @Column(name = "user_type", nullable = false)
-//     private UserType userType = UserType.NORMAL;
+    @Column(name = "is_active", nullable = false)
+    private boolean isActive = true;
 
-//     @ManyToOne
-//     @JoinColumn(name = "subscription_id")
-//     private Subscription subscription;
+//    @Enumerated(EnumType.STRING)
+//    @Column(name = "user_type", nullable = false)
+//    private UserType userType = UserType.NORMAL;
+
+    @ManyToOne
+    @JoinColumn(name = "subscription_id")
+    private Subscription subscription;
+
+    @OneToOne
+    @JoinColumn(name = "station_id", unique = true)
+    private WeatherStation weatherStation;
 
 }

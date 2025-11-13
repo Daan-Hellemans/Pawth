@@ -14,17 +14,17 @@ public class Subscription {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
-//     @Column(name = "started_on", nullable = false)
-//     private LocalDateTime startedOn = LocalDateTime.now();
+    @Column(name = "started_on", nullable = false)
+    private LocalDateTime startedOn = LocalDateTime.now();
 
-//     @Column(nullable = false, columnDefinition = "INTERVAL")
-//     private Duration duration;
+    @Column(nullable = false, columnDefinition = "INTERVAL")
+    private Duration duration;
 
-//     @Column(name = "is_paid", nullable = false)
-//     private boolean isPaid;
+    @Column(name = "is_paid", nullable = false)
+    private boolean isPaid;
 
-//     @ManyToOne
-//     @JoinColumn(name = "tier_id", nullable = false)
-//     private Tier tier;
+    @ManyToOne
+    @JoinColumn(name = "tier_id", nullable = false)
+    private Tier tier;
 
 }

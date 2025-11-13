@@ -12,14 +12,15 @@ public class WebsitePreference {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
-//     @ManyToOne
-//     @JoinColumn(name = "user_id", nullable = false)
-//     private UserProfile user;
 
-//     private String font;
-//     private String color;
-//     private String background;
-//     private String language;
+    @ManyToOne
+    @JoinColumn(name = "user_id", nullable = false)
+    private UserProfile user;
+
+    private String font;
+    private String color;
+    private String background;
+    private String language;
 
 //     @Enumerated(EnumType.STRING)
 //     private Theme theme;
