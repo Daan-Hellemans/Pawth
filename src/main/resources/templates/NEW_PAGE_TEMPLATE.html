@@ -1,0 +1,16 @@
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:fragment="head">
+    <!-- Set title for page here -->
+    <title>Page Title - Pawth</title>
+    <!-- Optional: page-specific styles/scripts below - Example:
+    <link rel="stylesheet" th:href="@{/style/map.css}">
+    -->
+</head>
+<body th:replace="~{layouts/layout :: layout(~{::content}, ~{::head})}">
+    <div th:fragment="content">
+        <div class="container">
+            <!-- Your content here -->
+        </div>
+    </div>
+</body>
+</html>

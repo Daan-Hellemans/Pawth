@@ -1,4 +1,8 @@
-<body th:replace="~{layouts/layout :: layout(~{::content})}">
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:fragment="head">
+    <title>Dashboard - Pawth</title>
+</head>
+<body th:replace="~{layouts/layout :: layout(~{::content}, ~{::head})}">
 <div th:fragment="content">
 
     <h1>Weather Dashboard</h1>
