@@ -13,17 +13,21 @@
         <div class="card mb-3" style="max-width: 540px;">
             <div class="row g-0">
                 <div class="col-md-4">
-                    <img src="/images/placeholder_user.jpg" class="img-fluid rounded-start" alt="User image">
+                    <img th:src="${profilePicture != null ? profilePicture : '/images/placeholder_user.jpg'}"
+                         class="img-fluid rounded-start"
+                         alt="User image">
                 </div>
                 <div class="col-md-8">
                     <div class="card-body">
-                        <h5 class="card-title mb-0">Username</h5>
-                        <p class="card-text"><small class="text-body-secondary">user@name.com</small></p>
-                        <p class="card-text">This is a description written by the user.</p>
+                        <h5 class="card-title mb-0" th:text="${username}">Username</h5>
+                        <p class="card-text">
+                            <small class="text-body-secondary" th:text="${email}">user@name.com</small>
+                        </p>
+                        <p class="card-text" th:text="${bio}">This is a description written by the user.</p>
                         <p class="card-text">
                             <small class="text-body-secondary">
                                 <img src="/images/dog_icon.svg" class="icon-inline" alt="Dog Icon">
-                                Two dogs
+                                <span th:text="${dogCount} + ' dog' + (${dogCount} == 1 ? '' : 's')">Two dogs</span>
                             </small>
                         </p>
                     </div>
@@ -35,17 +39,20 @@
             <li class="nav-item">
                 <button class="nav-link active" id="weather-tab"
                         data-bs-toggle="tab" data-bs-target="#weather-pane"
-                        type="button" role="tab">Weather</button>
+                        type="button" role="tab">Weather
+                </button>
             </li>
             <li class="nav-item">
                 <button class="nav-link" id="leaderboard-tab"
                         data-bs-toggle="tab" data-bs-target="#leaderboard-pane"
-                        type="button" role="tab">Leaderboard</button>
+                        type="button" role="tab">Leaderboard
+                </button>
             </li>
             <li class="nav-item">
                 <button class="nav-link" id="badges-tab"
                         data-bs-toggle="tab" data-bs-target="#badges-pane"
-                        type="button" role="tab">Badges</button>
+                        type="button" role="tab">Badges
+                </button>
             </li>
         </ul>
 
