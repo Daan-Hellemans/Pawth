@@ -9,4 +9,5 @@ import java.util.Optional;
 @Repository
 public interface WeatherStationRepository extends JpaRepository<WeatherStation, Long> {
     Optional<WeatherStation> findByMac(String mac);
+    //TODO Optional<WeatherStation> findByUid(String uid);
 }
