@@ -28,8 +28,11 @@ public class Route {
     @Column(name = "is_satisfied")
     private Boolean isSatisfied;
 
-    //@Enumerated(EnumType.STRING)
-    //@Column(name = "conditions")
-    //private RouteCondition conditions;
+    @Enumerated(EnumType.STRING)
+    @Column(name = "conditions")
+    private RouteCondition conditions;
 
+    public void setConditions(RouteCondition conditions) {
+        this.conditions = conditions;
+    }
 }

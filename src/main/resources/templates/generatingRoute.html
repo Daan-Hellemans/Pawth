@@ -22,6 +22,22 @@
                 <div class="paper paper-2"></div>
                 <div class="paper-3 d-flex flex-column justify-content-center align-items-center p-4">
                     <p class="mb-4 py-2 px-4 text-center fw-normal">Generating Route...</p>
+                    <section class="d-none" id="after-walk">
+                        <label>
+                            Satisfied with route?
+                            <input type="checkbox" id="isSatisfied" />
+                        </label>
+                        <br>
+                        <label>
+                            Conditions:
+                            <select id="conditions">
+                                <option value="EXCELLENT">Excellent</option>
+                                <option value="ACCEPTABLE">Acceptable</option>
+                                <option value="NOT_OPTIMAL">Not optimal</option>
+                            </select>
+                        </label>
+                        <button id="confirmWalkBtn">Confirm Walk</button>
+                    </section>
                 </div>
             </div>
         </div>
