@@ -1,5 +1,4 @@
-package be.kdg.integration3.pawth.service;
-
+package be.kdg.integration3.pawth.service.achievements;
 import be.kdg.integration3.pawth.domain.database.Achievements;
 import be.kdg.integration3.pawth.domain.database.User;
 import be.kdg.integration3.pawth.domain.database.UserAchievements;
