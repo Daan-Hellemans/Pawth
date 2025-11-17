@@ -1,7 +1,7 @@
 package be.kdg.integration3.pawth.service;
 
-import be.kdg.integration3.pawth.domain.Weather;
-import be.kdg.integration3.pawth.domain.WeatherStation;
+import be.kdg.integration3.pawth.domain.database.Weather;
+import be.kdg.integration3.pawth.domain.database.WeatherStation;
 import be.kdg.integration3.pawth.repository.WeatherRepository;
 import be.kdg.integration3.pawth.repository.WeatherStationRepository;
 import org.springframework.stereotype.Service;
@@ -19,15 +19,11 @@ public class WeatherServiceImpl implements WeatherService {
     }
 
     @Override
-    public Weather getLatestWeather(String mac) {
-        Optional<WeatherStation> weatherStationOptional = weatherStationRepository.findByMac(mac);
-        if (weatherStationOptional.isEmpty()) {
-            return null;
-        }
-        WeatherStation weatherStation = weatherStationOptional.get();
-        Optional<Weather> weatherOptional = weatherRepository.findTopByStationOrderByTimestampDesc(weatherStation);
-
-        return weatherOptional.orElse(null);
-
+    public Weather getLatestWeather(String uid) {
+        Optional<WeatherStation> opt = weatherStationRepository.findByDeviceUid(uid);
+        if (opt.isEmpty()) return null;
+        WeatherStation ws = opt.get();
+        Optional<Weather> weather = weatherRepository.findTopByStationOrderByTimestampDesc(ws);
+        return weather.orElse(null);
     }
 }

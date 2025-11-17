@@ -1,7 +1,7 @@
 package be.kdg.integration3.pawth.repository;
 
-import be.kdg.integration3.pawth.domain.Weather;
-import be.kdg.integration3.pawth.domain.WeatherStation;
+import be.kdg.integration3.pawth.domain.database.Weather;
+import be.kdg.integration3.pawth.domain.database.WeatherStation;
 import lombok.NonNull;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
