@@ -4,3 +4,9 @@ body {
     padding: 0;
     background-color: #f8f9fa;
 }
+
+.icon-inline {
+    height: 1.2em;
+    width: auto;
+    vertical-align: middle;
+}

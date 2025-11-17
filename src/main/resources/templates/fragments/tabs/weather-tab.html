@@ -1,0 +1,23 @@
+<div th:fragment="weather-tab">
+    <h1>Weather Dashboard</h1>
+
+    <!-- TODO: remove MAC input once it gets provided by the user account -->
+    <div class="mb-4">
+        <label for="macInput" class="form-label">Weather Station MAC:</label>
+        <input type="text" id="macInput" class="form-control mb-2"
+               value="8c:aa:b5:ce:f1:71" placeholder="e.g. 8C:AA:B5:CE:F1:71">
+        <button type="button" id="loadBtn" class="btn btn-primary">Load</button>
+    </div>
+
+    <div class="card" id="weatherCard" style="display:none;">
+        <div class="card-body">
+            <h5 class="card-title">Latest Reading</h5>
+            <p>Last updated: <span id="time"></span></p>
+            <p>Temperature: <span id="temp"></span></p>
+            <p>Humidity: <span id="hum"></span></p>
+            <p>Pressure: <span id="press"></span></p>
+            <p>Gas (Air Quality): <span id="gas"></span></p>
+            <p>UV Index: <span id="uv"></span></p>
+        </div>
+    </div>
+</div>

@@ -1,74 +1,76 @@
 <html xmlns:th="http://www.thymeleaf.org" lang="en">
 <head th:fragment="head">
     <title>Dashboard - Pawth</title>
+    <script defer th:src="@{/js/dashboard.js}"></script>
+    <script defer th:src="@{/js/weather-tab.js}"></script>
+
 </head>
+
 <body th:replace="~{layouts/layout :: layout(~{::content}, ~{::head})}">
 <div th:fragment="content">
+    <div class="container d-flex flex-column align-items-center">
 
-    <h1>Weather Dashboard</h1>
-
-    <form onsubmit="setMac(); return false;" class="mb-4">
-        <label for="macInput" class="form-label">Weather Station MAC:</label>
-        <input type="text" id="macInput" class="form-control mb-2"
-               th:value="${mac}" placeholder="e.g. 8C:AA:B5:CE:F1:71">
-        <button type="submit" class="btn btn-primary">Load</button>
-    </form>
-
-    <div class="card" style="display:none;">
-        <div class="card-body">
-            <h5 class="card-title">Latest Reading</h5>
-            <p>Last updated: <span id="time"></span></p>
-            <p>Temperature: <span id="temp"></span></p>
-            <p>Humidity: <span id="hum"></span></p>
-            <p>Pressure: <span id="press"></span></p>
-            <p>Gas (Air Quality): <span id="gas"></span></p>
-            <p>UV Index: <span id="uv"></span></p>
+        <div class="card mb-3" style="max-width: 540px;">
+            <div class="row g-0">
+                <div class="col-md-4">
+                    <img th:src="${profilePicture != null ? profilePicture : '/images/placeholder_user.jpg'}"
+                         class="img-fluid rounded-start"
+                         alt="User image">
+                </div>
+                <div class="col-md-8">
+                    <div class="card-body">
+                        <h5 class="card-title mb-0" th:text="${username}">Username</h5>
+                        <p class="card-text">
+                            <small class="text-body-secondary" th:text="${email}">user@name.com</small>
+                        </p>
+                        <p class="card-text" th:text="${bio}">This is a description written by the user.</p>
+                        <p class="card-text">
+                            <small class="text-body-secondary">
+                                <img src="/images/dog_icon.svg" class="icon-inline" alt="Dog Icon">
+                                <span th:text="${dogCount} + ' dog' + (${dogCount} == 1 ? '' : 's')">Two dogs</span>
+                            </small>
+                        </p>
+                    </div>
+                </div>
+            </div>
         </div>
+
+        <ul class="nav nav-tabs" id="dashboardTabs" role="tablist">
+            <li class="nav-item">
+                <button class="nav-link active" id="weather-tab"
+                        data-bs-toggle="tab" data-bs-target="#weather-pane"
+                        type="button" role="tab">Weather
+                </button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" id="leaderboard-tab"
+                        data-bs-toggle="tab" data-bs-target="#leaderboard-pane"
+                        type="button" role="tab">Leaderboard
+                </button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" id="badges-tab"
+                        data-bs-toggle="tab" data-bs-target="#badges-pane"
+                        type="button" role="tab">Badges
+                </button>
+            </li>
+        </ul>
+
+        <div class="tab-content mt-3" id="dashboardTabsContent" style="width:100%; max-width:600px;">
+            <div class="tab-pane fade show active" id="weather-pane" role="tabpanel">
+                <div id="weather-content">Loading...</div>
+            </div>
+
+            <div class="tab-pane fade" id="leaderboard-pane" role="tabpanel">
+                <div id="leaderboard-content">Loading...</div>
+            </div>
+
+            <div class="tab-pane fade" id="badges-pane" role="tabpanel">
+                <div id="badges-content">Loading...</div>
+            </div>
+        </div>
+
     </div>
-
-    <script>
-        let mac = "";
-
-        async function refreshData() {
-            if (!mac) return;
-            try {
-                const res = await fetch(`/api/latest?mac=${encodeURIComponent(mac)}`);
-                const card = document.querySelector(".card");
-
-                if (!res.ok) {
-                    if (card) card.style.display = "none";
-                    console.warn("No data found for MAC:", mac);
-                    return;
-                }
-
-                const data = await res.json();
-                if (!data) {
-                    if (card) card.style.display = "none";
-                    return;
-                }
-
-                if (card) card.style.display = "block";
-
-                document.getElementById("temp").textContent = data.temperatureCelsius?.toFixed(2) + " °C";
-                document.getElementById("hum").textContent = data.humidityPercent?.toFixed(2) + " %";
-                document.getElementById("press").textContent = data.pressureHPa?.toFixed(2) + " hPa";
-                document.getElementById("gas").textContent = data.aqIndex?.toFixed(2);
-                document.getElementById("uv").textContent = data.uvIndex;
-                document.getElementById("time").textContent = new Date(data.timestamp).toLocaleString();
-            } catch (e) {
-                console.error("Failed to refresh data:", e);
-                const card = document.querySelector(".card");
-                if (card) card.style.display = "none";
-            }
-        }
-
-        function setMac() {
-            mac = document.getElementById("macInput").value.trim();
-            refreshData();
-        }
-
-        setInterval(refreshData, 600000);
-    </script>
-
 </div>
 </body>
+</html>

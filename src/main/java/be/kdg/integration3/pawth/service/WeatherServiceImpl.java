@@ -19,6 +19,9 @@ public class WeatherServiceImpl implements WeatherService {
     }
 
     @Override
+//TODO: Replace with this once the weather station uses the device uid instead of MAC
+//  public Weather getLatestWeather(String uid) {
+//      Optional<WeatherStation> weatherStationOptional = weatherStationRepository.findByUid(uid);
     public Weather getLatestWeather(String mac) {
         Optional<WeatherStation> weatherStationOptional = weatherStationRepository.findByMac(mac);
         if (weatherStationOptional.isEmpty()) {
@@ -30,4 +33,5 @@ public class WeatherServiceImpl implements WeatherService {
         return weatherOptional.orElse(null);
 
     }
+
 }
