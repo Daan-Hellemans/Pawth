@@ -14,7 +14,7 @@ public class UserAchievements {
 
     @ManyToOne
     @JoinColumn(name = "user_id", nullable = false)
-    private UserProfile user;
+    private User user;
 
     @ManyToOne
     @JoinColumn(name = "achievement_id", nullable = false)
@@ -23,7 +23,7 @@ public class UserAchievements {
     @Column(name = "unlocked_at", nullable = false)
     private LocalDateTime unlockedAt;
 
-    public void setUser(UserProfile user) {
+    public void setUser(User user) {
         this.user = user;
     }
 

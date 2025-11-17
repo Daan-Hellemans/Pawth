@@ -1,7 +1,8 @@
 package be.kdg.integration3.pawth.service;
 
-import be.kdg.integration3.pawth.domain.database.UserProfile;
+
+import be.kdg.integration3.pawth.domain.database.User;
 
 public interface AchievementsWalksService {
-    void unlockWalkAchievements(UserProfile user);
+    void unlockWalkAchievements(User user);
 }

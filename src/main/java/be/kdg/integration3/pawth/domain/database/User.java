@@ -1,5 +1,6 @@
 package be.kdg.integration3.pawth.domain.database;
 
+import be.kdg.integration3.pawth.domain.database.enums.UserType;
 import jakarta.persistence.*;
 import lombok.Data;
 
@@ -37,7 +38,7 @@ public class User {
 
     @Enumerated(EnumType.STRING)
     @Column(name = "user_type", nullable = false)
-    private UserType userType = UserType.NORMAL;
+    private UserType userType;
 
     @ManyToOne
     @JoinColumn(name = "subscription_id")

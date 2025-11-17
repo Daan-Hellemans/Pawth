@@ -1,5 +1,6 @@
 package be.kdg.integration3.pawth.domain.database;
 
+import be.kdg.integration3.pawth.domain.database.enums.Theme;
 import jakarta.persistence.*;
 import lombok.Data;
 

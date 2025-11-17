@@ -1,8 +1,8 @@
 package be.kdg.integration3.pawth.service;
 
 import be.kdg.integration3.pawth.domain.database.Achievements;
+import be.kdg.integration3.pawth.domain.database.User;
 import be.kdg.integration3.pawth.domain.database.UserAchievements;
-import be.kdg.integration3.pawth.domain.database.UserProfile;
 import be.kdg.integration3.pawth.repository.AchievementsRepository;
 import be.kdg.integration3.pawth.repository.UserAchievementsRepository;
 import be.kdg.integration3.pawth.repository.WalkRepository;
@@ -29,7 +29,7 @@ public class AchievementsWalksImpl implements AchievementsWalksService {
     }
 
     @Transactional
-    public void unlockWalkAchievements(UserProfile user) {
+    public void unlockWalkAchievements(User user) {
         List<Integer> thresholds = Arrays.asList(10, 25, 50, 100, 250, 500, 1000);
 
         long walkCount = walkRepository.countByUserId(user.getId());

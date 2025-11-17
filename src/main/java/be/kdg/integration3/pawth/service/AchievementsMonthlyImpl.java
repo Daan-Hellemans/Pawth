@@ -1,8 +1,8 @@
 package be.kdg.integration3.pawth.service;
 
 import be.kdg.integration3.pawth.domain.database.Achievements;
+import be.kdg.integration3.pawth.domain.database.User;
 import be.kdg.integration3.pawth.domain.database.UserAchievements;
-import be.kdg.integration3.pawth.domain.database.UserProfile;
 import be.kdg.integration3.pawth.domain.database.Route;
 import be.kdg.integration3.pawth.repository.AchievementsRepository;
 import be.kdg.integration3.pawth.repository.UserAchievementsRepository;
@@ -32,13 +32,8 @@ public class AchievementsMonthlyImpl implements AchievementsMonthlyService {
         this.walkRepository = walkRepository;
     }
 
-    /**
-     * Unlocks a monthly achievement for every month the user walked in.
-     * The mapping is Month -> Achievement ID (adjust IDs in DB accordingly)
-     */
     @Transactional
-    public void unlockMonthlyWalkAchievements(UserProfile user) {
-        // Fetch all walks for the user
+    public void unlockMonthlyWalkAchievements(User user) {
         List<Route> walks = walkRepository.findByUserId(user.getId());
 
         Map<Month, Integer> monthAchievementMap = Map.ofEntries(
