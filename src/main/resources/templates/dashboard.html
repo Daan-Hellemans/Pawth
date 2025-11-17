@@ -1,0 +1,74 @@
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:fragment="head">
+    <title>Dashboard - Pawth</title>
+</head>
+<body th:replace="~{layouts/layout :: layout(~{::content}, ~{::head})}">
+<div th:fragment="content">
+
+    <h1>Weather Dashboard</h1>
+
+    <form onsubmit="setMac(); return false;" class="mb-4">
+        <label for="macInput" class="form-label">Weather Station MAC:</label>
+        <input type="text" id="macInput" class="form-control mb-2"
+               th:value="${mac}" placeholder="e.g. 8C:AA:B5:CE:F1:71">
+        <button type="submit" class="btn btn-primary">Load</button>
+    </form>
+
+    <div class="card" style="display:none;">
+        <div class="card-body">
+            <h5 class="card-title">Latest Reading</h5>
+            <p>Last updated: <span id="time"></span></p>
+            <p>Temperature: <span id="temp"></span></p>
+            <p>Humidity: <span id="hum"></span></p>
+            <p>Pressure: <span id="press"></span></p>
+            <p>Gas (Air Quality): <span id="gas"></span></p>
+            <p>UV Index: <span id="uv"></span></p>
+        </div>
+    </div>
+
+    <script>
+        let mac = "";
+
+        async function refreshData() {
+            if (!mac) return;
+            try {
+                const res = await fetch(`/api/latest?mac=${encodeURIComponent(mac)}`);
+                const card = document.querySelector(".card");
+
+                if (!res.ok) {
+                    if (card) card.style.display = "none";
+                    console.warn("No data found for MAC:", mac);
+                    return;
+                }
+
+                const data = await res.json();
+                if (!data) {
+                    if (card) card.style.display = "none";
+                    return;
+                }
+
+                if (card) card.style.display = "block";
+
+                document.getElementById("temp").textContent = data.temperatureCelsius?.toFixed(2) + " °C";
+                document.getElementById("hum").textContent = data.humidityPercent?.toFixed(2) + " %";
+                document.getElementById("press").textContent = data.pressureHPa?.toFixed(2) + " hPa";
+                document.getElementById("gas").textContent = data.aqIndex?.toFixed(2);
+                document.getElementById("uv").textContent = data.uvIndex;
+                document.getElementById("time").textContent = new Date(data.timestamp).toLocaleString();
+            } catch (e) {
+                console.error("Failed to refresh data:", e);
+                const card = document.querySelector(".card");
+                if (card) card.style.display = "none";
+            }
+        }
+
+        function setMac() {
+            mac = document.getElementById("macInput").value.trim();
+            refreshData();
+        }
+
+        setInterval(refreshData, 600000);
+    </script>
+
+</div>
+</body>
