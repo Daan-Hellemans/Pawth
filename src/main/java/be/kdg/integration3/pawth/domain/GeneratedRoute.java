@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Data
-public class Route {
+public class GeneratedRoute {
 
     private List<Point> firstHalf;
     private List<Point> secondHalf;
@@ -14,7 +14,7 @@ public class Route {
     private double distance;
     private double duration;
 
-    public Route() {
+    public GeneratedRoute() {
         this.firstHalf = new ArrayList<>();
         this.secondHalf = new ArrayList<>();
     }
