@@ -22,8 +22,8 @@ public class Route {
     @Column(name = "started_at", nullable = false)
     private LocalDateTime startedAt;
 
-    @Column(columnDefinition = "INTERVAL")
-    private Duration duration;
+    @Column(name = "duration")
+    private Long duration;
 
     @Column(name = "is_satisfied")
     private Boolean isSatisfied;

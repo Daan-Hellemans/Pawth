@@ -10,14 +10,14 @@ public class UserAchievements {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer id;
+    private Integer id;  // simple auto-increment ID
 
     @ManyToOne
-    @MapsId("userId")
+    @JoinColumn(name = "user_id", nullable = false)
     private UserProfile user;
 
     @ManyToOne
-    @MapsId("achievementId")
+    @JoinColumn(name = "achievement_id", nullable = false)
     private Achievements achievement;
 
     @Column(name = "unlocked_at", nullable = false)

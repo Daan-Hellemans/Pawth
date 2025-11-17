@@ -7,6 +7,7 @@ import jakarta.persistence.*;
 public class WeatherStation {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
     @Column(name = "mac_address")
