@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:fragment="head">
+    <title>Walk Details - Pawth</title>
+</head>
+
+<body th:replace="~{layouts/layout :: layout(~{::content}, ~{::head})}">
+<div th:fragment="content">
+
+    <h1>Walk Details</h1>
+
+    <ul class="list-group">
+        <li class="list-group-item">
+            <strong>Date:</strong> <span th:text="${walk.formattedDate}"></span>
+        </li>
+
+        <li class="list-group-item">
+            <strong>Duration:</strong> <span th:text="${walk.formattedDuration}"></span>
+
+        </li>
+
+        <li class="list-group-item">
+            <strong>Satisfied:</strong> <span th:text="${walk.isSatisfied ? 'Yes' : 'No'}"></span>
+        </li>
+    </ul>
+
+    <a href="/history" class="btn btn-secondary mt-3">Back</a>
+
+</div>
+</body>
+</html>
