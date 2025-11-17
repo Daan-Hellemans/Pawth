@@ -3,13 +3,10 @@
 
     <!-- TODO: remove MAC input once it gets provided by the user account -->
     <div class="mb-4">
-        <label for="macInput" class="form-label">Weather Station MAC:</label>
-        <input type="text" id="macInput" class="form-control mb-2"
-               value="8c:aa:b5:ce:f1:71" placeholder="e.g. 8C:AA:B5:CE:F1:71">
-        <button type="button" id="loadBtn" class="btn btn-primary">Load</button>
+        <input type="hidden" id="deviceUidInput" th:value="${deviceUid}">
     </div>
 
-    <div class="card" id="weatherCard" style="display:none;">
+    <div class="card" id="weatherCard">
         <div class="card-body">
             <h5 class="card-title">Latest Reading</h5>
             <p>Last updated: <span id="time"></span></p>

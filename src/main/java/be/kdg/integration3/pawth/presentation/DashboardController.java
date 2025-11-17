@@ -38,10 +38,10 @@ public class DashboardController {
 
     @GetMapping("/dashboard/weather")
     public String weatherTab(Model model) {
-        String mac = "8c:aa:b5:ce:f1:71";   // TODO: REMOVE once UID implementation is done
-        model.addAttribute("mac", mac);
+        String deviceUid = "DEVSTN0001";
+        model.addAttribute("deviceUid", deviceUid.trim());
 
-//    TODO
+//TODO
 //    User user = userService.getCurrentUser();
 //    WeatherStation weatherStation = weatherStationService.getWeatherStationForUser(user);
 //
@@ -76,12 +76,8 @@ public class DashboardController {
 
     @GetMapping("/api/latest")
     @ResponseBody
-    //TODO
-//    public ResponseEntity<Weather> getLatestWeather(@RequestParam String deviceUid) {
-//        Weather weather = weatherService.getLatestWeather(deviceUid);
-
-        public ResponseEntity<Weather> getLatestWeather(@RequestParam String mac) {
-        Weather weather = weatherService.getLatestWeather(mac);
+        public ResponseEntity<Weather> getLatestWeather(@RequestParam String deviceUid) {
+        Weather weather = weatherService.getLatestWeather(deviceUid);
         return (weather != null)
                 ? ResponseEntity.ok(weather)
                 : ResponseEntity.notFound().build();

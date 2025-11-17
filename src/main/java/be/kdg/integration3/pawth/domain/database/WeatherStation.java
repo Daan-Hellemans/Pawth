@@ -5,20 +5,22 @@ import jakarta.persistence.*;
 @Entity
 @Table(name = "weather_stations")
 public class WeatherStation {
+        @Id
+        @GeneratedValue(strategy = GenerationType.IDENTITY)
+        @Column(name = "station_id")
+        private Integer stationId;
 
-    @Id
-    private Integer id;
+        @Column(name = "device_uid", nullable = false, unique = true, columnDefinition = "CHAR(10)")
+        private String deviceUid;
 
-    @Column(name = "mac_address")
-    private String mac;
+        @Column(name = "activation_code", nullable = false, unique = true, columnDefinition = "CHAR(11)")
+        private String activationCode;
 
-    @Column
-    private double latitude;
+        @ManyToOne
+        @JoinColumn(name = "registered_user_id")
+        private UserProfile registeredUser;
 
-    @Column
-    private double longitude;
+        private Double latitude;
+        private Double longitude;
+    }
 
-    @OneToOne
-    @JoinColumn(name = "station_id")
-    private WeatherStation weatherStation;
-}
