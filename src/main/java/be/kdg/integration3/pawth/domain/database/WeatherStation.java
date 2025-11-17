@@ -18,7 +18,7 @@ public class WeatherStation {
 
         @ManyToOne
         @JoinColumn(name = "registered_user_id")
-        private UserProfile registeredUser;
+        private User registeredUser;
 
         private Double latitude;
         private Double longitude;

@@ -1,6 +1,6 @@
 package be.kdg.integration3.pawth.presentation;
 
-import be.kdg.integration3.pawth.domain.database.UserProfile;
+import be.kdg.integration3.pawth.domain.database.User;
 import be.kdg.integration3.pawth.domain.database.Weather;
 import be.kdg.integration3.pawth.service.UserService;
 import be.kdg.integration3.pawth.service.WeatherService;
@@ -24,7 +24,7 @@ public class DashboardController {
 
     @GetMapping("/dashboard")
     public String dashboard(Model model) {
-        UserProfile user = userService.getCurrentUser();
+        User user = userService.getCurrentUser();
 
         model.addAttribute("username", user.getUsername());
         model.addAttribute("email", user.getEmail());
