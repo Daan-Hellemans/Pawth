@@ -26,6 +26,17 @@ public class DashboardController {
     public String dashboard(Model model) {
         User user = userService.getCurrentUser();
 
+        if (user == null) {
+            //PLACEHOLDER DATA SO YOU DONT HAVE TO LOGIN
+            model.addAttribute("username", "Guest");
+            model.addAttribute("email", "guest@example.com");
+            model.addAttribute("name", "Demo User");
+            model.addAttribute("bio", "Logged out");
+            model.addAttribute("profilePicture", "/images/placeholder_user.jpg");
+            model.addAttribute("dogCount", 10);
+            return "dashboard";
+        }
+
         model.addAttribute("username", user.getUsername());
         model.addAttribute("email", user.getEmail());
         model.addAttribute("name", user.getName());

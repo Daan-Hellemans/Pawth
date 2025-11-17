@@ -9,7 +9,6 @@
 <div th:fragment="content">
     <div class="container d-flex flex-column align-items-center">
 
-        <!-- Enable Notifications Button -->
         <button id="notifyBtn" class="btn btn-secondary mb-3" type="button" onclick="enableNotifications()">
             Enable Notifications
         </button>
@@ -72,15 +71,6 @@
             </div>
         </div>
     </div>
-    <script>
-        // Only show notification button if notifications aren't already granted
-        window.addEventListener('DOMContentLoaded', function () {
-            const notifyBtn = document.getElementById("notifyBtn");
-            if (!("Notification" in window) || Notification.permission === "granted") {
-                if (notifyBtn) notifyBtn.style.display = "none";
-            }
-        });
-    </script>
 </div>
 </body>
 </html>

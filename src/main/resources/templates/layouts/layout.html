@@ -1,12 +1,15 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org" lang="en" th:fragment="layout(content, head)">
+
 <head>
     <meta charset="UTF-8">
-    <th:block th:replace="${head} ?: ~{}"></th:block>
-    <link rel="stylesheet" th:href="@{/webjars/bootstrap/css/bootstrap.min.css}" />
-    <link rel="stylesheet" th:href="@{/webjars/bootstrap-icons/font/bootstrap-icons.css}" />
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/css/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap-icons/font/bootstrap-icons.css}">
     <script defer th:src="@{/webjars/bootstrap/js/bootstrap.bundle.min.js}"></script>
+
     <link rel="stylesheet" th:href="@{/style/style.css}">
+
+    <th:block th:replace="${head} ?: ~{}"></th:block>
 </head>
 
 <body class="d-flex flex-column min-vh-100">

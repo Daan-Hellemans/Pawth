@@ -3,6 +3,7 @@ package be.kdg.integration3.pawth.service;
 import be.kdg.integration3.pawth.domain.database.User;
 import be.kdg.integration3.pawth.domain.database.enums.UserType;
 import be.kdg.integration3.pawth.repository.UserRepository;
+import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -20,12 +21,19 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public User getCurrentUser() {
-        String username = SecurityContextHolder.getContext().getAuthentication().getName();
-        return userRepository.findByUsername(username).orElseThrow();
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+
+        if (authentication == null || !authentication.isAuthenticated()) {
+            return null;
+        }
+
+        String username = authentication.getName();
+
+        return userRepository.findByUsername(username).orElse(null);
     }
 
     @Override
-    public User registerUser(String username, String email, String password, String name) {
+    public void registerUser(String username, String email, String password, String name) {
 
         User user = new User();
         user.setUsername(username);
@@ -33,12 +41,21 @@ public class UserServiceImpl implements UserService {
         user.setName(name);
         user.setPasswordHash(encoder.encode(password));
         user.setUserType(UserType.NORMAL);
-
-        return userRepository.save(user);
+        userRepository.save(user);
     }
 
     @Override
     public User findByUsername(String username) {
         return userRepository.findByUsername(username).orElse(null);
+    }
+
+    @Override
+    public boolean existsByUsername(String username) {
+        return userRepository.existsByUsername(username);
+    }
+
+    @Override
+    public boolean existsByEmail(String email) {
+        return userRepository.existsByEmail(email);
     }
 }

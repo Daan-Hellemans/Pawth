@@ -18,13 +18,22 @@ public class TestUserServiceImpl implements UserService {
     }
 
     @Override
-    public User registerUser(String username, String email, String password, String name) {
-        return null;
+    public void registerUser(String username, String email, String password, String name) {
     }
 
     @Override
     public User findByUsername(String username) {
         return null;
+    }
+
+    @Override
+    public boolean existsByUsername(String username) {
+        return false;
+    }
+
+    @Override
+    public boolean existsByEmail(String email) {
+        return false;
     }
 }
 
