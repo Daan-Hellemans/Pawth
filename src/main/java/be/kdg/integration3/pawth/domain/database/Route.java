@@ -4,7 +4,6 @@ import be.kdg.integration3.pawth.domain.database.enums.RouteCondition;
 import jakarta.persistence.*;
 import lombok.Data;
 
-import java.time.Duration;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
@@ -18,7 +17,7 @@ public class Route {
 
     @ManyToOne
     @JoinColumn(name = "user_id", nullable = false)
-    private UserProfile user;
+    private User user;
 
     @Column(name = "started_at", nullable = false)
     private LocalDateTime startedAt;

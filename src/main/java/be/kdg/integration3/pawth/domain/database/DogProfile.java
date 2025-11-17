@@ -15,7 +15,7 @@ import java.time.LocalDateTime;
 
      @ManyToOne
      @JoinColumn(name = "user_id", nullable = false)
-     private UserProfile user;
+     private User user;
 
 
      @Column(name = "dog_avatar")
@@ -28,9 +28,9 @@ import java.time.LocalDateTime;
      private Double dog_weight;
 
 
-//     @Enumerated(EnumType.STRING)
-//     @Column(name = "dog_sex", nullable = false, updatable = false)
-//     private DogSex dog_sex;
+     //@Enumerated(EnumType.STRING)
+     //@Column(name = "dog_sex")
+     //private DogSex dog_sex;
 
       @Column(name = "birth_date")
       private LocalDateTime birth_date;
