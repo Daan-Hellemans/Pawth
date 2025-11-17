@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:fragment="head">
+  <meta charset="UTF-8">
+  <title>Pawth - Login & Signup</title>
+  <link rel="stylesheet" th:href="@{/style/auth.css}">
+</head>
+<body th:replace="~{layouts/layout :: layout(~{::content}, ~{::head})}">
+<div th:fragment="content">
+  <div class="container">
+  <div class="logo">
+    <img th:src="@{/images/pawth-logo.png}" alt="Pawth Logo">
+  </div>
+  <div class="center-container">
+   <div class="title">Login to Your Account</div>
+   <form th:action="@{/login}" method="post">
+     <div class="error-message"></div>
+     <div class="form-group">
+        <input type="text" name="username" placeholder="Username" required>
+     </div>
+      <div class="form-group">
+        <input type="password" name="password" placeholder="Password" required>
+      </div>
+      <button type="submit" class="btn">Login</button>
+   </form>
+   <div class="divider"><span>Or</span></div>
+   <div class="title" style="font-size:1.6rem;">Sign up</div>
+    <form th:action="@{/signup}" method="post">
+     <div class="error-message"></div>
+     <div class="form-group">
+       <input type="email" name="email" placeholder="Email" required>
+     </div>
+     <div class="form-group">
+        <input type="text" name="username" placeholder="Username" required>
+     </div>
+     <div class="form-group">
+        <input type="password" name="password" placeholder="Enter your password" required>
+       <div style="font-size:0.9rem;color:#555;">
+          Make sure your password is at least 8 characters.
+        </div>
+     </div>
+      <div class="form-group">
+        <input type="password" name="confirmPassword" placeholder="Enter password again" required>
+     </div>
+     <button type="submit" class="btn">Sign up</button>
+   </form>
+  </div>
+  </div>
+</div>
+
+</body>
+</html>

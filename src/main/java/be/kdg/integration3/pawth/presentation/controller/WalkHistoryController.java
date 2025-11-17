@@ -1,4 +1,4 @@
-package be.kdg.integration3.pawth.presentation;
+package be.kdg.integration3.pawth.presentation.controller;
 
 import be.kdg.integration3.pawth.service.WalkHistoryService;
 import be.kdg.integration3.pawth.domain.database.Route;
