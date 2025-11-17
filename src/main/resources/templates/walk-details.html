@@ -22,6 +22,9 @@
         <li class="list-group-item">
             <strong>Satisfied:</strong> <span th:text="${walk.isSatisfied ? 'Yes' : 'No'}"></span>
         </li>
+        <li class="list-group-item">
+            <strong>Condition:</strong> <span th:text="${walk.conditions}"></span>
+        </li>
     </ul>
 
     <a href="/history" class="btn btn-secondary mt-3">Back</a>
