@@ -1,6 +1,5 @@
 package be.kdg.integration3.pawth.domain.database;
 
-import be.kdg.integration3.pawth.domain.database.enums.UserType;
 import jakarta.persistence.*;
 import lombok.Data;
 
@@ -9,7 +8,7 @@ import java.time.LocalDateTime;
 @Entity
 @Table(name = "user_profiles")
 @Data
-public class UserProfile {
+public class User {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
