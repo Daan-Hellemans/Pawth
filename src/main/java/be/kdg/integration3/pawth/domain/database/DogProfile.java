@@ -1,4 +1,5 @@
 package be.kdg.integration3.pawth.domain.database;
+import be.kdg.integration3.pawth.domain.database.enums.DogSex;
 import be.kdg.integration3.pawth.domain.database.enums.GoalType;
 import jakarta.persistence.*; import lombok.Data;
 import java.time.LocalDateTime;
@@ -28,9 +29,9 @@ import java.time.LocalDateTime;
      private Double dog_weight;
 
 
-//     @Enumerated(EnumType.STRING)
-//     @Column(name = "dog_sex", nullable = false, updatable = false)
-//     private DogSex dog_sex;
+     @Enumerated(EnumType.STRING)
+     @Column(name = "dog_sex", nullable = false, updatable = false)
+     private DogSex dog_sex;
 
       @Column(name = "birth_date")
       private LocalDateTime birth_date;

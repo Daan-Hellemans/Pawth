@@ -36,9 +36,9 @@ public class UserProfile {
     @Column(name = "is_active", nullable = false)
     private boolean isActive = true;
 
-//    @Enumerated(EnumType.STRING)
-//    @Column(name = "user_type", nullable = false)
-//    private UserType userType = UserType.NORMAL;
+    @Enumerated(EnumType.STRING)
+    @Column(name = "user_type", nullable = false)
+    private UserType userType = UserType.NORMAL;
 
     @ManyToOne
     @JoinColumn(name = "subscription_id")

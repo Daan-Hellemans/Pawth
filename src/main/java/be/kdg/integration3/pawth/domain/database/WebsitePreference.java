@@ -22,7 +22,8 @@ public class WebsitePreference {
     private String background;
     private String language;
 
-//     @Enumerated(EnumType.STRING)
-//     private Theme theme;
+     @Enumerated(EnumType.STRING)
+     @Column(name="theme")
+     private Theme theme;
 
 }

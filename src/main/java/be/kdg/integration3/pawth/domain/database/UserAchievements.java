@@ -10,7 +10,7 @@ public class UserAchievements {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer id;  // simple auto-increment ID
+    private Integer id;
 
     @ManyToOne
     @JoinColumn(name = "user_id", nullable = false)
