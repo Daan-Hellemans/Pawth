@@ -10,6 +10,9 @@
             integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
             crossorigin=""></script>
     <style>
+        body {
+            font-family: Verdana, sans-serif;
+        }
         form {
             width: 50vmax;
         }
@@ -23,13 +26,29 @@
         .red-text {
             color: red;
         }
+        #output-box {
+            background-color: blanchedalmond;
+        }
     </style>
 </head>
 <body>
 
 <main>
     <h3>Route Generator</h3>
-    <form method="post" action="route/generate">
+    <div id="output-box" th:if="${route != null}">
+        <h3>Route steps</h3>
+        <p th:text="'Distance:' + ${route.distance}"></p>
+        <p th:text="'Duration:' + ${route.duration}"></p>
+        <h4>Lap 1:</h4>
+        <ul th:each="point : ${route.firstHalf}">
+            <li th:text="${point}"></li>
+        </ul>
+        <h4>Lap 2:</h4>
+        <ul th:each="point : ${route.secondHalf}">
+            <li th:text="${point}"></li>
+        </ul>
+    </div>
+    <form method="post" action="/route/generate">
         <fieldset>
             <legend>Start<span class="red-text">*</span></legend>
             <label>
@@ -73,13 +92,6 @@
         <br/>
         <input type="submit" value="Give me a route!">
     </form>
-    <div id="output-box">
-        <h3>Route steps</h3>
-        <h4>Lap 1:</h4>
-        <ol></ol>
-        <h4>Lap 2:</h4>
-        <ol></ol>
-    </div>
 </main>
 
 <script>
