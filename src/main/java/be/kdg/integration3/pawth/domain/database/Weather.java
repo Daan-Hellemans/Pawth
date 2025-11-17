@@ -10,6 +10,7 @@ import java.time.LocalDateTime;
 @Data
 public class Weather {
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
     @Column(name = "temperature")
@@ -31,6 +32,7 @@ public class Weather {
     private LocalDateTime timestamp;
 
     @ManyToOne
+    @JoinColumn(name = "station_id", nullable = false)
     private WeatherStation station;
 
 }
