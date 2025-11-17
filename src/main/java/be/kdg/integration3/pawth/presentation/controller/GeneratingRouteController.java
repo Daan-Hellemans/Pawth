@@ -1,4 +1,4 @@
-package be.kdg.integration3.pawth.presentation;
+package be.kdg.integration3.pawth.presentation.controller;
 
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Controller;
