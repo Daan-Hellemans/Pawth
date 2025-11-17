@@ -1,6 +1,5 @@
 package be.kdg.integration3.pawth.domain.database;
 
-import be.kdg.integration3.pawth.domain.database.enums.Theme;
 import jakarta.persistence.*;
 import lombok.Data;
 
@@ -15,7 +14,7 @@ public class WebsitePreference {
 
     @ManyToOne
     @JoinColumn(name = "user_id", nullable = false)
-    private UserProfile user;
+    private User user;
 
     private String font;
     private String color;
