@@ -28,8 +28,10 @@ public class SecurityConfig {
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/login", "/signup", "/css/**", "/js/**").permitAll()
-                        .anyRequest().authenticated()
+                        //TODO: uncomment once development is done
+//                        .requestMatchers("/webjars/**", "/login", "/signup", "/css/**", "/js/**").permitAll()
+//                        .anyRequest().authenticated()
+                                .anyRequest().permitAll()
                 )
 
                 .userDetailsService(userDetailsService)
