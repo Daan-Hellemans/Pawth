@@ -14,6 +14,8 @@
         <button type="submit" class="btn btn-primary">Load</button>
     </form>
 
+    <button id="notifyBtn" onclick="enableNotifications()">Enable Notifications</button>
+
     <div class="card" style="display:none;">
         <div class="card-body">
             <h5 class="card-title">Latest Reading</h5>
@@ -27,7 +29,6 @@
     </div>
 
     <script>
-        // Always prompt and show welcome notification if allowed
         window.addEventListener('DOMContentLoaded', () => {
             if ("Notification" in window) {
                 if (Notification.permission === "default") {
@@ -41,6 +42,16 @@
                 }
             }
         });
+
+        function enableNotifications() {
+            if ("Notification" in window) {
+                Notification.requestPermission().then(permission => {
+                    if (permission === "granted") {
+                        new Notification("Pawth", {body: "Welcome to Pawth! Reminders are enabled."});
+                    }
+                });
+            }
+        }
 
         let mac = "";
 
@@ -64,12 +75,19 @@
 
                 if (card) card.style.display = "block";
 
-                document.getElementById("temp").textContent = data.temperatureCelsius?.toFixed(2) + " °C";
-                document.getElementById("hum").textContent = data.humidityPercent?.toFixed(2) + " %";
-                document.getElementById("press").textContent = data.pressureHPa?.toFixed(2) + " hPa";
-                document.getElementById("gas").textContent = data.aqIndex?.toFixed(2);
-                document.getElementById("uv").textContent = data.uvIndex;
-                document.getElementById("time").textContent = new Date(data.timestamp).toLocaleString();
+                document.getElementById("temp").textContent =
+                    data.temperatureCelsius != null ? data.temperatureCelsius.toFixed(2) + " °C" : "-";
+                document.getElementById("hum").textContent =
+                    data.humidityPercent != null ? data.humidityPercent.toFixed(2) + " %" : "-";
+                document.getElementById("press").textContent =
+                    data.pressureHPa != null ? data.pressureHPa.toFixed(2) + " hPa" : "-";
+                document.getElementById("gas").textContent =
+                    data.aqIndex != null ? data.aqIndex.toFixed(2) : "-";
+                document.getElementById("uv").textContent =
+                    data.uvIndex != null ? data.uvIndex : "-";
+                document.getElementById("time").textContent =
+                    data.timestamp != null ? new Date(data.timestamp).toLocaleString() : "-";
+
             } catch (e) {
                 console.error("Failed to refresh data:", e);
                 const card = document.querySelector(".card");
@@ -84,6 +102,7 @@
 
         setInterval(refreshData, 600000);
     </script>
+
 </div>
 </body>
 </html>

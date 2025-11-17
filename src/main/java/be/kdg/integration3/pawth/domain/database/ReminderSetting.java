@@ -47,5 +47,4 @@ public class ReminderSetting {
         return id;
     }
 
-    // ... Add additional getters/setters as needed ...
 }
