@@ -1,6 +1,6 @@
 package be.kdg.integration3.pawth.presentation;
 
-import be.kdg.integration3.pawth.domain.Route;
+import be.kdg.integration3.pawth.domain.GeneratedRoute;
 import be.kdg.integration3.pawth.service.RouteServiceImpl;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Controller;
@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 @Slf4j
 @Controller()
-@RequestMapping("/route")
+@RequestMapping("/generate-route")
 public class RouteController {
 
     private final RouteServiceImpl routeService;
@@ -21,13 +21,13 @@ public class RouteController {
         this.routeService = routeService;
     }
 
-    @GetMapping("/form")
+    @GetMapping()
     public String promptRouteMetrics() {
         log.info("Route generation form requested.");
-        return "generate-route";
+        return "generatingRoute";
     }
 
-    @PostMapping("/generate")
+    @PostMapping()
     public String generateRoute(Model model,
                                 @RequestParam(name = "start-latitude") double startLatitude,
                                 @RequestParam(name = "start-longitude") double startLongitude,
@@ -39,16 +39,16 @@ public class RouteController {
             log.info("Route generation requested with distance.");
             int multiplier = distanceUnit.equals("km") ? 1000 : 1;
             int distance = (int) (distanceAmount * multiplier);
-            Route route = routeService.generateRoute(startLatitude, startLongitude, distance);
+            GeneratedRoute route = routeService.generateRoute(startLatitude, startLongitude, distance);
             model.addAttribute("route", route);
         } else if (finishLatitude != null && finishLongitude != null) {
             log.info("Route generation requested with coordinates only.");
-            Route route = routeService.generateRoute(startLatitude, startLongitude, finishLatitude, finishLongitude);
+            GeneratedRoute route = routeService.generateRoute(startLatitude, startLongitude, finishLatitude, finishLongitude);
             model.addAttribute("route", route);
         } else {
             log.info("Incomplete route generation requested.");
         }
-        return "generate-route";
+        return "generatingRoute";
     }
 
 }

@@ -1,7 +1,7 @@
 package be.kdg.integration3.pawth.service;
 
 import be.kdg.integration3.pawth.domain.Point;
-import be.kdg.integration3.pawth.domain.Route;
+import be.kdg.integration3.pawth.domain.GeneratedRoute;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -92,9 +92,9 @@ public class RouteServiceImpl implements RouteService {
         return new Point(Math.toDegrees(lat2), Math.toDegrees(lon2));
     }
 
-    private Route generateRoute(Point start, Point finish) {
+    private GeneratedRoute generateRoute(Point start, Point finish) {
         try {
-            Route route = new Route();
+            GeneratedRoute route = new GeneratedRoute();
             String firstHalf = fetchRoute(start, finish);
             String secondHalf = fetchRoute(finish, start);
             route.setFirstHalf(parseRoute(firstHalf));
@@ -109,16 +109,16 @@ public class RouteServiceImpl implements RouteService {
     }
 
     @Override
-    public Route generateRoute(double startLatitude, double startLongitude, double finishLatitude, double finishLongitude) {
+    public GeneratedRoute generateRoute(double startLatitude, double startLongitude, double finishLatitude, double finishLongitude) {
         Point start = new Point(startLatitude, startLongitude);
         Point finish = new Point(finishLatitude, finishLongitude);
         return generateRoute(start, finish);
     }
 
     @Override
-    public Route generateRoute(double startLatitude, double startLongitude, int targetDistance) {
+    public GeneratedRoute generateRoute(double startLatitude, double startLongitude, int targetDistance) {
         Point start = new Point(startLatitude, startLongitude);
-        Route route, bestRoute = null;
+        GeneratedRoute route, bestRoute = null;
 
         int tolerance = (int) Math.min(MIN_DIST_ERR, targetDistance * MIN_DIST_PCT);
         double lowestDifference = Double.MAX_VALUE;
