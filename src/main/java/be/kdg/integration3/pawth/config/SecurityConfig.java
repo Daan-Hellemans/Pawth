@@ -29,7 +29,7 @@ public class SecurityConfig {
         http
                 .authorizeHttpRequests(auth -> auth
                         //TODO: uncomment once development is done
-//                        .requestMatchers("/webjars/**", "/login", "/signup", "/css/**", "/js/**").permitAll()
+//                        .requestMatchers("/auth/**", "/webjars/**", "/css/**", "/js/**").permitAll()
 //                        .anyRequest().authenticated()
                                 .anyRequest().permitAll()
                 )
@@ -37,13 +37,17 @@ public class SecurityConfig {
                 .userDetailsService(userDetailsService)
 
                 .formLogin(form -> form
-                        .loginPage("/login")
+                        .loginPage("/auth/login")
                         .defaultSuccessUrl("/dashboard", true)
                         .permitAll()
                 )
 
                 .logout(logout -> logout
-                        .logoutSuccessUrl("/login?logout")
+                        .logoutUrl("/auth/logout")
+                        .logoutSuccessUrl("/auth/login?logout")
+                        .invalidateHttpSession(true)
+                        .clearAuthentication(true)
+                        .deleteCookies("JSESSIONID")
                         .permitAll()
                 );
 

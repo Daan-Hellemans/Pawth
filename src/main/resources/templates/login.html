@@ -13,9 +13,14 @@
             <img th:src="@{/images/pawth-logo.png}" alt="Pawth Logo">
         </div>
         <div class="center-container">
+            <div th:if="${param.logout}">
+                <div class="alert alert-warning">
+                    Successfully logged out.
+                </div>
+            </div>
 
             <div class="title">Login to Your Account</div>
-            <form th:action="@{/login}" method="post">
+            <form th:action="@{/auth/login}" method="post">
                 <div th:if="${loginError}" class="error-message">
                     <span th:text="${loginErrorMessage}">Invalid username or password</span>
                 </div>
@@ -34,7 +39,7 @@
             <div th:if="${signupSuccess}" class="alert alert-success">
                 Account created successfully! Please log in.
             </div>
-            <form th:action="@{/signup}" th:object="${signupForm}" method="post">
+            <form th:action="@{/auth/signup}" th:object="${signupForm}" method="post">
                 <div class="form-group">
                     <input type="text" th:field="*{email}" placeholder="Email" required>
                     <div th:if="${#fields.hasErrors('email')}" class="error-message">
