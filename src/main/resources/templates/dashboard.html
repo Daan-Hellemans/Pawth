@@ -33,6 +33,9 @@
                                 <span th:text="${dogCount} + ' dog' + (${dogCount} == 1 ? '' : 's')">Two dogs</span>
                             </small>
                         </p>
+                        <form th:action="@{/auth/logout}" method="post" class="card-text">
+                            <button type="submit" class="btn btn-outline-dark">Log out</button>
+                        </form>
                     </div>
                 </div>
             </div>
