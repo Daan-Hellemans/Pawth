@@ -5,6 +5,7 @@ import be.kdg.integration3.pawth.domain.database.Weather;
 import be.kdg.integration3.pawth.service.UserService;
 import be.kdg.integration3.pawth.service.WeatherService;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -20,6 +21,14 @@ public class DashboardController {
     public DashboardController(WeatherService weatherService, UserService userService) {
         this.weatherService = weatherService;
         this.userService = userService;
+    }
+
+    @GetMapping("/")
+    public String home(Authentication authentication) {
+        // TODO: Move and redirect to the actual home page!
+        if (authentication != null && authentication.isAuthenticated())
+            return "redirect:/dashboard";
+        return "redirect:/auth/login";
     }
 
     @GetMapping("/dashboard")
