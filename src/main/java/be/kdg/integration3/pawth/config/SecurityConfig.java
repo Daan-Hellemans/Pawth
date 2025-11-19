@@ -3,6 +3,7 @@ package be.kdg.integration3.pawth.config;
 import be.kdg.integration3.pawth.service.CustomUserDetailsServiceImpl;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.core.env.Environment;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
@@ -14,9 +15,11 @@ import org.springframework.security.web.SecurityFilterChain;
 public class SecurityConfig {
 
     private final CustomUserDetailsServiceImpl userDetailsService;
+    private final Environment environment;
 
-    public SecurityConfig(CustomUserDetailsServiceImpl userDetailsService) {
+    public SecurityConfig(CustomUserDetailsServiceImpl userDetailsService, Environment environment) {
         this.userDetailsService = userDetailsService;
+        this.environment = environment;
     }
 
     @Bean
@@ -27,12 +30,24 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
-                .authorizeHttpRequests(auth -> auth
-                        //TODO: uncomment once development is done
-//                        .requestMatchers("/auth/**", "/webjars/**", "/css/**", "/js/**").permitAll()
-//                        .anyRequest().authenticated()
-                                .anyRequest().permitAll()
-                )
+                .authorizeHttpRequests(auth -> {
+                    /* DEV */
+                    if (environment.matchesProfiles("dev")) {
+                        auth.anyRequest().permitAll();
+                        return;
+                    }
+                    /* PROD */
+                    auth
+                            .requestMatchers(
+                                    "/auth/**",
+                                    "/webjars/**",
+                                    "/js/**",
+                                    "/script/**",
+                                    "/style/**",
+                                    "/images/**"
+                            ).permitAll()
+                            .anyRequest().authenticated();
+                })
 
                 .userDetailsService(userDetailsService)
 
