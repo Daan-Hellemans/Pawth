@@ -1,10 +1,7 @@
 package be.kdg.integration3.pawth.service;
 
 import be.kdg.integration3.pawth.domain.database.User;
-import be.kdg.integration3.pawth.domain.database.User;
-import org.springframework.stereotype.Service;
 
-@Service
 public class TestUserServiceImpl implements UserService {
     @Override
     public User getCurrentUser() {
@@ -18,6 +15,25 @@ public class TestUserServiceImpl implements UserService {
         user.setActive(true);
 
         return user;
+    }
+
+    @Override
+    public void registerUser(String username, String email, String password, String name) {
+    }
+
+    @Override
+    public User findByUsername(String username) {
+        return null;
+    }
+
+    @Override
+    public boolean existsByUsername(String username) {
+        return false;
+    }
+
+    @Override
+    public boolean existsByEmail(String email) {
+        return false;
     }
 }
 

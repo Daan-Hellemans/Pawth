@@ -1,10 +1,11 @@
-package be.kdg.integration3.pawth.presentation;
+package be.kdg.integration3.pawth.presentation.controller;
 
 import be.kdg.integration3.pawth.domain.database.User;
 import be.kdg.integration3.pawth.domain.database.Weather;
 import be.kdg.integration3.pawth.service.UserService;
 import be.kdg.integration3.pawth.service.WeatherService;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -22,9 +23,28 @@ public class DashboardController {
         this.userService = userService;
     }
 
+    @GetMapping("/")
+    public String home(Authentication authentication) {
+        // TODO: Move and redirect to the actual home page!
+        if (authentication != null && authentication.isAuthenticated())
+            return "redirect:/dashboard";
+        return "redirect:/auth/login";
+    }
+
     @GetMapping("/dashboard")
     public String dashboard(Model model) {
         User user = userService.getCurrentUser();
+
+        if (user == null) {
+            //PLACEHOLDER DATA SO YOU DONT HAVE TO LOGIN
+            model.addAttribute("username", "Guest");
+            model.addAttribute("email", "guest@example.com");
+            model.addAttribute("name", "Demo User");
+            model.addAttribute("bio", "Logged out");
+            model.addAttribute("profilePicture", "/images/placeholder_user.jpg");
+            model.addAttribute("dogCount", 10);
+            return "dashboard";
+        }
 
         model.addAttribute("username", user.getUsername());
         model.addAttribute("email", user.getEmail());

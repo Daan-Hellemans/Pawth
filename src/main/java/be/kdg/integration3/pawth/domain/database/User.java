@@ -1,5 +1,6 @@
 package be.kdg.integration3.pawth.domain.database;
 
+import be.kdg.integration3.pawth.domain.database.enums.UserType;
 import jakarta.persistence.*;
 import lombok.Data;
 
@@ -17,8 +18,11 @@ public class User {
     @Column(nullable = false, unique = true, length = 100)
     private String username;
 
-    @Column(nullable = false, unique = true, length = 255)
+    @Column(nullable = false, unique = true)
     private String email;
+
+    @Column(nullable = false)
+    private String passwordHash;
 
     @Column(name = "profile_picture")
     private String profilePicture;
@@ -35,9 +39,9 @@ public class User {
     @Column(name = "is_active", nullable = false)
     private boolean isActive = true;
 
-//    @Enumerated(EnumType.STRING)
-//    @Column(name = "user_type", nullable = false)
-//    private UserType userType = UserType.NORMAL;
+    @Enumerated(EnumType.STRING)
+    @Column(name = "user_type", nullable = false)
+    private UserType userType = UserType.NORMAL;
 
     @ManyToOne
     @JoinColumn(name = "subscription_id")

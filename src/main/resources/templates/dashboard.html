@@ -9,7 +9,6 @@
 <div th:fragment="content">
     <div class="container d-flex flex-column align-items-center">
 
-        <!-- Enable Notifications Button -->
         <button id="notifyBtn" class="btn btn-secondary mb-3" type="button" onclick="enableNotifications()">
             Enable Notifications
         </button>
@@ -34,6 +33,9 @@
                                 <span th:text="${dogCount} + ' dog' + (${dogCount} == 1 ? '' : 's')">Two dogs</span>
                             </small>
                         </p>
+                        <form th:action="@{/auth/logout}" method="post" class="card-text">
+                            <button type="submit" class="btn btn-outline-dark">Log out</button>
+                        </form>
                     </div>
                 </div>
             </div>
@@ -72,15 +74,6 @@
             </div>
         </div>
     </div>
-    <script>
-        // Only show notification button if notifications aren't already granted
-        window.addEventListener('DOMContentLoaded', function () {
-            const notifyBtn = document.getElementById("notifyBtn");
-            if (!("Notification" in window) || Notification.permission === "granted") {
-                if (notifyBtn) notifyBtn.style.display = "none";
-            }
-        });
-    </script>
 </div>
 </body>
 </html>
