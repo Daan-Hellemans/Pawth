@@ -4,9 +4,12 @@ package be.kdg.integration3.pawth.presentation.viewmodel;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
-import lombok.Data;
+import lombok.*;
 
-@Data
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
     public class SignupForm {
         @NotBlank(message = "Username is required")
         @Size(min = 3, max = 20, message = "Username needs to be between 3 and 20 characters")

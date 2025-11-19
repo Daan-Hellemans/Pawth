@@ -1,9 +1,14 @@
 package be.kdg.integration3.pawth.domain.database;
 
 import jakarta.persistence.*;
+import lombok.*;
 
 @Entity
 @Table(name = "weather_stations")
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
 public class WeatherStation {
         @Id
         @GeneratedValue(strategy = GenerationType.IDENTITY)
