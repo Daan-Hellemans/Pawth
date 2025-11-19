@@ -1,13 +1,14 @@
 package be.kdg.integration3.pawth.service;
 
-import be.kdg.integration3.pawth.domain.database.UserProfile;
+import be.kdg.integration3.pawth.domain.database.User;
+import be.kdg.integration3.pawth.domain.database.User;
 import org.springframework.stereotype.Service;
 
 @Service
 public class TestUserServiceImpl implements UserService {
     @Override
-    public UserProfile getCurrentUser() {
-        UserProfile user = new UserProfile();
+    public User getCurrentUser() {
+        User user = new User();
         user.setId(1);
         user.setUsername("testuser");
         user.setEmail("test@pawth.com");

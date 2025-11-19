@@ -19,19 +19,11 @@ public class WeatherServiceImpl implements WeatherService {
     }
 
     @Override
-//TODO: Replace with this once the weather station uses the device uid instead of MAC
-//  public Weather getLatestWeather(String uid) {
-//      Optional<WeatherStation> weatherStationOptional = weatherStationRepository.findByUid(uid);
-    public Weather getLatestWeather(String mac) {
-        Optional<WeatherStation> weatherStationOptional = weatherStationRepository.findByMac(mac);
-        if (weatherStationOptional.isEmpty()) {
-            return null;
-        }
-        WeatherStation weatherStation = weatherStationOptional.get();
-        Optional<Weather> weatherOptional = weatherRepository.findTopByStationOrderByTimestampDesc(weatherStation);
-
-        return weatherOptional.orElse(null);
-
+    public Weather getLatestWeather(String uid) {
+        Optional<WeatherStation> opt = weatherStationRepository.findByDeviceUid(uid);
+        if (opt.isEmpty()) return null;
+        WeatherStation ws = opt.get();
+        Optional<Weather> weather = weatherRepository.findTopByStationOrderByTimestampDesc(ws);
+        return weather.orElse(null);
     }
-
 }

@@ -1,124 +1,81 @@
 document.addEventListener("DOMContentLoaded", function () {
     const message = document.querySelector(".paper-3 p");
     const paper3 = document.querySelector(".paper-3");
-    const mapPreview = document.getElementById("map-preview");
-    const loadingImage = document.getElementById("map-image");
+    const autoForm = document.getElementById("auto-route-form");
 
-    setTimeout(() => {
-        let startTime = null;
-        let endTime = null;
+    if (route === null) {
+        navigator.geolocation.getCurrentPosition(pos => {
+            document.getElementById("startLatitude").value = pos.coords.latitude;
+            document.getElementById("startLongitude").value = pos.coords.longitude;
+            autoForm.submit();
+        });
+        return;
+    }
 
-        message.textContent = "Route Generated!";
+    let firstHalf = route.firstHalf.map(p => [p.latitude, p.longitude]);
+    let secondHalf = route.secondHalf.map(p => [p.latitude, p.longitude]);
 
-        const oldMapDiv = document.getElementById("map");
-        if (oldMapDiv) {
-            // Best practice: also remove Leaflet instance if it's global
-            oldMapDiv.remove();
-        }
+    const map = L.map("map", { zoomControl: true });
 
-        const loadingImage = document.getElementById("map-image");
-        if (loadingImage) loadingImage.remove();
+    if (firstHalf.length > 0) {
+        map.setView(firstHalf[0], 15);
+    }
 
-        const mapDiv = document.createElement("div");
-        mapDiv.id = "map";
-        mapPreview.appendChild(mapDiv);
-
-        let refreshButton = document.querySelector(".btn");
-        if (!refreshButton) {
-            refreshButton = document.createElement("button");
-            refreshButton.classList.add("btn", "mt-2", "py-2", "px-5", "rounded-pill");
-            refreshButton.textContent = "Refresh Route";
-            paper3.appendChild(refreshButton);
-        }
-
-        let chooseButton = document.querySelector(".choose-btn");
-        if(!chooseButton){
-            chooseButton = document.createElement("button");
-            chooseButton.classList.add("choose-btn","mt-2", "py-2", "px-5", "rounded-pill");
-            chooseButton.textContent = "Choose This Route";
-            paper3.appendChild(chooseButton);
-        }
-
-        const map = L.map("map").setView([ 51.2211, 4.3997], 13);
+    if (!map._tileLayerAdded) {
         L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-            maxZoom: 19,
-            attribution: "© OpenStreetMap contributors"
+            maxZoom: 19
         }).addTo(map);
+        map._tileLayerAdded = true;
+    }
 
-        let routeCoords = [
-            [51.2172, 4.4212],
-            [51.2176, 4.4130],
-            [51.2167, 4.4149],
-            [51.2211, 4.3997],
-            [51.2204, 4.4008],
-            [51.2235, 4.3972]
-        ];
-        let currentCoords = routeCoords;
-        let routeLine = L.polyline(routeCoords, { color: "blue", weight: 4 }).addTo(map);
-        map.fitBounds(routeLine.getBounds());
+    const firstHalfLine = L.polyline(firstHalf, { color: "darkgreen", weight: 5 });
+    const secondHalfLine = L.polyline(secondHalf, { color: "brown", weight: 5 });
 
-        refreshButton.addEventListener("click", () => {
-            map.removeLayer(routeLine);
-            const newCoords = [
-                [51.2161, 4.4236],
-                [51.2127, 4.4174],
-                [51.2161, 4.4109],
-                [51.2219, 4.3975],
-                [51.2189, 4.3974]
-            ];
-            currentCoords = newCoords;
-            routeLine = L.polyline(newCoords, { color: "red", weight: 4 }).addTo(map);
-            map.fitBounds(routeLine.getBounds());
+    firstHalfLine.addTo(map);
+    secondHalfLine.addTo(map);
+
+    route.firstHalf.forEach((p, i) => {
+        L.circleMarker(firstHalf[i], { radius: 5, color: "darkgreen" })
+            .addTo(map)
+            .bindPopup(p.instruction);
+    });
+
+    route.secondHalf.forEach((p, i) => {
+        L.circleMarker(secondHalf[i], { radius: 5, color: "brown" })
+            .addTo(map)
+            .bindPopup(p.instruction);
+    });
+
+    const showFirst = document.getElementById("show-first");
+    const showSecond = document.getElementById("show-second");
+
+    showFirst.addEventListener("change", () => {
+        if (showFirst.checked) firstHalfLine.addTo(map);
+        else map.removeLayer(firstHalfLine);
+    });
+
+    showSecond.addEventListener("change", () => {
+        if (showSecond.checked) secondHalfLine.addTo(map);
+        else map.removeLayer(secondHalfLine);
+    });
+
+    message.textContent = `Route Generated\nLength: ${route.distance} meters`;
+
+    let refreshButton = document.getElementById("refresh-route-btn");
+    if (!refreshButton) {
+        refreshButton = document.createElement("button");
+        refreshButton.classList.add("btn", "mt-2", "py-2", "px-5", "rounded-pill");
+        refreshButton.textContent = "Refresh Route";
+        paper3.appendChild(refreshButton);
+    }
+
+    refreshButton.addEventListener("click", () => {
+        message.textContent = "Generating Route...";
+            navigator.geolocation.getCurrentPosition(pos => {
+            document.getElementById("startLatitude").value = pos.coords.latitude;
+            document.getElementById("startLongitude").value = pos.coords.longitude;
+            autoForm.submit();
         });
+    });
 
-        chooseButton.addEventListener("click", () => {
-            const extraFieldsDiv = document.getElementById("after-walk");
-            const paper3Children = Array.from(paper3.children);
-
-            paper3Children.forEach(child => {
-                if (child !== extraFieldsDiv) {
-                    child.remove();
-                }
-            });
-
-            extraFieldsDiv.classList.remove("d-none");
-            extraFieldsDiv.classList.add("d-block");
-            startTime = new Date();
-        });
-
-        const confirmButton = document.getElementById("confirmWalkBtn");
-        confirmButton.addEventListener("click", () => {
-            const isSatisfied = document.getElementById("isSatisfied").checked;
-            const conditions = document.getElementById("conditions").value;
-            const startedAt = startTime ? startTime.toISOString() : null;
-            endTime = new Date();
-            const endedAtISO = endTime.toISOString();
-            const durationSeconds = Math.floor((endTime - startTime) / 1000);
-            //adding the distance later
-
-            const walkData = {
-                startedAt: startedAt,
-                durationSeconds: durationSeconds,
-                isSatisfied: isSatisfied,
-                conditions: conditions,
-            }
-
-            fetch("/route/save", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(walkData)
-            }).then(response => {
-                if (response.ok) {
-                    return response.json();
-                } else {
-                    throw new Error("Failed to save walk.");
-                }
-            }). then(data => {
-                alert("Walk saved successfully!");
-            }).catch(error => {
-                alert("Error: " + error.message);
-            });
-        });
-
-    }, 3000);
 });
