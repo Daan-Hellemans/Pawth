@@ -1,14 +1,13 @@
 package be.kdg.integration3.pawth.presentation.controller;
 
 import be.kdg.integration3.pawth.domain.GeneratedRoute;
+import be.kdg.integration3.pawth.presentation.viewmodel.route.DistanceRouteForm;
+import be.kdg.integration3.pawth.presentation.viewmodel.route.FinishRouteForm;
 import be.kdg.integration3.pawth.service.RouteServiceImpl;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.*;
 
 @Slf4j
 @Controller()
@@ -22,32 +21,44 @@ public class RouteController {
     }
 
     @GetMapping()
-    public String promptRouteMetrics() {
+    public String promptRouteMetrics(Model model) {
         log.info("Route generation form requested.");
+        model.addAttribute("form", new DistanceRouteForm(2500, "m"));
         return "generatingRoute";
     }
 
-    @PostMapping()
-    public String generateRoute(Model model,
-                                @RequestParam(name = "start-latitude") double startLatitude,
-                                @RequestParam(name = "start-longitude") double startLongitude,
-                                @RequestParam(name = "finish-latitude", required = false) Double finishLatitude,
-                                @RequestParam(name = "finish-longitude", required = false) Double finishLongitude,
-                                @RequestParam(name = "dist-amount", required = false) Double distanceAmount,
-                                @RequestParam(name = "dist-unit", required = false) String distanceUnit) {
-        if (finishLatitude == null && finishLongitude == null && distanceAmount != null && distanceUnit != null) {
-            log.info("Route generation requested with distance.");
-            int multiplier = distanceUnit.equals("km") ? 1000 : 1;
-            int distance = (int) (distanceAmount * multiplier);
-            GeneratedRoute route = routeService.generateRoute(startLatitude, startLongitude, distance);
-            model.addAttribute("route", route);
-        } else if (finishLatitude != null && finishLongitude != null) {
-            log.info("Route generation requested with coordinates only.");
-            GeneratedRoute route = routeService.generateRoute(startLatitude, startLongitude, finishLatitude, finishLongitude);
-            model.addAttribute("route", route);
-        } else {
-            log.info("Incomplete route generation requested.");
-        }
+    @PostMapping(params = {"finishLatitude", "finishLongitude"})
+    public String generateRoute(Model model, @ModelAttribute FinishRouteForm form) {
+        log.info("Route generation requested with coordinates only.");
+
+        GeneratedRoute route = routeService.generateRoute(
+                form.getStartLatitude(),
+                form.getStartLongitude(),
+                form.getFinishLatitude(),
+                form.getFinishLongitude()
+        );
+
+        model.addAttribute("form", form);
+        model.addAttribute("route", route);
+        return "generatingRoute";
+    }
+
+    @PostMapping(params = {"distanceAmount", "distanceUnit"})
+    public String generateRoute(Model model, @ModelAttribute DistanceRouteForm form) {
+        log.info("Route generation requested with distance.");
+
+        int multiplier = form.getDistanceUnit().equals("km") ? 1000 : 1;
+        int distance = (int) (form.getDistanceAmount() * multiplier);
+
+        GeneratedRoute route = routeService.generateRoute(
+                form.getStartLatitude(),
+                form.getStartLongitude(),
+                distance
+        );
+
+        log.warn(String.valueOf(form));
+        model.addAttribute("form", form);
+        model.addAttribute("route", route);
         return "generatingRoute";
     }
 
