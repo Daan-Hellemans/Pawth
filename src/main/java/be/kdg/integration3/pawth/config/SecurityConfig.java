@@ -49,6 +49,13 @@ public class SecurityConfig {
                             .anyRequest().authenticated();
                 })
 
+                .csrf(csrf -> {
+                    /* only DEV! */
+                    if (environment.matchesProfiles("dev")) {
+                        csrf.disable();
+                    }
+                })
+
                 .userDetailsService(userDetailsService)
 
                 .formLogin(form -> form

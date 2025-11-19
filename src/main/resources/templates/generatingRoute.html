@@ -16,6 +16,7 @@
             /*]]>*/
         </script>
         <form id="auto-route-form" method="post">
+            <input type="hidden" name="_csrf" th:if="${_csrf}" th:value="${_csrf.token}">
             <input type="hidden" name="start-latitude" id="startLatitude">
             <input type="hidden" name="start-longitude" id="startLongitude">
             <input type="hidden" name="dist-amount" value="2500">
