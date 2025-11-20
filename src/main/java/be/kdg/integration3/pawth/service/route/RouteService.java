@@ -1,4 +1,4 @@
-package be.kdg.integration3.pawth.service;
+package be.kdg.integration3.pawth.service.route;
 
 import be.kdg.integration3.pawth.domain.GeneratedRoute;
 
