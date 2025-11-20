@@ -20,6 +20,7 @@ import java.util.Optional;
 
 @Slf4j
 @Controller
+// TODO: add a proper @RequestMapping("/dashboard")
 public class DashboardController {
 
     private final WeatherService weatherService;
@@ -103,7 +104,6 @@ public class DashboardController {
             model.addAttribute("activationError", "Invalid activation code or station already linked.");
             return "fragments/tabs/register-station-tab :: register-station-tab";
         }
-
         Optional<WeatherStation> stationOptional = weatherService.findStationByUser(user);
         stationOptional.ifPresent(station -> model.addAttribute("deviceUid", station.getDeviceUid()));
 
