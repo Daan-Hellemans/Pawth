@@ -17,8 +17,7 @@ function initializeWeatherTab() {
                 });
 
                 if (res.ok) {
-                    const html = await res.text();
-                    container.innerHTML = html;
+                    container.innerHTML = await res.text();
 
                     initializeWeatherTab();
                 } else {
@@ -38,7 +37,7 @@ function initializeWeatherTab() {
         if (!deviceUid) return;
 
         try {
-            const res = await fetch(`/api/latest?deviceUid=${encodeURIComponent(deviceUid)}`);
+            const res = await fetch(`/dashboard/latest?deviceUid=${encodeURIComponent(deviceUid)}`);
 
             if (!res.ok) {
                 card.style.display = "none";

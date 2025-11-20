@@ -131,7 +131,7 @@ public class DashboardController {
         return "fragments/tabs/badges-tab :: badges-tab";
     }
 
-    @GetMapping("/api/latest")
+    @GetMapping("/dashboard/latest")
     @ResponseBody
     public ResponseEntity<Weather> getLatestWeather(@RequestParam String deviceUid) {
         Weather weather = weatherService.getLatestWeather(deviceUid);
