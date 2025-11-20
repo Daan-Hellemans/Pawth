@@ -18,7 +18,6 @@ function initializeWeatherTab() {
 
                 if (res.ok) {
                     container.innerHTML = await res.text();
-
                     initializeWeatherTab();
                 } else {
                     container.innerHTML = "<p class='text-danger'>Failed to activate. Please try again.</p>";
@@ -60,7 +59,7 @@ function initializeWeatherTab() {
         }
     }
 
-    refresh(uidInput.value.trim());
+    refresh(uidInput.value.trim()).then();
 }
 
 window.initializeWeatherTab = initializeWeatherTab;
