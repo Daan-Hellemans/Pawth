@@ -33,7 +33,7 @@ public class SaveWalkController {
         route.setUser(userService.getCurrentUser());
         String startedAt = routeViewModel.getStartedAt().replace("Z", "");
         route.setStartedAt(LocalDateTime.parse(startedAt));
-        route.setDuration(Duration.ofSeconds(routeViewModel.getDurationSeconds()));
+        route.setDuration(routeViewModel.getDurationSeconds());
         route.setIsSatisfied(routeViewModel.getSatisfied());
         route.setConditions(RouteCondition.valueOf(routeViewModel.getConditions().toUpperCase()));
 

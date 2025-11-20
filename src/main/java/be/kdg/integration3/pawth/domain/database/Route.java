@@ -45,4 +45,8 @@ public class Route {
         if (startedAt == null) return "";
         return startedAt.format(DateTimeFormatter.ofPattern("dd MMM yyyy HH:mm"));
     }
+
+    public void setDuration(Long duration) {
+        this.duration = duration;
+    }
 }

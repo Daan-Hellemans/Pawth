@@ -2,6 +2,8 @@ document.addEventListener("DOMContentLoaded", function () {
     const message = document.querySelector(".paper-3 p");
     const paper3 = document.querySelector(".paper-3");
     const autoForm = document.getElementById("auto-route-form");
+    let startTime = null;
+    let endTime = null;
 
     if (route === null) {
         navigator.geolocation.getCurrentPosition(pos => {
@@ -75,6 +77,86 @@ document.addEventListener("DOMContentLoaded", function () {
             document.getElementById("startLatitude").value = pos.coords.latitude;
             document.getElementById("startLongitude").value = pos.coords.longitude;
             autoForm.submit();
+        });
+    });
+
+    let chooseButton = document.getElementById("chooseBtn");
+    if(!chooseButton){
+        chooseButton = document.createElement("button");
+        chooseButton.classList.add("chooseBtn", "mt-2", "py-2", "px-5", "rounded-pill");
+        chooseButton.textContent = "Choose this route";
+        paper3.append(chooseButton);
+    }
+
+    chooseButton.addEventListener("click", () =>{
+        const extraFieldsDiv = document.getElementById("after-walk");
+        const paper3Children = Array.from(paper3.children);
+
+        paper3Children.forEach(child => {
+            if (child !== extraFieldsDiv) {
+                child.remove();
+            }
+        });
+
+        extraFieldsDiv.classList.remove("d-none");
+        extraFieldsDiv.classList.add("d-block");
+        startTime = new Date();
+    });
+
+    const confirmButton = document.getElementById("confirmWalkBtn");
+    confirmButton.addEventListener("click", () => {
+        const isSatisfied = document.getElementById("isSatisfied").checked;
+        const conditions = document.getElementById("conditions").value;
+        const notes = document.getElementById("notes");
+        const startedAt = startTime ? startTime.toISOString() : null;
+        endTime = new Date();
+        const durationSeconds = Math.floor((endTime - startTime) / 1000);
+
+        let walkSummary = {
+            startedAt: startedAt,
+            durationSeconds: durationSeconds,
+            isSatisfied: isSatisfied,
+            conditions: conditions,
+            notes: notes
+        };
+
+        let allSteps = [
+            ...route.firstHalf.map(p => ({
+                latitude: p.latitude,
+                longitude: p.longitude,
+                instruction: p.instruction,
+                duration: p.duration,
+                distance: p.distance
+            })),
+            ...route.secondHalf.map(p => ({
+                latitude: p.latitude,
+                longitude: p.longitude,
+                instruction: p.instruction,
+                duration: p.duration,
+                distance: p.distance
+            }))
+        ];
+        
+        let fullWalkData = {
+            walk: walkSummary,
+            steps: allSteps
+        };
+
+
+        fetch("/route/save", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(fullWalkData)
+        }).then(response => {
+            if (response.ok) {
+                return response.json();
+            } else {
+                throw new Error("Failed to save walk.");
+            }
+        }). then(data => {
+            alert("Walk saved successfully!");
+        }).catch(error => {
+            alert("Error: " + error.message);
         });
     });
 

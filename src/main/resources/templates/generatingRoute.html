@@ -6,7 +6,7 @@
     <link rel="stylesheet" th:href="@{/style/generatingRoute.css}"/>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-    <script defer th:src="@{/script/generatingRoute.js}"></script>
+    <script defer th:src="@{/js/generatingRoute.js}"></script>
 </head>
 <body th:replace="~{layouts/layout :: layout(~{::content}, ~{::head})}">
     <div th:fragment="content">
@@ -36,6 +36,26 @@
                         <label><input type="checkbox" id="show-first" checked> Lap 1</label>
                         <label class="ms-3"><input type="checkbox" id="show-second" checked> Lap 2</label>
                     </div>
+                    <section class="d-none" id="after-walk">
+                        <label>
+                            Satisfied with route?
+                            <input type="checkbox" id="isSatisfied" />
+                        </label>
+                        <br>
+                        <label>
+                            Conditions:
+                            <select id="conditions">
+                                <option value="EXCELLENT">Excellent</option>
+                                <option value="ACCEPTABLE">Acceptable</option>
+                                <option value="NOT_OPTIMAL">Not optimal</option>
+                            </select>
+                        </label>
+                        <label>
+                            Notes:
+                            <textarea id="notes"></textarea>
+                        </label>
+                        <button id="confirmWalkBtn">Confirm Walk</button>
+                    </section>
                 </div>
             </div>
         </div>

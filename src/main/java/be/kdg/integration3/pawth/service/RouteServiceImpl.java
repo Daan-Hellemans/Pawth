@@ -2,6 +2,8 @@ package be.kdg.integration3.pawth.service;
 
 import be.kdg.integration3.pawth.domain.Point;
 import be.kdg.integration3.pawth.domain.GeneratedRoute;
+import be.kdg.integration3.pawth.domain.database.Route;
+import be.kdg.integration3.pawth.repository.RouteRepository;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -23,9 +25,14 @@ public class RouteServiceImpl implements RouteService {
     private final static int MIN_DIST_ERR = 50;
     private final static double MIN_DIST_PCT = .15;
     private final static int ATTEMPTS = 10;
+    private RouteRepository routeRepository;
 
     @Value("${osrm.url}")
     private String osrmUrl;
+
+    public RouteServiceImpl(RouteRepository routeRepository) {
+        this.routeRepository = routeRepository;
+    }
 
     private String fetchRoute(Point start, Point finish) {
         RestTemplate restTemplate = new RestTemplate();
@@ -145,6 +152,11 @@ public class RouteServiceImpl implements RouteService {
         }
 
         return bestRoute;
+    }
+
+    @Override
+    public void saveRoute(Route route) {
+        routeRepository.save(route);
     }
 
 }
