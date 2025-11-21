@@ -16,12 +16,13 @@ public class UserPreferences {
     private String timezoneCode;
 
     @Enumerated(EnumType.STRING)
+    @Column(columnDefinition = "measurement_units_enum")
     private MeasurementUnits units = MeasurementUnits.METRIC;
 
     @Column(name = "reminders_enabled")
     private Boolean remindersEnabled;
 
-    @Column(name = "reminder_time")
+    @Column(name = "reminder_time", columnDefinition = "TIME(0)")
     private LocalTime reminderTime = LocalTime.NOON;
 
     @Column(name = "lit_routes_preferred")

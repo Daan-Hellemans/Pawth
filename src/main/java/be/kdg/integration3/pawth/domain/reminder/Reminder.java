@@ -7,15 +7,15 @@ import lombok.Data;
 import java.time.LocalTime;
 
 @Entity
-@Table(name = "reminder")
+@Table(name = "vw_reminder")
 @Data
 public class Reminder {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer id;
+    private Long id;
 
-    @Column(nullable = false)
+    @Column(nullable = false, length = 64)
     private String heading;
 
     @Column(columnDefinition = "TEXT")
@@ -24,7 +24,7 @@ public class Reminder {
     @Column(name = "is_sent", nullable = false)
     private Boolean isSent = false;
 
-    @Column(name = "timestamp", nullable = false)
+    @Column(name = "timestamp", nullable = false, columnDefinition = "TIME(0)")
     private LocalTime reminderTime;
 
     @ManyToOne

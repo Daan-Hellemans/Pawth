@@ -14,7 +14,7 @@ import java.time.Duration;
 public class DogPreferences {
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "route_style")
+    @Column(name = "route_style", columnDefinition = "step_type_enum")
     private StepType routeStyle;
 
     @Column(name = "max_distance")
@@ -23,11 +23,11 @@ public class DogPreferences {
     @Column(name = "max_duration")
     private Duration maxDuration;
 
-    @Column(name = "weekly_goal")
+    @Column(name = "weekly_goal", nullable = false)
     private int weeklyGoal;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "goal_type", nullable = false)
+    @Column(name = "goal_type", nullable = false, columnDefinition = "goal_type_enum")
     private GoalType goalType;
 
 }

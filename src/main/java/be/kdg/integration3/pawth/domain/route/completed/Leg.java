@@ -6,13 +6,13 @@ import lombok.Data;
 import java.util.List;
 
 @Entity
-@Table(name = "leg")
+@Table(name = "vw_leg")
 @Data
 public class Leg {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer id;
+    private Long id;
 
     @ManyToOne
     @JoinColumn(name = "route_id", nullable = false)

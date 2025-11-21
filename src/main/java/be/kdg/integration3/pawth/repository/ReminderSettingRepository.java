@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.Optional;
 
 public interface ReminderSettingRepository extends JpaRepository<Reminder, Long> {
-    List<Reminder> findAllByEnabledTrue();
+    List<Reminder> findAllByIsSentTrue();
     Optional<Reminder> findByUserId(Long userId);
 
 }

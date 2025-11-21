@@ -10,12 +10,14 @@ import be.kdg.integration3.pawth.domain.route.completed.WalkedRoute;
 import be.kdg.integration3.pawth.domain.weather.WeatherStation;
 import jakarta.persistence.*;
 import lombok.Data;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 import java.time.LocalDateTime;
 import java.util.List;
 
 @Entity
-@Table(name = "user_profile")
+@Table(name = "vw_user_profile")
 @Data
 public class User {
 
@@ -23,34 +25,35 @@ public class User {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer id;
+    private Long id;
 
-    @Column(nullable = false, unique = true, length = 100)
+    @Column(nullable = false, unique = true, length = 32)
     private String username;
 
-    @Column(nullable = false, unique = true)
+    @Column(nullable = false, unique = true, length = 64)
     private String email;
 
     @Column(name = "password", nullable = false, length = 60)
+    @JdbcTypeCode(SqlTypes.CHAR)
     private String passwordHash;
 
-    @Column(name = "profile_picture")
+    @Column(name = "profile_picture", length = 32)
     private String profilePictureUrl = "/images/placeholder_user.jpg";
 
-    @Column
+    @Column(length = 128)
     private String name;
 
     @Column(columnDefinition = "TEXT")
     private String bio;
 
-    @Column(name = "created_on", nullable = false, updatable = false)
+    @Column(name = "created_on", nullable = false, updatable = false, columnDefinition = "TIMESTAMP(0)")
     private LocalDateTime createdOn = LocalDateTime.now();
 
-    @Column(name = "is_active")
+    @Column(name = "is_active", nullable = false)
     private boolean isActive = true;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "user_type", nullable = false)
+    @Column(name = "user_type", columnDefinition = "user_type_enum")
     private UserType userType = UserType.NORMAL;
 
     /* SUB-DIVISIONS */

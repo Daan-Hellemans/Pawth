@@ -6,35 +6,36 @@ import be.kdg.integration3.pawth.domain.user.User;
 import jakarta.persistence.*;
 import lombok.Data;
 
-import java.time.LocalDateTime;
+import java.time.LocalDate;
 import java.util.List;
 
 @Entity
-@Table(name = "dog_profile")
+@Table(name = "vw_dog_profile")
 @Data
 public class Dog {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer id;
+    private Long id;
 
-    @Column
+    @Column(length = 32)
     private String name;
 
-    @Column(name = "avatar")
+    @Column(name = "avatar", length = 32)
     private String avatarUrl;
 
-    @Column
+    @Column(length = 32)
     private String breed;
 
     @Column
     private Double weight;
 
     @Enumerated(EnumType.STRING)
+    @Column(columnDefinition = "biological_sex_enum")
     private BiologicalSex sex;
 
     @Column
-    private LocalDateTime birthdate;
+    private LocalDate birthdate;
 
     @Embedded
     private DogPreferences preferences;

@@ -9,15 +9,15 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 @Entity
-@Table(name = "subscriptions")
+@Table(name = "vw_subscription")
 @Data
 public class Subscription {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer id;
+    private Long id;
 
-    @Column(name = "started_on", nullable = false)
+    @Column(name = "started_on", columnDefinition = "TIMESTAMP(0)")
     private LocalDateTime startedOn = LocalDateTime.now();
 
     @Column(nullable = false)

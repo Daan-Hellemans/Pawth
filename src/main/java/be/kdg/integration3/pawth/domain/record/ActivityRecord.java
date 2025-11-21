@@ -6,18 +6,18 @@ import lombok.Data;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "activity_record")
+@Table(name = "vw_activity_record")
 @Data
 public class ActivityRecord {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer id;
+    private Long id;
 
     @Column(name = "users_amount", nullable = false)
     private Integer usersAmount;
 
-    @Column(name = "captured_on", nullable = false)
+    @Column(name = "captured_on", nullable = false, columnDefinition = "TIMESTAMP(0)")
     private LocalDateTime capturedOn = LocalDateTime.now();
 
 }

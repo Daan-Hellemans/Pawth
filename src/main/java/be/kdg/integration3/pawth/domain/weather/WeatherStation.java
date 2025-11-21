@@ -2,21 +2,27 @@ package be.kdg.integration3.pawth.domain.weather;
 
 import be.kdg.integration3.pawth.domain.user.User;
 import jakarta.persistence.*;
+import lombok.Data;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 import java.util.List;
 
 @Entity
-@Table(name = "weather_stations")
+@Table(name = "vw_weather_station")
+@Data
 public class WeatherStation {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer id;
+    private Long id;
 
-    @Column(name = "device_uid", nullable = false, unique = true, columnDefinition = "CHAR(10)")
+    @Column(name = "device_uid", nullable = false, unique = true, length = 10)
+    @JdbcTypeCode(SqlTypes.CHAR)
     private String deviceUid;
 
-    @Column(name = "activation_code", nullable = false, unique = true, columnDefinition = "CHAR(11)")
+    @Column(name = "activation_code", nullable = false, unique = true, length = 11)
+    @JdbcTypeCode(SqlTypes.CHAR)
     private String activationCode;
 
     @OneToOne
@@ -30,7 +36,7 @@ public class WeatherStation {
     private Double longitude;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false)
+    @Column(nullable = false, columnDefinition = "weather_station_status_enum")
     private WeatherStationStatus status = WeatherStationStatus.OFFLINE;
 
     @OneToMany(mappedBy = "station", cascade = CascadeType.ALL)

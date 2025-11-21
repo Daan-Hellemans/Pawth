@@ -3,6 +3,7 @@ package be.kdg.integration3.pawth.domain.route.completed;
 import be.kdg.integration3.pawth.domain.dog.Dog;
 import be.kdg.integration3.pawth.domain.user.User;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Size;
 import lombok.Data;
 
 import java.time.Duration;
@@ -11,19 +12,19 @@ import java.time.format.DateTimeFormatter;
 import java.util.List;
 
 @Entity
-@Table(name = "walked_route")
+@Table(name = "vw_walked_route")
 @Data
 public class WalkedRoute {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer id;
+    private Long id;
 
     @ManyToOne
     @JoinColumn(name = "user_id", nullable = false)
     private User user;
 
-    @Column(name = "started_at", nullable = false)
+    @Column(name = "started_at", nullable = false, columnDefinition = "TIMESTAMP(0)")
     private LocalDateTime startedAt;
 
     @Column(nullable = false)
@@ -36,16 +37,17 @@ public class WalkedRoute {
     private Boolean isSatisfied;
 
     @Enumerated(EnumType.STRING)
-    @Column
+    @Column(columnDefinition = "route_conditions_enum")
     private RouteConditions conditions;
 
-    @Column
+    @Column(nullable = false)
     private double latitude;
 
-    @Column
+    @Column(nullable = false)
     private double longitude;
 
     @OneToMany(mappedBy = "route", cascade = CascadeType.ALL)
+    @Size(min = 2, max = 2)
     private List<Leg> legs;
 
     @ManyToMany

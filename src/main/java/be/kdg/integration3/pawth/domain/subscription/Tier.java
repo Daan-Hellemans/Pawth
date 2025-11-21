@@ -6,15 +6,15 @@ import lombok.Data;
 import java.util.List;
 
 @Entity
-@Table(name = "tiers")
+@Table(name = "vw_tier")
 @Data
 public class Tier {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer id;
+    private Long id;
 
-    @Column(nullable = false, length = 100)
+    @Column(nullable = false, length = 32)
     private String name;
 
     @Column(columnDefinition = "TEXT")
@@ -29,28 +29,28 @@ public class Tier {
     @Column(name = "max_dogs", nullable = false)
     private Integer maxDogs;
 
-    @Column(name = "ads_required")
+    @Column(name = "ads_required", nullable = false)
     private boolean adsRequired;
 
-    @Column(name = "has_badges")
+    @Column(name = "has_badges", nullable = false)
     private boolean hasBadges;
 
-    @Column(name = "has_reminders")
+    @Column(name = "has_reminders", nullable = false)
     private boolean hasReminders;
 
-    @Column(name = "has_details")
+    @Column(name = "has_details", nullable = false)
     private boolean hasDetails;
 
-    @Column(name = "can_customize")
+    @Column(name = "can_customize", nullable = false)
     private boolean canCustomize;
 
-    @Column(name = "sees_weather")
+    @Column(name = "sees_weather", nullable = false)
     private boolean seesWeather;
 
-    @Column(name = "is_active")
+    @Column(name = "is_active", nullable = false)
     private boolean isActive;
 
-    @Column
+    @Column(nullable = false)
     private double price;
 
     @OneToMany(mappedBy = "tier")

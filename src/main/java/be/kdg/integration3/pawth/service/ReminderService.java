@@ -18,7 +18,7 @@ public class ReminderService {
 
     @Scheduled(cron = "0 0 * * * *") // Run hourly
     public void sendReminders() {
-        List<Reminder> settings = reminderRepo.findAllByEnabledTrue();
+        List<Reminder> settings = reminderRepo.findAllByIsSentTrue();
         LocalTime now = LocalTime.now();
         for (Reminder setting : settings) {
             if (Boolean.TRUE.equals(setting.getIsSent()) &&

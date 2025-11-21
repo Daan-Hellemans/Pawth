@@ -5,31 +5,32 @@ import jakarta.persistence.*;
 import lombok.Data;
 
 @Entity
-@Table(name = "website_preferences")
+@Table(name = "vw_website_preferences")
 @Data
 public class WebsitePreferences {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer id;
+    private Long id;
 
     @OneToOne
     @JoinColumn(name = "user_id", unique = true)
     private User user;
 
-    @Column
+    @Column(length = 96)
     private String font;
 
-    @Column
+    @Column(length = 64)
     private String color;
 
-    @Column
+    @Column(length = 64)
     private String background;
 
-    @Column
+    @Column(length = 5)
     private String language;
 
     @Enumerated(EnumType.STRING)
+    @Column(columnDefinition = "website_theme_enum")
     private WebsiteTheme theme;
 
 }
