@@ -1,6 +1,6 @@
 package be.kdg.integration3.pawth.repository;
 
-import be.kdg.integration3.pawth.domain.database.User;
+import be.kdg.integration3.pawth.domain.user.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.Optional;

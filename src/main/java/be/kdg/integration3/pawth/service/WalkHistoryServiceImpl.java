@@ -1,7 +1,7 @@
 package be.kdg.integration3.pawth.service;
 
-import be.kdg.integration3.pawth.domain.database.WalkedRoute;
-import be.kdg.integration3.pawth.domain.database.RouteRepository;
+import be.kdg.integration3.pawth.domain.route.completed.WalkedRoute;
+import be.kdg.integration3.pawth.repository.RouteRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;

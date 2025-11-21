@@ -1,7 +1,7 @@
 package be.kdg.integration3.pawth.presentation.controller;
 
-import be.kdg.integration3.pawth.domain.database.User;
-import be.kdg.integration3.pawth.domain.database.WeatherRecord;
+import be.kdg.integration3.pawth.domain.user.User;
+import be.kdg.integration3.pawth.domain.weather.WeatherRecord;
 import be.kdg.integration3.pawth.service.UserService;
 import be.kdg.integration3.pawth.service.WeatherService;
 import org.springframework.http.ResponseEntity;

@@ -1,6 +1,6 @@
 package be.kdg.integration3.pawth.repository;
 
-import be.kdg.integration3.pawth.domain.database.Reminder;
+import be.kdg.integration3.pawth.domain.reminder.Reminder;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;

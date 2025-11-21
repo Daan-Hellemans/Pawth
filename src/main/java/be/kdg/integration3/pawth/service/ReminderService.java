@@ -1,6 +1,6 @@
 package be.kdg.integration3.pawth.service;
 
-import be.kdg.integration3.pawth.domain.database.Reminder;
+import be.kdg.integration3.pawth.domain.reminder.Reminder;
 import be.kdg.integration3.pawth.repository.ReminderSettingRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.scheduling.annotation.Scheduled;

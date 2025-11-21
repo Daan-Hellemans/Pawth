@@ -1,7 +1,7 @@
 package be.kdg.integration3.pawth.presentation.controller;
 
 import be.kdg.integration3.pawth.service.WalkHistoryService;
-import be.kdg.integration3.pawth.domain.database.WalkedRoute;
+import be.kdg.integration3.pawth.domain.route.completed.WalkedRoute;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.stereotype.Controller;

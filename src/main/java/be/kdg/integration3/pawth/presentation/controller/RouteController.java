@@ -1,6 +1,6 @@
 package be.kdg.integration3.pawth.presentation.controller;
 
-import be.kdg.integration3.pawth.domain.GeneratedRoute;
+import be.kdg.integration3.pawth.domain.route.generated.GeneratedRoute;
 import be.kdg.integration3.pawth.presentation.viewmodel.route.DistanceRouteForm;
 import be.kdg.integration3.pawth.presentation.viewmodel.route.FinishRouteForm;
 import be.kdg.integration3.pawth.service.RouteServiceImpl;
