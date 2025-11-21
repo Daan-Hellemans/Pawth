@@ -1,10 +1,11 @@
 package be.kdg.integration3.pawth.domain.database;
 
+import be.kdg.integration3.pawth.domain.database.enums.StepType;
 import jakarta.persistence.*;
 import lombok.Data;
 
 @Entity
-@Table(name = "steps")
+@Table(name = "step")
 @Data
 public class Step {
 
@@ -13,16 +14,22 @@ public class Step {
     private Integer id;
 
     @ManyToOne
-    @JoinColumn(name = "lap_id", nullable = false)
-    private Lap lap;
+    @JoinColumn(name = "leg_id", nullable = false)
+    private Leg leg;
 
-    @Column(nullable = false)
+    @Column
     private double distance;
 
-    @Column(nullable = false)
+    @Enumerated(EnumType.STRING)
+    private StepType type;
+
+    @Column(name = "is_lit")
+    private Boolean isLit;
+
+    @Column
     private double latitude;
 
-    @Column(nullable = false)
+    @Column
     private double longitude;
 
 }

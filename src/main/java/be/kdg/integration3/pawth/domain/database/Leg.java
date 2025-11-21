@@ -3,10 +3,12 @@ package be.kdg.integration3.pawth.domain.database;
 import jakarta.persistence.*;
 import lombok.Data;
 
+import java.util.List;
+
 @Entity
-@Table(name = "laps")
+@Table(name = "leg")
 @Data
-public class Lap {
+public class Leg {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -14,5 +16,9 @@ public class Lap {
 
     @ManyToOne
     @JoinColumn(name = "route_id", nullable = false)
-    private Route route;
+    private WalkedRoute route;
+
+    @OneToMany(mappedBy = "leg", cascade = CascadeType.ALL)
+    private List<Step> steps;
+
 }

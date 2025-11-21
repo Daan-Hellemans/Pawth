@@ -4,6 +4,6 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;
 
-public interface RouteRepository extends JpaRepository<Route, Integer> {
-    List<Route> findByUser_Id(Integer userId);
+public interface RouteRepository extends JpaRepository<WalkedRoute, Integer> {
+    List<WalkedRoute> findByUser_Id(Integer userId);
 }

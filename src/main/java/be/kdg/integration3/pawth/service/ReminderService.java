@@ -1,6 +1,6 @@
 package be.kdg.integration3.pawth.service;
 
-import be.kdg.integration3.pawth.domain.database.ReminderSetting;
+import be.kdg.integration3.pawth.domain.database.Reminder;
 import be.kdg.integration3.pawth.repository.ReminderSettingRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.scheduling.annotation.Scheduled;
@@ -18,12 +18,12 @@ public class ReminderService {
 
     @Scheduled(cron = "0 0 * * * *") // Run hourly
     public void sendReminders() {
-        List<ReminderSetting> settings = reminderRepo.findAllByEnabledTrue();
+        List<Reminder> settings = reminderRepo.findAllByEnabledTrue();
         LocalTime now = LocalTime.now();
-        for (ReminderSetting setting : settings) {
-            if (Boolean.TRUE.equals(setting.getEnabled()) &&
+        for (Reminder setting : settings) {
+            if (Boolean.TRUE.equals(setting.getIsSent()) &&
                     now.equals(setting.getReminderTime())) {
-                notificationService.sendReminder(setting.getUserId(), "Time to walk your dog!");
+                notificationService.sendReminder(setting.getUser().getId(), "Time to walk your dog!");
             }
         }
     }

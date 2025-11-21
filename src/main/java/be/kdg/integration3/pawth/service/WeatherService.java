@@ -1,7 +1,7 @@
 package be.kdg.integration3.pawth.service;
 
-import be.kdg.integration3.pawth.domain.database.Weather;
+import be.kdg.integration3.pawth.domain.database.WeatherRecord;
 
 public interface WeatherService {
-    Weather getLatestWeather(String uid);
+    WeatherRecord getLatestWeather(String uid);
 }

@@ -1,16 +1,19 @@
 package be.kdg.integration3.pawth.domain.database;
 
-import be.kdg.integration3.pawth.domain.database.enums.RouteCondition;
+import be.kdg.integration3.pawth.domain.database.enums.RouteConditions;
 import jakarta.persistence.*;
 import lombok.Data;
 
+import java.time.Duration;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.List;
 
 @Entity
-@Table(name = "routes")
+@Table(name = "walked_route")
 @Data
-public class Route {
+public class WalkedRoute {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
@@ -22,19 +25,31 @@ public class Route {
     @Column(name = "started_at", nullable = false)
     private LocalDateTime startedAt;
 
-    @Column
-    private Long duration;
+    @Column(nullable = false)
+    private Duration duration;
+
+    @Column(columnDefinition = "TEXT")
+    private String note;
 
     @Column(name = "is_satisfied")
     private Boolean isSatisfied;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "conditions")
-    private RouteCondition conditions;
+    @Column
+    private RouteConditions conditions;
+
+    @Column
+    private double latitude;
+
+    @Column
+    private double longitude;
+
+    @OneToMany(mappedBy = "route", cascade = CascadeType.ALL)
+    private List<Leg> legs;
 
     public String getFormattedDuration() {
         if (duration == null) return "00:00:00";
-        long totalSeconds = duration;
+        long totalSeconds = duration.getSeconds();
         long hours = totalSeconds / 3600;
         long minutes = (totalSeconds % 3600) / 60;
         long seconds = totalSeconds % 60;

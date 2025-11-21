@@ -1,6 +1,6 @@
 package be.kdg.integration3.pawth.service;
 
-import be.kdg.integration3.pawth.domain.database.Weather;
+import be.kdg.integration3.pawth.domain.database.WeatherRecord;
 import be.kdg.integration3.pawth.domain.database.WeatherStation;
 import be.kdg.integration3.pawth.repository.WeatherRepository;
 import be.kdg.integration3.pawth.repository.WeatherStationRepository;
@@ -19,11 +19,11 @@ public class WeatherServiceImpl implements WeatherService {
     }
 
     @Override
-    public Weather getLatestWeather(String uid) {
+    public WeatherRecord getLatestWeather(String uid) {
         Optional<WeatherStation> opt = weatherStationRepository.findByDeviceUid(uid);
         if (opt.isEmpty()) return null;
         WeatherStation ws = opt.get();
-        Optional<Weather> weather = weatherRepository.findTopByStationOrderByTimestampDesc(ws);
+        Optional<WeatherRecord> weather = weatherRepository.findTopByStationOrderByTimestampDesc(ws);
         return weather.orElse(null);
     }
 }

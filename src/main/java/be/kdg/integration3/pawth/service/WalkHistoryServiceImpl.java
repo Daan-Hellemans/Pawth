@@ -1,6 +1,6 @@
 package be.kdg.integration3.pawth.service;
 
-import be.kdg.integration3.pawth.domain.database.Route;
+import be.kdg.integration3.pawth.domain.database.WalkedRoute;
 import be.kdg.integration3.pawth.domain.database.RouteRepository;
 import org.springframework.stereotype.Service;
 
@@ -16,11 +16,11 @@ public class WalkHistoryServiceImpl implements WalkHistoryService {
     }
 
     @Override
-    public List<Route> getWalkHistory(Integer userId) {
+    public List<WalkedRoute> getWalkHistory(Integer userId) {
         return routeRepository.findByUser_Id(userId);
     }
 
-    public Route getWalkById(int id) {
+    public WalkedRoute getWalkById(int id) {
         return this.routeRepository.findById(id).orElse(null);
     }
 }

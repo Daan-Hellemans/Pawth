@@ -5,11 +5,14 @@ import jakarta.persistence.*;
 import lombok.Data;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Entity
-@Table(name = "user_profiles")
+@Table(name = "user_profile")
 @Data
 public class User {
+
+    /* ATTRIBUTES */
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -21,34 +24,55 @@ public class User {
     @Column(nullable = false, unique = true)
     private String email;
 
-    @Column(nullable = false)
+    @Column(name = "password", nullable = false, length = 60)
     private String passwordHash;
 
     @Column(name = "profile_picture")
-    private String profilePicture;
+    private String profilePictureUrl = "/images/placeholder_user.jpg";
 
-    @Column(name = "name")
+    @Column
     private String name;
 
-    @Column(name = "bio")
+    @Column(columnDefinition = "TEXT")
     private String bio;
 
     @Column(name = "created_on", nullable = false, updatable = false)
     private LocalDateTime createdOn = LocalDateTime.now();
 
-    @Column(name = "is_active", nullable = false)
+    @Column(name = "is_active")
     private boolean isActive = true;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "user_type", nullable = false)
     private UserType userType = UserType.NORMAL;
 
+    /* SUB-DIVISIONS */
+
+    @Embedded
+    private UserPreferences preferences;
+
+    /* RELATIONS */
+
+    @OneToMany(mappedBy = "user")
+    private List<Dog> dogs;
+
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
+    private List<WalkedRoute> routes;
+
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
+    private List<Reminder> reminders;
+
+    @OneToMany(mappedBy = "user")
+    private List<EarnedBadge> badges;
+
+    @OneToOne(mappedBy = "user", cascade = CascadeType.ALL)
+    private WebsitePreferences websitePreferences;
+
+    @OneToOne(mappedBy = "registeredUser")
+    private WeatherStation weatherStation;
+
     @ManyToOne
     @JoinColumn(name = "subscription_id")
     private Subscription subscription;
-
-    @OneToOne
-    @JoinColumn(name = "station_id", unique = true)
-    private WeatherStation weatherStation;
 
 }

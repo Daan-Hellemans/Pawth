@@ -5,8 +5,8 @@ import java.util.List;
 
 
 public interface WalkHistoryService {
-    List<Route> getWalkHistory(Integer userId);
-    public Route getWalkById(int id);
+    List<WalkedRoute> getWalkHistory(Integer userId);
+    public WalkedRoute getWalkById(int id);
 
 
     }

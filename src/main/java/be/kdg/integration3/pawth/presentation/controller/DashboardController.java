@@ -1,7 +1,7 @@
 package be.kdg.integration3.pawth.presentation.controller;
 
 import be.kdg.integration3.pawth.domain.database.User;
-import be.kdg.integration3.pawth.domain.database.Weather;
+import be.kdg.integration3.pawth.domain.database.WeatherRecord;
 import be.kdg.integration3.pawth.service.UserService;
 import be.kdg.integration3.pawth.service.WeatherService;
 import org.springframework.http.ResponseEntity;
@@ -50,7 +50,7 @@ public class DashboardController {
         model.addAttribute("email", user.getEmail());
         model.addAttribute("name", user.getName());
         model.addAttribute("bio", user.getBio());
-        model.addAttribute("profilePicture", user.getProfilePicture());
+        model.addAttribute("profilePicture", user.getProfilePictureUrl());
         //TODO: replacee hardcoded value
         model.addAttribute("dogCount", 2);
         return "dashboard";
@@ -96,10 +96,10 @@ public class DashboardController {
 
     @GetMapping("/api/latest")
     @ResponseBody
-        public ResponseEntity<Weather> getLatestWeather(@RequestParam String deviceUid) {
-        Weather weather = weatherService.getLatestWeather(deviceUid);
-        return (weather != null)
-                ? ResponseEntity.ok(weather)
+        public ResponseEntity<WeatherRecord> getLatestWeather(@RequestParam String deviceUid) {
+        WeatherRecord weatherRecord = weatherService.getLatestWeather(deviceUid);
+        return (weatherRecord != null)
+                ? ResponseEntity.ok(weatherRecord)
                 : ResponseEntity.notFound().build();
     }
 

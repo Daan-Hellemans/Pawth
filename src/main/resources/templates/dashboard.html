@@ -2,7 +2,7 @@
 <head th:fragment="head">
     <title>Dashboard - Pawth</title>
     <script defer th:src="@{/js/dashboard.js}"></script>
-    <script defer th:src="@{/js/weather-tab.js}"></script>
+    <script defer th:src="@{/js/weatherRecord-tab.js}"></script>
     <script defer th:src="@{/js/reminders.js}"></script>
 </head>
 <body th:replace="~{layouts/layout :: layout(~{::content}, ~{::head})}">
@@ -43,8 +43,8 @@
 
         <ul class="nav nav-tabs" id="dashboardTabs" role="tablist">
             <li class="nav-item">
-                <button class="nav-link active" id="weather-tab"
-                        data-bs-toggle="tab" data-bs-target="#weather-pane"
+                <button class="nav-link active" id="weatherRecord-tab"
+                        data-bs-toggle="tab" data-bs-target="#weatherRecord-pane"
                         type="button" role="tab">Weather
                 </button>
             </li>
@@ -63,8 +63,8 @@
         </ul>
 
         <div class="tab-content mt-3" id="dashboardTabsContent" style="width:100%; max-width:600px;">
-            <div class="tab-pane fade show active" id="weather-pane" role="tabpanel">
-                <div id="weather-content">Loading...</div>
+            <div class="tab-pane fade show active" id="weatherRecord-pane" role="tabpanel">
+                <div id="weatherRecord-content">Loading...</div>
             </div>
             <div class="tab-pane fade" id="leaderboard-pane" role="tabpanel">
                 <div id="leaderboard-content">Loading...</div>
