@@ -42,7 +42,7 @@ public class WeatherStation {
     private LocalDateTime registeredOn;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false, columnDefinition = "weather_station_status_enum")
+    @Column(columnDefinition = "weather_station_status_enum")
     @JdbcTypeCode(SqlTypes.NAMED_ENUM)
     private WeatherStationStatus status = WeatherStationStatus.OFFLINE;
 
