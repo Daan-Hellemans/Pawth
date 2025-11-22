@@ -133,7 +133,7 @@ public class DashboardController {
 
     @GetMapping("/dashboard/latest")
     @ResponseBody
-    public ResponseEntity<WeatherRecord> getLatestWeather(@RequestParam String deviceUid) {
+    public ResponseEntity<WeatherRecord> getLatestWeather(@RequestParam("deviceUid") String deviceUid) {
         WeatherRecord weather = weatherService.getLatestWeather(deviceUid);
         return (weather != null)
                 ? ResponseEntity.ok(weather)

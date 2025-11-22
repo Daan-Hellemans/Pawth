@@ -1,6 +1,7 @@
 package be.kdg.integration3.pawth.domain.weather;
 
 import be.kdg.integration3.pawth.domain.user.User;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.Data;
 import org.hibernate.annotations.Immutable;
@@ -30,6 +31,7 @@ public class WeatherStation {
 
     @OneToOne
     @JoinColumn(name = "registered_user_id", unique = true)
+    @JsonIgnore
     private User registeredUser;
 
     @Column
@@ -47,6 +49,7 @@ public class WeatherStation {
     private WeatherStationStatus status = WeatherStationStatus.OFFLINE;
 
     @OneToMany(mappedBy = "station", cascade = CascadeType.ALL)
+    @JsonIgnore
     private List<WeatherRecord> records;
 
 }
