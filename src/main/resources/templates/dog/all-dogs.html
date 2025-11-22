@@ -1,0 +1,12 @@
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:fragment="head">
+    <title>Your Dogs - Pawth</title>
+</head>
+<body th:replace="~{layouts/layout :: layout(~{::content}, ~{::head})}">
+    <div th:fragment="content">
+        <div class="container">
+            <!-- Your content here -->
+        </div>
+    </div>
+</body>
+</html>

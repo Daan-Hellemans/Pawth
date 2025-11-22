@@ -30,7 +30,9 @@
                         <p class="card-text">
                             <small class="text-body-secondary">
                                 <img src="/images/dog_icon.svg" class="icon-inline" alt="Dog Icon">
-                                <span th:text="${dogCount} + ' dog' + (${dogCount} == 1 ? '' : 's')">Two dogs</span>
+                                <a th:href="@{/dog/all-dogs}">
+                                    <span th:text="${dogCount} + ' dog' + (${dogCount} == 1 ? '' : 's')">Two dogs</span>
+                                </a>
                             </small>
                         </p>
                         <form th:action="@{/auth/logout}" method="post" class="card-text">

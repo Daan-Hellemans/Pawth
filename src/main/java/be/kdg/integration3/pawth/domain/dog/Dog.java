@@ -26,7 +26,7 @@ public class Dog {
     private String name;
 
     @Column(name = "avatar", length = 32)
-    private String avatarUrl;
+    private String avatarUrl = "/images/dog_icon.svg";
 
     @Column(length = 32)
     private String breed;
