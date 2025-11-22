@@ -1,11 +1,6 @@
-<div th:fragment="weatherRecord-tab">
-    <h1>Weather Dashboard</h1>
-
-    <!-- TODO: remove MAC input once it gets provided by the user account -->
-    <div class="mb-4">
-        <input type="hidden" id="deviceUidInput" th:value="${deviceUid}">
-    </div>
-
+<div th:fragment="weather-tab" id="weather-content">
+    <input type="hidden" id="deviceUidInput" th:value="${deviceUid}">
+    <h2 class="mb-3 text-center">Weather Dashboard</h2>
     <div class="card" id="weatherCard">
         <div class="card-body">
             <h5 class="card-title">Latest Reading</h5>

@@ -4,14 +4,15 @@ async function loadTabContent(tabId, url) {
 
     try {
         const res = await fetch(url);
-        if (res.ok) {
-            container.innerHTML = await res.text();
 
-            if (tabId === 'weather' && typeof initializeWeatherTab === 'function') {
-                initializeWeatherTab();
-            }
-        } else {
+        if (!res.ok) {
             container.innerHTML = "<p class='text-danger'>Failed to load.</p>";
+            return;
+        }
+        container.innerHTML = await res.text();
+
+        if (tabId === "weather" && typeof initializeWeatherTab === "function") {
+            initializeWeatherTab();
         }
     } catch (err) {
         console.error("Error loading tab:", err);
@@ -19,20 +20,25 @@ async function loadTabContent(tabId, url) {
     }
 }
 
-//tab behaviour
 document.addEventListener("DOMContentLoaded", () => {
     const tabList = document.querySelectorAll('#dashboardTabs button');
     tabList.forEach(triggerEl => {
         const tabTrigger = new bootstrap.Tab(triggerEl);
 
-        // When tab is clicked, manually trigger the Bootstrap show()
         triggerEl.addEventListener('click', event => {
             event.preventDefault();
             tabTrigger.show();
         });
+
+        const errorAlert = document.querySelector('.alert-danger');
+        if (errorAlert) {
+            const weatherTab = document.getElementById('weather-tab');
+            if (weatherTab) {
+                bootstrap.Tab.getInstance(weatherTab)?.show();
+            }
+        }
     });
 
-    //tab active -> get its content
     document.getElementById("dashboardTabs").addEventListener("shown.bs.tab", event => {
         const tabId = event.target.id.replace("-tab", "");
         const urls = {

@@ -2,17 +2,25 @@ package be.kdg.integration3.pawth.presentation.controller;
 
 import be.kdg.integration3.pawth.domain.user.User;
 import be.kdg.integration3.pawth.domain.weather.WeatherRecord;
+import be.kdg.integration3.pawth.domain.weather.WeatherStation;
+import be.kdg.integration3.pawth.presentation.viewmodel.ActivationForm;
 import be.kdg.integration3.pawth.service.UserService;
 import be.kdg.integration3.pawth.service.WeatherService;
+import jakarta.validation.Valid;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Optional;
 
+@Slf4j
 @Controller
+// TODO: add a proper @RequestMapping("/dashboard")
 public class DashboardController {
 
     private final WeatherService weatherService;
@@ -35,8 +43,11 @@ public class DashboardController {
     public String dashboard(Model model) {
         User user = userService.getCurrentUser();
 
+        if (!model.containsAttribute("activationForm")) {
+            model.addAttribute("activationForm", new ActivationForm());
+        }
+
         if (user == null) {
-            //PLACEHOLDER DATA SO YOU DONT HAVE TO LOGIN
             model.addAttribute("username", "Guest");
             model.addAttribute("email", "guest@example.com");
             model.addAttribute("name", "Demo User");
@@ -51,24 +62,50 @@ public class DashboardController {
         model.addAttribute("name", user.getName());
         model.addAttribute("bio", user.getBio());
         model.addAttribute("profilePicture", user.getProfilePictureUrl());
-        //TODO: replacee hardcoded value
         model.addAttribute("dogCount", 2);
+
         return "dashboard";
     }
 
+
     @GetMapping("/dashboard/weather")
     public String weatherTab(Model model) {
-        String deviceUid = "DEVSTN0001";
-        model.addAttribute("deviceUid", deviceUid.trim());
+        User user = userService.getCurrentUser();
+        Optional<WeatherStation> stationOptional = weatherService.findStationByUser(user);
 
-//TODO
-//    User user = userService.getCurrentUser();
-//    WeatherStation weatherStation = weatherStationService.getWeatherStationForUser(user);
-//
-//    if (weatherStation != null) {
-//        String deviceUid = weatherStation.getDeviceUid();
-//        model.addAttribute("deviceUid", deviceUid);
-//    }
+        if (stationOptional.isEmpty()) {
+            model.addAttribute("activationForm", new ActivationForm());
+            return "fragments/tabs/register-station-tab :: register-station-tab";
+        }
+
+        WeatherStation station = stationOptional.get();
+        model.addAttribute("deviceUid", station.getDeviceUid());
+
+        return "fragments/tabs/weather-tab :: weather-tab";
+    }
+
+    @PostMapping("/dashboard/weather/activate")
+    public String activate(
+            @Valid @ModelAttribute("activationForm") ActivationForm form,
+            BindingResult result,
+            Model model) {
+
+        User user = userService.getCurrentUser();
+
+        if (result.hasErrors()) {
+            model.addAttribute("activationForm", form);
+            return "fragments/tabs/register-station-tab :: register-station-tab";
+        }
+
+        boolean success = weatherService.activateStation(form.getActivationCode(), user);
+
+        if (!success) {
+            model.addAttribute("activationForm", form);
+            model.addAttribute("activationError", "Invalid activation code or station already linked.");
+            return "fragments/tabs/register-station-tab :: register-station-tab";
+        }
+        Optional<WeatherStation> stationOptional = weatherService.findStationByUser(user);
+        stationOptional.ifPresent(station -> model.addAttribute("deviceUid", station.getDeviceUid()));
 
         return "fragments/tabs/weather-tab :: weather-tab";
     }
@@ -94,9 +131,9 @@ public class DashboardController {
         return "fragments/tabs/badges-tab :: badges-tab";
     }
 
-    @GetMapping("/api/latest")
+    @GetMapping("/dashboard/latest")
     @ResponseBody
-        public ResponseEntity<WeatherRecord> getLatestWeather(@RequestParam String deviceUid) {
+    public ResponseEntity<WeatherRecord> getLatestWeather(@RequestParam String deviceUid) {
         WeatherRecord weatherRecord = weatherService.getLatestWeather(deviceUid);
         return (weatherRecord != null)
                 ? ResponseEntity.ok(weatherRecord)

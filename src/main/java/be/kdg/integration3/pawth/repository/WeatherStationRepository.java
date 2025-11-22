@@ -11,4 +11,6 @@
     public interface WeatherStationRepository extends JpaRepository<WeatherStation, Long> {
         Optional<WeatherStation> findByDeviceUid(String deviceUid);
         Optional<WeatherStation> findByRegisteredUser(User user);
+        Optional<WeatherStation> findByActivationCode(String activationCode);
+
     }
