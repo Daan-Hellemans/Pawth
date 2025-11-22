@@ -3,8 +3,10 @@ package be.kdg.integration3.pawth.domain.badge;
 import be.kdg.integration3.pawth.domain.user.User;
 import jakarta.persistence.*;
 import lombok.Data;
+import org.hibernate.annotations.Immutable;
 
 @Entity
+@Immutable
 @Table(name = "vw_earned_badge")
 @Data
 public class EarnedBadge {

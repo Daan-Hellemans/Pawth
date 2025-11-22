@@ -5,6 +5,8 @@ import jakarta.persistence.Embeddable;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import lombok.Data;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 import java.time.LocalTime;
 
@@ -17,6 +19,7 @@ public class UserPreferences {
 
     @Enumerated(EnumType.STRING)
     @Column(columnDefinition = "measurement_units_enum")
+    @JdbcTypeCode(SqlTypes.NAMED_ENUM)
     private MeasurementUnits units = MeasurementUnits.METRIC;
 
     @Column(name = "reminders_enabled")

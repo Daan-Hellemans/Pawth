@@ -5,11 +5,15 @@ import be.kdg.integration3.pawth.domain.route.completed.WalkedRoute;
 import be.kdg.integration3.pawth.domain.user.User;
 import jakarta.persistence.*;
 import lombok.Data;
+import org.hibernate.annotations.Immutable;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 import java.time.LocalDate;
 import java.util.List;
 
 @Entity
+@Immutable
 @Table(name = "vw_dog_profile")
 @Data
 public class Dog {
@@ -32,6 +36,7 @@ public class Dog {
 
     @Enumerated(EnumType.STRING)
     @Column(columnDefinition = "biological_sex_enum")
+    @JdbcTypeCode(SqlTypes.NAMED_ENUM)
     private BiologicalSex sex;
 
     @Column

@@ -5,6 +5,9 @@ import be.kdg.integration3.pawth.domain.user.User;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Size;
 import lombok.Data;
+import org.hibernate.annotations.Immutable;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 import java.time.Duration;
 import java.time.LocalDateTime;
@@ -12,6 +15,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.List;
 
 @Entity
+@Immutable
 @Table(name = "vw_walked_route")
 @Data
 public class WalkedRoute {
@@ -38,6 +42,7 @@ public class WalkedRoute {
 
     @Enumerated(EnumType.STRING)
     @Column(columnDefinition = "route_conditions_enum")
+    @JdbcTypeCode(SqlTypes.NAMED_ENUM)
     private RouteConditions conditions;
 
     @Column(nullable = false)

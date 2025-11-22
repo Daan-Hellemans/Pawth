@@ -6,6 +6,8 @@ import jakarta.persistence.Embeddable;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import lombok.Data;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 import java.time.Duration;
 
@@ -15,6 +17,7 @@ public class DogPreferences {
 
     @Enumerated(EnumType.STRING)
     @Column(name = "route_style", columnDefinition = "step_type_enum")
+    @JdbcTypeCode(SqlTypes.NAMED_ENUM)
     private StepType routeStyle;
 
     @Column(name = "max_distance")
@@ -28,6 +31,7 @@ public class DogPreferences {
 
     @Enumerated(EnumType.STRING)
     @Column(name = "goal_type", nullable = false, columnDefinition = "goal_type_enum")
+    @JdbcTypeCode(SqlTypes.NAMED_ENUM)
     private GoalType goalType;
 
 }

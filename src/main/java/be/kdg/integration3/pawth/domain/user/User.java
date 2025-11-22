@@ -10,6 +10,7 @@ import be.kdg.integration3.pawth.domain.route.completed.WalkedRoute;
 import be.kdg.integration3.pawth.domain.weather.WeatherStation;
 import jakarta.persistence.*;
 import lombok.Data;
+import org.hibernate.annotations.Immutable;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 
@@ -17,6 +18,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 @Entity
+@Immutable
 @Table(name = "vw_user_profile")
 @Data
 public class User {
@@ -54,6 +56,7 @@ public class User {
 
     @Enumerated(EnumType.STRING)
     @Column(name = "user_type", columnDefinition = "user_type_enum")
+    @JdbcTypeCode(SqlTypes.NAMED_ENUM)
     private UserType userType = UserType.NORMAL;
 
     /* SUB-DIVISIONS */

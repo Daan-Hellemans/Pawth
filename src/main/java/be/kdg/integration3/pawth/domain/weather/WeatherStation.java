@@ -3,12 +3,15 @@ package be.kdg.integration3.pawth.domain.weather;
 import be.kdg.integration3.pawth.domain.user.User;
 import jakarta.persistence.*;
 import lombok.Data;
+import org.hibernate.annotations.Immutable;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Entity
+@Immutable
 @Table(name = "vw_weather_station")
 @Data
 public class WeatherStation {
@@ -35,8 +38,12 @@ public class WeatherStation {
     @Column
     private Double longitude;
 
+    @Column(name = "registered_on", columnDefinition = "TIMESTAMP(0)")
+    private LocalDateTime registeredOn;
+
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, columnDefinition = "weather_station_status_enum")
+    @JdbcTypeCode(SqlTypes.NAMED_ENUM)
     private WeatherStationStatus status = WeatherStationStatus.OFFLINE;
 
     @OneToMany(mappedBy = "station", cascade = CascadeType.ALL)

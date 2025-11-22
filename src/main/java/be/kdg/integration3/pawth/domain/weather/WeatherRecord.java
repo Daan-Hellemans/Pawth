@@ -2,10 +2,12 @@ package be.kdg.integration3.pawth.domain.weather;
 
 import jakarta.persistence.*;
 import lombok.Data;
+import org.hibernate.annotations.Immutable;
 
 import java.time.LocalDateTime;
 
 @Entity
+@Immutable
 @Table(name = "vw_weather_record")
 @Data
 public class WeatherRecord {

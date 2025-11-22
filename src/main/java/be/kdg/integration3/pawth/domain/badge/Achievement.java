@@ -2,11 +2,14 @@ package be.kdg.integration3.pawth.domain.badge;
 
 import jakarta.persistence.*;
 import lombok.Data;
+import org.hibernate.annotations.Immutable;
+import org.hibernate.annotations.View;
 
 import java.time.YearMonth;
 import java.util.List;
 
 @Entity
+@Immutable
 @Table(name = "vw_achievement_badge")
 @Data
 public class Achievement {
