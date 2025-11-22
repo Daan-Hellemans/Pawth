@@ -50,5 +50,5 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     //default tab
-    loadTabContent("weather", "/dashboard/weather");
+    loadTabContent("weather", "/dashboard/weather").then();
 });

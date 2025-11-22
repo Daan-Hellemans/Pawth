@@ -56,7 +56,6 @@ public class RouteController {
                 distance
         );
 
-        log.warn(String.valueOf(form));
         model.addAttribute("form", form);
         model.addAttribute("route", route);
         return "generatingRoute";

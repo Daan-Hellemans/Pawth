@@ -134,9 +134,9 @@ public class DashboardController {
     @GetMapping("/dashboard/latest")
     @ResponseBody
     public ResponseEntity<WeatherRecord> getLatestWeather(@RequestParam String deviceUid) {
-        WeatherRecord weatherRecord = weatherService.getLatestWeather(deviceUid);
-        return (weatherRecord != null)
-                ? ResponseEntity.ok(weatherRecord)
+        WeatherRecord weather = weatherService.getLatestWeather(deviceUid);
+        return (weather != null)
+                ? ResponseEntity.ok(weather)
                 : ResponseEntity.notFound().build();
     }
 

@@ -1,7 +1,7 @@
 package be.kdg.integration3.pawth.service.route.impl;
 
-import be.kdg.integration3.pawth.domain.GeneratedRoute;
-import be.kdg.integration3.pawth.domain.Point;
+import be.kdg.integration3.pawth.domain.route.generated.GeneratedRoute;
+import be.kdg.integration3.pawth.domain.route.generated.Point;
 import be.kdg.integration3.pawth.service.route.OSRMService;
 import be.kdg.integration3.pawth.service.route.RouteGenerationService;
 import be.kdg.integration3.pawth.service.route.strategy.BasicRouteGenerationStrategy;
