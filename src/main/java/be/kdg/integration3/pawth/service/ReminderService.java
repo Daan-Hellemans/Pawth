@@ -2,7 +2,6 @@ package be.kdg.integration3.pawth.service;
 
 import be.kdg.integration3.pawth.domain.reminder.Reminder;
 import be.kdg.integration3.pawth.repository.ReminderSettingRepository;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 
@@ -11,10 +10,14 @@ import java.util.List;
 
 @Service
 public class ReminderService {
-    @Autowired
-    private ReminderSettingRepository reminderRepo;
-    @Autowired
-    private NotificationService notificationService;
+
+    private final ReminderSettingRepository reminderRepo;
+    private final NotificationService notificationService;
+
+    public ReminderService(ReminderSettingRepository reminderRepo, NotificationService notificationService) {
+        this.reminderRepo = reminderRepo;
+        this.notificationService = notificationService;
+    }
 
     @Scheduled(cron = "0 0 * * * *") // Run hourly
     public void sendReminders() {
