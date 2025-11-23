@@ -1,6 +1,6 @@
 package be.kdg.integration3.pawth.service.route;
 
-import be.kdg.integration3.pawth.domain.Point;
+import be.kdg.integration3.pawth.domain.route.generated.Point;
 import com.fasterxml.jackson.core.JsonProcessingException;
 
 import java.util.List;
