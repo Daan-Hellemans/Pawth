@@ -1,51 +1,44 @@
 package be.kdg.integration3.pawth.service.achievements;
 
-import be.kdg.integration3.pawth.domain.database.Achievements;
-import be.kdg.integration3.pawth.domain.database.User;
-import be.kdg.integration3.pawth.domain.database.UserAchievements;
-import be.kdg.integration3.pawth.repository.AchievementsRepository;
-import be.kdg.integration3.pawth.repository.UserAchievementsRepository;
-import be.kdg.integration3.pawth.repository.WalkRepository;
+import be.kdg.integration3.pawth.domain.badge.Achievement;
+import be.kdg.integration3.pawth.domain.badge.EarnedBadge;
+import be.kdg.integration3.pawth.domain.user.User;
+import be.kdg.integration3.pawth.repository.achievements.AchievementsRepository;
+import be.kdg.integration3.pawth.repository.achievements.EarnedBadgeRepository;
+import be.kdg.integration3.pawth.repository.achievements.WalkRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
-import java.time.LocalDateTime;
-import java.util.Arrays;
 import java.util.List;
 
 @Service
 public class AchievementsWalksImpl implements AchievementsWalksService {
-
-    private final AchievementsRepository achievementsRepository;
-    private final UserAchievementsRepository userAchievementRepository;
+    private final AchievementsRepository achievementRepository;
+    private final EarnedBadgeRepository earnedBadgeRepository;
     private final WalkRepository walkRepository;
 
-    public AchievementsWalksImpl(AchievementsRepository achievementsRepository,
-                                 UserAchievementsRepository userAchievementRepository,
+    public AchievementsWalksImpl(AchievementsRepository achievementRepository,
+                                 EarnedBadgeRepository earnedBadgeRepository,
                                  WalkRepository walkRepository) {
-        this.achievementsRepository = achievementsRepository;
-        this.userAchievementRepository = userAchievementRepository;
+        this.achievementRepository = achievementRepository;
+        this.earnedBadgeRepository = earnedBadgeRepository;
         this.walkRepository = walkRepository;
     }
 
     @Transactional
     public void unlockWalkAchievements(User user) {
-        List<Integer> thresholds = Arrays.asList(10, 25, 50, 100, 250, 500, 1000);
 
-        long walkCount = walkRepository.countByUserId(user.getId());
+        long totalWalks = walkRepository.countByUserId(user.getId());
 
-        for (Integer threshold : thresholds) {
-            boolean alreadyUnlocked = userAchievementRepository.existsByUserIdAndAchievementId(user.getId(), threshold);
-            if (walkCount >= threshold && !alreadyUnlocked) {
-                Achievements achievement = achievementsRepository.findById(threshold)
-                        .orElseThrow(() -> new IllegalStateException("Achievement " + threshold + " not found"));
+        List<Achievement> walkAchievements = achievementRepository.findAllByPeriodYear(String.valueOf(9999));
 
-                UserAchievements ua = new UserAchievements();
-                ua.setUser(user);
-                ua.setAchievement(achievement);
-                ua.setUnlockedAt(LocalDateTime.now());
-
-                userAchievementRepository.save(ua);
+        for (Achievement achievement : walkAchievements) {
+            boolean alreadyUnlocked =
+                    earnedBadgeRepository.existsByUserIdAndBadgeId(user.getId(), achievement.getId());
+            if (totalWalks >= achievement.getWalksRequired() && !alreadyUnlocked) {
+                EarnedBadge earnedBadge = new EarnedBadge();
+                earnedBadge.setUser(user);
+                earnedBadge.setBadge(achievement);
+                earnedBadgeRepository.save(earnedBadge);
             }
         }
     }

@@ -1,9 +1,12 @@
 package be.kdg.integration3.pawth.presentation.controller;
 
+import be.kdg.integration3.pawth.domain.badge.Achievement;
+import be.kdg.integration3.pawth.domain.badge.EarnedBadge;
 import be.kdg.integration3.pawth.domain.user.User;
 import be.kdg.integration3.pawth.domain.weather.WeatherRecord;
 import be.kdg.integration3.pawth.domain.weather.WeatherStation;
 import be.kdg.integration3.pawth.presentation.viewmodel.ActivationForm;
+import be.kdg.integration3.pawth.repository.achievements.EarnedBadgeRepository;
 import be.kdg.integration3.pawth.service.UserService;
 import be.kdg.integration3.pawth.service.WeatherService;
 import jakarta.validation.Valid;
@@ -26,9 +29,14 @@ public class DashboardController {
     private final WeatherService weatherService;
     private final UserService userService;
 
-    public DashboardController(WeatherService weatherService, UserService userService) {
+    private final EarnedBadgeRepository earnedBadgeRepository;
+
+    public DashboardController(WeatherService weatherService,
+                               UserService userService,
+                               EarnedBadgeRepository earnedBadgeRepository) {
         this.weatherService = weatherService;
         this.userService = userService;
+        this.earnedBadgeRepository = earnedBadgeRepository;
     }
 
     @GetMapping("/")
@@ -121,13 +129,23 @@ public class DashboardController {
         return "fragments/tabs/leaderboard-tab :: leaderboard-tab";
     }
 
-    //TODO: replace mock data
     @GetMapping("/dashboard/badges")
     public String badgesTab(Model model) {
-        model.addAttribute("badges", List.of(
-                new Badge("Top Walker", "/images/badge1.png"),
-                new Badge("Weather Master", "/images/badge2.png")
-        ));
+        User user = userService.getCurrentUser();
+
+        if (user == null) {
+            model.addAttribute("achievements", List.of()); // use "achievements" now
+            return "fragments/tabs/badges-tab :: badges-tab";
+        }
+
+        List<EarnedBadge> earnedBadges = earnedBadgeRepository.findAllByUserId(user.getId());
+
+        List<Achievement> achievements = earnedBadges.stream()
+                .map(EarnedBadge::getBadge)
+                .toList();
+
+        model.addAttribute("achievements", achievements);
+
         return "fragments/tabs/badges-tab :: badges-tab";
     }
 
@@ -144,6 +162,4 @@ public class DashboardController {
     record Leader(String username, int points) {
     }
 
-    record Badge(String name, String iconUrl) {
-    }
 }

@@ -1,73 +1,53 @@
 package be.kdg.integration3.pawth.service.achievements;
-import be.kdg.integration3.pawth.domain.database.Achievements;
-import be.kdg.integration3.pawth.domain.database.User;
-import be.kdg.integration3.pawth.domain.database.UserAchievements;
-import be.kdg.integration3.pawth.domain.database.Route;
-import be.kdg.integration3.pawth.repository.AchievementsRepository;
-import be.kdg.integration3.pawth.repository.UserAchievementsRepository;
-import be.kdg.integration3.pawth.repository.WalkRepository;
+
+import be.kdg.integration3.pawth.domain.badge.Achievement;
+import be.kdg.integration3.pawth.domain.badge.EarnedBadge;
+import be.kdg.integration3.pawth.domain.user.User;
+import be.kdg.integration3.pawth.domain.route.completed.WalkedRoute;
+import be.kdg.integration3.pawth.repository.achievements.AchievementsRepository;
+import be.kdg.integration3.pawth.repository.achievements.EarnedBadgeRepository;
+import be.kdg.integration3.pawth.repository.achievements.WalkRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.time.LocalDateTime;
-import java.time.Month;
+import java.time.YearMonth;
 import java.util.List;
-import java.util.Map;
-
-import static java.util.Map.entry;
 
 @Service
 public class AchievementsMonthlyImpl implements AchievementsMonthlyService {
 
-    private final AchievementsRepository achievementsRepository;
-    private final UserAchievementsRepository userAchievementRepository;
+    private final AchievementsRepository achievementRepository;
+    private final EarnedBadgeRepository earnedBadgeRepository;
     private final WalkRepository walkRepository;
 
-    public AchievementsMonthlyImpl(AchievementsRepository achievementsRepository,
-                                          UserAchievementsRepository userAchievementRepository,
-                                          WalkRepository walkRepository) {
-        this.achievementsRepository = achievementsRepository;
-        this.userAchievementRepository = userAchievementRepository;
+    public AchievementsMonthlyImpl(AchievementsRepository achievementRepository,
+                                   EarnedBadgeRepository earnedBadgeRepository,
+                                   WalkRepository walkRepository) {
+        this.achievementRepository = achievementRepository;
+        this.earnedBadgeRepository = earnedBadgeRepository;
         this.walkRepository = walkRepository;
     }
 
     @Transactional
     public void unlockMonthlyWalkAchievements(User user) {
-        List<Route> walks = walkRepository.findByUserId(user.getId());
+        List<WalkedRoute> walks = walkRepository.findByUserId(user.getId());
 
-        Map<Month, Integer> monthAchievementMap = Map.ofEntries(
-                entry(Month.JANUARY, 101),
-                entry(Month.FEBRUARY, 102),
-                entry(Month.MARCH, 103),
-                entry(Month.APRIL, 104),
-                entry(Month.MAY, 105),
-                entry(Month.JUNE, 106),
-                entry(Month.JULY, 107),
-                entry(Month.AUGUST, 108),
-                entry(Month.SEPTEMBER, 109),
-                entry(Month.OCTOBER, 110),
-                entry(Month.NOVEMBER, 111),
-                entry(Month.DECEMBER, 112)
-        );
+        walks.stream()
+                .map(w -> YearMonth.from(w.getStartedAt()))
+                .distinct()
+                .forEach(month -> unlockMonthForUser(user, month));
+    }
 
-        for (Route walk : walks) {
-            Month month = walk.getStartedAt().getMonth();
-            Integer achievementId = monthAchievementMap.get(month);
-
-            if (achievementId == null) continue;
-
-            boolean alreadyUnlocked = userAchievementRepository.existsByUserIdAndAchievementId(user.getId(), achievementId);
-            if (alreadyUnlocked) continue;
-
-            Achievements achievement = achievementsRepository.findById(achievementId)
-                    .orElseThrow(() -> new IllegalStateException("Achievement " + achievementId + " not found"));
-
-            UserAchievements ua = new UserAchievements();
-            ua.setUser(user);
-            ua.setAchievement(achievement);
-            ua.setUnlockedAt(LocalDateTime.now());
-
-            userAchievementRepository.save(ua);
-        }
+    private void unlockMonthForUser(User user, YearMonth month) {
+        Achievement achievement = achievementRepository.findByPeriod(month)
+                .orElse(null);
+        if (achievement == null) return;
+        boolean alreadyUnlocked =
+                earnedBadgeRepository.existsByUserIdAndBadgeId(user.getId(), achievement.getId());
+        if (alreadyUnlocked) return;
+        EarnedBadge badge = new EarnedBadge();
+        badge.setUser(user);
+        badge.setBadge(achievement);
+        earnedBadgeRepository.save(badge);
     }
 }
