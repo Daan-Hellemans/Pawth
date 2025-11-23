@@ -11,7 +11,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.time.Duration;
-import java.time.LocalDateTime;
 import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.Map;
@@ -20,8 +19,8 @@ import java.util.stream.Collectors;
 @RestController
 @RequestMapping("/route")
 public class SaveWalkController {
-    private RouteService routeService;
-    private UserService userService;
+    private final RouteService routeService;
+    private final UserService userService;
 
     public SaveWalkController(RouteService routeService, UserService userService) {
         this.routeService = routeService;
@@ -41,12 +40,12 @@ public class SaveWalkController {
         walkedRoute.setLatitude(routeViewModel.getLatitude());
         walkedRoute.setLongitude(routeViewModel.getLongitude());
 
-        if(routeViewModel.getLegs() != null) {
+        if (routeViewModel.getLegs() != null) {
             List<Leg> legs = routeViewModel.getLegs().stream().map(legVM -> {
                 Leg leg = new Leg();
                 leg.setRoute(walkedRoute);
 
-                if(legVM.getSteps() != null) {
+                if (legVM.getSteps() != null) {
                     List<Step> steps = legVM.getSteps().stream().map(stepVM -> {
                         Step step = new Step();
                         step.setLeg(leg);
@@ -65,8 +64,11 @@ public class SaveWalkController {
             walkedRoute.setLegs(legs);
         }
 
-        routeService.saveRoute(walkedRoute);
+        WalkedRoute saved = routeService.saveRoute(walkedRoute);
 
-        return ResponseEntity.ok().body(Map.of("message", "Saved"));
+        return ResponseEntity.ok(Map.of(
+                "message", "Saved",
+                "walkId", saved.getId()
+        ));
     }
 }
