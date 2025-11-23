@@ -1,10 +1,8 @@
 package be.kdg.integration3.pawth.presentation.controller;
 
-import be.kdg.integration3.pawth.domain.database.Route;
-import be.kdg.integration3.pawth.domain.database.enums.RouteCondition;
-import be.kdg.integration3.pawth.presentation.viewmodel.RouteViewModel;
-import be.kdg.integration3.pawth.service.RouteService;
-import be.kdg.integration3.pawth.service.TestUserServiceImpl;
+import be.kdg.integration3.pawth.domain.route.completed.*;
+import be.kdg.integration3.pawth.presentation.viewmodel.WalkedRouteViewModel;
+import be.kdg.integration3.pawth.service.route.RouteService;
 import be.kdg.integration3.pawth.service.UserService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -14,7 +12,10 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.time.Duration;
 import java.time.LocalDateTime;
+import java.time.OffsetDateTime;
+import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/route")
@@ -28,16 +29,43 @@ public class SaveWalkController {
     }
 
     @PostMapping("/save")
-    public ResponseEntity<?> save(@RequestBody RouteViewModel routeViewModel) {
-        Route route = new Route();
-        route.setUser(userService.getCurrentUser());
-        String startedAt = routeViewModel.getStartedAt().replace("Z", "");
-        route.setStartedAt(LocalDateTime.parse(startedAt));
-        route.setDuration(routeViewModel.getDurationSeconds());
-        route.setIsSatisfied(routeViewModel.getSatisfied());
-        route.setConditions(RouteCondition.valueOf(routeViewModel.getConditions().toUpperCase()));
+    public ResponseEntity<?> save(@RequestBody WalkedRouteViewModel routeViewModel) {
+        WalkedRoute walkedRoute = new WalkedRoute();
 
-        routeService.saveRoute(route);
+        walkedRoute.setUser(userService.getCurrentUser());
+        walkedRoute.setStartedAt(OffsetDateTime.parse(routeViewModel.getStartedAt()).toLocalDateTime());
+        walkedRoute.setDuration(Duration.ofSeconds(routeViewModel.getDurationSeconds()));
+        walkedRoute.setNote(routeViewModel.getNote());
+        walkedRoute.setIsSatisfied(routeViewModel.getSatisfied());
+        walkedRoute.setConditions(RouteConditions.valueOf(routeViewModel.getConditions()));
+        walkedRoute.setLatitude(routeViewModel.getLatitude());
+        walkedRoute.setLongitude(routeViewModel.getLongitude());
+
+        if(routeViewModel.getLegs() != null) {
+            List<Leg> legs = routeViewModel.getLegs().stream().map(legVM -> {
+                Leg leg = new Leg();
+                leg.setRoute(walkedRoute);
+
+                if(legVM.getSteps() != null) {
+                    List<Step> steps = legVM.getSteps().stream().map(stepVM -> {
+                        Step step = new Step();
+                        step.setLeg(leg);
+                        step.setDistance(stepVM.getDistance());
+                        step.setType(StepType.valueOf(stepVM.getType().toUpperCase()));
+                        step.setIsLit(stepVM.getLit());
+                        step.setLatitude(stepVM.getLatitude());
+                        step.setLongitude(stepVM.getLongitude());
+                        return step;
+                    }).collect(Collectors.toList());
+                    leg.setSteps(steps);
+                }
+                return leg;
+            }).collect(Collectors.toList());
+
+            walkedRoute.setLegs(legs);
+        }
+
+        routeService.saveRoute(walkedRoute);
 
         return ResponseEntity.ok().body(Map.of("message", "Saved"));
     }

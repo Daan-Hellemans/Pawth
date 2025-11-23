@@ -9,5 +9,5 @@ import java.util.List;
 @Repository
 public interface RouteRepository extends JpaRepository<WalkedRoute, Integer> {
     List<WalkedRoute> findByUser_Id(Integer userId);
-    void save(Route route);
+    WalkedRoute save(WalkedRoute route);
 }

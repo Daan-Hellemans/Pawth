@@ -105,43 +105,48 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const confirmButton = document.getElementById("confirmWalkBtn");
     confirmButton.addEventListener("click", () => {
-        const isSatisfied = document.getElementById("isSatisfied").checked;
-        const conditions = document.getElementById("conditions").value;
-        const notes = document.getElementById("notes");
         const startedAt = startTime ? startTime.toISOString() : null;
         endTime = new Date();
         const durationSeconds = Math.floor((endTime - startTime) / 1000);
 
-        let walkSummary = {
+        const note = document.getElementById("notes").value;
+        const isSatisfied = document.getElementById("isSatisfied").checked;
+        const conditions = document.getElementById("conditions").value;
+
+        const latitude = route.firstHalf.length > 0 ? route.firstHalf[0].latitude : null;
+        const longitude = route.firstHalf.length > 0 ? route.firstHalf[0].longitude : null;
+
+        let legs = [
+            {
+                steps: route.firstHalf.map(p => ({
+                    latitude: p.latitude,
+                    longitude: p.longitude,
+                    distance: p.distance,
+                    type: "ROAD",
+                    isLit: true
+                }))
+            },
+            {
+                steps: route.secondHalf.map(p => ({
+                    latitude: p.latitude,
+                    longitude: p.longitude,
+                    distance: p.distance,
+                    type: "PARK",
+                    isLit: false
+                }))
+            }
+        ];
+
+        const fullWalkData = {
             startedAt: startedAt,
             durationSeconds: durationSeconds,
+            note: note,
             isSatisfied: isSatisfied,
             conditions: conditions,
-            notes: notes
-        };
-
-        let allSteps = [
-            ...route.firstHalf.map(p => ({
-                latitude: p.latitude,
-                longitude: p.longitude,
-                instruction: p.instruction,
-                duration: p.duration,
-                distance: p.distance
-            })),
-            ...route.secondHalf.map(p => ({
-                latitude: p.latitude,
-                longitude: p.longitude,
-                instruction: p.instruction,
-                duration: p.duration,
-                distance: p.distance
-            }))
-        ];
-        
-        let fullWalkData = {
-            walk: walkSummary,
-            steps: allSteps
-        };
-
+            latitude: latitude,
+            longitude: longitude,
+            legs: legs
+        }
 
         fetch("/route/save", {
             method: "POST",
