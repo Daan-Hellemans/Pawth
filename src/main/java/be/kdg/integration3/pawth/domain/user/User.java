@@ -8,6 +8,7 @@ import be.kdg.integration3.pawth.domain.preferences.UserPreferences;
 import be.kdg.integration3.pawth.domain.preferences.WebsitePreferences;
 import be.kdg.integration3.pawth.domain.route.completed.WalkedRoute;
 import be.kdg.integration3.pawth.domain.weather.WeatherStation;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.Data;
 import org.hibernate.annotations.Immutable;
@@ -67,6 +68,7 @@ public class User {
     /* RELATIONS */
 
     @OneToMany(mappedBy = "user")
+    @JsonManagedReference
     private List<Dog> dogs;
 
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL)

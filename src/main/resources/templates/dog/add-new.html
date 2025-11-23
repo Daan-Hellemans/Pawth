@@ -15,17 +15,18 @@
         <!-- Avatar preview -->
         <div class="mb-3 text-center">
             <img id="avatarPreview"
-                 th:src="@{/images/avatars/default-dog.png}"
+                 th:src="@{/images/dogs/presets/paw.jpg}"
                  alt="Dog avatar"
                  class="rounded-circle border"
                  style="width:120px;height:120px;object-fit:cover;">
         </div>
 
         <!-- Hidden avatar field -->
-        <form th:action="@{/dog/add-new}" th:object="${dog}" method="post"
+        <form th:action="@{/dog/add-new}" th:object="${dog}" method="post" enctype="multipart/form-data"
               class="w-100 d-flex flex-column align-items-center"
               style="max-width: 500px;">
 
+            <input type="hidden" name="_csrf" th:if="${_csrf}" th:value="${_csrf.token}">
             <input type="hidden" th:field="*{avatarUrl}" id="avatarUrl"/>
 
             <button type="button"
@@ -34,6 +35,14 @@
                     data-bs-target="#avatarModal">
                 Choose Avatar
             </button>
+
+            <div class="mb-4 w-100 text-center">
+                <label class="form-label fw-semibold">Or upload your own</label>
+                <input type="file"
+                       name="customAvatar"
+                       accept="image/png,image/jpeg"
+                       class="form-control">
+            </div>
 
             <!-- Name -->
             <div class="form-floating mb-3 w-100">
@@ -108,11 +117,12 @@
 
                 <div class="modal-body">
                     <div class="d-flex flex-wrap justify-content-center gap-3">
-                        <img th:each="i : ${#numbers.sequence(1,6)}"
-                             th:src="@{'/images/avatars/dog-' + ${i} + '.png'}"
+                        <img th:each="avatar : ${avatars}"
+                             th:src="@{/images/{path}(path=${avatar})}"
                              class="rounded-circle border avatar-option"
                              style="width:80px;height:80px;object-fit:cover;cursor:pointer;"
-                             th:attr="onclick=|selectAvatar('/images/avatars/dog-${i}.png')|">
+                             th:attr="data-avatar=@{/images/{path}(path=${avatar})}"
+                             onclick="selectAvatar(this)">
                     </div>
                 </div>
 
@@ -121,11 +131,13 @@
     </div>
 
     <script>
-        function selectAvatar(src) {
+        function selectAvatar(el) {
+            const src = el.dataset.avatar;
             document.getElementById("avatarPreview").src = src;
             document.getElementById("avatarUrl").value = src;
 
-            const modal = bootstrap.Modal.getInstance(document.getElementById('avatarModal'));
+            const modalEl = document.getElementById('avatarModal');
+            const modal = bootstrap.Modal.getInstance(modalEl);
             modal.hide();
         }
     </script>

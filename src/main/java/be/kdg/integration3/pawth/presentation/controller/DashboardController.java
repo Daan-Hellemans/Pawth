@@ -4,6 +4,7 @@ import be.kdg.integration3.pawth.domain.user.User;
 import be.kdg.integration3.pawth.domain.weather.WeatherRecord;
 import be.kdg.integration3.pawth.domain.weather.WeatherStation;
 import be.kdg.integration3.pawth.presentation.viewmodel.ActivationForm;
+import be.kdg.integration3.pawth.service.DogService;
 import be.kdg.integration3.pawth.service.UserService;
 import be.kdg.integration3.pawth.service.WeatherService;
 import jakarta.validation.Valid;
@@ -25,10 +26,12 @@ public class DashboardController {
 
     private final WeatherService weatherService;
     private final UserService userService;
+    private final DogService dogService;
 
-    public DashboardController(WeatherService weatherService, UserService userService) {
+    public DashboardController(WeatherService weatherService, UserService userService, DogService dogService) {
         this.weatherService = weatherService;
         this.userService = userService;
+        this.dogService = dogService;
     }
 
     @GetMapping("/")
@@ -62,7 +65,7 @@ public class DashboardController {
         model.addAttribute("name", user.getName());
         model.addAttribute("bio", user.getBio());
         model.addAttribute("profilePicture", user.getProfilePictureUrl());
-        model.addAttribute("dogCount", 2);
+        model.addAttribute("dogCount", dogService.getCurrentUsersDogs().size());
 
         return "dashboard";
     }

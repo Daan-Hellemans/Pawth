@@ -107,7 +107,7 @@
                             th:attr="data-bs-slide-to=${stat.index}"
                             th:classappend="${stat.index == 0} ? ' active' : ''"
                             class="dog-avatar-btn">
-                        <img th:src="@{|/images/${dog.avatarUrl != null ? dog.avatarUrl : 'dogs/presets/paw.jpg'}|}"
+                        <img th:src="${dog.avatarUrl != null ? '/images/' + dog.avatarUrl : '/images/dogs/presets/paw.jpg'}"
                              class="dog-avatar-img"
                              alt="dog avatar">
                     </button>
@@ -133,7 +133,7 @@
                             <div class="d-flex justify-content-center">
                                 <div class="dog-card-wrapper shadow-sm text-decoration-none text-dark" th:attr="data-href=@{|/dog/${dog.id}|}">
                                     <div class="dog-card-img">
-                                        <img th:src="@{|/images/${dog.avatarUrl != null ? dog.avatarUrl : 'dogs/presets/paw.jpg'}|}"
+                                        <img th:src="${dog.avatarUrl != null ? '/images/' + dog.avatarUrl : '/images/dogs/presets/paw.jpg'}"
                                              alt="dog avatar">
                                     </div>
                                     <div class="flex-grow-1 p-3" style="background:#f3efe9;">
@@ -157,7 +157,9 @@
                                             </p>
 
                                             <p><strong>Age:</strong>
-                                                <span th:text="${T(java.time.Period).between(dog.birthdate, T(java.time.LocalDate).now()).getYears()}"></span> years
+                                                <span th:if="${dog.birthdate != null}"
+                                                      th:text="${T(java.time.Period).between(dog.birthdate, T(java.time.LocalDate).now()).getYears()}"></span>
+                                                <span th:if="${dog.birthdate == null}">Unknown</span> years
                                             </p>
 
                                             <div class="d-flex justify-content-between mt-3">
@@ -210,6 +212,7 @@
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
                     <form id="deleteDogForm" method="post">
+                        <input type="hidden" name="_csrf" th:if="${_csrf}" th:value="${_csrf.token}">
                         <button type="submit" class="btn btn-danger">Delete permanently</button>
                     </form>
                 </div>
@@ -217,44 +220,53 @@
         </div>
     </div>
     <script>
-        const selector = document.querySelector('.dog-selector');
-        const carousel = document.getElementById('dogCardsCarousel');
+        document.addEventListener('DOMContentLoaded', () => {
+            const selector = document.querySelector('.dog-selector');
+            const carousel = document.getElementById('dogCardsCarousel');
+            const buttons = selector ? selector.querySelectorAll('.dog-avatar-btn') : [];
 
-        const buttons = selector.querySelectorAll('.dog-avatar-btn');
+            if (carousel && buttons.length > 0) {
+                buttons.forEach((btn, index) => {
+                    btn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        const carouselInstance = bootstrap.Carousel.getOrCreateInstance(carousel);
+                        carouselInstance.to(index);
 
-        buttons.forEach((btn, index) => {
-            btn.addEventListener('click', () => {
-                const carouselInstance = bootstrap.Carousel.getOrCreateInstance(carousel);
-                carouselInstance.to(index);
+                        buttons.forEach(b => b.classList.remove('active'));
+                        btn.classList.add('active');
+                    });
+                });
 
-                buttons.forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-            });
-        });
-
-        carousel.addEventListener('slid.bs.carousel', function (event) {
-            buttons.forEach(b => b.classList.remove('active'));
-            if (buttons[event.to]) {
-                buttons[event.to].classList.add('active');
+                carousel.addEventListener('slid.bs.carousel', function (event) {
+                    buttons.forEach(b => b.classList.remove('active'));
+                    if (buttons[event.to]) {
+                        buttons[event.to].classList.add('active');
+                    }
+                });
             }
-        });
 
-        // Delete confirmation modal logic
-        const deleteModal = document.getElementById('confirmDeleteModal');
-        const deleteForm = document.getElementById('deleteDogForm');
+            // Delete confirmation modal logic
+            const deleteModal = document.getElementById('confirmDeleteModal');
+            const deleteForm = document.getElementById('deleteDogForm');
 
-        deleteModal.addEventListener('show.bs.modal', function (event) {
-            const button = event.relatedTarget;
-            const dogId = button.getAttribute('data-dog-id');
-            deleteForm.setAttribute('action', `/dog/${dogId}/delete`);
-        });
+            if (deleteModal && deleteForm) {
+                deleteModal.addEventListener('show.bs.modal', function (event) {
+                    const button = event.relatedTarget;
+                    const dogId = button.getAttribute('data-dog-id');
+                    deleteForm.setAttribute('action', `/dog/${dogId}/delete`);
+                });
+            }
 
-        // Make card clickable WITHOUT affecting inner buttons (like delete)
-        document.querySelectorAll('.dog-card-wrapper').forEach(card => {
-            card.addEventListener('click', function(e) {
-                if (e.target.closest('button')) return; // ignore button clicks
-                const href = this.getAttribute('data-href');
-                if (href) window.location.href = href;
+            // Make card clickable WITHOUT affecting inner buttons (like delete)
+            document.querySelectorAll('.dog-card-wrapper').forEach(card => {
+                card.style.cursor = 'pointer';
+                card.style.pointerEvents = 'auto';
+
+                card.addEventListener('click', function(e) {
+                    if (e.target.closest('button') || e.target.closest('a')) return;
+                    const href = this.getAttribute('data-href');
+                    if (href) window.location.href = href;
+                });
             });
         });
     </script>
