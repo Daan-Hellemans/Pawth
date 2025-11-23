@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Pawth - Home</title>
+    <link rel="stylesheet" th:href="@{/css/home.css}">
+</head>
+<body>
+<!-- Replace these with your fragments if you use th:replace -->
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<main>
+    <div class="home-hero">
+        <img class="home-bg" src="/images/dog-hero.jpg" alt="Dog walking in nature">
+        <div class="home-overlay">
+            <div class="home-icon">&#128021;</div>
+            <div class="home-title">Walk without limits</div>
+            <div class="home-desc">
+                Every day. In any weather. Explore and create memories with your best friend.
+            </div>
+            <a th:href="@{/signup}" class="home-btn">Start your walk</a>
+        </div>
+    </div>
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+<script src="/js/home.js"></script>
+</body>
+</html>
