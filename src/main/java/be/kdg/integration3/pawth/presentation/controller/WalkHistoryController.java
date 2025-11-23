@@ -20,7 +20,7 @@ public class WalkHistoryController {
 
     @GetMapping("/history")
     public String history(Model model) {
-        Integer userId = 1;
+        Integer userId = 8;
         List<WalkedRoute> walks = service.getWalkHistory(userId);
 
         model.addAttribute("walks", walks);

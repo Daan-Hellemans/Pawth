@@ -40,11 +40,11 @@ public class WalkedRouteViewModel {
         this.note = note;
     }
 
-    public Boolean getSatisfied() {
+    public Boolean getIsSatisfied() {
         return isSatisfied;
     }
 
-    public void setSatisfied(Boolean satisfied) {
+    public void setIsSatisfied(Boolean satisfied) {
         isSatisfied = satisfied;
     }
 
