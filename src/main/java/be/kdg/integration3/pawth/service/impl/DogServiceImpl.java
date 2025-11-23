@@ -3,6 +3,7 @@ package be.kdg.integration3.pawth.service.impl;
 import be.kdg.integration3.pawth.domain.dog.Dog;
 import be.kdg.integration3.pawth.domain.preferences.DogPreferences;
 import be.kdg.integration3.pawth.presentation.viewmodel.DogForm;
+import be.kdg.integration3.pawth.presentation.viewmodel.DogPreferencesForm;
 import be.kdg.integration3.pawth.repository.DogRepository;
 import be.kdg.integration3.pawth.service.DogService;
 import be.kdg.integration3.pawth.service.UserService;
@@ -16,6 +17,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.time.Duration;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
@@ -35,7 +37,7 @@ public class DogServiceImpl implements DogService {
 
     @Override
     @Transactional
-    public void addDog(DogForm form, MultipartFile customAvatar) {
+    public Long addDog(DogForm form, MultipartFile customAvatar) {
         Dog dog = new Dog();
         dog.setUser(userService.getCurrentUser());
         dog.setPreferences(new DogPreferences());
@@ -77,8 +79,8 @@ public class DogServiceImpl implements DogService {
         }
 
         dog.setAvatarUrl(avatarUrl);
-
         dogRepository.save(dog);
+        return dog.getId();
     }
 
     @Override
@@ -128,6 +130,35 @@ public class DogServiceImpl implements DogService {
         } catch (IOException e) {
             return List.of();
         }
+    }
+
+    @Override
+    @Transactional
+    public void addPreferences(Long dogId, DogPreferencesForm form) {
+        Dog dog = dogRepository.findById(dogId)
+                .orElseThrow(() -> new IllegalArgumentException("Dog not found with id: " + dogId));
+
+        DogPreferences prefs = dog.getPreferences();
+        if (prefs == null) {
+            prefs = new DogPreferences();
+            dog.setPreferences(prefs);
+        }
+
+        prefs.setMaxDistance(form.getMaxDistance());
+
+        // duration is stored in seconds in the form
+        prefs.setMaxDuration(Duration.ofSeconds(form.getMaxDuration()));
+
+        // StepType enum
+        if (form.getRouteStyle() != null) {
+            prefs.setRouteStyle(form.getRouteStyle());
+        }
+
+        prefs.setWeeklyGoal(form.getWeeklyGoal());
+        prefs.setGoalType(form.getGoalType());
+
+        // Explicitly save to ensure embedded is flushed
+        dogRepository.save(dog);
     }
 
 }

@@ -64,6 +64,24 @@
             color: #000;
         }
 
+        @media (max-width: 600px){
+            .dog-card-wrapper{
+                flex-direction: column;
+            }
+
+            .dog-card-img{
+                width: 100% !important;
+                height: 180px;
+                display: block;
+            }
+
+            .dog-card-img img{
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+        }
+
         .dog-card-img{
             width: 42%;
             display: flex;
@@ -91,6 +109,10 @@
 <body th:replace="~{layouts/layout :: layout(~{::content}, ~{::head})}">
 <div th:fragment="content">
     <div class="container-fluid py-4">
+        <div class="text-center mb-3">
+            <a th:href="@{/dashboard}" class="text-decoration-none text-white-50 small">&lt; Back to dashboard</a>
+        </div>
+
         <h2 class="mb-4 text-white">Your Dogs</h2>
 
         <div class="row align-items-start">
@@ -131,13 +153,15 @@
                              th:classappend="${stat.index == 0} ? ' active' : ''">
 
                             <div class="d-flex justify-content-center">
-                                <div class="dog-card-wrapper shadow-sm text-decoration-none text-dark" th:attr="data-href=@{|/dog/${dog.id}|}">
+                                <div class="dog-card-wrapper shadow-sm text-decoration-none text-dark"
+                                     style="position:relative;"
+                                     th:attr="data-href=@{|/dog/${dog.id}|}">
                                     <div class="dog-card-img">
                                         <img th:src="${dog.avatarUrl != null ? '/images/' + dog.avatarUrl : '/images/dogs/presets/paw.jpg'}"
                                              alt="dog avatar">
                                     </div>
                                     <div class="flex-grow-1 p-3" style="background:#f3efe9;">
-                                        <div class="card-header bg-white fw-bold fs-5"
+                                        <div class="card-header fw-bold fs-5"
                                              style="border-top-left-radius:16px;border-top-right-radius:16px;"
                                              th:text="${dog.name}">
                                         </div>
@@ -174,6 +198,10 @@
 
                                         </div>
                                     </div>
+                                    <span class="position-absolute bottom-0 end-0 m-2 small text-muted"
+                                          style="background:rgba(255,255,255,0.6); border-radius:8px; padding:2px 6px;">
+                                        Click to open
+                                    </span>
                                 </div>
                             </div>
                         </div>

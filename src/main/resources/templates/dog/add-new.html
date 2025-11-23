@@ -10,6 +10,10 @@
 <div th:fragment="content">
     <div class="container min-vh-100 d-flex flex-column align-items-center justify-content-start pt-5">
 
+        <div class="text-center mb-3">
+            <a th:href="@{/dog/all-dogs}" class="text-decoration-none text-white-50 small">&lt; Discard</a>
+        </div>
+
         <h1 class="display-6 mb-4">Add a new dog</h1>
 
         <!-- Avatar preview -->
@@ -35,14 +39,6 @@
                     data-bs-target="#avatarModal">
                 Choose Avatar
             </button>
-
-            <div class="mb-4 w-100 text-center">
-                <label class="form-label fw-semibold">Or upload your own</label>
-                <input type="file"
-                       name="customAvatar"
-                       accept="image/png,image/jpeg"
-                       class="form-control">
-            </div>
 
             <!-- Name -->
             <div class="form-floating mb-3 w-100">
@@ -100,35 +96,46 @@
 
             <!-- Submit -->
             <button type="submit" class="btn btn-light rounded-pill px-5 py-2 fw-semibold">
-                Add
+                Next
             </button>
+
+            <!-- Avatar Modal -->
+            <div class="modal fade" id="avatarModal" tabindex="-1">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content">
+
+                        <div class="modal-header">
+                            <h5 class="modal-title">Choose an avatar</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        </div>
+
+                        <div class="modal-body">
+                            <div class="d-flex flex-wrap justify-content-center gap-3">
+                                <img th:each="avatar : ${avatars}"
+                                     th:src="@{/images/{path}(path=${avatar})}"
+                                     class="rounded-circle border avatar-option"
+                                     style="width:80px;height:80px;object-fit:cover;cursor:pointer;"
+                                     th:attr="data-avatar=@{/images/{path}(path=${avatar})}"
+                                     onclick="selectAvatar(this)">
+                            </div>
+                        </div>
+
+                        <div class="mb-2 px-2 text-center"> <!-- w-100 -->
+                            <label class="form-label fw-semibold">Or upload your own</label>
+                            <input type="file"
+                                   id="customAvatarInput"
+                                   name="customAvatar"
+                                   accept="image/png,image/jpeg"
+                                   class="form-control">
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
         </form>
     </div>
 
-    <!-- Avatar Modal -->
-    <div class="modal fade" id="avatarModal" tabindex="-1">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content">
-
-                <div class="modal-header">
-                    <h5 class="modal-title">Choose an avatar</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                </div>
-
-                <div class="modal-body">
-                    <div class="d-flex flex-wrap justify-content-center gap-3">
-                        <img th:each="avatar : ${avatars}"
-                             th:src="@{/images/{path}(path=${avatar})}"
-                             class="rounded-circle border avatar-option"
-                             style="width:80px;height:80px;object-fit:cover;cursor:pointer;"
-                             th:attr="data-avatar=@{/images/{path}(path=${avatar})}"
-                             onclick="selectAvatar(this)">
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </div>
 
     <script>
         function selectAvatar(el) {
@@ -139,6 +146,28 @@
             const modalEl = document.getElementById('avatarModal');
             const modal = bootstrap.Modal.getInstance(modalEl);
             modal.hide();
+        }
+
+        const fileInput = document.getElementById("customAvatarInput");
+        const preview = document.getElementById("avatarPreview");
+
+        if (fileInput && preview) {
+            fileInput.addEventListener("change", function () {
+                const file = this.files && this.files[0];
+                if (!file) return;
+
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    preview.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+
+                // Clear preset avatar selection since we now use a custom one
+                const avatarUrlInput = document.getElementById("avatarUrl");
+                if (avatarUrlInput) {
+                    avatarUrlInput.value = "";
+                }
+            });
         }
     </script>
 

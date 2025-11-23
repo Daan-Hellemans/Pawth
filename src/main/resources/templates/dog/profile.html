@@ -1,0 +1,282 @@
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:fragment="head">
+    <!-- Set title for page here -->
+    <title th:text="${dog.name} + ' - Pawth'">Dog - Pawth</title>
+    <!-- Optional: page-specific styles/scripts below - Example:
+    <link rel="stylesheet" th:href="@{/style/map.css}">
+    -->
+</head>
+<body th:replace="~{layouts/layout :: layout(~{::content}, ~{::head})}">
+<div th:fragment="content">
+    <div class="container">
+        <div class="text-center mb-3">
+            <a th:href="@{/dog/all-dogs}" class="text-decoration-none text-white-50 small">&lt; Back to all</a>
+        </div>
+        <div class="d-flex justify-content-center">
+            <div class="dog-card-wrapper shadow-sm text-decoration-none text-dark mb-5 d-flex" style="max-width:600px; background:#f3efe9; border-radius:20px; overflow:hidden;">
+                <div class="dog-card-img position-relative" style="flex:0 0 40%;">
+                    <img th:src="${dog.avatarUrl != null ? '/images/' + dog.avatarUrl : '/images/dogs/presets/paw.jpg'}"
+                         alt="dog avatar"
+                         style="width:100%; height:100%; object-fit:cover;">
+                    <button type="button"
+                            id="changeAvatarBtn"
+                            class="btn btn-dark btn-sm position-absolute bottom-0 end-0 m-2 rounded-circle"
+                            style="width:36px;height:36px;display:none;"
+                            data-bs-toggle="modal"
+                            data-bs-target="#avatarModal">
+                        <i class="bi bi-camera"></i>
+                    </button>
+                </div>
+                <div class="flex-grow-1 p-3" style="background:#f3efe9; display:flex; flex-direction:column;">
+                    <div class="card-header fw-bold fs-5"
+                         style="border-top-left-radius:16px;border-top-right-radius:16px;"
+                         th:text="${dog.name}">
+                    </div>
+
+                    <form th:action="@{'/dog/' + ${dog.id} + '/edit'}" method="post" id="editDogForm" class="card-body text-secondary">
+                        <input type="hidden" name="_csrf" th:if="${_csrf}" th:value="${_csrf.token}">
+
+                        <div class="form-floating mb-3">
+                            <input type="text" th:value="${dog.name}" name="name" class="form-control" id="name" disabled>
+                            <label for="name">Name</label>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            <input type="text" th:value="${dog.breed}" name="breed" class="form-control" id="breed" disabled>
+                            <label for="breed">Breed</label>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            <input type="number" step="0.1" th:value="${dog.weight}" name="weight" class="form-control" id="weight" disabled>
+                            <label for="weight">Weight (kg)</label>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            <input type="text" th:value="${dog.sex}" name="sex" class="form-control" id="sex" disabled>
+                            <label for="sex">Sex</label>
+                        </div>
+
+                        <!-- Age (view) -->
+                        <div class="form-floating mb-4" id="ageWrapper">
+                            <input type="text" class="form-control" disabled
+                                   th:value="${dog.birthdate != null ? T(java.time.Period).between(dog.birthdate, T(java.time.LocalDate).now()).getYears() + ' years' : 'Unknown'}">
+                            <label>Age</label>
+                        </div>
+
+                        <!-- Birthdate (edit) -->
+                        <div class="form-floating mb-4 d-none" id="birthdateWrapper">
+                            <input type="date" class="form-control" name="birthdate"
+                                   th:value="${dog.birthdate}">
+                            <label>Birthdate</label>
+                        </div>
+
+                        <div class="d-flex justify-content-end gap-2">
+                            <button type="button" id="editBtn" class="btn btn-light btn-sm rounded-circle">
+                                <i class="bi bi-pencil"></i>
+                            </button>
+
+                            <button type="submit" id="saveBtn" class="btn btn-light btn-sm rounded-circle" style="display:none;">
+                                <i class="bi bi-check2"></i>
+                            </button>
+
+                            <button type="button"
+                                    class="btn btn-light btn-sm rounded-circle"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#confirmDeleteModal"
+                                    th:attr="data-dog-id=${dog.id}">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <h3 class="text-white mb-3" style="max-width:600px; margin: 0 auto 1rem auto;">
+            Preferences
+        </h3>
+
+        <form class="bg-light rounded-4 p-4 mb-5" style="max-width:600px; margin: 0 auto;"
+              th:action="@{'/dog/' + ${dog.id} + '/preferences/edit'}"
+              method="post"
+              id="preferencesForm">
+            <div class="row g-3">
+                <div class="col-12">
+                    <div class="form-floating">
+                        <select class="form-select" name="routeStyle" disabled>
+                            <option value="NONE" th:selected="${dog.preferences.routeStyle == null || dog.preferences.routeStyle.toString() == 'NONE'}">None</option>
+                            <option value="PARK" th:selected="${dog.preferences.routeStyle != null and dog.preferences.routeStyle.toString() == 'PARK'}">Park</option>
+                            <option value="ROAD" th:selected="${dog.preferences.routeStyle != null and dog.preferences.routeStyle.toString() == 'ROAD'}">Road</option>
+                        </select>
+                        <label>Route style</label>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6">
+                    <div class="form-floating input-group">
+                        <input class="form-control" type="number" name="maxDistance"
+                               th:value="${dog.preferences.maxDistance}" disabled>
+                        <label>Max distance</label>
+                        <span class="input-group-text">m</span>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6">
+                    <div class="form-floating input-group">
+                        <input class="form-control" type="number" name="maxDuration"
+                               th:value="${dog.preferences.maxDuration}" disabled>
+                        <label>Max duration</label>
+                        <span class="input-group-text">s</span>
+                    </div>
+                </div>
+
+                <div class="col-12" id="weeklyGoalView">
+                  <div class="form-floating">
+                    <input class="form-control" disabled
+                           th:value="${dog.preferences.weeklyGoal} + ' ' + ${dog.preferences.goalType != null ? dog.preferences.goalType.name().toLowerCase() : 'times'}">
+                    <label>Weekly goal</label>
+                  </div>
+                </div>
+                <div class="col-12 d-none" id="weeklyGoalEdit">
+                  <div class="input-group form-floating">
+                    <input class="form-control" type="number" name="weeklyGoal"
+                           th:value="${dog.preferences.weeklyGoal}">
+                    <select class="form-select" name="goalType" id="goalTypeSelect">
+                      <option value="METERS" th:selected="${dog.preferences.goalType != null && dog.preferences.goalType.name() == 'METERS'}">Meters</option>
+                      <option value="MINUTES" th:selected="${dog.preferences.goalType != null && dog.preferences.goalType.name() == 'MINUTES'}">Minutes</option>
+                      <option value="TIMES" th:selected="${dog.preferences.goalType != null && dog.preferences.goalType.name() == 'TIMES'}">Times</option>
+                    </select>
+                    <label>Weekly goal</label>
+                  </div>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <!-- Delete confirmation modal -->
+    <div class="modal fade" id="confirmDeleteModal" tabindex="-1" aria-labelledby="confirmDeleteLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="confirmDeleteLabel">Delete dog profile</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    This action is <strong>permanent</strong>. Are you sure you want to delete this dog profile?
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <form id="deleteDogForm" method="post">
+                        <input type="hidden" name="_csrf" th:if="${_csrf}" th:value="${_csrf.token}">
+                        <button type="submit" class="btn btn-danger">Delete permanently</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Delete confirmation modal logic
+            const deleteModal = document.getElementById('confirmDeleteModal');
+            const deleteForm = document.getElementById('deleteDogForm');
+
+            if (deleteModal && deleteForm) {
+                deleteModal.addEventListener('show.bs.modal', function (event) {
+                    const button = event.relatedTarget;
+                    const dogId = button.getAttribute('data-dog-id');
+                    deleteForm.setAttribute('action', `/dog/${dogId}/delete`);
+                });
+            }
+        });
+        const editBtn = document.getElementById('editBtn');
+        const saveBtn = document.getElementById('saveBtn');
+
+        const dogInputs = document.querySelectorAll('#editDogForm input.form-control');
+        const prefInputs = document.querySelectorAll('#preferencesForm input.form-control');
+        const prefSelects = document.querySelectorAll('#preferencesForm select');
+
+        const ageWrapper = document.getElementById('ageWrapper');
+        const birthdateWrapper = document.getElementById('birthdateWrapper');
+
+        if (editBtn) {
+            editBtn.addEventListener('click', () => {
+
+                // enable dog form
+                dogInputs.forEach(i => i.disabled = false);
+
+                // enable preference form
+                prefInputs.forEach(i => i.disabled = false);
+                prefSelects.forEach(s => s.disabled = false);
+
+                // swap age to birthdate
+                if (ageWrapper && birthdateWrapper) {
+                    ageWrapper.classList.add('d-none');
+                    birthdateWrapper.classList.remove('d-none');
+                }
+
+                document.getElementById('changeAvatarBtn').style.display = 'inline-flex';
+                editBtn.style.display = 'none';
+                saveBtn.style.display = 'inline-flex';
+
+                // Swap weekly goal view/edit
+                const weeklyView = document.getElementById('weeklyGoalView');
+                const weeklyEdit = document.getElementById('weeklyGoalEdit');
+                if (weeklyView && weeklyEdit) {
+                    weeklyView.classList.add('d-none');
+                    weeklyEdit.classList.remove('d-none');
+                }
+            });
+        }
+    </script>
+
+    <!-- Avatar Modal -->
+    <div class="modal fade" id="avatarModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title">Change avatar</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+                    <div class="d-flex flex-wrap justify-content-center gap-3">
+                        <img th:each="avatar : ${avatars}"
+                             th:src="@{/images/{path}(path=${avatar})}"
+                             class="rounded-circle border avatar-option"
+                             style="width:80px;height:80px;object-fit:cover;cursor:pointer;"
+                             th:attr="data-avatar=@{/images/{path}(path=${avatar})}"
+                             onclick="selectAvatar(this)">
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function selectAvatar(el) {
+            const src = el.dataset.avatar;
+            document.querySelector('.dog-card-img img').src = src;
+
+            // Add hidden input if not exists
+            let hidden = document.querySelector('#editDogForm input[name="avatarUrl"]');
+            if (!hidden) {
+                hidden = document.createElement('input');
+                hidden.type = 'hidden';
+                hidden.name = 'avatarUrl';
+                document.getElementById('editDogForm').appendChild(hidden);
+            }
+
+            hidden.value = src.replace('/images/','');
+
+            const modalEl = document.getElementById('avatarModal');
+            const modal = bootstrap.Modal.getInstance(modalEl);
+            modal.hide();
+        }
+    </script>
+
+</div>
+</body>
+</html>

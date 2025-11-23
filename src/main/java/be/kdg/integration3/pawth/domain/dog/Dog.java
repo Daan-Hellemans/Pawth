@@ -14,7 +14,6 @@ import java.time.LocalDate;
 import java.util.List;
 
 @Entity
-@Immutable
 @Table(name = "vw_dog_profile")
 @Data
 public class Dog {

@@ -27,7 +27,7 @@ public class DogPreferences {
     private Duration maxDuration;
 
     @Column(name = "weekly_goal", nullable = false)
-    private int weeklyGoal;
+    private int weeklyGoal = 61950;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "goal_type", nullable = false, columnDefinition = "goal_type_enum")
