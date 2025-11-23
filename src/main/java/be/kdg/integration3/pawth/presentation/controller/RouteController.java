@@ -1,9 +1,9 @@
 package be.kdg.integration3.pawth.presentation.controller;
 
-import be.kdg.integration3.pawth.domain.GeneratedRoute;
+import be.kdg.integration3.pawth.domain.route.generated.GeneratedRoute;
 import be.kdg.integration3.pawth.presentation.viewmodel.route.DistanceRouteForm;
 import be.kdg.integration3.pawth.presentation.viewmodel.route.FinishRouteForm;
-import be.kdg.integration3.pawth.service.RouteServiceImpl;
+import be.kdg.integration3.pawth.service.route.impl.RouteServiceImpl;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -56,7 +56,6 @@ public class RouteController {
                 distance
         );
 
-        log.warn(String.valueOf(form));
         model.addAttribute("form", form);
         model.addAttribute("route", route);
         return "generatingRoute";
