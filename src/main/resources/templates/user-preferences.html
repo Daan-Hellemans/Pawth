@@ -1,0 +1,45 @@
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:fragment="head">
+    <title>Preferences - Pawth</title>
+</head>
+
+<body th:replace="~{layouts/layout :: layout(~{::content}, ~{::head})}">
+
+<div th:fragment="content" class="container mt-4" style="max-width: 600px;">
+
+    <h2 class="mb-3 text-center">User Preferences</h2>
+
+    <form th:action="@{/profile/preferences}" th:object="${preferences}" method="post">
+
+        <label class="form-label">Units</label>
+        <select th:field="*{units}" class="form-select mb-3">
+            <option value="METRIC">Metric (°C, km)</option>
+            <option value="IMPERIAL">Imperial (°F, miles)</option>
+        </select>
+
+        <label class="form-check form-switch mb-3">
+            <input type="checkbox" class="form-check-input" th:field="*{remindersEnabled}">
+            <span class="form-check-label">Enable Reminders</span>
+        </label>
+
+        <label class="form-label">Reminder Time</label>
+        <input type="time" class="form-control mb-3" th:field="*{reminderTime}"/>
+
+        <label class="form-check form-switch mb-3">
+            <input type="checkbox" class="form-check-input" th:field="*{litRoutesPreferred}">
+            <span class="form-check-label">Prefer Lit Routes</span>
+        </label>
+
+        <label class="form-label">Daily Walk Goal</label>
+        <input type="number" class="form-control mb-4" th:field="*{preferredDailyWalks}" min="1" max="10"/>
+
+        <button class="btn btn-primary w-100" type="submit">Save Preferences</button>
+
+        <p th:if="${success}" class="text-success text-center mt-3">
+            Preferences saved!
+        </p>
+    </form>
+
+</div>
+</body>
+</html>
