@@ -1,0 +1,149 @@
+package be.kdg.integration3.pawth.presentation.controller;
+
+import be.kdg.integration3.pawth.domain.user.User;
+import be.kdg.integration3.pawth.domain.weather.WeatherRecord;
+import be.kdg.integration3.pawth.domain.weather.WeatherStation;
+import be.kdg.integration3.pawth.presentation.viewmodel.ActivationForm;
+import be.kdg.integration3.pawth.service.UserService;
+import be.kdg.integration3.pawth.service.WeatherService;
+import jakarta.validation.Valid;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+import java.util.Optional;
+
+@Slf4j
+@Controller
+// TODO: add a proper @RequestMapping("/dashboard")
+public class DashboardController {
+
+    private final WeatherService weatherService;
+    private final UserService userService;
+
+    public DashboardController(WeatherService weatherService, UserService userService) {
+        this.weatherService = weatherService;
+        this.userService = userService;
+    }
+
+    @GetMapping("/")
+    public String home(Authentication authentication) {
+        // TODO: Move and redirect to the actual home page!
+        if (authentication != null && authentication.isAuthenticated())
+            return "redirect:/dashboard";
+        return "redirect:/auth/login";
+    }
+
+    @GetMapping("/dashboard")
+    public String dashboard(Model model) {
+        User user = userService.getCurrentUser();
+
+        if (!model.containsAttribute("activationForm")) {
+            model.addAttribute("activationForm", new ActivationForm());
+        }
+
+        if (user == null) {
+            model.addAttribute("username", "Guest");
+            model.addAttribute("email", "guest@example.com");
+            model.addAttribute("name", "Demo User");
+            model.addAttribute("bio", "Logged out");
+            model.addAttribute("profilePicture", "/images/placeholder_user.jpg");
+            model.addAttribute("dogCount", 10);
+            return "dashboard";
+        }
+
+        model.addAttribute("username", user.getUsername());
+        model.addAttribute("email", user.getEmail());
+        model.addAttribute("name", user.getName());
+        model.addAttribute("bio", user.getBio());
+        model.addAttribute("profilePicture", user.getProfilePictureUrl());
+        model.addAttribute("dogCount", 2);
+
+        return "dashboard";
+    }
+
+
+    @GetMapping("/dashboard/weather")
+    public String weatherTab(Model model) {
+        User user = userService.getCurrentUser();
+        Optional<WeatherStation> stationOptional = weatherService.findStationByUser(user);
+
+        if (stationOptional.isEmpty()) {
+            model.addAttribute("activationForm", new ActivationForm());
+            return "fragments/tabs/register-station-tab :: register-station-tab";
+        }
+
+        WeatherStation station = stationOptional.get();
+        model.addAttribute("deviceUid", station.getDeviceUid());
+
+        return "fragments/tabs/weather-tab :: weather-tab";
+    }
+
+    @PostMapping("/dashboard/weather/activate")
+    public String activate(
+            @Valid @ModelAttribute("activationForm") ActivationForm form,
+            BindingResult result,
+            Model model) {
+
+        User user = userService.getCurrentUser();
+
+        if (result.hasErrors()) {
+            model.addAttribute("activationForm", form);
+            return "fragments/tabs/register-station-tab :: register-station-tab";
+        }
+
+        boolean success = weatherService.activateStation(form.getActivationCode(), user);
+
+        if (!success) {
+            model.addAttribute("activationForm", form);
+            model.addAttribute("activationError", "Invalid activation code or station already linked.");
+            return "fragments/tabs/register-station-tab :: register-station-tab";
+        }
+        Optional<WeatherStation> stationOptional = weatherService.findStationByUser(user);
+        stationOptional.ifPresent(station -> model.addAttribute("deviceUid", station.getDeviceUid()));
+
+        return "fragments/tabs/weather-tab :: weather-tab";
+    }
+
+    //TODO: replace mock data
+    @GetMapping("/dashboard/leaderboard")
+    public String leaderboardTab(Model model) {
+        model.addAttribute("leaders", List.of(
+                new Leader("Alice", 150),
+                new Leader("Bob", 130),
+                new Leader("Charlie", 120)
+        ));
+        return "fragments/tabs/leaderboard-tab :: leaderboard-tab";
+    }
+
+    //TODO: replace mock data
+    @GetMapping("/dashboard/badges")
+    public String badgesTab(Model model) {
+        model.addAttribute("badges", List.of(
+                new Badge("Top Walker", "/images/badge1.png"),
+                new Badge("Weather Master", "/images/badge2.png")
+        ));
+        return "fragments/tabs/badges-tab :: badges-tab";
+    }
+
+    @GetMapping("/dashboard/latest")
+    @ResponseBody
+    public ResponseEntity<WeatherRecord> getLatestWeather(@RequestParam("deviceUid") String deviceUid) {
+        WeatherRecord weather = weatherService.getLatestWeather(deviceUid);
+        return (weather != null)
+                ? ResponseEntity.ok(weather)
+                : ResponseEntity.notFound().build();
+    }
+
+    //TODO: dummy records for demo purpose, remove when done
+    record Leader(String username, int points) {
+    }
+
+    record Badge(String name, String iconUrl) {
+    }
+}

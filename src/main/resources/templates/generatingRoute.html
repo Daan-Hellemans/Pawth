@@ -15,11 +15,12 @@
             let route = /*[[${route}]]*/ null;
             /*]]>*/
         </script>
-        <form id="auto-route-form" method="post">
-            <input type="hidden" name="start-latitude" id="startLatitude">
-            <input type="hidden" name="start-longitude" id="startLongitude">
-            <input type="hidden" name="dist-amount" value="2500">
-            <input type="hidden" name="dist-unit" value="m">
+        <form id="auto-route-form" method="post" th:object="${form}">
+            <input type="hidden" name="_csrf" th:if="${_csrf}" th:value="${_csrf.token}">
+            <input type="hidden" th:field="*{startLatitude}" id="startLatitude">
+            <input type="hidden" th:field="*{startLongitude}" id="startLongitude">
+            <input type="hidden" th:field="*{distanceAmount}">
+            <input type="hidden" th:field="*{distanceUnit}">
         </form>
         <div class="container d-flex flex-row align-items-start justify-content-start min-vh-100 w-100">
             <div id="map-preview">
