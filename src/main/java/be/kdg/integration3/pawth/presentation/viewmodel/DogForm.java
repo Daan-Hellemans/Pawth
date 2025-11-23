@@ -30,4 +30,6 @@ public class DogForm {
     @NotNull
     private BiologicalSex sex;
 
+    private String avatarUrl;
+
 }

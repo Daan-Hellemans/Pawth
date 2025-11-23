@@ -26,26 +26,26 @@ public class DogController {
         return "dog/all-dogs";
     }
 
-//    @GetMapping("/{id}")
-//    public String fetchDog(@PathVariable Long id, Model model) {
-//        model.addAttribute("dog", dogService.getDogById(id));
-//        return "dog/profile";
-//    }
-//
-//    @GetMapping("/add-new")
-//    public String showDogForm(Model model) {
-//        model.addAttribute("dog", new DogForm());
-//        return "dog/add-new";
-//    }
-//
-//    @PostMapping("/add-new")
-//    public String saveDog(@Valid @ModelAttribute("dog") DogForm form, BindingResult result) {
-//        if (result.hasErrors())
-//            return "dog/add-new";
-//        dogService.addDog(form);
-//        return "redirect:/dashboard";
-//    }
-//
+    @GetMapping("/{id}")
+    public String fetchDog(@PathVariable Long id, Model model) {
+        model.addAttribute("dog", dogService.getDogById(id));
+        return "dog/profile";
+    }
+
+    @GetMapping("/add-new")
+    public String showDogForm(Model model) {
+        model.addAttribute("dog", new DogForm());
+        return "dog/add-new";
+    }
+
+    @PostMapping("/add-new")
+    public String saveDog(@Valid @ModelAttribute("dog") DogForm form, BindingResult result) {
+        if (result.hasErrors())
+            return "dog/add-new";
+        dogService.addDog(form);
+        return "redirect:/dashboard";
+    }
+
 //    @GetMapping("/{id}/edit")
 //    public String showEditDogForm(@PathVariable Long id, Model model) {
 //        model.addAttribute("dog", dogService.getDogById(id));

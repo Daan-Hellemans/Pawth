@@ -1,9 +1,13 @@
 body {
-    font-family: Arial, sans-serif;
+    font-family: "JetBrains Mono", monospace;
     margin: 0;
     padding: 0;
     background-color: #f8f9fa;
     background-image: url("../images/wood-background.png");
+}
+
+p {
+    font-family: 'Arial', sans-serif;
 }
 
 .icon-inline {

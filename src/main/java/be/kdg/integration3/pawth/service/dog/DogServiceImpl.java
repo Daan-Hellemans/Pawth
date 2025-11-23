@@ -64,8 +64,9 @@ public class DogServiceImpl implements DogService {
     }
 
     @Override
+    @Transactional
     public List<Dog> getCurrentUsersDogs() {
-        return userService.getCurrentUser().getDogs();
+        return List.copyOf(userService.getCurrentUser().getDogs());
     }
 
 }
