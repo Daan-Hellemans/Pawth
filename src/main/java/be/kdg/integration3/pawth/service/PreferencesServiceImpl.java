@@ -21,7 +21,10 @@ public class PreferencesServiceImpl implements PreferencesService {
 
     @Override
     public UserPreferences getUserPreferences() {
+
         User user = userService.getCurrentUser();
+        //TODO: remove
+        System.out.println("Loaded prefs: " + user.getPreferences());
         return user.getPreferences();
     }
 
@@ -36,6 +39,8 @@ public class PreferencesServiceImpl implements PreferencesService {
         User user = userService.getCurrentUser();
         user.setPreferences(prefs);
         userService.save(user);
+        // TEMP DEBUG
+        System.out.println("Saved prefs: " + prefs);
     }
 
     @Override
@@ -44,6 +49,8 @@ public class PreferencesServiceImpl implements PreferencesService {
         dog.setPreferences(prefs);
         dogService.save(dog);
     }
+
+
 
 
 }
