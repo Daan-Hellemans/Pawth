@@ -72,4 +72,8 @@ public class WalkedRoute {
         if (startedAt == null) return "";
         return startedAt.format(DateTimeFormatter.ofPattern("dd MMM yyyy HH:mm"));
     }
+
+    public void setDuration(Duration duration) {
+        this.duration = duration;
+    }
 }
