@@ -4,6 +4,7 @@ import be.kdg.integration3.pawth.domain.route.generated.GeneratedRoute;
 import be.kdg.integration3.pawth.presentation.viewmodel.route.DistanceRouteForm;
 import be.kdg.integration3.pawth.presentation.viewmodel.route.FinishRouteForm;
 import be.kdg.integration3.pawth.service.route.impl.RouteServiceImpl;
+import jakarta.servlet.http.HttpSession;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -44,7 +45,7 @@ public class RouteController {
     }
 
     @PostMapping(params = {"distanceAmount", "distanceUnit"})
-    public String generateRoute(Model model, @ModelAttribute DistanceRouteForm form) {
+    public String generateRoute(Model model, @ModelAttribute DistanceRouteForm form, HttpSession session) {
         log.info("Route generation requested with distance.");
 
         int multiplier = form.getDistanceUnit().equals("km") ? 1000 : 1;
@@ -56,9 +57,20 @@ public class RouteController {
                 distance
         );
 
+        session.setAttribute("CURRENT_ROUTE", route);
+
         model.addAttribute("form", form);
         model.addAttribute("route", route);
         return "generatingRoute";
+    }
+
+    @GetMapping("/track-walk")
+    public String startTracking(HttpSession session, Model model) {
+        GeneratedRoute route = (GeneratedRoute) session.getAttribute("CURRENT_ROUTE");
+        if (route == null)
+            return "redirect:/generate-route";
+        model.addAttribute("route", route);
+        return "track-walk";
     }
 
 }

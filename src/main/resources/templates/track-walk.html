@@ -1,0 +1,364 @@
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:fragment="head">
+    <title>Track walk - Pawth</title>
+
+    <!-- Map styling -->
+    <link rel="stylesheet" th:href="@{/style/map.css}">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+
+    <style>
+        #map {
+            width: 100%;
+            height: 55vh;
+            border-radius: 14px;
+        }
+
+        .walk-stats {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .stat-card {
+            flex: 1;
+            background: rgba(255,255,255,0.9);
+            border-radius: 16px;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.4rem;
+            font-weight: bold;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .controls button {
+            width: 130px;
+        }
+    </style>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body th:replace="~{layouts/layout :: layout(~{::content}, ~{::head})}">
+<div th:fragment="content">
+    <div class="container">
+
+        <h2 class="text-secondary mb-4 text-center">Walk in progress</h2>
+
+        <!-- === MAP === -->
+        <div id="map"></div>
+
+        <div id="instructions" class="bg-light rounded-3 p-3 mt-3" style="max-width: 100%; max-height: 180px; overflow-y: auto;">
+            <strong>Route instructions:</strong>
+            <ol id="instructionList" class="mb-0 mt-2"></ol>
+        </div>
+
+        <!-- Planned route data from backend -->
+        <script th:inline="javascript">
+            const route = /*[[${route}]]*/ null;
+
+            // Extract legs from GeneratedRoute
+            const plannedLeg1 = route && route.firstHalf
+                ? route.firstHalf.map(p => [p.latitude, p.longitude])
+                : [];
+
+            const plannedLeg2 = route && route.secondHalf
+                ? route.secondHalf.map(p => [p.latitude, p.longitude])
+                : [];
+
+            console.log("Route:", route);
+            console.log("Planned leg 1:", plannedLeg1);
+            console.log("Planned leg 2:", plannedLeg2);
+
+            const instructionList = document.getElementById('instructionList');
+
+            const instructionsBox = document.getElementById('instructions');
+
+            let currentStepIndex = 0;
+
+            // find closest planned point to current GPS position
+            function findClosestStepIndex(lat, lng, points) {
+                if (!points || points.length === 0) return 0;
+
+                let minDist = Number.MAX_VALUE;
+                let minIndex = 0;
+
+                points.forEach((p, i) => {
+                    const d =
+                        Math.abs(p.latitude - lat) * Math.abs(p.latitude - lat) +
+                        Math.abs(p.longitude - lng) * Math.abs(p.longitude - lng);
+
+                    if (d < minDist) {
+                        minDist = d;
+                        minIndex = i;
+                    }
+                });
+
+                return minIndex;
+            }
+
+            function showSingleInstruction(index, points) {
+                if (!instructionList || !points || points.length === 0) return;
+
+                instructionList.innerHTML = '';
+
+                if (points[index] && points[index].instruction) {
+                    const li = document.createElement('li');
+                    li.textContent = points[index].instruction + ` (step ${index + 1} / ${points.length})`;
+                    instructionList.appendChild(li);
+                }
+            }
+
+            // Render initial leg instructions
+            showSingleInstruction(0, route && route.firstHalf ? route.firstHalf : []);
+        </script>
+
+        <!-- === INSTRUCTIONS === -->
+        <div class="text-secondary text-center mt-3">
+            <strong>Instructions:</strong><br/>
+            Press <b>Start</b> and begin walking. Your position will be tracked live on the map.
+            Complete leg 1, then press <b>Finish</b> to continue with leg 2.
+        </div>
+
+        <!-- === LIVE STATS === -->
+        <div class="walk-stats">
+            <div class="stat-card">
+                <div>Distance</div>
+                <div class="stat-value" id="distance">0 m</div>
+            </div>
+
+            <div class="stat-card">
+                <div>Time</div>
+                <div class="stat-value" id="time">00:00</div>
+            </div>
+
+            <div class="stat-card">
+                <div>Leg</div>
+                <div class="stat-value" id="leg">1 / 2</div>
+            </div>
+        </div>
+
+        <!-- === CONTROLS === -->
+        <div class="controls">
+            <button class="btn btn-success" id="startBtn">Start</button>
+            <button class="btn btn-warning" id="pauseBtn" disabled>Pause</button>
+            <button class="btn btn-danger" id="finishBtn" disabled>Finish</button>
+        </div>
+
+        <!-- Hidden data (for later submit) -->
+        <form method="post" th:action="@{/walk/save}" id="walkForm">
+            <input type="hidden" name="stepsLeg1" id="stepsLeg1">
+            <input type="hidden" name="stepsLeg2" id="stepsLeg2">
+            <input type="hidden" name="totalDistance" id="totalDistance">
+            <input type="hidden" name="totalDuration" id="totalDuration">
+        </form>
+
+    </div>
+
+    <script>
+        // --- BASE STATE ---
+        let map;
+        let userMarker;
+        let pathLine;
+
+        let watchId = null;
+        let positions = [];
+        let totalDistance = 0;
+        let totalSeconds = 0;
+        let currentLeg = 1;
+        let timerInterval;
+
+        let plannedPolyline = null;
+        let completedPolyline = null;
+        let activeRoute = (plannedLeg1 && plannedLeg1.length > 0) ? plannedLeg1 : [];
+
+        const distanceEl = document.getElementById('distance');
+        const timeEl = document.getElementById('time');
+        const legEl = document.getElementById('leg');
+
+        const startBtn = document.getElementById('startBtn');
+        const pauseBtn = document.getElementById('pauseBtn');
+        const finishBtn = document.getElementById('finishBtn');
+
+        // --- INIT MAP ---
+        map = L.map('map').setView([51.2194, 4.4025], 15); // Antwerp default
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 18
+        }).addTo(map);
+
+        completedPolyline = L.polyline([], { color: '#ff7a00' }).addTo(map);
+
+        if (plannedLeg1 && plannedLeg1.length > 0) {
+            plannedPolyline = L.polyline(plannedLeg1, {
+                color: '#ff7a00',
+                weight: 6,
+                opacity: 0.9
+            }).addTo(map);
+
+            map.fitBounds(plannedPolyline.getBounds());
+        } else {
+            const info = document.createElement("div");
+            info.style.marginTop = "1rem";
+            info.style.textAlign = "center";
+            info.style.color = "white";
+            info.innerText = "No planned route found. Press Start and begin walking to see your path.";
+
+            const stats = document.querySelector(".walk-stats");
+            if (stats) {
+                stats.before(info);
+            }
+            const instructionList = document.getElementById('instructionList');
+            if (instructionList) instructionList.innerHTML = '<li>No instructions found</li>';
+        }
+
+        // --- DISTANCE CALC ---
+        function calculateDistance(lat1, lon1, lat2, lon2) {
+            const R = 6371e3;
+            const toRad = x => x * Math.PI / 180;
+
+            const dLat = toRad(lat2 - lat1);
+            const dLon = toRad(lon2 - lon1);
+
+            const a = Math.sin(dLat/2) * Math.sin(dLat/2) +
+                Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
+                Math.sin(dLon/2) * Math.sin(dLon/2);
+
+            const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+            return R * c;
+        }
+
+        // --- DISPLAY TIME ---
+        function updateTimeDisplay() {
+            const mins = Math.floor(totalSeconds / 60);
+            const secs = totalSeconds % 60;
+            timeEl.textContent = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        }
+
+        // --- LOCATION TRACKING ---
+        function onLocation(position) {
+            const lat = position.coords.latitude;
+            const lng = position.coords.longitude;
+
+            const newPoint = [lat, lng];
+
+            const legPoints = (currentLeg === 1)
+                ? (route && route.firstHalf ? route.firstHalf : [])
+                : (route && route.secondHalf ? route.secondHalf : []);
+
+            const closestIndex = findClosestStepIndex(lat, lng, legPoints);
+
+            if (closestIndex !== currentStepIndex) {
+                currentStepIndex = closestIndex;
+                showSingleInstruction(currentStepIndex, legPoints);
+            }
+
+            if (positions.length > 0) {
+                const last = positions[positions.length - 1];
+                const dist = calculateDistance(last[0], last[1], lat, lng);
+                totalDistance += dist;
+                distanceEl.textContent = Math.round(totalDistance) + " m";
+            }
+
+            positions.push(newPoint);
+            completedPolyline.addLatLng(newPoint);
+
+            if (!userMarker) {
+                userMarker = L.marker(newPoint).addTo(map);
+            } else {
+                userMarker.setLatLng(newPoint);
+            }
+
+            map.panTo(newPoint, { animate: true });
+        }
+
+        function startTracking() {
+            if (navigator.geolocation) {
+                watchId = navigator.geolocation.watchPosition(
+                    onLocation,
+                    console.error,
+                    { enableHighAccuracy: true, maximumAge: 0, timeout: 5000 }
+                );
+            }
+
+            timerInterval = setInterval(() => {
+                totalSeconds++;
+                updateTimeDisplay();
+            }, 1000);
+        }
+
+        function stopTracking() {
+            if (watchId !== null)
+                navigator.geolocation.clearWatch(watchId);
+
+            clearInterval(timerInterval);
+        }
+
+        // --- BUTTONS ---
+        startBtn.addEventListener('click', () => {
+            startTracking();
+
+            startBtn.disabled = true;
+            pauseBtn.disabled = false;
+            finishBtn.disabled = false;
+        });
+
+        pauseBtn.addEventListener('click', () => {
+            stopTracking();
+            pauseBtn.disabled = true;
+            startBtn.disabled = false;
+        });
+
+        finishBtn.addEventListener('click', () => {
+            stopTracking();
+
+            if (currentLeg === 1) {
+                document.getElementById("stepsLeg1").value = JSON.stringify(positions);
+                currentLeg = 2;
+                currentStepIndex = 0;
+                legEl.textContent = "2 / 2";
+                positions = [];
+                completedPolyline.setLatLngs([]);
+
+                activeRoute = plannedLeg2;
+
+                if (plannedPolyline) {
+                    map.removeLayer(plannedPolyline);
+                }
+
+                if (activeRoute && activeRoute.length > 0) {
+                    plannedPolyline = L.polyline(activeRoute, {
+                        color: '#ff7a00',
+                        weight: 6,
+                        opacity: 0.9
+                    }).addTo(map);
+
+                    map.fitBounds(plannedPolyline.getBounds());
+                }
+
+                showSingleInstruction(0, route && route.secondHalf ? route.secondHalf : []);
+            } else {
+                document.getElementById("stepsLeg2").value = JSON.stringify(positions);
+                document.getElementById("totalDistance").value = totalDistance;
+                document.getElementById("totalDuration").value = totalSeconds;
+
+                console.log("Leg 1 steps:", document.getElementById("stepsLeg1").value);
+                console.log("Leg 2 steps:", document.getElementById("stepsLeg2").value);
+                console.log("Total distance:", totalDistance);
+                console.log("Total duration:", totalSeconds);
+
+                document.getElementById("walkForm").submit();
+            }
+        });
+    </script>
+</div>
+</body>
+</html>
