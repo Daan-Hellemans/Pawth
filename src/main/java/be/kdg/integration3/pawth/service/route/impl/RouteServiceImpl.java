@@ -38,7 +38,6 @@ public class RouteServiceImpl implements RouteService {
     @Override
     @Transactional
     public WalkedRoute saveRoute(WalkedRoute route) {
-        System.out.println("data in service");
         return routeRepository.save(route);
     }
 

@@ -36,7 +36,7 @@ public class SaveWalkController {
         walkedRoute.setStartedAt(OffsetDateTime.parse(routeViewModel.getStartedAt()).toLocalDateTime());
         walkedRoute.setDuration(Duration.ofSeconds(routeViewModel.getDurationSeconds()));
         walkedRoute.setNote(routeViewModel.getNote());
-        walkedRoute.setIsSatisfied(routeViewModel.getSatisfied());
+        walkedRoute.setIsSatisfied(routeViewModel.getIsSatisfied());
         walkedRoute.setConditions(RouteConditions.valueOf(routeViewModel.getConditions()));
         walkedRoute.setLatitude(routeViewModel.getLatitude());
         walkedRoute.setLongitude(routeViewModel.getLongitude());
