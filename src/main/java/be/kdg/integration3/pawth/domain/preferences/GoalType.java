@@ -1,4 +1,4 @@
-package be.kdg.integration3.pawth.domain.database.enums;
+package be.kdg.integration3.pawth.domain.preferences;
 
 public enum GoalType {
     METERS,

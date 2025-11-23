@@ -1,8 +1,8 @@
 package be.kdg.integration3.pawth.presentation.controller;
 
-import be.kdg.integration3.pawth.domain.database.User;
-import be.kdg.integration3.pawth.domain.database.Weather;
-import be.kdg.integration3.pawth.domain.database.WeatherStation;
+import be.kdg.integration3.pawth.domain.user.User;
+import be.kdg.integration3.pawth.domain.weather.WeatherRecord;
+import be.kdg.integration3.pawth.domain.weather.WeatherStation;
 import be.kdg.integration3.pawth.presentation.viewmodel.ActivationForm;
 import be.kdg.integration3.pawth.service.UserService;
 import be.kdg.integration3.pawth.service.WeatherService;
@@ -61,7 +61,7 @@ public class DashboardController {
         model.addAttribute("email", user.getEmail());
         model.addAttribute("name", user.getName());
         model.addAttribute("bio", user.getBio());
-        model.addAttribute("profilePicture", user.getProfilePicture());
+        model.addAttribute("profilePicture", user.getProfilePictureUrl());
         model.addAttribute("dogCount", 2);
 
         return "dashboard";
@@ -133,8 +133,8 @@ public class DashboardController {
 
     @GetMapping("/dashboard/latest")
     @ResponseBody
-    public ResponseEntity<Weather> getLatestWeather(@RequestParam String deviceUid) {
-        Weather weather = weatherService.getLatestWeather(deviceUid);
+    public ResponseEntity<WeatherRecord> getLatestWeather(@RequestParam("deviceUid") String deviceUid) {
+        WeatherRecord weather = weatherService.getLatestWeather(deviceUid);
         return (weather != null)
                 ? ResponseEntity.ok(weather)
                 : ResponseEntity.notFound().build();

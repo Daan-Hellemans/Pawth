@@ -1,4 +1,4 @@
-package be.kdg.integration3.pawth.domain;
+package be.kdg.integration3.pawth.domain.route.generated;
 
 import lombok.Data;
 

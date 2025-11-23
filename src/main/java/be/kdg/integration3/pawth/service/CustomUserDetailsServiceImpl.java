@@ -1,6 +1,6 @@
 package be.kdg.integration3.pawth.service;
 
-import be.kdg.integration3.pawth.domain.database.User;
+import be.kdg.integration3.pawth.domain.user.User;
 import be.kdg.integration3.pawth.repository.UserRepository;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;

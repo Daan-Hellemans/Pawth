@@ -1,7 +1,7 @@
 package be.kdg.integration3.pawth.service;
 
-import be.kdg.integration3.pawth.domain.database.User;
-import be.kdg.integration3.pawth.domain.database.enums.UserType;
+import be.kdg.integration3.pawth.domain.user.User;
+import be.kdg.integration3.pawth.domain.user.UserType;
 import be.kdg.integration3.pawth.repository.UserRepository;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -34,7 +34,6 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public void registerUser(String username, String email, String password, String name) {
-
         User user = new User();
         user.setUsername(username);
         user.setEmail(email);

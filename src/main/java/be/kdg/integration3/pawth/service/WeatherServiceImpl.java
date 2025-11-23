@@ -1,8 +1,8 @@
 package be.kdg.integration3.pawth.service;
 
-import be.kdg.integration3.pawth.domain.database.User;
-import be.kdg.integration3.pawth.domain.database.Weather;
-import be.kdg.integration3.pawth.domain.database.WeatherStation;
+import be.kdg.integration3.pawth.domain.user.User;
+import be.kdg.integration3.pawth.domain.weather.WeatherRecord;
+import be.kdg.integration3.pawth.domain.weather.WeatherStation;
 import be.kdg.integration3.pawth.repository.WeatherRepository;
 import be.kdg.integration3.pawth.repository.WeatherStationRepository;
 import org.springframework.stereotype.Service;
@@ -20,11 +20,11 @@ public class WeatherServiceImpl implements WeatherService {
     }
 
     @Override
-    public Weather getLatestWeather(String uid) {
+    public WeatherRecord getLatestWeather(String uid) {
         Optional<WeatherStation> stationOptional = weatherStationRepository.findByDeviceUid(uid);
         if (stationOptional.isEmpty()) return null;
         WeatherStation ws = stationOptional.get();
-        Optional<Weather> weather = weatherRepository.findTopByStationOrderByTimestampDesc(ws);
+        Optional<WeatherRecord> weather = weatherRepository.findTopByStationOrderByTimestampDesc(ws);
         return weather.orElse(null);
     }
 
