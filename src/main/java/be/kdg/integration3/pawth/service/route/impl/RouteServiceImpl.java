@@ -20,17 +20,16 @@ import org.springframework.stereotype.Service;
 public class RouteServiceImpl implements RouteService {
 
     private final RouteGenerationService generator;
-    private RouteRepository routeRepository;
+    private final RouteRepository routeRepository;
     private final PreferencesService preferencesService;
-
-    public RouteServiceImpl(RouteGenerationService generator, RouteRepository routeRepository) {
     private final RouteGenerationStrategy basicStrategy;
     private final RouteGenerationStrategy preferentialStrategy;
 
     public RouteServiceImpl(RouteGenerationService generator,
                             PreferencesService preferencesService,
                             @Qualifier("basicRouteStrategy") RouteGenerationStrategy basicStrategy,
-                            @Qualifier("preferentialRouteStrategy") RouteGenerationStrategy preferentialStrategy) {
+                            @Qualifier("preferentialRouteStrategy") RouteGenerationStrategy preferentialStrategy,
+                            RouteRepository routeRepository) {
         this.generator = generator;
         this.routeRepository = routeRepository;
         this.preferencesService = preferencesService;
