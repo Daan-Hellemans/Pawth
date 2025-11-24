@@ -9,8 +9,7 @@ import be.kdg.integration3.pawth.domain.user.User;
 import be.kdg.integration3.pawth.domain.weather.WeatherStation;
 import be.kdg.integration3.pawth.service.UserService;
 import be.kdg.integration3.pawth.service.route.RouteGenerationService;
-import be.kdg.integration3.pawth.service.route.RouteService;
-import be.kdg.integration3.pawth.service.weather.WeatherConditionCalculatorStrategy;
+import be.kdg.integration3.pawth.service.weather.WeatherConditionCalculatorImpl;
 import lombok.Setter;
 import org.springframework.stereotype.Component;
 
@@ -24,10 +23,10 @@ public class WeatherRouteGenerationStrategy implements RouteGenerationStrategy {
 
 
     @Setter
-    private WeatherConditionCalculatorStrategy weatherCalculator;
+    private WeatherConditionCalculatorImpl weatherCalculator;
     private UserService userService;
 
-    public WeatherRouteGenerationStrategy(WeatherConditionCalculatorStrategy weatherCalculator, UserService userService) {
+    public WeatherRouteGenerationStrategy(WeatherConditionCalculatorImpl weatherCalculator, UserService userService) {
         this.weatherCalculator = weatherCalculator;
         this.userService = userService;
     }

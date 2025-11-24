@@ -3,7 +3,6 @@ package be.kdg.integration3.pawth.service.weather;
 import be.kdg.integration3.pawth.domain.route.completed.RouteConditions;
 import be.kdg.integration3.pawth.domain.weather.WeatherRecord;
 import be.kdg.integration3.pawth.domain.weather.WeatherStation;
-import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Component;
 
 import java.time.LocalDateTime;
@@ -11,7 +10,7 @@ import java.util.Comparator;
 import java.util.List;
 
 @Component
-public class WeatherConditionCalculatorStrategy {
+public class WeatherConditionCalculatorImpl {
 
     public RouteConditions getRouteConditions(WeatherStation station) {
 

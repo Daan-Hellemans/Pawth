@@ -1,13 +1,9 @@
 package be.kdg.integration3.pawth.service.route.impl;
 
-import be.kdg.integration3.pawth.domain.preferences.UserPreferences;
 import be.kdg.integration3.pawth.domain.route.generated.GeneratedRoute;
 import be.kdg.integration3.pawth.domain.route.generated.Point;
-import be.kdg.integration3.pawth.service.UserService;
 import be.kdg.integration3.pawth.service.route.OSRMService;
 import be.kdg.integration3.pawth.service.route.RouteGenerationService;
-import be.kdg.integration3.pawth.service.route.strategy.WeatherRouteGenerationStrategy;
-import be.kdg.integration3.pawth.service.weather.WeatherConditionCalculatorStrategy;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
