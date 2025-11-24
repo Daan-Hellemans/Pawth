@@ -2,10 +2,11 @@ package be.kdg.integration3.pawth.service.route.impl;
 
 import be.kdg.integration3.pawth.domain.route.generated.GeneratedRoute;
 import be.kdg.integration3.pawth.domain.route.generated.Point;
+import be.kdg.integration3.pawth.service.UserService;
 import be.kdg.integration3.pawth.service.route.OSRMService;
 import be.kdg.integration3.pawth.service.route.RouteGenerationService;
-import be.kdg.integration3.pawth.service.route.strategy.BasicRouteGenerationStrategy;
-import be.kdg.integration3.pawth.service.route.strategy.RouteGenerationStrategy;
+import be.kdg.integration3.pawth.service.route.strategy.WeatherRouteGenerationStrategy;
+import be.kdg.integration3.pawth.service.weather.WeatherConditionCalculatorStrategy;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -15,10 +16,18 @@ import org.springframework.stereotype.Service;
 public class RouteGenerationServiceImpl implements RouteGenerationService {
 
     private final OSRMService osrmService;
-    private final RouteGenerationStrategy strategy = new BasicRouteGenerationStrategy();
+    private final WeatherRouteGenerationStrategy strategy;
+    private final WeatherConditionCalculatorStrategy weatherConditionCalculator;
+    private final UserService userService;
 
-    public RouteGenerationServiceImpl(OSRMService osrmService) {
+    public RouteGenerationServiceImpl(OSRMService osrmService,
+                                      WeatherConditionCalculatorStrategy weatherConditionCalculator, WeatherRouteGenerationStrategy strategy,
+                                      UserService userService) {
         this.osrmService = osrmService;
+        this.weatherConditionCalculator = weatherConditionCalculator;
+        this.strategy = strategy;
+        this.userService = userService;
+
     }
 
     @Override
@@ -47,5 +56,4 @@ public class RouteGenerationServiceImpl implements RouteGenerationService {
     public GeneratedRoute generateRoute(Point start, int targetDistance) {
         return strategy.generate(start, targetDistance, this);
     }
-
 }
