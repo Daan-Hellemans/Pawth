@@ -20,7 +20,7 @@ public class UserPreferences {
     private MeasurementUnits units = MeasurementUnits.METRIC;
 
     @Column(name = "reminders_enabled")
-    private Boolean remindersEnabled;
+    private Boolean remindersEnabled = Boolean.FALSE;
 
     @Column(name = "reminder_time", columnDefinition = "TIME(0)")
     private LocalTime reminderTime = LocalTime.NOON;
@@ -38,4 +38,10 @@ public class UserPreferences {
                 || reminderTime != null
                 || remindersEnabled != null;
     }
+
+    @Transient
+    public boolean isRemindersActive() {
+        return Boolean.TRUE.equals(remindersEnabled) && reminderTime != null;
+    }
+
 }
