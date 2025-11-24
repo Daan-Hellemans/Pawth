@@ -1,19 +1,17 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
   <meta charset="UTF-8">
   <title>Walk Distance</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-chart-matrix"></script>
+  <script th:src="@{/js/heatmap.js}"></script>
+  <script th:inline="javascript">
+    let userId = /*[[${userId}]]*/;
+    let startDate = /*[[${startDate}]]*/;
+    let endDate = /*[[${endDate}]]*/;
+  </script>
 
-  <!-- Chart.js core from CDN -->
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
-
-  <!-- Your script -->
-  <script src="/js/heatmap.js"></script>
-
-  <style>
-    body { font-family: Arial, sans-serif; margin: 20px; }
-    #container { max-width: 900px; margin: 0 auto; }
-  </style>
 </head>
 <body>
 <div id="container">

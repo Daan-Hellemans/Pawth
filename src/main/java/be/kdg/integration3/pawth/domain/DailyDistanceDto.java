@@ -1,5 +1,6 @@
 package be.kdg.integration3.pawth.domain;
 
+import java.sql.Date;
 import java.time.LocalDate;
 
 public class DailyDistanceDto {
@@ -7,9 +8,9 @@ public class DailyDistanceDto {
     private LocalDate date;
     private double totalDistanceMeters;
 
-    public DailyDistanceDto(Long userId, LocalDate date, double totalDistanceMeters) {
+    public DailyDistanceDto(Long userId, Date date, double totalDistanceMeters) {
         this.userId = userId;
-        this.date = date;
+        this.date = date.toLocalDate();
         this.totalDistanceMeters = totalDistanceMeters;
     }
 
