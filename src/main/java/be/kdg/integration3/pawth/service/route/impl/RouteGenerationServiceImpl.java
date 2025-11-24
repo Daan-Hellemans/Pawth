@@ -1,5 +1,6 @@
 package be.kdg.integration3.pawth.service.route.impl;
 
+import be.kdg.integration3.pawth.domain.preferences.UserPreferences;
 import be.kdg.integration3.pawth.domain.route.generated.GeneratedRoute;
 import be.kdg.integration3.pawth.domain.route.generated.Point;
 import be.kdg.integration3.pawth.service.UserService;
@@ -54,6 +55,6 @@ public class RouteGenerationServiceImpl implements RouteGenerationService {
 
     @Override
     public GeneratedRoute generateRoute(Point start, int targetDistance) {
-        return strategy.generate(start, targetDistance, this);
+        return strategy.generate(start, targetDistance, this, null,null);
     }
 }
