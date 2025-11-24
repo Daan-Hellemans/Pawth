@@ -24,7 +24,6 @@ public class UserPreferencesForm {
     @Min(1) @Max(10)
     private Integer preferredDailyWalks;
 
-
     public void loadFromEntity(UserPreferences prefs) {
         this.units = prefs.getUnits();
         this.remindersEnabled = prefs.getRemindersEnabled();

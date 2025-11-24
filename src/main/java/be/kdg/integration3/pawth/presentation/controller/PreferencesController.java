@@ -1,7 +1,6 @@
 package be.kdg.integration3.pawth.presentation.controller;
 
 import be.kdg.integration3.pawth.domain.preferences.UserPreferences;
-import be.kdg.integration3.pawth.domain.user.User;
 import be.kdg.integration3.pawth.presentation.viewmodel.UserPreferencesForm;
 import be.kdg.integration3.pawth.service.PreferencesService;
 import be.kdg.integration3.pawth.service.UserService;
@@ -22,8 +21,7 @@ public class PreferencesController {
 
     @GetMapping
     public String showPreferences(Model model) {
-        User user = userService.getCurrentUser();
-        UserPreferences prefs = user.getPreferences();
+        UserPreferences prefs = preferencesService.getUserPreferences();
 
         UserPreferencesForm form = new UserPreferencesForm();
         form.loadFromEntity(prefs);

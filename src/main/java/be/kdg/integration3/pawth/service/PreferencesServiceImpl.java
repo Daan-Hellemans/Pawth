@@ -5,8 +5,10 @@ import be.kdg.integration3.pawth.domain.preferences.DogPreferences;
 import be.kdg.integration3.pawth.domain.preferences.UserPreferences;
 import be.kdg.integration3.pawth.domain.user.User;
 
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
+@Slf4j
 @Service
 public class PreferencesServiceImpl implements PreferencesService {
 
@@ -21,10 +23,13 @@ public class PreferencesServiceImpl implements PreferencesService {
 
     @Override
     public UserPreferences getUserPreferences() {
-
         User user = userService.getCurrentUser();
-        //TODO: remove
-        System.out.println("Loaded prefs: " + user.getPreferences());
+        if (user.getPreferences() == null) {
+            user.setPreferences(new UserPreferences());
+            userService.save(user);
+        }
+
+        log.info("Loaded preferences: {}", user.getPreferences());
         return user.getPreferences();
     }
 
@@ -39,8 +44,7 @@ public class PreferencesServiceImpl implements PreferencesService {
         User user = userService.getCurrentUser();
         user.setPreferences(prefs);
         userService.save(user);
-        // TEMP DEBUG
-        System.out.println("Saved prefs: " + prefs);
+        log.info("Saved preferences: {}", prefs);
     }
 
     @Override
@@ -49,8 +53,6 @@ public class PreferencesServiceImpl implements PreferencesService {
         dog.setPreferences(prefs);
         dogService.save(dog);
     }
-
-
 
 
 }
