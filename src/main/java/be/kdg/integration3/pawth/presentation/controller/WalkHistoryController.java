@@ -1,5 +1,7 @@
 package be.kdg.integration3.pawth.presentation.controller;
 
+import be.kdg.integration3.pawth.domain.user.User;
+import be.kdg.integration3.pawth.service.UserService;
 import be.kdg.integration3.pawth.service.WalkHistoryService;
 import be.kdg.integration3.pawth.domain.route.completed.WalkedRoute;
 import org.springframework.ui.Model;
@@ -13,15 +15,17 @@ import java.util.List;
 public class WalkHistoryController {
 
     private final WalkHistoryService service;
+    private final UserService userService;
 
-    public WalkHistoryController(WalkHistoryService service) {
+    public WalkHistoryController(WalkHistoryService service, UserService userService) {
         this.service = service;
+        this.userService = userService;
     }
 
     @GetMapping("/history")
     public String history(Model model) {
-        Integer userId = 8;
-        List<WalkedRoute> walks = service.getWalkHistory(userId);
+        User user = userService.getCurrentUser();
+        List<WalkedRoute> walks = service.getWalkHistory(user.getId().intValue());
 
         model.addAttribute("walks", walks);
         return "history";

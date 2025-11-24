@@ -2,6 +2,8 @@ package be.kdg.integration3.pawth.presentation.controller;
 
 import be.kdg.integration3.pawth.domain.route.completed.*;
 import be.kdg.integration3.pawth.presentation.viewmodel.WalkedRouteViewModel;
+import be.kdg.integration3.pawth.service.achievements.AchievementsMonthlyService;
+import be.kdg.integration3.pawth.service.achievements.AchievementsWalksService;
 import be.kdg.integration3.pawth.service.route.RouteService;
 import be.kdg.integration3.pawth.service.UserService;
 import org.springframework.http.ResponseEntity;
@@ -21,10 +23,15 @@ import java.util.stream.Collectors;
 public class SaveWalkController {
     private final RouteService routeService;
     private final UserService userService;
+    private final AchievementsMonthlyService achievementsMonthlyService;
+    private final AchievementsWalksService achievementsWalksService;
 
-    public SaveWalkController(RouteService routeService, UserService userService) {
+
+    public SaveWalkController(RouteService routeService, UserService userService, AchievementsMonthlyService achievementsMonthlyService, AchievementsWalksService achievementsWalksService) {
         this.routeService = routeService;
         this.userService = userService;
+        this.achievementsMonthlyService = achievementsMonthlyService;
+        this.achievementsWalksService = achievementsWalksService;
     }
 
     @PostMapping("/save")
@@ -65,6 +72,9 @@ public class SaveWalkController {
         }
 
         WalkedRoute saved = routeService.saveRoute(walkedRoute);
+        achievementsMonthlyService.unlockMonthlyWalkAchievements(saved.getUser());
+        achievementsWalksService.unlockWalkAchievements(saved.getUser());
+
 
         return ResponseEntity.ok(Map.of(
                 "message", "Saved",

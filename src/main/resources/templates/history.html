@@ -26,7 +26,7 @@
         <tr th:each="walk : ${walks}">
             <td th:text="${walk.formattedDate}"></td>
             <td th:text="${walk.formattedDuration}"></td>
-            <td th:text="${walk.isSatisfied ? 'Yes' : 'No'}"></td>
+            <td th:text="${walk.isSatisfied == true ? 'Yes' : 'No'}"></td>
             <td th:text="${walk.conditions}"></td>
             <td th:text="${walk.note}"></td>
             <td>
