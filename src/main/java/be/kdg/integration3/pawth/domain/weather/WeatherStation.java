@@ -52,4 +52,6 @@ public class WeatherStation {
     @JsonIgnore
     private List<WeatherRecord> records;
 
+    @Transient
+    public static final double PRICE = 19.99;
 }

@@ -1,0 +1,20 @@
+body{
+    background-image: url("../images/wood-background.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+}
+
+.device-card{
+    max-width: 28rem;
+}
+
+.btn{
+    font-size: 1.11rem;
+    background: #ece8e3;
+    color: #444;
+    border: 0.07vw solid #bbb;
+    box-shadow: 0 0.3vw 0.8vw rgba(0,0,0,.09);
+    cursor: pointer;
+    transition: background 0.2s;
+}

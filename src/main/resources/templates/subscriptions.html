@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Subscriptions</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/css/bootstrap.min.css}" />
+    <script th:src="@{/webjars/bootstrap/5.3.2/js/bootstrap.bundle.min.js}"></script>
+    <link rel="stylesheet" th:href="@{/style/subscriptions.css}">
+</head>
+<body th:replace="~{layouts/layout :: layout(~{::content}, ~{::head})}">
+    <div th:fragment="content">
+        <div class="container py-5">
+            <h1 class="mb-4 text-center text-light">Buy your Mini Weather Station</h1>
+            <section>
+                <div class="device-card card mb-5 mx-auto shadow-sm">
+                    <div class="card-body">
+                        <h2 class="card-title mb-2">Mini Weather Station</h2>
+                        <p class="card-text text-muted mb-3">description</p>
+                        <div class="mb-2">
+                            <b>Price:</b>
+                            <span class="ms-2" th:text="'€' + ${stationPrice} + ' one-time'"></span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2 class="mb-4 text-center text-light">Choose your subscription</h2>
+                <div class="row justify-content-center">
+                    <div class="col-md-4 mb-4" th:each="tier : ${tiers}">
+                        <div class="card h-100 shadow-sm">
+                            <div class="card-body">
+                                <h3 class="card-title mb-1" th:text="${tier.name}">Tier Name</h3>
+                                <div class="mb-2">
+                                    <b th:text="'€' + ${tier.price} + ' / month'">€X / month</b>
+                                </div>
+                                <p class="card-text mb-2" th:text="${tier.description}">Tier features and offers.</p>
+                                <ul class="list-group list-group-flush mb-3">
+                                    <li  class="list-group-item py-1" th:text="'Max Routes: ' + ${tier.maxRoutes}"></li>
+                                    <li  class="list-group-item py-1" th:text="'Max Walks: ' + ${tier.maxWalks}"></li>
+                                    <li class="list-group-item py-1"  th:text="'Max Dogs: ' + ${tier.maxDogs}"></li>
+                                    <li class="list-group-item py-1" >Ads Required:
+                                        <span th:text="${tier.adsRequired ? 'Yes' : 'No'}"></span>
+                                    </li>
+                                    <li class="list-group-item py-1" >Has Badges:
+                                        <span th:text="${tier.hasBadges ? 'Yes' : 'No'}" th:classappend="${tier.hasBadges ? 'yes' : 'no'}"></span>
+                                    </li>
+                                    <li class="list-group-item py-1" >Has Reminders:
+                                        <span th:text="${tier.hasReminders ? 'Yes' : 'No'}" th:classappend="${tier.hasReminders ? 'yes' : 'no'}"></span>
+                                    </li>
+                                    <li class="list-group-item py-1" >Has Details:
+                                        <span th:text="${tier.hasDetails ? 'Yes' : 'No'}" th:classappend="${tier.hasDetails ? 'yes' : 'no'}"></span>
+                                    </li>
+                                    <li class="list-group-item py-1" >Customizable:
+                                        <span th:text="${tier.canCustomize ? 'Yes' : 'No'}" th:classappend="${tier.canCustomize ? 'yes' : 'no'}"></span>
+                                    </li>
+                                    <li class="list-group-item py-1" >Weather Data:
+                                        <span th:text="${tier.seesWeather ? 'Yes' : 'No'}" th:classappend="${tier.seesWeather ? 'yes' : 'no'}"></span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+</body>
+</html>
