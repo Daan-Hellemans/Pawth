@@ -1,32 +1,13 @@
 <html xmlns:th="http://www.thymeleaf.org" lang="en">
 <head th:fragment="head">
     <title>Track walk - Pawth</title>
+    <link rel="stylesheet" th:href="@{/style/generatingRoute.css}"/>
 
     <!-- Map styling -->
     <link rel="stylesheet" th:href="@{/style/map.css}">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
 
     <style>
-        #map {
-            width: 100%;
-            height: 55vh;
-            border-radius: 14px;
-        }
-
-        .walk-stats {
-            display: flex;
-            justify-content: space-between;
-            gap: 1rem;
-            margin-top: 1rem;
-        }
-
-        .stat-card {
-            flex: 1;
-            background: rgba(255,255,255,0.9);
-            border-radius: 16px;
-            padding: 1rem;
-            text-align: center;
-        }
 
         .stat-value {
             font-size: 1.4rem;
@@ -40,18 +21,94 @@
             margin-top: 1.5rem;
         }
 
-        .controls button {
-            width: 130px;
+        #mainBtn, #legBtn {
+            width: 180px;
         }
 
         .instruction-highlight {
-            animation: flash 0.6s ease-in-out;
-            font-weight: 600;
+            animation: softChange 0.6s ease;
         }
 
-        @keyframes flash {
-            0%   { background: #fff3cd; }
-            100% { background: transparent; }
+        @keyframes softChange {
+            0% {
+                opacity: 0.5;
+                transform: translateY(-4px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .map-wrapper {
+            position: relative;
+            width: 100%;
+            padding-bottom: 0;
+        }
+
+        #live-instruction {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 500;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 1rem;
+            border-radius: 6px 6px 0 0;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        #map-stats-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 600;
+            display: flex;
+            justify-content: space-evenly;
+            gap: 1rem;
+            padding: 0.75rem;
+            background: rgba(255, 255, 255, 0.85);
+        }
+
+
+
+        .walk-card {
+            max-width: 900px;
+            background: rgba(245, 240, 225, 0.9); /* paper-like */
+            padding: 1.25rem;
+            gap: 1rem;
+            margin-left: auto;
+            margin-right: auto;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+            min-height: calc(100vh - 140px);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        #map-preview {
+            width: 100%;
+            max-width: 900px;
+            height: calc(100vh - 260px);
+            margin: 0.5rem auto 0 auto;
+            padding: 0;
+            position: relative;
+            flex-shrink: 1;
+        }
+
+        #map {
+            position: absolute;
+            inset: 0;
+            width: 100% !important;
+            height: 100% !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            border: none;
+            border-radius: 0 !important;
+            box-shadow: inset 0 0 0 rgba(0,0,0,0), 0 20px 40px rgba(0,0,0,0.4);
         }
     </style>
 
@@ -59,109 +116,42 @@
 </head>
 <body th:replace="~{layouts/layout :: layout(~{::content}, ~{::head})}">
 <div th:fragment="content">
-    <div class="container">
+    <div class="container d-flex justify-content-center align-items-start pt-2 pb-4">
+        <div class="walk-card w-100 d-flex flex-column align-items-center">
 
-        <h2 class="text-secondary mb-4 text-center">Walk in progress</h2>
 
-        <!-- === MAP === -->
-        <div id="map"></div>
-
-        <div id="instructions" class="bg-light rounded-3 p-3 mt-3" style="max-width: 100%; max-height: 180px; overflow-y: auto;">
-            <strong>Route instructions:</strong>
-            <ol id="instructionList" class="mb-0 mt-2"></ol>
-        </div>
-
-        <!-- Planned route data from backend -->
-        <script th:inline="javascript">
-            const route = /*[[${route}]]*/ null;
-
-            // Extract legs from GeneratedRoute
-            const plannedLeg1 = route && route.firstHalf
-                ? route.firstHalf.map(p => [p.latitude, p.longitude])
-                : [];
-
-            const plannedLeg2 = route && route.secondHalf
-                ? route.secondHalf.map(p => [p.latitude, p.longitude])
-                : [];
-
-            console.log("Route:", route);
-            console.log("Planned leg 1:", plannedLeg1);
-            console.log("Planned leg 2:", plannedLeg2);
-
-            const instructionList = document.getElementById('instructionList');
-
-            const instructionsBox = document.getElementById('instructions');
-
-            let currentStepIndex = 0;
-
-            // find closest planned point to current GPS position
-            function findClosestStepIndex(lat, lng, points) {
-                if (!points || points.length === 0) return 0;
-
-                let minDist = Number.MAX_VALUE;
-                let minIndex = 0;
-
-                points.forEach((p, i) => {
-                    const d =
-                        Math.abs(p.latitude - lat) * Math.abs(p.latitude - lat) +
-                        Math.abs(p.longitude - lng) * Math.abs(p.longitude - lng);
-
-                    if (d < minDist) {
-                        minDist = d;
-                        minIndex = i;
-                    }
-                });
-
-                return minIndex;
-            }
-
-            function showSingleInstruction(index, points) {
-                if (!instructionList || !points || points.length === 0) return;
-
-                instructionList.innerHTML = '';
-
-                if (points[index] && points[index].instruction) {
-                    const li = document.createElement('li');
-                    li.classList.add('instruction-highlight');
-                    li.textContent = points[index].instruction + ` (step ${index + 1} / ${points.length})`;
-                    instructionList.appendChild(li);
-                }
-            }
-
-            // Render initial leg instructions
-            showSingleInstruction(0, route && route.firstHalf ? route.firstHalf : []);
-        </script>
-
-        <!-- === INSTRUCTIONS === -->
-        <div class="text-secondary text-center mt-3">
-            <strong>Instructions:</strong><br/>
-            Press <b>Start</b> and begin walking. Your position will be tracked live on the map.
-            Complete leg 1, then press <b>Finish</b> to continue with leg 2.
-        </div>
-
-        <!-- === LIVE STATS === -->
-        <div class="walk-stats">
-            <div class="stat-card">
-                <div>Distance</div>
-                <div class="stat-value" id="distance">0 m</div>
+        <!-- MAP CONTAINER -->
+        <div class="map-wrapper">
+            <div id="live-instruction" class="fw-semibold">
+                Waiting for GPS...
             </div>
 
-            <div class="stat-card">
-                <div>Time</div>
-                <div class="stat-value" id="time">00:00</div>
-            </div>
+            <div id="map-preview">
+                <div id="map"></div>
 
-            <div class="stat-card">
-                <div>Leg</div>
-                <div class="stat-value" id="leg">1 / 2</div>
+                <div id="map-stats-bar">
+                    <div class="stat-value" id="distance">0 m</div>
+                    <div class="stat-value" id="time">00:00</div>
+                    <div class="stat-value" id="leg">Leg 1 / 2</div>
+                </div>
             </div>
         </div>
 
-        <!-- === CONTROLS === -->
-        <div class="controls">
-            <button class="btn btn-success" id="startBtn">Start</button>
-            <button class="btn btn-warning" id="pauseBtn" disabled>Pause</button>
-            <button class="btn btn-danger" id="finishBtn" disabled>Finish</button>
+        <!-- STATS + CONTROLS -->
+        <div class="d-flex flex-column gap-3 align-items-center w-100">
+            <!-- CONTROLS -->
+            <div class="d-flex justify-content-center gap-4">
+                <button id="mainBtn"
+                        class="btn btn-success px-4">
+                    ▶ Start
+                </button>
+
+                <button id="legBtn"
+                        class="btn btn-primary px-4"
+                        disabled>
+                    Next leg →
+                </button>
+            </div>
         </div>
 
         <!-- Hidden data (for later submit) -->
@@ -174,6 +164,65 @@
 
     </div>
 
+    <!-- Planned route data from backend -->
+    <script th:inline="javascript">
+        const route = /*[[${route}]]*/ null;
+
+        // Extract legs from GeneratedRoute
+        const plannedLeg1 = route && route.firstHalf
+            ? route.firstHalf.map(p => [p.latitude, p.longitude])
+            : [];
+
+        const plannedLeg2 = route && route.secondHalf
+            ? route.secondHalf.map(p => [p.latitude, p.longitude])
+            : [];
+
+        console.log("Route:", route);
+        console.log("Planned leg 1:", plannedLeg1);
+        console.log("Planned leg 2:", plannedLeg2);
+
+        let currentStepIndex = 0;
+        const liveInstruction = document.getElementById('live-instruction');
+
+        // find closest planned point to current GPS position
+        function findClosestStepIndex(lat, lng, points) {
+            if (!points || points.length === 0) return 0;
+
+            let minDist = Number.MAX_VALUE;
+            let minIndex = 0;
+
+            points.forEach((p, i) => {
+                const d =
+                    Math.abs(p.latitude - lat) * Math.abs(p.latitude - lat) +
+                    Math.abs(p.longitude - lng) * Math.abs(p.longitude - lng);
+
+                if (d < minDist) {
+                    minDist = d;
+                    minIndex = i;
+                }
+            });
+
+            return minIndex;
+        }
+
+        function showSingleInstruction(index, points) {
+            if (!liveInstruction || !points || points.length === 0) return;
+
+            if (points[index] && points[index].instruction) {
+                liveInstruction.textContent = points[index].instruction +
+                    ` (step ${index + 1} / ${points.length})`;
+
+                liveInstruction.classList.remove("instruction-highlight");
+                void liveInstruction.offsetWidth;
+                liveInstruction.classList.add("instruction-highlight");
+            }
+        }
+
+        // Render initial leg instructions
+        showSingleInstruction(0, route && route.firstHalf ? route.firstHalf : []);
+    </script>
+
+    <!-- === LIVE STATS === -->
     <script>
         // --- BASE STATE ---
         let map;
@@ -191,16 +240,23 @@
         let completedPolyline = null;
         let activeRoute = (plannedLeg1 && plannedLeg1.length > 0) ? plannedLeg1 : [];
 
+        let isPaused = false;
+
         const distanceEl = document.getElementById('distance');
         const timeEl = document.getElementById('time');
         const legEl = document.getElementById('leg');
 
-        const startBtn = document.getElementById('startBtn');
-        const pauseBtn = document.getElementById('pauseBtn');
-        const finishBtn = document.getElementById('finishBtn');
+        const mainBtn = document.getElementById('mainBtn');
+        const legBtn = document.getElementById('legBtn');
 
         // --- INIT MAP ---
         map = L.map('map').setView([51.2194, 4.4025], 15); // Antwerp default
+
+        // Fix Leaflet size calculation when inside flex containers
+        setTimeout(() => {
+            map.invalidateSize();
+        }, 100);
+        window.addEventListener('resize', () => map.invalidateSize());
 
         L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
             maxZoom: 18
@@ -314,36 +370,50 @@
         function stopTracking() {
             if (watchId !== null)
                 navigator.geolocation.clearWatch(watchId);
+            watchId = null;
 
             clearInterval(timerInterval);
         }
 
         // --- BUTTONS ---
-        startBtn.addEventListener('click', () => {
-            startTracking();
-
-            startBtn.disabled = true;
-            pauseBtn.disabled = false;
-            finishBtn.disabled = false;
+        mainBtn.addEventListener('click', () => {
+            if (!watchId && !isPaused) {
+                // START
+                startTracking();
+                mainBtn.textContent = '⏸ Pause';
+                mainBtn.classList.remove('btn-success');
+                mainBtn.classList.add('btn-warning');
+                legBtn.disabled = false;
+            }
+            else if (watchId && !isPaused) {
+                // PAUSE
+                stopTracking();
+                isPaused = true;
+                mainBtn.textContent = '▶ Resume';
+                mainBtn.classList.remove('btn-warning');
+                mainBtn.classList.add('btn-success');
+            }
+            else {
+                // RESUME
+                startTracking();
+                isPaused = false;
+                mainBtn.textContent = '⏸ Pause';
+                mainBtn.classList.remove('btn-success');
+                mainBtn.classList.add('btn-warning');
+            }
         });
 
-        pauseBtn.addEventListener('click', () => {
-            stopTracking();
-            pauseBtn.disabled = true;
-            startBtn.disabled = false;
-        });
-
-        finishBtn.addEventListener('click', () => {
-            stopTracking();
-
+        legBtn.addEventListener('click', () => {
             if (currentLeg === 1) {
+                stopTracking();
+
                 document.getElementById("stepsLeg1").value = JSON.stringify(positions);
                 currentLeg = 2;
                 currentStepIndex = 0;
-                legEl.textContent = "2 / 2";
+                legEl.textContent = "Leg 2 / 2";
+
                 positions = [];
                 completedPolyline.setLatLngs([]);
-
                 activeRoute = plannedLeg2;
 
                 if (plannedPolyline) {
@@ -362,20 +432,26 @@
                 }
 
                 showSingleInstruction(0, route && route.secondHalf ? route.secondHalf : []);
-            } else {
+
+                isPaused = false;
+                startTracking();
+
+                legBtn.textContent = 'Finish ✓';
+                mainBtn.textContent = '⏸ Pause';
+            }
+            else {
+                stopTracking();
+
                 document.getElementById("stepsLeg2").value = JSON.stringify(positions);
                 document.getElementById("totalDistance").value = totalDistance;
                 document.getElementById("totalDuration").value = totalSeconds;
-
-                console.log("Leg 1 steps:", document.getElementById("stepsLeg1").value);
-                console.log("Leg 2 steps:", document.getElementById("stepsLeg2").value);
-                console.log("Total distance:", totalDistance);
-                console.log("Total duration:", totalSeconds);
 
                 document.getElementById("walkForm").submit();
             }
         });
     </script>
+    </div> <!-- walk-card -->
+</div> <!-- container -->
 </div>
 </body>
 </html>
