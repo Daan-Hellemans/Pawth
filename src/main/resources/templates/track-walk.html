@@ -43,6 +43,16 @@
         .controls button {
             width: 130px;
         }
+
+        .instruction-highlight {
+            animation: flash 0.6s ease-in-out;
+            font-weight: 600;
+        }
+
+        @keyframes flash {
+            0%   { background: #fff3cd; }
+            100% { background: transparent; }
+        }
     </style>
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -112,6 +122,7 @@
 
                 if (points[index] && points[index].instruction) {
                     const li = document.createElement('li');
+                    li.classList.add('instruction-highlight');
                     li.textContent = points[index].instruction + ` (step ${index + 1} / ${points.length})`;
                     instructionList.appendChild(li);
                 }
@@ -195,14 +206,16 @@
             maxZoom: 18
         }).addTo(map);
 
-        completedPolyline = L.polyline([], { color: '#ff7a00' }).addTo(map);
+        completedPolyline = L.polyline([], { color: '#0077ff', weight: 6, opacity: 0.95 }).addTo(map);
+        completedPolyline.bringToFront();
 
         if (plannedLeg1 && plannedLeg1.length > 0) {
             plannedPolyline = L.polyline(plannedLeg1, {
                 color: '#ff7a00',
-                weight: 6,
-                opacity: 0.9
+                weight: 7,
+                opacity: 1
             }).addTo(map);
+            plannedPolyline.bringToBack();
 
             map.fitBounds(plannedPolyline.getBounds());
         } else {
@@ -273,6 +286,9 @@
 
             if (!userMarker) {
                 userMarker = L.marker(newPoint).addTo(map);
+
+                // Zoom in more on first location fix after Start
+                map.setView(newPoint, 18, { animate: true });
             } else {
                 userMarker.setLatLng(newPoint);
             }
@@ -337,9 +353,10 @@
                 if (activeRoute && activeRoute.length > 0) {
                     plannedPolyline = L.polyline(activeRoute, {
                         color: '#ff7a00',
-                        weight: 6,
-                        opacity: 0.9
+                        weight: 7,
+                        opacity: 1
                     }).addTo(map);
+                    plannedPolyline.bringToBack();
 
                     map.fitBounds(plannedPolyline.getBounds());
                 }
