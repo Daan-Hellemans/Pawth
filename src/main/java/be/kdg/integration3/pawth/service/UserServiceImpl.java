@@ -3,6 +3,7 @@ package be.kdg.integration3.pawth.service;
 import be.kdg.integration3.pawth.domain.user.User;
 import be.kdg.integration3.pawth.domain.user.UserType;
 import be.kdg.integration3.pawth.repository.UserRepository;
+import jakarta.transaction.Transactional;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -28,10 +29,9 @@ public class UserServiceImpl implements UserService {
         }
 
         String username = authentication.getName();
-
-        return userRepository.findByUsername(username).orElse(null);
+        return userRepository.findUserWithWeatherAndRecords(username)
+                .orElse(null);
     }
-
     @Override
     public void registerUser(String username, String email, String password, String name) {
         User user = new User();

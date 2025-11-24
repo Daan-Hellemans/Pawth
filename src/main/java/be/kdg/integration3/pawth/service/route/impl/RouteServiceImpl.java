@@ -24,17 +24,20 @@ public class RouteServiceImpl implements RouteService {
     private final PreferencesService preferencesService;
     private final RouteGenerationStrategy basicStrategy;
     private final RouteGenerationStrategy preferentialStrategy;
+    private final RouteGenerationStrategy weatherStrategy;
 
     public RouteServiceImpl(RouteGenerationService generator,
                             PreferencesService preferencesService,
                             @Qualifier("basicRouteStrategy") RouteGenerationStrategy basicStrategy,
                             @Qualifier("preferentialRouteStrategy") RouteGenerationStrategy preferentialStrategy,
+                            @Qualifier("weatherRouteStrategy" ) RouteGenerationStrategy weatherStrategy,
                             RouteRepository routeRepository) {
         this.generator = generator;
         this.routeRepository = routeRepository;
         this.preferencesService = preferencesService;
         this.basicStrategy = basicStrategy;
         this.preferentialStrategy = preferentialStrategy;
+        this.weatherStrategy = weatherStrategy;
     }
 
     @Override
@@ -47,7 +50,7 @@ public class RouteServiceImpl implements RouteService {
     @Override
     public GeneratedRoute generateRoute(double startLatitude, double startLongitude, int targetDistance) {
         Point start = new Point(startLatitude, startLongitude);
-        return basicStrategy.generate(start, targetDistance, generator, null, null);
+        return weatherStrategy.generate(start, targetDistance, generator, null, null);
     }
 
     @Override
@@ -59,7 +62,7 @@ public class RouteServiceImpl implements RouteService {
 
         boolean usePreferences = shouldUsePreferences(userPrefs, dogPrefs);
 
-        RouteGenerationStrategy strategy = usePreferences ? preferentialStrategy : basicStrategy;
+        RouteGenerationStrategy strategy = usePreferences ? preferentialStrategy : weatherStrategy;
 
         log.info("Using strategy: {}", strategy.getClass().getSimpleName());
 
