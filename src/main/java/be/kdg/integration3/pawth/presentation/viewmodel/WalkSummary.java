@@ -1,4 +1,4 @@
-package be.kdg.integration3.pawth.domain;
+package be.kdg.integration3.pawth.presentation.viewmodel;
 
 public class WalkSummary {
     public Long walkId;

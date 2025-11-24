@@ -1,6 +1,6 @@
 package be.kdg.integration3.pawth.presentation.controller;
 
-import be.kdg.integration3.pawth.domain.WalkSummary;
+import be.kdg.integration3.pawth.presentation.viewmodel.WalkSummary;
 import be.kdg.integration3.pawth.service.route.WalkSummaryService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
