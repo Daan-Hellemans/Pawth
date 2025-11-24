@@ -1,85 +1,24 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Walk Distance Heatmap</title>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chartjs-chart-matrix@2.0.1/dist/chartjs-chart-matrix.umd.min.js"></script>
-    <style>
-        body { font-family: Arial, sans-serif; margin: 20px; }
-        #container { max-width: 900px; margin: 0 auto; }
-    </style>
+  <meta charset="UTF-8">
+  <title>Walk Distance</title>
+
+  <!-- Chart.js core from CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+  <!-- Your script -->
+  <script src="/js/heatmap.js"></script>
+
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    #container { max-width: 900px; margin: 0 auto; }
+  </style>
 </head>
 <body>
 <div id="container">
-    <h1>Daily Walking Distance</h1>
-    <canvas id="heatmapCanvas" width="800" height="300"></canvas>
+  <h1>Daily Walking Distance</h1>
+  <canvas id="heatmapCanvas" width="800" height="300"></canvas>
 </div>
-
-<script>
-    const userId = 9; // set from logged-in user context in real app
-    const startDate = '2025-01-01';
-    const endDate   = '2025-12-31';
-
-    async function loadData() {
-        const url = `/api/stats/distance-heatmap?userId=${userId}&startDate=${startDate}&endDate=${endDate}`;
-        const resp = await fetch(url);
-        const data = await resp.json(); // [{userId, date, totalDistanceMeters}, ...]
-
-        // Convert to matrix data: x = date index, y = 0, v = distance (km)
-        const sorted = data.sort((a, b) => a.date.localeCompare(b.date));
-        const matrixData = sorted.map((d, idx) => ({
-            x: idx,
-            y: 0,
-            v: d.totalDistanceMeters / 1000.0,
-            label: d.date
-        }));
-
-        const ctx = document.getElementById('heatmapCanvas').getContext('2d');
-        new Chart(ctx, {
-            type: 'matrix',
-            data: {
-                datasets: [{
-                    label: 'Distance (km)',
-                    data: matrixData,
-                    backgroundColor(ctx) {
-                        const value = ctx.raw.v;
-                        const alpha = Math.min(value / 5.0, 1); // scale 0–5 km
-                        return `rgba(75, 192, 192, ${alpha})`;
-                    },
-                    width: 10,
-                    height: 40,
-                    borderWidth: 1,
-                    borderColor: 'rgba(0,0,0,0.1)'
-                }]
-            },
-            options: {
-                plugins: {
-                    tooltip: {
-                        callbacks: {
-                            label(ctx) {
-                                const d = ctx.raw;
-                                return `${d.label}: ${d.v.toFixed(2)} km`;
-                            }
-                        }
-                    },
-                    legend: { display: false }
-                },
-                scales: {
-                    x: {
-                        ticks: { display: false },
-                        grid: { display: false }
-                    },
-                    y: {
-                        ticks: { display: false },
-                        grid: { display: false }
-                    }
-                }
-            }
-        });
-    }
-
-    loadData();
-</script>
 </body>
 </html>
