@@ -58,4 +58,9 @@ public class UserServiceImpl implements UserService {
     public boolean existsByEmail(String email) {
         return userRepository.existsByEmail(email);
     }
+
+    @Override
+    public void save(User user) {
+        userRepository.save(user);
+    }
 }

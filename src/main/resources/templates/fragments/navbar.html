@@ -1,14 +1,15 @@
-<nav class="navbar navbar-expand-lg navbar-light bg-light" th:fragment="navbar(index)">
+<nav class="navbar navbar-expand-lg navbar-light bg-light border-bottom" th:fragment="navbar(index)">
     <div class="container-fluid">
-        <a href="#" class="navbar-brand">Pawth</a>
-        <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+        <a th:href="@{/}" class="navbar-brand">Pawth</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
             <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse justify-content-between" id="navbarCollapse">
             <div class="navbar-nav">
-                <a th:href="@{/}" th:class="${index==1}?'nav-item nav-link active':'nav-item nav-link'">Home</a>
-                <a th:href="@{/generate-route}" th:class="${index==2}?'nav-item nav-link active':'nav-item nav-link'">Start Walk</a>
-                <a th:href="@{/}" th:class="${index==3}?'nav-item nav-link active':'nav-item nav-link'">Statistics</a>
+                <a th:href="@{/}" th:class="${index==1} ? 'nav-item nav-link active' : 'nav-item nav-link'">Home</a>
+                <a th:href="@{/generate-route}" th:class="${index==3} ? 'nav-item nav-link active' : 'nav-item nav-link'">Start Walk</a>
+                <a th:href="@{/history}" th:class="${index==4} ? 'nav-item nav-link active' : 'nav-item nav-link'">History</a>
+                <a th:href="@{/preferences}" th:class="${index==7} ? 'nav-item nav-link active' : 'nav-item nav-link'">Preferences</a>
             </div>
         </div>
     </div>

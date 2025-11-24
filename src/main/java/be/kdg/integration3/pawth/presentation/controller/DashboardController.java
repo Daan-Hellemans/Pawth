@@ -2,6 +2,7 @@ package be.kdg.integration3.pawth.presentation.controller;
 
 import be.kdg.integration3.pawth.domain.badge.Achievement;
 import be.kdg.integration3.pawth.domain.badge.EarnedBadge;
+import be.kdg.integration3.pawth.domain.preferences.UserPreferences;
 import be.kdg.integration3.pawth.domain.user.User;
 import be.kdg.integration3.pawth.domain.weather.WeatherRecord;
 import be.kdg.integration3.pawth.domain.weather.WeatherStation;
@@ -23,12 +24,10 @@ import java.util.Optional;
 
 @Slf4j
 @Controller
-// TODO: add a proper @RequestMapping("/dashboard")
 public class DashboardController {
 
     private final WeatherService weatherService;
     private final UserService userService;
-
     private final EarnedBadgeRepository earnedBadgeRepository;
 
     public DashboardController(WeatherService weatherService,
@@ -41,9 +40,9 @@ public class DashboardController {
 
     @GetMapping("/")
     public String home(Authentication authentication) {
-        // TODO: Move and redirect to the actual home page!
-        if (authentication != null && authentication.isAuthenticated())
+        if (authentication != null && authentication.isAuthenticated()) {
             return "redirect:/dashboard";
+        }
         return "redirect:/auth/login";
     }
 
@@ -62,6 +61,7 @@ public class DashboardController {
             model.addAttribute("bio", "Logged out");
             model.addAttribute("profilePicture", "/images/placeholder_user.jpg");
             model.addAttribute("dogCount", 10);
+            model.addAttribute("remindersEnabled", false);
             return "dashboard";
         }
 
@@ -72,9 +72,13 @@ public class DashboardController {
         model.addAttribute("profilePicture", user.getProfilePictureUrl());
         model.addAttribute("dogCount", 2);
 
+        UserPreferences prefs = user.getPreferences();
+        boolean remindersEnabled =
+                prefs != null && Boolean.TRUE.equals(prefs.getRemindersEnabled());
+        model.addAttribute("remindersEnabled", remindersEnabled);
+
         return "dashboard";
     }
-
 
     @GetMapping("/dashboard/weather")
     public String weatherTab(Model model) {
@@ -118,7 +122,6 @@ public class DashboardController {
         return "fragments/tabs/weather-tab :: weather-tab";
     }
 
-    //TODO: replace mock data
     @GetMapping("/dashboard/leaderboard")
     public String leaderboardTab(Model model) {
         model.addAttribute("leaders", List.of(
@@ -134,7 +137,7 @@ public class DashboardController {
         User user = userService.getCurrentUser();
 
         if (user == null) {
-            model.addAttribute("achievements", List.of()); // use "achievements" now
+            model.addAttribute("achievements", List.of());
             return "fragments/tabs/badges-tab :: badges-tab";
         }
 
@@ -158,8 +161,5 @@ public class DashboardController {
                 : ResponseEntity.notFound().build();
     }
 
-    //TODO: dummy records for demo purpose, remove when done
-    record Leader(String username, int points) {
-    }
-
+    record Leader(String username, int points) {}
 }
