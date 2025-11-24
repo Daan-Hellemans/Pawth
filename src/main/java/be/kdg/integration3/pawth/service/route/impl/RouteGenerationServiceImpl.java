@@ -17,17 +17,11 @@ import org.springframework.stereotype.Service;
 public class RouteGenerationServiceImpl implements RouteGenerationService {
 
     private final OSRMService osrmService;
-    private final WeatherRouteGenerationStrategy strategy;
-    private final WeatherConditionCalculatorStrategy weatherConditionCalculator;
-    private final UserService userService;
 
-    public RouteGenerationServiceImpl(OSRMService osrmService,
-                                      WeatherConditionCalculatorStrategy weatherConditionCalculator, WeatherRouteGenerationStrategy strategy,
-                                      UserService userService) {
+
+    public RouteGenerationServiceImpl(OSRMService osrmService) {
         this.osrmService = osrmService;
-        this.weatherConditionCalculator = weatherConditionCalculator;
-        this.strategy = strategy;
-        this.userService = userService;
+
 
     }
 
@@ -53,8 +47,4 @@ public class RouteGenerationServiceImpl implements RouteGenerationService {
         }
     }
 
-    @Override
-    public GeneratedRoute generateRoute(Point start, int targetDistance) {
-        return strategy.generate(start, targetDistance, this, null,null);
-    }
 }

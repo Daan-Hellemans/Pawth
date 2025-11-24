@@ -9,11 +9,12 @@ import be.kdg.integration3.pawth.domain.user.User;
 import be.kdg.integration3.pawth.domain.weather.WeatherStation;
 import be.kdg.integration3.pawth.service.UserService;
 import be.kdg.integration3.pawth.service.route.RouteGenerationService;
+import be.kdg.integration3.pawth.service.route.RouteService;
 import be.kdg.integration3.pawth.service.weather.WeatherConditionCalculatorStrategy;
 import lombok.Setter;
 import org.springframework.stereotype.Component;
 
-@Component
+@Component("weatherRouteStrategy")
 public class WeatherRouteGenerationStrategy implements RouteGenerationStrategy {
 
     private static final int R = 6_371_000;
