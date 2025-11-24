@@ -1,0 +1,63 @@
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:fragment="head">
+    <title>User Preferences - Pawth</title>
+</head>
+
+<body th:replace="~{layouts/layout :: layout(~{::content}, ~{::head})}">
+
+<div th:fragment="content" class="container mt-4" style="max-width: 600px;">
+
+    <h2 class="mb-4 text-center">User Preferences</h2>
+
+    <div th:if="${success}" class="alert alert-success text-center">
+        Preferences saved successfully!
+    </div>
+
+
+    <form th:action="@{/preferences}" th:object="${preferencesForm}" method="post">
+
+        <div class="mb-3">
+            <label class="form-label">Units</label>
+            <select th:field="*{units}" class="form-select">
+                <option value="METRIC">Metric (°C, km)</option>
+                <option value="IMPERIAL">Imperial (°F, miles)</option>
+            </select>
+            <div class="text-danger small" th:if="${#fields.hasErrors('units')}"
+                 th:errors="*{units}"></div>
+        </div>
+
+        <div class="form-check form-switch mb-3">
+            <input type="checkbox" class="form-check-input" th:field="*{remindersEnabled}">
+            <label class="form-check-label">Enable Reminders</label>
+        </div>
+        <div class="text-danger small" th:if="${#fields.hasErrors('remindersEnabled')}"
+             th:errors="*{remindersEnabled}"></div>
+
+        <div class="mb-3">
+            <label class="form-label">Reminder Time</label>
+            <input type="time" class="form-control" th:field="*{reminderTime}">
+            <div class="text-danger small" th:if="${#fields.hasErrors('reminderTime')}"
+                 th:errors="*{reminderTime}"></div>
+        </div>
+
+        <div class="form-check form-switch mb-3">
+            <input type="checkbox" class="form-check-input" th:field="*{litRoutesPreferred}">
+            <label class="form-check-label">Prefer Lit Routes</label>
+        </div>
+        <div class="text-danger small" th:if="${#fields.hasErrors('litRoutesPreferred')}"
+             th:errors="*{litRoutesPreferred}"></div>
+
+        <div class="mb-4">
+            <label class="form-label">Daily Walk Goal</label>
+            <input type="number" class="form-control"
+                   th:field="*{preferredDailyWalks}" min="1" max="10">
+            <div class="text-danger small" th:if="${#fields.hasErrors('preferredDailyWalks')}"
+                 th:errors="*{preferredDailyWalks}"></div>
+        </div>
+
+        <button class="btn btn-primary w-100" type="submit">Save Preferences</button>
+    </form>
+
+</div>
+</body>
+</html>

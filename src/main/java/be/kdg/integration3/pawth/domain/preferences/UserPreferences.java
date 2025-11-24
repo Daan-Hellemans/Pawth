@@ -1,9 +1,6 @@
 package be.kdg.integration3.pawth.domain.preferences;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Embeddable;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
+import jakarta.persistence.*;
 import lombok.Data;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
@@ -34,4 +31,11 @@ public class UserPreferences {
     @Column(name = "walks_per_day")
     private Integer preferredDailyWalks;
 
+    @Transient
+    public boolean isActive() {
+        return Boolean.TRUE.equals(litRoutesPreferred)
+                || preferredDailyWalks != null
+                || reminderTime != null
+                || remindersEnabled != null;
+    }
 }
