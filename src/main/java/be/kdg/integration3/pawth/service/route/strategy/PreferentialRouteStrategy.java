@@ -21,15 +21,15 @@ public class PreferentialRouteStrategy extends BasicRouteGenerationStrategy  {
         }
 
         if (dogPrefs != null && dogPrefs.getMaxDuration() != null) {
-            //TODO: maximum duration (time)
+            //TODO: maximum duration (time) x
         }
 
         if (dogPrefs != null && dogPrefs.getRouteStyle() != null) {
-            //TODO: consider style of route (park vs street)
+            //TODO: consider style of route (park vs street) V
         }
 
         if (userPrefs != null && Boolean.TRUE.equals(userPrefs.getLitRoutesPreferred())) {
-            //TODO: prioritise lit routes
+            //TODO: prioritise lit routes V
         }
 
         return super.generate(start, adjustedDistance, generator, userPrefs, dogPrefs);
