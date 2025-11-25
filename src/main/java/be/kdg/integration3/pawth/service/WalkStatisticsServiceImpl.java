@@ -2,6 +2,7 @@ package be.kdg.integration3.pawth.service;
 
 import be.kdg.integration3.pawth.domain.DailyDistanceDto;
 import be.kdg.integration3.pawth.domain.WeatherDistanceDTO;
+import be.kdg.integration3.pawth.domain.WeekDistanceComparisonDto;
 import be.kdg.integration3.pawth.repository.WalkStatisticsRepository;
 import org.springframework.stereotype.Service;
 
@@ -65,5 +66,10 @@ public class WalkStatisticsServiceImpl implements WalkStatisticsService {
     public List<WeatherDistanceDTO> getWeatherDistances(Long userId) {
         List<WeatherDistanceDTO> data = repo.findWeatherDistances(userId);
         return data;
+    }
+
+    @Override
+    public List<WeekDistanceComparisonDto> getDistanceParkVsStreet(Long userId) {
+        return repo.getDistanceParkVsStreet(userId);
     }
 }

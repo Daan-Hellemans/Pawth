@@ -2,6 +2,7 @@ package be.kdg.integration3.pawth.repository;
 
 import be.kdg.integration3.pawth.domain.DailyDistanceDto;
 import be.kdg.integration3.pawth.domain.WeatherDistanceDTO;
+import be.kdg.integration3.pawth.domain.WeekDistanceComparisonDto;
 import be.kdg.integration3.pawth.domain.route.completed.WalkedRoute;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
@@ -45,4 +46,18 @@ public interface WalkStatisticsRepository extends JpaRepository<WalkedRoute, Int
                  ORDER BY day;
 """, nativeQuery = true)
     List<WeatherDistanceDTO> findWeatherDistances(Long userId);
+
+    @Query(value = """
+   SELECT
+       EXTRACT(WEEK FROM wr.started_at) AS week,
+       SUM(CASE WHEN s.type = 'PARK' THEN s.distance ELSE 0 END) AS park_distance,
+       SUM(CASE WHEN s.type = 'ROAD' THEN s.distance ELSE 0 END) AS street_distance
+   FROM walked_route wr
+   JOIN leg l ON l.route_id = wr.id
+   JOIN step s ON s.leg_id = l.id
+   WHERE wr.user_id = :userId
+   GROUP BY week
+   ORDER BY week;
+""", nativeQuery = true)
+    List<WeekDistanceComparisonDto> getDistanceParkVsStreet(Long userId);
 }

@@ -46,5 +46,12 @@ public class StatsPageController {
         model.addAttribute("userId", userId);
         return "weather-distances";
     }
+
+    @GetMapping("/distanceParkStreet")
+    public String showDistanceParkStreet(Model model) {
+        Long userId = userService.getCurrentUser().getId();
+        model.addAttribute("userId", userId);
+        return "distance-park-street";
+    }
 }
 
