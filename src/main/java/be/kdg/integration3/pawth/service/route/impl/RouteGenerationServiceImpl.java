@@ -1,6 +1,5 @@
 package be.kdg.integration3.pawth.service.route.impl;
 
-
 import be.kdg.integration3.pawth.domain.route.generated.GeneratedRoute;
 import be.kdg.integration3.pawth.domain.route.generated.Point;
 import be.kdg.integration3.pawth.service.route.OSRMService;
@@ -15,8 +14,11 @@ public class RouteGenerationServiceImpl implements RouteGenerationService {
 
     private final OSRMService osrmService;
 
+
     public RouteGenerationServiceImpl(OSRMService osrmService) {
         this.osrmService = osrmService;
+
+
     }
 
     @Override
@@ -40,11 +42,5 @@ public class RouteGenerationServiceImpl implements RouteGenerationService {
             return null;
         }
     }
-
-    @Override
-    public GeneratedRoute generateRoute(Point start, int targetDistance) {
-        throw new UnsupportedOperationException("Don't use this method anymore. Use a strategy directly.");
-    }
-
 
 }
