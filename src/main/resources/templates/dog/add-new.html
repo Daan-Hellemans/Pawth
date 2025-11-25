@@ -1,105 +1,91 @@
 <html xmlns:th="http://www.thymeleaf.org" lang="en">
 <head th:fragment="head">
-    <!-- Set title for page here -->
-    <title>Add dog - Pawth</title>
-    <!-- Optional: page-specific styles/scripts below - Example:
-    <link rel="stylesheet" th:href="@{/style/map.css}">
-    -->
+    <title>Add Dog - Pawth</title>
+    <link rel="stylesheet" th:href="@{/style/add-new-dog.css}">
+    <script defer th:src="@{/js/add-new-dog.js}"></script>
 </head>
 <body th:replace="~{layouts/layout :: layout(~{::content}, ~{::head})}">
 <div th:fragment="content">
-    <div class="container min-vh-100 d-flex flex-column align-items-center justify-content-start pt-5">
+    <div class="container min-vh-100 d-flex flex-column align-items-center justify-content-start pt-4" id="main">
 
+        <!-- DISCARD CHANGES LINK -->
         <div class="text-center mb-3">
-            <a th:href="@{/dog/all-dogs}" class="text-decoration-none text-white-50 small">&lt; Discard</a>
+            <a th:href="@{/dog/all-dogs}" class="text-decoration-none text-white-50 small">Discard</a>
         </div>
 
-        <h1 class="display-6 mb-4">Add a new dog</h1>
+        <h2 class="display-6 mb-4 text-white">Add a new dog</h2>
 
-        <!-- Avatar preview -->
+        <!-- AVATAR IMAGE PREVIEW -->
         <div class="mb-3 text-center">
-            <img id="avatarPreview"
+            <img id="avatarPreview" alt="Dog avatar"
                  th:src="@{/images/dogs/presets/paw.jpg}"
-                 alt="Dog avatar"
-                 class="rounded-circle border"
-                 style="width:120px;height:120px;object-fit:cover;">
+                 class="rounded-circle border">
         </div>
 
-        <!-- Hidden avatar field -->
-        <form th:action="@{/dog/add-new}" th:object="${dog}" method="post" enctype="multipart/form-data"
-              class="w-100 d-flex flex-column align-items-center"
-              style="max-width: 500px;">
+        <!-- AVATAR INPUT -->
+        <form th:action="@{/dog/add-new}" th:object="${dog}"
+              method="post" enctype="multipart/form-data"
+              class="w-100 d-flex flex-column align-items-center max-width-32">
 
+            <!-- CSRF TOKEN + PRESET AVATAR URL -->
             <input type="hidden" name="_csrf" th:if="${_csrf}" th:value="${_csrf.token}">
-            <input type="hidden" th:field="*{avatarUrl}" id="avatarUrl"/>
+            <input type="hidden" th:field="*{avatarUrl}" id="avatarUrl">
 
-            <button type="button"
-                    class="btn btn-light rounded-pill px-4 mb-4"
-                    data-bs-toggle="modal"
-                    data-bs-target="#avatarModal">
+            <button type="button" class="btn btn-light rounded-pill px-4 mb-4"
+                    data-bs-toggle="modal" data-bs-target="#avatarModal">
                 Choose Avatar
             </button>
 
-            <!-- Name -->
+            <!-- NAME -->
             <div class="form-floating mb-3 w-100">
-                <input type="text"
-                       th:field="*{name}"
-                       class="form-control"
-                       placeholder="Name">
-                <label>Name</label>
+                <input type="text" id="name" placeholder="Name" required
+                       th:field="*{name}" class="form-control">
+                <label for="name">Name</label>
                 <div class="text-danger small" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
             </div>
 
-            <!-- Breed -->
+            <!-- BREED -->
             <div class="form-floating mb-3 w-100">
-                <input type="text"
-                       th:field="*{breed}"
-                       class="form-control"
-                       placeholder="Breed">
-                <label>Breed</label>
+                <input type="text" id="breed" placeholder="Breed"
+                       th:field="*{breed}" class="form-control">
+                <label for="breed">Breed</label>
                 <div class="text-danger small" th:if="${#fields.hasErrors('breed')}" th:errors="*{breed}"></div>
             </div>
 
-            <!-- Birthdate -->
+            <!-- BIRTHDATE -->
             <div class="form-floating mb-3 w-100">
-                <input type="date"
-                       th:field="*{birthdate}"
-                       class="form-control"
-                       placeholder="Birthdate">
-                <label>Birthdate</label>
+                <input type="date" id="birthdate" placeholder="Birthdate"
+                       th:field="*{birthdate}" class="form-control">
+                <label for="birthdate">Birthdate</label>
                 <div class="text-danger small" th:if="${#fields.hasErrors('birthdate')}" th:errors="*{birthdate}"></div>
             </div>
 
-            <!-- Weight -->
+            <!-- WEIGHT -->
             <div class="form-floating mb-3 w-100">
-                <input type="number"
-                       step="0.1"
-                       th:field="*{weight}"
-                       class="form-control"
-                       placeholder="Weight">
-                <label>Weight (kg)</label>
+                <input type="number" id="weight" min="0.1" step="0.1" placeholder="Weight"
+                       th:field="*{weight}" class="form-control">
+                <label for="weight">Weight (kg)</label>
                 <div class="text-danger small" th:if="${#fields.hasErrors('weight')}" th:errors="*{weight}"></div>
             </div>
 
-            <!-- Sex -->
-            <div class="mb-4 w-100">
-                <label class="form-label fw-semibold">Sex</label>
-                <select th:field="*{sex}" class="form-select">
+            <!-- SEX -->
+            <div class="form-floating mb-4 w-100">
+                <select th:field="*{sex}" class="form-select" id="sex">
                     <option value="">Select sex</option>
-                    <option th:each="s : ${T(be.kdg.integration3.pawth.domain.dog.BiologicalSex).values()}"
-                            th:value="${s}"
-                            th:text="${s}">
+                    <option th:each="choice : ${T(be.kdg.integration3.pawth.domain.dog.BiologicalSex).values()}"
+                            th:value="${choice}" th:text="${choice}">
                     </option>
                 </select>
+                <label for="sex">Sex</label>
                 <div class="text-danger small" th:if="${#fields.hasErrors('sex')}" th:errors="*{sex}"></div>
             </div>
 
-            <!-- Submit -->
-            <button type="submit" class="btn btn-light rounded-pill px-5 py-2 fw-semibold">
+            <!-- SUBMIT FORM 1/2 -->
+            <button type="submit" class="btn btn-light rounded-pill px-5 py-2 fw-semibold mb-4">
                 Next
             </button>
 
-            <!-- Avatar Modal -->
+            <!-- AVATAR MODAL (POP-UP) -->
             <div class="modal fade" id="avatarModal" tabindex="-1">
                 <div class="modal-dialog modal-dialog-centered">
                     <div class="modal-content">
@@ -114,19 +100,15 @@
                                 <img th:each="avatar : ${avatars}"
                                      th:src="@{/images/{path}(path=${avatar})}"
                                      class="rounded-circle border avatar-option"
-                                     style="width:80px;height:80px;object-fit:cover;cursor:pointer;"
                                      th:attr="data-avatar=@{/images/{path}(path=${avatar})}"
-                                     onclick="selectAvatar(this)">
+                                     onclick="selectAvatar(this)" alt="Avatar Preset">
                             </div>
                         </div>
 
-                        <div class="mb-2 px-2 text-center"> <!-- w-100 -->
-                            <label class="form-label fw-semibold">Or upload your own</label>
-                            <input type="file"
-                                   id="customAvatarInput"
-                                   name="customAvatar"
-                                   accept="image/png,image/jpeg"
-                                   class="form-control">
+                        <div class="mb-2 px-2 text-center">
+                            <label class="form-label fw-semibold">Or upload your own:</label>
+                            <input type="file" id="customAvatarInput" name="customAvatar"
+                                   accept="image/*" class="form-control">
                         </div>
 
                     </div>
@@ -135,42 +117,6 @@
 
         </form>
     </div>
-
-
-    <script>
-        function selectAvatar(el) {
-            const src = el.dataset.avatar;
-            document.getElementById("avatarPreview").src = src;
-            document.getElementById("avatarUrl").value = src;
-
-            const modalEl = document.getElementById('avatarModal');
-            const modal = bootstrap.Modal.getInstance(modalEl);
-            modal.hide();
-        }
-
-        const fileInput = document.getElementById("customAvatarInput");
-        const preview = document.getElementById("avatarPreview");
-
-        if (fileInput && preview) {
-            fileInput.addEventListener("change", function () {
-                const file = this.files && this.files[0];
-                if (!file) return;
-
-                const reader = new FileReader();
-                reader.onload = function (e) {
-                    preview.src = e.target.result;
-                };
-                reader.readAsDataURL(file);
-
-                // Clear preset avatar selection since we now use a custom one
-                const avatarUrlInput = document.getElementById("avatarUrl");
-                if (avatarUrlInput) {
-                    avatarUrlInput.value = "";
-                }
-            });
-        }
-    </script>
-
 </div>
 </body>
 </html>

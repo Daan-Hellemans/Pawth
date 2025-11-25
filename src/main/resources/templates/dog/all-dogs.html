@@ -31,7 +31,7 @@
                              class="dog-avatar-img" alt="Avatar">
                     </button>
 
-                    <a th:href="@{/dog/add-new}" class="text-white h1 text-decoration-none font-weight-light add-dog-btn">
+                    <a th:href="@{/dog/add-new#main}" class="text-white h1 text-decoration-none font-weight-light add-dog-btn">
                         <i class="bi bi-plus-lg"></i>
                     </a>
 
@@ -54,7 +54,7 @@
                                     <div class="dog-card-img">
                                         <img th:src="'/images/' + ${dog.avatarUrl != null ? dog.avatarUrl : 'dogs/presets/paw.jpg'}" alt="dog avatar">
                                     </div>
-                                    <div class="flex-grow-1 p-3" style="background:#f3efe9;">
+                                    <div class="flex-grow-1 p-3 bg-paper">
 
                                         <div class="card-header fw-bold fs-5 rounded-start-4 mb-2"
                                              th:text="${dog.name}">
@@ -80,13 +80,13 @@
                                                 <span th:text="${dog.sex}"></span>
                                             </p>
 
-                                            <div class="d-flex justify-content-between mt-3">
+                                            <!--<div class="d-flex justify-content-between mt-3">
                                                 <button type="button" class="btn btn-outline-danger btn-sm"
                                                         data-bs-toggle="modal" data-bs-target="#confirmDeleteModal"
                                                         th:attr="data-dog-id=${dog.id}">
                                                     Remove <i class="bi bi-trash"></i>
                                                 </button>
-                                            </div>
+                                            </div>-->
 
                                         </div>
                                     </div>

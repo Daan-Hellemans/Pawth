@@ -15,3 +15,11 @@ p {
     width: auto;
     vertical-align: middle;
 }
+
+.bg-paper {
+    background-color: #ece8e2 !important;
+}
+
+.max-width-32 {
+    max-width: 32em;
+}

@@ -13,21 +13,19 @@ import java.time.LocalDate;
 @AllArgsConstructor
 public class DogForm {
 
-    @NotBlank
-    @Size(max = 32)
+    @NotBlank(message = "Name is required")
+    @Size(max = 32, message = "Name cannot be longer than 32 characters")
     private String name;
 
-    @NotBlank
+    @Size(max = 32, message = "Breed cannot be longer than 32 characters")
     private String breed;
 
-    @Past
+    @PastOrPresent(message = "Birthdate must be before today")
     private LocalDate birthdate;
 
-    @NotNull
-    @Min(1)
+    @DecimalMin(value = "0.1", message = "Weight cannot be less than 100 grams")
     private Double weight;
 
-    @NotNull
     private BiologicalSex sex;
 
     private String avatarUrl;
