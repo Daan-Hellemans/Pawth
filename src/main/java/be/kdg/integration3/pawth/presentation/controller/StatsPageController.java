@@ -22,7 +22,7 @@ public class StatsPageController {
         this.userService = userService;
     }
 
-    @GetMapping()
+    @GetMapping("/heatmap")
     public String showStatistics(Model model) {
         Long userId = userService.getCurrentUser().getId();
         double[][] heatmap = walkStatisticsService.getDistanceHeatmapFullHistory(userId);
@@ -38,6 +38,13 @@ public class StatsPageController {
         model.addAttribute("startDate", startDate);
         model.addAttribute("endDate", endDate);
         return "distance-heatmap";
+    }
+
+    @GetMapping("weatherDistances")
+    public String showWeatherDistances(Model model) {
+        Long userId = userService.getCurrentUser().getId();
+        model.addAttribute("userId", userId);
+        return "weather-distances";
     }
 }
 

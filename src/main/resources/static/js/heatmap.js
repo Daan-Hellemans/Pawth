@@ -10,7 +10,6 @@ async function loadHeatmap() {
         let url = `/api/stats/distance-heatmap?userId=${userId}`;
         let res = await fetch(url);
         let heatmapData = await res.json();
-        console.log(JSON.stringify(heatmapData));
         if (!Array.isArray(heatmapData) || heatmapData.length === 0) {
             alert('No data available');
             return;
