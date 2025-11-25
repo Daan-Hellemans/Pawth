@@ -10,3 +10,7 @@
     object-fit: cover;
     cursor: pointer;
 }
+
+.form-floating input:not(:placeholder-shown)[required] + label span.text-danger {
+    display: none;
+}

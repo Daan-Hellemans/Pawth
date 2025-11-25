@@ -2,6 +2,7 @@ package be.kdg.integration3.pawth.presentation.viewmodel;
 
 import be.kdg.integration3.pawth.domain.preferences.GoalType;
 import be.kdg.integration3.pawth.domain.route.completed.StepType;
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -14,16 +15,16 @@ public class DogPreferencesForm {
 
     private StepType routeStyle;
 
-    @NotNull(message = "Max distance is required")
+    @Min(0)
     private Integer maxDistance;
 
-    @NotNull(message = "Max duration is required")
+    @Min(0)
     private Integer maxDuration;
 
-    @NotNull
-    private Integer weeklyGoal;
+    @NotNull(message = "You need to choose a weekly goal")
+    private Integer weeklyGoal = 61950;
 
-    @NotNull
-    private GoalType goalType;
+    @NotNull(message = "You need to provide a goal type")
+    private GoalType goalType = GoalType.METERS;
 
 }

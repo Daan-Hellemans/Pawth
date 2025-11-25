@@ -22,7 +22,7 @@
                  class="rounded-circle border">
         </div>
 
-        <!-- AVATAR INPUT -->
+        <!-- ALL INPUT FIELDS -->
         <form th:action="@{/dog/add-new}" th:object="${dog}"
               method="post" enctype="multipart/form-data"
               class="w-100 d-flex flex-column align-items-center max-width-32">
@@ -36,11 +36,15 @@
                 Choose Avatar
             </button>
 
+            <div class="alert alert-danger" th:if="${#fields.hasAnyErrors()}">
+                Please correct the highlighted errors.
+            </div>
+
             <!-- NAME -->
             <div class="form-floating mb-3 w-100">
                 <input type="text" id="name" placeholder="Name" required
                        th:field="*{name}" class="form-control">
-                <label for="name">Name</label>
+                <label for="name">Name <span class="text-danger">*</span></label>
                 <div class="text-danger small" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
             </div>
 

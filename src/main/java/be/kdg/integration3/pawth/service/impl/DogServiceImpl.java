@@ -138,26 +138,16 @@ public class DogServiceImpl implements DogService {
         Dog dog = dogRepository.findById(dogId)
                 .orElseThrow(() -> new IllegalArgumentException("Dog not found with id: " + dogId));
 
-        DogPreferences prefs = dog.getPreferences();
-        if (prefs == null) {
-            prefs = new DogPreferences();
-            dog.setPreferences(prefs);
-        }
+        DogPreferences preferences = new DogPreferences();
+        preferences.setWeeklyGoal(form.getWeeklyGoal());
+        preferences.setGoalType(form.getGoalType());
+        preferences.setMaxDistance(form.getMaxDistance());
+        preferences.setRouteStyle(form.getRouteStyle());
 
-        prefs.setMaxDistance(form.getMaxDistance());
+        if (form.getMaxDuration() != null)
+            preferences.setMaxDuration(Duration.ofMinutes(form.getMaxDuration()));
 
-        // duration is stored in seconds in the form
-        prefs.setMaxDuration(Duration.ofSeconds(form.getMaxDuration()));
-
-        // StepType enum
-        if (form.getRouteStyle() != null) {
-            prefs.setRouteStyle(form.getRouteStyle());
-        }
-
-        prefs.setWeeklyGoal(form.getWeeklyGoal());
-        prefs.setGoalType(form.getGoalType());
-
-        // Explicitly save to ensure embedded is flushed
+        dog.setPreferences(preferences);
         dogRepository.save(dog);
     }
 

@@ -1,7 +1,5 @@
 package be.kdg.integration3.pawth.presentation.controller;
 
-import be.kdg.integration3.pawth.domain.preferences.GoalType;
-import be.kdg.integration3.pawth.domain.route.completed.StepType;
 import be.kdg.integration3.pawth.presentation.viewmodel.DogForm;
 import be.kdg.integration3.pawth.presentation.viewmodel.DogPreferencesForm;
 import be.kdg.integration3.pawth.service.DogService;
@@ -53,29 +51,24 @@ public class DogController {
             return "dog/add-new";
         }
         Long id = dogService.addDog(form, customAvatar);
-        return "redirect:/dog/" + id + "/preferences";
+        return "redirect:/dog/" + id + "/preferences#main";
     }
 
     @GetMapping("/{id}/preferences")
     public String showPreferencesForm(@PathVariable("id") Long id, Model model) {
-        DogPreferencesForm form = new DogPreferencesForm();
-        form.setMaxDistance(0);
-        form.setMaxDuration(0);
-        model.addAttribute("preferences", form);
-        model.addAttribute("stepTypes", StepType.values());
-        model.addAttribute("goalTypes", GoalType.values());
+        model.addAttribute("preferences", new DogPreferencesForm());
         model.addAttribute("dogId", id);
+        model.addAttribute("dogName", dogService.getDogById(id).getName());
         return "dog/add-preferences";
     }
 
     @PostMapping("/{id}/preferences")
     public String savePreferences(@Valid @ModelAttribute("preferences") DogPreferencesForm form,
-                                  @PathVariable("id") Long id, BindingResult result, Model model) {
+                                  BindingResult result, @PathVariable("id") Long id, Model model) {
         if (result.hasErrors()) {
             model.addAttribute("preferences", form);
-            model.addAttribute("stepTypes", StepType.values());
-            model.addAttribute("goalTypes", GoalType.values());
             model.addAttribute("dogId", id);
+            model.addAttribute("dogName", dogService.getDogById(id).getName());
             return "dog/add-preferences";
         }
         dogService.addPreferences(id, form);
@@ -90,7 +83,7 @@ public class DogController {
     }
 
     @PostMapping("/{id}/edit")
-    public String updateDog(@PathVariable("id") Long id, Model model, @Valid @ModelAttribute DogForm form, BindingResult result) {
+    public String updateDog(@PathVariable("id") Long id, @Valid @ModelAttribute DogForm form, BindingResult result) {
         if (result.hasErrors())
             return "dog/edit";
         dogService.updateDog(id, form);
