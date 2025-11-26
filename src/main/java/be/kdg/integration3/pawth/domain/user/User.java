@@ -11,7 +11,6 @@ import be.kdg.integration3.pawth.domain.weather.WeatherStation;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.Data;
-import org.hibernate.annotations.Immutable;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 
@@ -19,7 +18,6 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 @Entity
-@Immutable
 @Table(name = "vw_user_profile")
 @Data
 public class User {

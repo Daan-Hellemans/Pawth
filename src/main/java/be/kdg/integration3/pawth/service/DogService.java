@@ -21,4 +21,7 @@ public interface DogService {
     void updateDogAvatar(Long id, String avatarUrl, MultipartFile customAvatar);
     void map(FullDogForm form, Dog dog, DogPreferences preferences);
     void map(Dog dog, DogPreferences preferences, FullDogForm form);
+    Dog getDog(Long id);
+    List<Dog> getDogsForUser(Long userId);
+    void save(Dog dog);
 }

@@ -17,6 +17,7 @@
             <th>Duration</th>
             <th>Satisfied</th>
             <th>Conditions</th>
+            <th>Notes</th>
             <th>Details</th>
         </tr>
         </thead>
@@ -25,8 +26,9 @@
         <tr th:each="walk : ${walks}">
             <td th:text="${walk.formattedDate}"></td>
             <td th:text="${walk.formattedDuration}"></td>
-            <td th:text="${walk.isSatisfied ? 'Yes' : 'No'}"></td>
+            <td th:text="${walk.isSatisfied == true ? 'Yes' : 'No'}"></td>
             <td th:text="${walk.conditions}"></td>
+            <td th:text="${walk.note}"></td>
             <td>
                 <a th:href="@{'/history/' + ${walk.id}}" class="btn btn-primary btn-sm">
                     View Details

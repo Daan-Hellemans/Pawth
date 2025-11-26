@@ -71,6 +71,12 @@ public class SecurityConfig {
                         .clearAuthentication(true)
                         .deleteCookies("JSESSIONID")
                         .permitAll()
+                )
+
+                .rememberMe(remember -> remember
+                        .key("pawth-secret-key")
+                        .tokenValiditySeconds(60 * 60 * 24 * 7) // = a week
+                        .userDetailsService(userDetailsService)
                 );
 
         return http.build();

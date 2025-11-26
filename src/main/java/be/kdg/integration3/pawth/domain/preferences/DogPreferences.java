@@ -1,10 +1,7 @@
 package be.kdg.integration3.pawth.domain.preferences;
 
 import be.kdg.integration3.pawth.domain.route.completed.StepType;
-import jakarta.persistence.Column;
-import jakarta.persistence.Embeddable;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
+import jakarta.persistence.*;
 import lombok.Data;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
@@ -33,5 +30,13 @@ public class DogPreferences {
     @Column(name = "goal_type", nullable = false, columnDefinition = "goal_type_enum")
     @JdbcTypeCode(SqlTypes.NAMED_ENUM)
     private GoalType goalType = GoalType.METERS;
+
+    @Transient
+    public boolean isActive() {
+        return (routeStyle != null)
+                || maxDistance != null
+                || maxDuration != null
+                || weeklyGoal > 0;
+    }
 
 }
