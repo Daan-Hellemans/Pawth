@@ -25,7 +25,7 @@
         <!-- ALL INPUT FIELDS -->
         <form th:action="@{/dog/add-new}" th:object="${dog}"
               method="post" enctype="multipart/form-data"
-              class="w-100 d-flex flex-column align-items-center max-width-32">
+              class="w-100 d-flex flex-column align-items-center max-width-24">
 
             <!-- CSRF TOKEN + PRESET AVATAR URL -->
             <input type="hidden" name="_csrf" th:if="${_csrf}" th:value="${_csrf.token}">
@@ -68,17 +68,18 @@
             <div class="form-floating mb-3 w-100">
                 <input type="number" id="weight" min="0.1" step="0.1" placeholder="Weight"
                        th:field="*{weight}" class="form-control">
-                <label for="weight">Weight (kg)</label>
+                <label for="weight">Weight <span class="text-secondary">(kg)</span></label>
                 <div class="text-danger small" th:if="${#fields.hasErrors('weight')}" th:errors="*{weight}"></div>
             </div>
 
             <!-- SEX -->
             <div class="form-floating mb-4 w-100">
                 <select th:field="*{sex}" class="form-select" id="sex">
-                    <option value="">Select sex</option>
+                    <option value="" selected>Select sex</option>
                     <option th:each="choice : ${T(be.kdg.integration3.pawth.domain.dog.BiologicalSex).values()}"
                             th:value="${choice}" th:text="${choice}">
                     </option>
+                    <option value="">–</option>
                 </select>
                 <label for="sex">Sex</label>
                 <div class="text-danger small" th:if="${#fields.hasErrors('sex')}" th:errors="*{sex}"></div>

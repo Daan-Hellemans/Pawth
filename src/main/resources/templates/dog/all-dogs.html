@@ -65,19 +65,24 @@
                                             <p class="mb-0"><strong>Age:</strong>
                                                 <span th:if="${dog.birthdate != null}"
                                                       th:text="${T(java.time.Period).between(dog.birthdate, T(java.time.LocalDate).now()).getYears()}"></span>
-                                                <span th:if="${dog.birthdate == null}">Unknown</span> years
+                                                <span th:if="${dog.birthdate == null}">&mdash;</span>
+                                                y.o.
                                             </p>
 
                                             <p class="mb-0"><strong>Breed:</strong>
                                                 <span th:text="${dog.breed}"></span>
+                                                <span th:if="${dog.breed == null}">&mdash;</span>
                                             </p>
 
                                             <p class="mb-0"><strong>Weight:</strong>
-                                                <span th:text="${dog.weight}"></span> kg
+                                                <span th:text="${dog.weight}"></span>
+                                                <span th:if="${dog.weight == null}">&mdash;</span>
+                                                kg
                                             </p>
 
                                             <p class="mb-0"><strong>Sex:</strong>
                                                 <span th:text="${dog.sex}"></span>
+                                                <span th:if="${dog.sex == null}">&mdash;</span>
                                             </p>
 
                                             <!--<div class="d-flex justify-content-between mt-3">

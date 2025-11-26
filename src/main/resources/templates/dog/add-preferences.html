@@ -20,7 +20,7 @@
         <h2 class="display-6 mb-4 text-center text-white">Walk preferences</h2>
 
         <form th:action="@{'/dog/' + ${dogId} + '/preferences'}" th:object="${preferences}"
-              method="post" class="mx-auto w-100 d-flex flex-column align-items-center max-width-32">
+              method="post" class="mx-auto w-100 d-flex flex-column align-items-center max-width-24">
 
             <!-- CSRF TOKEN -->
             <input type="hidden" name="_csrf" th:if="${_csrf}" th:value="${_csrf.token}">
