@@ -3,7 +3,7 @@ package be.kdg.integration3.pawth.presentation.controller;
 import be.kdg.integration3.pawth.presentation.viewmodel.DogForm;
 import be.kdg.integration3.pawth.presentation.viewmodel.DogPreferencesForm;
 import be.kdg.integration3.pawth.presentation.viewmodel.FullDogForm;
-import be.kdg.integration3.pawth.service.DogService;
+import be.kdg.integration3.pawth.service.dog.DogService;
 import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Controller;

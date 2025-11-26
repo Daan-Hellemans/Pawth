@@ -7,7 +7,7 @@ import be.kdg.integration3.pawth.domain.user.User;
 import be.kdg.integration3.pawth.domain.weather.WeatherRecord;
 import be.kdg.integration3.pawth.domain.weather.WeatherStation;
 import be.kdg.integration3.pawth.presentation.viewmodel.ActivationForm;
-import be.kdg.integration3.pawth.service.DogService;
+import be.kdg.integration3.pawth.service.dog.DogService;
 import be.kdg.integration3.pawth.repository.achievements.EarnedBadgeRepository;
 import be.kdg.integration3.pawth.service.UserService;
 import be.kdg.integration3.pawth.service.weather.WeatherService;

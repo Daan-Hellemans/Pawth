@@ -1,4 +1,4 @@
-package be.kdg.integration3.pawth.service.impl;
+package be.kdg.integration3.pawth.service.dog;
 
 import be.kdg.integration3.pawth.domain.dog.Dog;
 import be.kdg.integration3.pawth.domain.preferences.DogPreferences;
@@ -6,7 +6,6 @@ import be.kdg.integration3.pawth.presentation.viewmodel.DogForm;
 import be.kdg.integration3.pawth.presentation.viewmodel.DogPreferencesForm;
 import be.kdg.integration3.pawth.presentation.viewmodel.FullDogForm;
 import be.kdg.integration3.pawth.repository.DogRepository;
-import be.kdg.integration3.pawth.service.DogService;
 import be.kdg.integration3.pawth.service.UserService;
 import jakarta.transaction.Transactional;
 import org.springframework.core.io.ClassPathResource;
@@ -176,6 +175,11 @@ public class DogServiceImpl implements DogService {
 
         if (preferences.getMaxDuration() != null)
             form.setMaxDuration((int) preferences.getMaxDuration().toMinutes());
+    }
+
+    @Override
+    public void save(Dog dog) {
+        dogRepository.save(dog);
     }
 
     private String buildAvatarUrl(String avatarUrl, MultipartFile customAvatar) {
