@@ -48,7 +48,6 @@ function renderParkVsStreetChart(labels, parkData, streetData) {
 }
 
 document.addEventListener("DOMContentLoaded", async () => {
-    const userId = 8; // get dynamically as needed
     const data = await fetchParkVsStreet(userId);
     const { labels, parkData, streetData } = prepareChartData(data);
     renderParkVsStreetChart(labels, parkData, streetData);

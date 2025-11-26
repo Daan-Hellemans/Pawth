@@ -53,5 +53,19 @@ public class StatsPageController {
         model.addAttribute("userId", userId);
         return "distance-park-street";
     }
+
+    @GetMapping("/distanceGoal")
+    public String showDistanceGoal(Model model) {
+        Long userId = userService.getCurrentUser().getId();
+        model.addAttribute("dogs", walkStatisticsService.getDogs(userId));
+        return "distance-goal";
+    }
+
+    @GetMapping("/conditionCount")
+    public String showWalkConditionsCount(Model model) {
+        Long userId = userService.getCurrentUser().getId();
+        model.addAttribute("userId", userId);
+        return "conditionCount";
+    }
 }
 

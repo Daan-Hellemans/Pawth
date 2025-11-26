@@ -1,8 +1,6 @@
 package be.kdg.integration3.pawth.presentation.controller;
 
-import be.kdg.integration3.pawth.domain.DailyDistanceDto;
-import be.kdg.integration3.pawth.domain.WeatherDistanceDTO;
-import be.kdg.integration3.pawth.domain.WeekDistanceComparisonDto;
+import be.kdg.integration3.pawth.domain.*;
 import be.kdg.integration3.pawth.service.WalkStatisticsService;
 import be.kdg.integration3.pawth.service.WalkStatisticsServiceImpl;
 import org.springframework.format.annotation.DateTimeFormat;
@@ -37,5 +35,15 @@ public class WalkStatisticsController {
     @GetMapping("/distance-park-street")
     public List<WeekDistanceComparisonDto> getDistanceParkStreet(@RequestParam Long userId) {
         return service.getDistanceParkVsStreet(userId);
+    }
+
+    @GetMapping("/distance-goal")
+    public List<WeeklyGoalProgressDto> getDistanceGoal(@RequestParam Long dogId) {
+        return service.getProgress(dogId);
+    }
+
+    @GetMapping("/conditions-count")
+    public List<WalkConditionCountDto> getWalkConditionsCount(@RequestParam Long userId) {
+        return service.getWalkConditionCounts(userId);
     }
 }

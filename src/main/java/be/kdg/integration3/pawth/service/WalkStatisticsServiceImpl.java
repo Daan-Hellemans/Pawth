@@ -1,8 +1,7 @@
 package be.kdg.integration3.pawth.service;
 
-import be.kdg.integration3.pawth.domain.DailyDistanceDto;
-import be.kdg.integration3.pawth.domain.WeatherDistanceDTO;
-import be.kdg.integration3.pawth.domain.WeekDistanceComparisonDto;
+import be.kdg.integration3.pawth.domain.*;
+import be.kdg.integration3.pawth.domain.dog.Dog;
 import be.kdg.integration3.pawth.repository.WalkStatisticsRepository;
 import org.springframework.stereotype.Service;
 
@@ -71,5 +70,20 @@ public class WalkStatisticsServiceImpl implements WalkStatisticsService {
     @Override
     public List<WeekDistanceComparisonDto> getDistanceParkVsStreet(Long userId) {
         return repo.getDistanceParkVsStreet(userId);
+    }
+
+    @Override
+    public List<WeeklyGoalProgressDto> getProgress(Long dogId) {
+        return repo.getWeeklyGoalProgress(dogId);
+    }
+
+    @Override
+    public List<WalkConditionCountDto> getWalkConditionCounts(Long userId) {
+        return repo.getConditionCounts(userId);
+    }
+
+    @Override
+    public List<Dog> getDogs(Long userId) {
+        return repo.getDogs(userId);
     }
 }

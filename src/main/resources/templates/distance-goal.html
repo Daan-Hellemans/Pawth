@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script th:src="@{/js/distanceGoal.js}"></script>
+</head>
+<body>
+<form>
+    <label for="dog">Choose dog</label>
+    <select id="dog">
+        <option value="">-- select --</option>
+        <option th:each="d : ${dogs}"
+                th:value="${d.id}"
+                th:text="${d.name}">
+        </option>
+    </select>
+</form>
+<h2>Progress and Goal</h2>
+<canvas id="distanceGoalChart" width="800" height="400"></canvas>
+</body>
+</html>

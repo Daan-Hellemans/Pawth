@@ -1,8 +1,7 @@
 package be.kdg.integration3.pawth.service;
 
-import be.kdg.integration3.pawth.domain.DailyDistanceDto;
-import be.kdg.integration3.pawth.domain.WeatherDistanceDTO;
-import be.kdg.integration3.pawth.domain.WeekDistanceComparisonDto;
+import be.kdg.integration3.pawth.domain.*;
+import be.kdg.integration3.pawth.domain.dog.Dog;
 
 import java.sql.Timestamp;
 import java.time.LocalDate;
@@ -14,4 +13,7 @@ public interface WalkStatisticsService {
     double[][] getDistanceHeatmapFullHistory(Long userId);
     List<WeatherDistanceDTO> getWeatherDistances(Long userId);
     List<WeekDistanceComparisonDto> getDistanceParkVsStreet(Long userId);
+    List<WeeklyGoalProgressDto> getProgress(Long userId);
+    List<WalkConditionCountDto> getWalkConditionCounts(Long userId);
+    List<Dog> getDogs(Long userId);
 }

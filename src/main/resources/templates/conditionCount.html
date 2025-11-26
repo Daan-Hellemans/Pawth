@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script th:src="@{/js/conditionCount.js}"></script>
+    <script th:inline="javascript">
+        let userId = /*[[${userId}]]*/;
+    </script>
+</head>
+<body>
+<h2>Walk Conditions</h2>
+<canvas id="conditionCountChart" width="800" height="400"></canvas>
+</body>
+</html>

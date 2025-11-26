@@ -1,9 +1,10 @@
 package be.kdg.integration3.pawth.repository;
 
-import be.kdg.integration3.pawth.domain.DailyDistanceDto;
-import be.kdg.integration3.pawth.domain.WeatherDistanceDTO;
-import be.kdg.integration3.pawth.domain.WeekDistanceComparisonDto;
+import be.kdg.integration3.pawth.domain.*;
+import be.kdg.integration3.pawth.domain.dog.Dog;
 import be.kdg.integration3.pawth.domain.route.completed.WalkedRoute;
+import be.kdg.integration3.pawth.domain.user.User;
+import org.springframework.boot.logging.DeferredLogs;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
@@ -60,4 +61,42 @@ public interface WalkStatisticsRepository extends JpaRepository<WalkedRoute, Int
    ORDER BY week;
 """, nativeQuery = true)
     List<WeekDistanceComparisonDto> getDistanceParkVsStreet(Long userId);
+
+    @Query(value = """
+    SELECT EXTRACT(YEAR FROM wr.started_at) AS year,
+           EXTRACT(WEEK FROM wr.started_at) AS week,
+           SUM(s.distance) AS total_distance_m,
+           COUNT(DISTINCT wr.id) AS walks,
+           SUM(wr.duration / 60) AS total_minutes,
+           dp.goal_type AS goalType,
+           dp.weekly_goal AS goal
+    FROM vw_dog_profile dp
+            JOIN vw_walked_dogs wd ON dp.id = wd.dog_id
+            JOIN walked_route wr ON wd.walk_id = wr.id
+            JOIN leg l ON l.route_id = wr.id
+            JOIN step s ON s.leg_id = l.id
+    WHERE dp.id = :dogId
+    GROUP BY year,week, goalType, goal
+    ORDER BY year, week, goalType, goal;
+""", nativeQuery = true)
+    List<WeeklyGoalProgressDto> getWeeklyGoalProgress(Long dogId);
+
+    @Query(value= """
+    SELECT *
+    FROM vw_dog_profile
+    WHERE user_id = :userID;
+""", nativeQuery = true)
+    List<Dog> getDogs(Long userID);
+
+    @Query(value= """
+SELECT
+    wr.conditions AS condition,
+    COUNT(*) AS count
+FROM walked_route wr
+WHERE wr.user_id = :userId
+GROUP BY wr.conditions;
+""", nativeQuery = true)
+    List<WalkConditionCountDto> getConditionCounts(Long userId);
+
+    Long user(User user);
 }
