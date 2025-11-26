@@ -49,35 +49,7 @@ public class DogServiceImpl implements DogService {
         dog.setWeight(form.getWeight());
         dog.setSex(form.getSex());
 
-        String avatarUrl = "dogs/presets/paw.jpg";
-
-        try {
-            if (customAvatar != null && !customAvatar.isEmpty()) {
-                String extension = "";
-                if (customAvatar.getOriginalFilename() != null && customAvatar.getOriginalFilename().contains(".")) {
-                    extension = customAvatar.getOriginalFilename()
-                            .substring(customAvatar.getOriginalFilename().lastIndexOf('.'));
-                }
-
-                String base = Base64.getUrlEncoder()
-                        .withoutPadding()
-                        .encodeToString(UUID.randomUUID().toString().getBytes())
-                        .substring(0, 20);
-
-                String filename = base + extension;
-                Path filePath = Paths.get("uploads/images/dogs/", filename);
-
-                Files.createDirectories(filePath.getParent());
-                Files.write(filePath, customAvatar.getBytes());
-
-                avatarUrl = "dogs/" + filename;
-
-            } else if (form.getAvatarUrl() != null && !form.getAvatarUrl().isBlank()) {
-                avatarUrl = form.getAvatarUrl().replaceAll("^/images/", "");
-            }
-        } catch (IOException e) {
-            throw new RuntimeException("Error saving avatar", e);
-        }
+        String avatarUrl = buildAvatarUrl(form.getAvatarUrl(), customAvatar);
 
         dog.setAvatarUrl(avatarUrl);
         dogRepository.save(dog);
@@ -99,17 +71,7 @@ public class DogServiceImpl implements DogService {
     public void removeDog(Long dogId) {
         Dog dog = dogRepository.findById(dogId)
                 .orElseThrow(() -> new IllegalArgumentException("Dog not found with id: " + dogId));
-
-        String avatarUrl = dog.getAvatarUrl();
-        if (avatarUrl != null && avatarUrl.startsWith("dogs/") && !avatarUrl.startsWith("dogs/presets/")) {
-            Path avatarPath = Paths.get("uploads/images/", avatarUrl);
-            try {
-                Files.deleteIfExists(avatarPath);
-            } catch (IOException e) {
-                throw new RuntimeException("Error deleting avatar image: " + avatarPath, e);
-            }
-        }
-
+        deleteCustomAvatarIfExists(dog.getAvatarUrl());
         dogRepository.deleteById(dogId);
     }
 
@@ -168,8 +130,17 @@ public class DogServiceImpl implements DogService {
     }
 
     @Override
+    @Transactional
     public void updateDogAvatar(Long id, String avatarUrl, MultipartFile customAvatar) {
+        Dog dog = dogRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Dog not found with id: " + id));
 
+        String oldAvatarUrl = dog.getAvatarUrl();
+        String newAvatarUrl = buildAvatarUrl(avatarUrl, customAvatar);
+
+        deleteCustomAvatarIfExists(oldAvatarUrl);
+        dog.setAvatarUrl(newAvatarUrl);
+        dogRepository.save(dog);
     }
 
     @Override
@@ -191,18 +162,64 @@ public class DogServiceImpl implements DogService {
     @Override
     public void map(Dog dog, DogPreferences preferences, FullDogForm form) {
         form.setAvatarUrl(dog.getAvatarUrl());
+
+        form.setWeeklyGoal(preferences.getWeeklyGoal());
+        form.setGoalType(preferences.getGoalType());
+        form.setRouteStyle(preferences.getRouteStyle());
+        form.setMaxDistance(preferences.getMaxDistance());
+
         form.setName(dog.getName());
         form.setBreed(dog.getBreed());
         form.setWeight(dog.getWeight());
         form.setSex(dog.getSex());
         form.setBirthdate(dog.getBirthdate());
 
-        form.setWeeklyGoal(preferences.getWeeklyGoal());
-        form.setGoalType(preferences.getGoalType());
-        form.setRouteStyle(preferences.getRouteStyle());
-        form.setMaxDistance(preferences.getMaxDistance());
         if (preferences.getMaxDuration() != null)
             form.setMaxDuration((int) preferences.getMaxDuration().toMinutes());
+    }
+
+    private String buildAvatarUrl(String avatarUrl, MultipartFile customAvatar) {
+        try {
+            if (customAvatar != null && !customAvatar.isEmpty())
+                return saveCustomAvatar(customAvatar);
+            if (avatarUrl != null && !avatarUrl.isBlank())
+                return avatarUrl.replaceAll("^/images/", "");
+            return "dogs/presets/paw.jpg";
+        } catch (IOException e) {
+            throw new RuntimeException("Error saving avatar", e);
+        }
+    }
+
+    private String saveCustomAvatar(MultipartFile customAvatar) throws IOException {
+        String extension = "";
+
+        if (customAvatar.getOriginalFilename() != null && customAvatar.getOriginalFilename().contains(".")) {
+            extension = customAvatar.getOriginalFilename().substring(customAvatar.getOriginalFilename().lastIndexOf('.'));
+        }
+
+        String base = Base64.getUrlEncoder()
+                .withoutPadding()
+                .encodeToString(UUID.randomUUID().toString().getBytes())
+                .substring(0, 20);
+
+        String filename = base + extension;
+        Path filePath = Paths.get("uploads/images/dogs/", filename);
+
+        Files.createDirectories(filePath.getParent());
+        Files.write(filePath, customAvatar.getBytes());
+
+        return "dogs/" + filename;
+    }
+
+    private void deleteCustomAvatarIfExists(String avatarUrl) {
+        if (avatarUrl != null && avatarUrl.startsWith("dogs/") && !avatarUrl.startsWith("dogs/presets/")) {
+            Path avatarPath = Paths.get("uploads/images/", avatarUrl);
+            try {
+                Files.deleteIfExists(avatarPath);
+            } catch (IOException e) {
+                throw new RuntimeException("Error deleting avatar image: " + avatarPath, e);
+            }
+        }
     }
 
 }

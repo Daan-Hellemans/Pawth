@@ -4,7 +4,6 @@
     <link rel="stylesheet" th:href="@{/style/dog-profile.css}">
     <link rel="stylesheet" th:href="@{/style/add-new-dog.css}">
     <script defer th:src="@{/js/dog-profile.js}"></script>
-    <script defer th:src="@{/js/add-new-dog.js}"></script>
 </head>
 <body th:replace="~{layouts/layout :: layout(~{::content}, ~{::head})}">
 <div th:fragment="content">
@@ -19,6 +18,10 @@
 
         <form th:action="@{'/dog/' + ${dogId} + '/edit'}" method="post" th:object="${fullDog}">
 
+            <!-- CSRF TOKEN + AUTOMATIC EDIT MODE -->
+            <input type="hidden" name="_csrf" th:if="${_csrf}" th:value="${_csrf.token}">
+            <script th:if="${#fields.hasAnyErrors()}">window.hasFormErrors = true;</script>
+
             <h2 class="display-6 mb-4 text-center text-white" th:text="${fullDog.name} + '\'s Profile'"></h2>
 
             <!-- TOP CARD: DOG'S PERSONAL INFO -->
@@ -27,38 +30,38 @@
 
                     <!-- AVATAR IMAGE -->
                     <div class="dog-card-img position-relative col-5">
-                        <img th:src="${fullDog.avatarUrl != null ? '/images/' + fullDog.avatarUrl : '/images/dogs/presets/paw.jpg'}"
+                        <img id="mainDogAvatar" th:src="${fullDog.avatarUrl != null ? '/images/' + fullDog.avatarUrl : '/images/dogs/presets/paw.jpg'}"
                              alt="dog avatar" class="dog-avatar-img">
                         <button type="button" id="changeAvatarBtn"
-                                class="btn btn-dark btn-sm position-absolute bottom-0 end-0 m-2 p-2 rounded-circle border-white border-1"
-                                data-bs-toggle="modal" data-bs-target="#avatarModal">
-                            <i class="bi bi-image fs-5"></i>
+                                class="btn btn-dark btn-sm position-absolute bottom-0 end-0 m-2 p-0 rounded-circle border-white border-1"
+                                data-bs-toggle="modal" data-bs-target="#avatarModal"
+                                data-bs-title="Change avatar">
+                            <i class="bi bi-image fs-5 m-2"></i>
                         </button>
                     </div>
 
-
                     <div class="flex-grow-1 p-2 bg-paper d-flex flex-column col-7">
                         <div id="editDogForm" class="card-body text-secondary mb-0">
-
-                            <!-- CSRF TOKEN -->
-                            <input type="hidden" name="_csrf" th:if="${_csrf}" th:value="${_csrf.token}">
 
                             <!-- NAME -->
                             <div class="form-floating mb-2">
                                 <input type="text" th:field="*{name}" placeholder="Name" class="form-control" id="name" required disabled>
                                 <label for="name">Name <span class="text-danger">*</span></label>
+                                <div class="text-danger small" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
                             </div>
 
                             <!-- BREED -->
                             <div class="form-floating mb-2">
                                 <input type="text" th:field="*{breed}" placeholder="Breed" class="form-control" id="breed" disabled>
                                 <label for="breed">Breed</label>
+                                <div class="text-danger small" th:if="${#fields.hasErrors('breed')}" th:errors="*{breed}"></div>
                             </div>
 
                             <!-- WEIGHT -->
                             <div class="form-floating mb-2">
-                                <input type="number" step="0.1" th:field="*{weight}" placeholder="Weight" class="form-control" id="weight" disabled>
+                                <input type="number" step="0.1" th:field="*{weight}" min="0.1" placeholder="Weight" class="form-control" id="weight" disabled>
                                 <label for="weight">Weight <span class="text-secondary">(kg)</span></label>
+                                <div class="text-danger small" th:if="${#fields.hasErrors('weight')}" th:errors="*{weight}"></div>
                             </div>
 
                             <!-- SEX -->
@@ -84,27 +87,32 @@
                             <div class="form-floating mb-2 d-none" id="birthdateWrapper">
                                 <input type="date" class="form-control" th:field="*{birthdate}" placeholder="Birthdate" id="birthdate">
                                 <label for="birthdate">Birthdate</label>
+                                <div class="text-danger small" th:if="${#fields.hasErrors('birthdate')}" th:errors="*{birthdate}"></div>
                             </div>
 
                             <!-- CONTROL BUTTONS -->
                             <div class="d-flex justify-content-end align-bottom gap-2">
 
-                                <button type="button" id="editBtn" class="btn btn-primary btn-sm p-2">
+                                <button type="button" id="editBtn" class="btn btn-primary btn-sm p-2"
+                                        data-bs-title="Edit profile">
                                     <i class="bi bi-pencil-square fs-5"></i>
                                 </button>
 
-                                <a id="discardBtn" onclick="location.reload()" class="btn btn-warning btn-sm p-2">
+                                <a id="discardBtn" onclick="location.reload()" class="btn btn-warning btn-sm p-2"
+                                   data-bs-title="Discard changes">
                                     <i class="bi bi-eraser fs-5 text-white"></i>
                                 </a>
 
-                                <button type="submit" id="saveBtn" class="btn btn-success btn-sm p-2">
+                                <button type="submit" id="saveBtn" class="btn btn-success btn-sm p-2"
+                                        data-bs-title="Save changes">
                                     <i class="bi bi-floppy fs-5"></i>
                                 </button>
 
-                                <button type="button" class="btn btn-danger btn-sm p-2"
+                                <button type="button" class="btn btn-danger btn-sm p-0"
                                         data-bs-toggle="modal" data-bs-target="#confirmDeleteModal"
-                                        th:attr="data-dog-id=${dogId}">
-                                    <i class="bi bi-trash fs-5"></i>
+                                        th:attr="data-dog-id=${dogId}"
+                                        data-bs-title="Remove dog">
+                                    <i class="bi bi-trash fs-5 m-2"></i>
                                 </button>
 
                             </div>
@@ -119,56 +127,77 @@
 
             <!-- BOTTOM CARD: DOG'S WALK PREFERENCES -->
             <div class="d-flex justify-content-center">
-                <div class="bg-light rounded-4 p-4 mb-5 max-width-32 m-0 my-auto" id="preferencesForm">
-                    <div class="row g-3">
-                        <div class="col-12">
-                            <div class="form-floating">
-                                <select class="form-select" name="routeStyle" disabled>
-                                    <option value="NONE" th:selected="${fullDog.routeStyle == null || fullDog.routeStyle.toString() == 'NONE'}">None</option>
-                                    <option value="PARK" th:selected="${fullDog.routeStyle != null and fullDog.routeStyle.toString() == 'PARK'}">Park</option>
-                                    <option value="ROAD" th:selected="${fullDog.routeStyle != null and fullDog.routeStyle.toString() == 'ROAD'}">Road</option>
-                                </select>
-                                <label>Route style</label>
-                            </div>
-                        </div>
+                <div class="bg-opacity-25 bg-white rounded-3 p-3 mb-5 max-width-32 m-0 my-auto" id="preferencesForm">
+                    <div class="row g-2">
 
-                        <div class="col-12 col-md-6">
-                            <div class="form-floating input-group">
-                                <input class="form-control" type="number" name="maxDistance"
-                                       th:value="${fullDog.maxDistance}" disabled>
-                                <label>Max distance</label>
-                                <span class="input-group-text">m</span>
-                            </div>
-                        </div>
-
-                        <div class="col-12 col-md-6">
-                            <div class="form-floating input-group">
-                                <input class="form-control" type="number" name="maxDuration"
-                                       th:value="${fullDog.maxDuration}" disabled>
-                                <label>Max duration</label>
-                                <span class="input-group-text">s</span>
-                            </div>
-                        </div>
-
+                        <!-- WEEKLY GOAL (READ-ONLY) -->
                         <div class="col-12" id="weeklyGoalView">
                             <div class="form-floating">
-                                <input class="form-control" disabled
-                                       th:value="${fullDog.weeklyGoal} + ' ' + ${fullDog.goalType != null ? fullDog.goalType.name().toLowerCase() : 'times'}">
-                                <label>Weekly goal</label>
+                                <input class="form-control" id="weekly-goal-whole" disabled
+                                       th:value="${fullDog.weeklyGoal} + ' ' + ${fullDog.goalType != null ? fullDog.goalType.name().toLowerCase() : ''}">
+                                <label for="weekly-goal-whole">Weekly goal</label>
                             </div>
                         </div>
+
+                        <!-- WEEKLY GOAL (WRITE-ONLY) -->
                         <div class="col-12 d-none" id="weeklyGoalEdit">
-                            <div class="input-group form-floating">
-                                <input class="form-control" type="number" name="weeklyGoal"
-                                       th:value="${fullDog.weeklyGoal}">
-                                <select class="form-select" name="goalType" id="goalTypeSelect">
-                                    <option value="METERS" th:selected="${fullDog.goalType != null && fullDog.goalType.name() == 'METERS'}">Meters</option>
-                                    <option value="MINUTES" th:selected="${fullDog.goalType != null && fullDog.goalType.name() == 'MINUTES'}">Minutes</option>
-                                    <option value="TIMES" th:selected="${fullDog.goalType != null && fullDog.goalType.name() == 'TIMES'}">Times</option>
+                            <div class="input-group">
+                                <div class="form-floating">
+                                    <input type="number" class="form-control" th:field="*{weeklyGoal}"
+                                           placeholder="Weekly goal" min="0" step="1" id="weekly-goal" required>
+                                    <label for="weekly-goal">Weekly goal <span class="text-danger">*</span></label>
+                                </div>
+                                <div class="form-floating">
+                                    <select class="form-select" th:field="*{goalType}" id="goalTypeSelect" required>
+                                        <option th:each="g : ${T(be.kdg.integration3.pawth.domain.preferences.GoalType).values()}"
+                                                th:value="${g}" th:text="${g.name().toLowerCase().replaceAll('s$', '(s)')}">
+                                        </option>
+                                    </select>
+                                    <label for="goalTypeSelect"></label>
+                                </div>
+                            </div>
+                            <div class="text-danger small" th:if="${#fields.hasErrors('weeklyGoal')}" th:errors="*{weeklyGoal}"></div>
+                            <div class="text-danger small" th:if="${#fields.hasErrors('goalType')}" th:errors="*{goalType}"></div>
+                        </div>
+
+                        <!-- ROUTE STYLE -->
+                        <div class="col-12">
+                            <div class="form-floating">
+                                <select class="form-select" th:field="*{routeStyle}" id="route-style" disabled>
+                                    <option value="" selected>—</option>
+                                    <option th:each="s : ${T(be.kdg.integration3.pawth.domain.route.completed.StepType).values()}"
+                                            th:value="${s}" th:text="${#strings.capitalize(s.name().toLowerCase())}">
+                                    </option>
                                 </select>
-                                <label>Weekly goal</label>
+                                <label for="route-style">Route style</label>
+                                <div class="text-danger small" th:if="${#fields.hasErrors('routeStyle')}" th:errors="*{routeStyle}"></div>
                             </div>
                         </div>
+
+                        <!-- MAX DISTANCE -->
+                        <div class="col-12 col-md-6">
+                            <div class="input-group">
+                                <div class="form-floating flex-grow-1">
+                                    <input class="form-control" type="number" min="0" th:field="*{maxDistance}" placeholder=" " id="max-distance" disabled>
+                                    <label for="max-distance">Max distance</label>
+                                </div>
+                                <span class="input-group-text">m</span>
+                            </div>
+                            <div class="text-danger small" th:if="${#fields.hasErrors('maxDistance')}" th:errors="*{maxDistance}"></div>
+                        </div>
+
+                        <!-- MAX DURATION -->
+                        <div class="col-12 col-md-6">
+                            <div class="input-group">
+                                <div class="form-floating flex-grow-1">
+                                    <input class="form-control" type="number" min="0" th:field="*{maxDuration}" placeholder=" " id="max-duration" disabled>
+                                    <label for="max-duration">Max duration</label>
+                                </div>
+                                <span class="input-group-text">min</span>
+                            </div>
+                            <div class="text-danger small" th:if="${#fields.hasErrors('maxDuration')}" th:errors="*{maxDuration}"></div>
+                        </div>
+
                     </div>
                 </div>
             </div>
@@ -202,30 +231,40 @@
     <!-- AVATAR MODAL (POP-UP) -->
     <div class="modal fade" id="avatarModal" tabindex="-1">
         <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content">
+            <form th:action="@{'/dog/' + ${dogId} + '/edit-avatar'}" method="post" enctype="multipart/form-data">
+                <div class="modal-content">
 
-                <div class="modal-header">
-                    <h5 class="modal-title">Choose an avatar</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                </div>
+                    <input type="hidden" name="_csrf" th:if="${_csrf}" th:value="${_csrf.token}">
 
-                <div class="modal-body">
-                    <div class="d-flex flex-wrap justify-content-center gap-3">
-                        <img th:each="avatar : ${avatars}"
-                             th:src="@{/images/{path}(path=${avatar})}"
-                             class="rounded-circle border avatar-option"
-                             th:attr="data-avatar=@{/images/{path}(path=${avatar})}"
-                             onclick="selectAvatar(this)" alt="Avatar Preset">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Choose an avatar</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                     </div>
-                </div>
 
-                <div class="mb-2 px-2 text-center">
-                    <label class="form-label fw-semibold">Or upload your own:</label>
-                    <input type="file" id="customAvatarInput" name="customAvatar"
-                           accept="image/*" class="form-control">
-                </div>
+                    <div class="modal-body">
+                        <div class="d-flex flex-wrap justify-content-center gap-3">
+                            <img th:each="avatar : ${avatars}"
+                                 th:src="@{/images/{path}(path=${avatar})}"
+                                 th:attr="data-avatar=@{/images/{path}(path=${avatar})},data-avatar-value=${avatar},
+                                          data-bs-title=${#strings.replace(avatar, 'dogs/presets/', '')}"
+                                 class="rounded-circle border avatar-option"alt="Avatar Preset"
+                                 onclick="selectAvatar(this)" />
+                        </div>
+                        <input type="hidden" id="avatarUrlInput" name="avatarUrl">
+                    </div>
 
-            </div>
+                    <div class="mb-2 px-2 text-center">
+                        <label class="form-label fw-semibold">Or upload your own:</label>
+                        <input type="file" id="customAvatarInput" name="customAvatar"
+                               accept="image/*" class="form-control">
+                    </div>
+
+                    <div class="modal-footer d-flex flex-column">
+                        <button type="submit" class="btn btn-secondary rounded-pill px-4 my-3 mx-auto w-50">Save Avatar</button>
+                    </div>
+
+                </div>
+            </form>
         </div>
     </div>
 </div>

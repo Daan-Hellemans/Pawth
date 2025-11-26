@@ -13,6 +13,20 @@ document.addEventListener('DOMContentLoaded', () => {
     saveBtn.style.display = 'none';
     discardBtn.style.display = 'none';
     avatarBtn.style.display = 'inline-flex';
+
+    if (window.hasFormErrors === true) {
+        if (typeof editBtn !== 'undefined' && editBtn) {
+            editBtn.click();
+        }
+    }
+
+    document.querySelectorAll('[data-bs-title]').forEach(el => {
+        new bootstrap.Tooltip(el, {
+            placement: 'bottom',
+            container: 'body'
+        });
+    });
+
 });
 
 const editBtn = document.getElementById('editBtn');
@@ -29,14 +43,10 @@ const birthdateWrapper = document.getElementById('birthdateWrapper');
 
 editBtn.addEventListener('click', () => {
 
-    // enable dog form
     dogInputs.forEach(i => i.disabled = false);
-
-    // enable preference form
     prefInputs.forEach(i => i.disabled = false);
     prefSelects.forEach(s => s.disabled = false);
 
-    // swap age to birthdate
     if (ageWrapper && birthdateWrapper) {
         ageWrapper.classList.add('d-none');
         birthdateWrapper.classList.remove('d-none');
@@ -48,7 +58,6 @@ editBtn.addEventListener('click', () => {
     discardBtn.style.display = 'inline-flex';
     saveBtn.style.display = 'inline-flex';
 
-    // Swap weekly goal view/edit
     const weeklyView = document.getElementById('weeklyGoalView');
     const weeklyEdit = document.getElementById('weeklyGoalEdit');
     if (weeklyView && weeklyEdit) {
@@ -58,21 +67,21 @@ editBtn.addEventListener('click', () => {
 });
 
 function selectAvatar(el) {
+
+    document.querySelectorAll('.avatar-option').forEach(img => {
+        img.classList.remove('selected-avatar');
+    });
+
+    el.classList.add('selected-avatar');
+
     const src = el.dataset.avatar;
-    document.querySelector('.dog-card-img img').src = src;
 
-    // Add hidden input if not exists
-    let hidden = document.querySelector('#editDogForm input[name="avatarUrl"]');
-    if (!hidden) {
-        hidden = document.createElement('input');
-        hidden.type = 'hidden';
-        hidden.name = 'avatarUrl';
-        document.getElementById('editDogForm').appendChild(hidden);
-    }
+    const hidden = document.getElementById('avatarUrlInput');
+    const img = document.getElementById('mainDogAvatar')
+        || document.querySelector('.dog-card-img img')
+        || document.querySelector('.selected-avatar img');
 
-    hidden.value = src.replace('/images/','');
+    if (img) img.src = src;
+    if (hidden) hidden.value = src.replace('/images/', '');
 
-    const modalEl = document.getElementById('avatarModal');
-    const modal = bootstrap.Modal.getInstance(modalEl);
-    modal.hide();
 }

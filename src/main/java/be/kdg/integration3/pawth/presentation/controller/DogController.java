@@ -14,7 +14,7 @@ import org.springframework.web.multipart.MultipartFile;
 
 @Slf4j
 @Controller
-@RequestMapping("/dog")
+@RequestMapping(value = {"/dog", "/dogs"})
 public class DogController {
 
     private final DogService dogService;
@@ -23,7 +23,7 @@ public class DogController {
         this.dogService = dogService;
     }
 
-    @GetMapping("/all-dogs")
+    @GetMapping(value = {"", "/all", "/all-dogs"})
     public String fetchDogs(Model model) {
         model.addAttribute("dogs", dogService.getCurrentUsersDogs());
         return "dog/all-dogs";
@@ -37,14 +37,14 @@ public class DogController {
         return "dog/profile";
     }
 
-    @GetMapping("/add-new")
+    @GetMapping(value = {"/add-new", "/add"})
     public String showDogForm(Model model) {
         model.addAttribute("avatars", dogService.getAvatarUrls());
         model.addAttribute("dog", new DogForm());
         return "dog/add-new";
     }
 
-    @PostMapping("/add-new")
+    @PostMapping(value = {"/add-new", "/add"})
     public String saveDog(@Valid @ModelAttribute("dog") DogForm form,
                           BindingResult result, Model model,
                           @RequestParam(value = "customAvatar", required = false) MultipartFile customAvatar) {
@@ -79,8 +79,10 @@ public class DogController {
     }
 
     @PostMapping("/{id}/edit")
-    public String updateDog(@PathVariable("id") Long id, @Valid @ModelAttribute("dog") FullDogForm form, BindingResult result, Model model) {
+    public String updateDog(@PathVariable("id") Long id, @Valid @ModelAttribute("fullDog") FullDogForm form, BindingResult result, Model model) {
         if (result.hasErrors()) {
+            FullDogForm current = dogService.getDogByIdWithPreferencesAsForm(id);
+            form.setAvatarUrl(current.getAvatarUrl());
             model.addAttribute("avatars", dogService.getAvatarUrls());
             model.addAttribute("dogId", id);
             model.addAttribute("fullDog", form);

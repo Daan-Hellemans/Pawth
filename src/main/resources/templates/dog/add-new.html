@@ -104,8 +104,9 @@
                             <div class="d-flex flex-wrap justify-content-center gap-3">
                                 <img th:each="avatar : ${avatars}"
                                      th:src="@{/images/{path}(path=${avatar})}"
+                                     th:attr="data-avatar=@{/images/{path}(path=${avatar})},
+                                              data-bs-title=${#strings.replace(avatar,'dogs/presets/','')}"
                                      class="rounded-circle border avatar-option"
-                                     th:attr="data-avatar=@{/images/{path}(path=${avatar})}"
                                      onclick="selectAvatar(this)" alt="Avatar Preset">
                             </div>
                         </div>

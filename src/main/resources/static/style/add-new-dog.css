@@ -11,6 +11,16 @@
     cursor: pointer;
 }
 
+.avatar-option.selected-avatar {
+    border: 3px solid #9a7c69;
+    box-shadow: 0 0 0 4px rgba(75, 48, 30, 0.5);
+}
+
 .form-floating input:not(:placeholder-shown)[required] + label span.text-danger {
     display: none;
+}
+
+.avatar-option.selected-avatar {
+    border: 3px solid #9a7c69 !important;
+    box-shadow: 0 0 0 4px rgba(75, 48, 30, 0.5);
 }

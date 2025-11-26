@@ -1,11 +1,26 @@
 function selectAvatar(el) {
+
+    document.querySelectorAll('.avatar-option').forEach(img => {
+        img.classList.remove('selected-avatar');
+    });
+
+    el.classList.add('selected-avatar');
+
     const src = el.dataset.avatar;
-    document.getElementById("avatarPreview").src = src;
-    document.getElementById("avatarUrl").value = src;
+
+    const preview = document.getElementById("avatarPreview");
+    if (preview) {
+        preview.src = src;
+    }
+
+    const avatarUrlInput = document.getElementById("avatarUrl");
+    if (avatarUrlInput) {
+        avatarUrlInput.value = src.replace('/images/', '');
+    }
 
     const modalElement = document.getElementById('avatarModal');
     const modal = bootstrap.Modal.getInstance(modalElement);
-    modal.hide();
+    if (modal) modal.hide();
 }
 
 const fileInput = document.getElementById("customAvatarInput");
@@ -26,3 +41,12 @@ if (fileInput && preview) {
         if (avatarUrlInput) avatarUrlInput.value = "";
     });
 }
+
+document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('[data-bs-title]').forEach(el => {
+        new bootstrap.Tooltip(el, {
+            placement: 'bottom',
+            container: 'body'
+        });
+    });
+});
