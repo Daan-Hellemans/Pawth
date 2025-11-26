@@ -4,6 +4,7 @@ import be.kdg.integration3.pawth.domain.dog.Dog;
 import be.kdg.integration3.pawth.domain.preferences.DogPreferences;
 import be.kdg.integration3.pawth.presentation.viewmodel.DogForm;
 import be.kdg.integration3.pawth.presentation.viewmodel.DogPreferencesForm;
+import be.kdg.integration3.pawth.presentation.viewmodel.FullDogForm;
 import be.kdg.integration3.pawth.repository.DogRepository;
 import be.kdg.integration3.pawth.service.DogService;
 import be.kdg.integration3.pawth.service.UserService;
@@ -85,25 +86,30 @@ public class DogServiceImpl implements DogService {
 
     @Override
     @Transactional
-    public void updateDog(Long dogId, DogForm updatedDog) {
-        Dog existingDog = dogRepository.findById(dogId)
+    public void updateDog(Long dogId, FullDogForm form) {
+        Dog dog = dogRepository.findById(dogId)
                 .orElseThrow(() -> new IllegalArgumentException("Dog not found with id: " + dogId));
-
-        existingDog.setName(updatedDog.getName());
-        // existingDog.setAvatarUrl(updatedDog.getAvatarUrl());
-        existingDog.setBreed(updatedDog.getBreed());
-        existingDog.setWeight(updatedDog.getWeight());
-        existingDog.setSex(updatedDog.getSex());
-        existingDog.setBirthdate(updatedDog.getBirthdate());
-        // existingDog.setPreferences(updatedDog.getPreferences());
+        DogPreferences preferences = dog.getPreferences();
+        map(form, dog, preferences);
+        dogRepository.save(dog);
     }
 
     @Override
     @Transactional
     public void removeDog(Long dogId) {
-        if (!dogRepository.existsById(dogId)) {
-            throw new IllegalArgumentException("Dog not found with id: " + dogId);
+        Dog dog = dogRepository.findById(dogId)
+                .orElseThrow(() -> new IllegalArgumentException("Dog not found with id: " + dogId));
+
+        String avatarUrl = dog.getAvatarUrl();
+        if (avatarUrl != null && avatarUrl.startsWith("dogs/") && !avatarUrl.startsWith("dogs/presets/")) {
+            Path avatarPath = Paths.get("uploads/images/", avatarUrl);
+            try {
+                Files.deleteIfExists(avatarPath);
+            } catch (IOException e) {
+                throw new RuntimeException("Error deleting avatar image: " + avatarPath, e);
+            }
         }
+
         dogRepository.deleteById(dogId);
     }
 
@@ -149,6 +155,54 @@ public class DogServiceImpl implements DogService {
 
         dog.setPreferences(preferences);
         dogRepository.save(dog);
+    }
+
+    @Override
+    @Transactional
+    public FullDogForm getDogByIdWithPreferencesAsForm(Long id) {
+        FullDogForm form = new FullDogForm();
+        Dog dog = getDogById(id);
+        DogPreferences preferences = dog.getPreferences();
+        map(dog, preferences, form);
+        return form;
+    }
+
+    @Override
+    public void updateDogAvatar(Long id, String avatarUrl, MultipartFile customAvatar) {
+
+    }
+
+    @Override
+    public void map(FullDogForm form, Dog dog, DogPreferences preferences) {
+        dog.setName(form.getName());
+        dog.setBreed(form.getBreed());
+        dog.setWeight(form.getWeight());
+        dog.setSex(form.getSex());
+        dog.setBirthdate(form.getBirthdate());
+
+        preferences.setWeeklyGoal(form.getWeeklyGoal());
+        preferences.setGoalType(form.getGoalType());
+        preferences.setRouteStyle(form.getRouteStyle());
+        preferences.setMaxDistance(form.getMaxDistance());
+        if (form.getMaxDuration() != null)
+            preferences.setMaxDuration(Duration.ofMinutes(form.getMaxDuration()));
+    }
+
+    @Override
+    public void map(Dog dog, DogPreferences preferences, FullDogForm form) {
+        form.setAvatarUrl(dog.getAvatarUrl());
+        form.setName(dog.getName());
+        form.setBreed(dog.getBreed());
+        form.setWeight(dog.getWeight());
+        form.setSex(dog.getSex());
+        form.setBirthdate(dog.getBirthdate());
+
+        form.setWeeklyGoal(preferences.getWeeklyGoal());
+        form.setGoalType(preferences.getGoalType());
+        form.setRouteStyle(preferences.getRouteStyle());
+        form.setMaxDistance(preferences.getMaxDistance());
+        if (preferences.getMaxDuration() != null)
+            form.setMaxDuration((int) preferences.getMaxDuration().toMinutes());
     }
 
 }

@@ -1,9 +1,8 @@
 package be.kdg.integration3.pawth.presentation.controller;
 
-import be.kdg.integration3.pawth.domain.dog.Dog;
-import be.kdg.integration3.pawth.domain.preferences.DogPreferences;
 import be.kdg.integration3.pawth.presentation.viewmodel.DogForm;
 import be.kdg.integration3.pawth.presentation.viewmodel.DogPreferencesForm;
+import be.kdg.integration3.pawth.presentation.viewmodel.FullDogForm;
 import be.kdg.integration3.pawth.service.DogService;
 import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
@@ -32,7 +31,9 @@ public class DogController {
 
     @GetMapping("/{id}")
     public String fetchDog(@PathVariable("id") Long id, Model model) {
-        model.addAttribute("dog", dogService.getDogById(id));
+        model.addAttribute("fullDog", dogService.getDogByIdWithPreferencesAsForm(id));
+        model.addAttribute("dogId", id);
+        model.addAttribute("avatars", dogService.getAvatarUrls());
         return "dog/profile";
     }
 
@@ -77,18 +78,23 @@ public class DogController {
         return "redirect:/dog/all-dogs";
     }
 
-    @GetMapping("/{id}/edit")
-    public String showEditDogForm(@PathVariable("id") Long id, Model model) {
-        model.addAttribute("avatars", dogService.getAvatarUrls());
-        model.addAttribute("dog", dogService.getDogById(id));
-        return "dog/edit";
+    @PostMapping("/{id}/edit")
+    public String updateDog(@PathVariable("id") Long id, @Valid @ModelAttribute("dog") FullDogForm form, BindingResult result, Model model) {
+        if (result.hasErrors()) {
+            model.addAttribute("avatars", dogService.getAvatarUrls());
+            model.addAttribute("dogId", id);
+            model.addAttribute("fullDog", form);
+            return "dog/profile";
+        }
+        dogService.updateDog(id, form);
+        return "redirect:/dog/" + id;
     }
 
-    @PostMapping("/{id}/edit")
-    public String updateDog(@PathVariable("id") Long id, @Valid @ModelAttribute DogForm form, BindingResult result) {
-        if (result.hasErrors())
-            return "dog/edit";
-        dogService.updateDog(id, form);
+    @PostMapping("/{id}/edit-avatar")
+    public String updateDogAvatar(@PathVariable("id") Long id,
+                                  @RequestParam(value = "avatarUrl", required = false) String avatarUrl,
+                                  @RequestParam(value = "customAvatar", required = false) MultipartFile customAvatar, Model model) {
+        dogService.updateDogAvatar(id, avatarUrl, customAvatar);
         return "redirect:/dog/" + id;
     }
 

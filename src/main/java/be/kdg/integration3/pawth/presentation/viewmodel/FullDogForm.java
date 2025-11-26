@@ -7,6 +7,7 @@ import jakarta.validation.constraints.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.springframework.format.annotation.DateTimeFormat;
 
 import java.time.LocalDate;
 
@@ -22,6 +23,7 @@ public class FullDogForm {
     @Size(max = 32, message = "Breed cannot be longer than 32 characters")
     private String breed;
 
+    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
     @PastOrPresent(message = "Birthdate must be before today")
     private LocalDate birthdate;
 
@@ -45,5 +47,10 @@ public class FullDogForm {
 
     @NotNull(message = "You need to provide a goal type")
     private GoalType goalType = GoalType.METERS;
+
+    @Override
+    public String toString() {
+        return birthdate != null ? birthdate.getClass().getName() : "null";
+    }
 
 }

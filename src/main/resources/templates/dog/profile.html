@@ -1,9 +1,10 @@
 <html xmlns:th="http://www.thymeleaf.org" lang="en">
 <head th:fragment="head">
-    <title th:text="${dog.name} + ' - Pawth'">Dog - Pawth</title>
+    <title th:text="${fullDog.name} + ' - Pawth'">Dog - Pawth</title>
     <link rel="stylesheet" th:href="@{/style/dog-profile.css}">
     <link rel="stylesheet" th:href="@{/style/add-new-dog.css}">
     <script defer th:src="@{/js/dog-profile.js}"></script>
+    <script defer th:src="@{/js/add-new-dog.js}"></script>
 </head>
 <body th:replace="~{layouts/layout :: layout(~{::content}, ~{::head})}">
 <div th:fragment="content">
@@ -16,164 +17,164 @@
             </a>
         </div>
 
-        <h2 class="display-6 mb-4 text-center text-white" th:text="${dog.name} + '\'s Profile'"></h2>
+        <form th:action="@{'/dog/' + ${dogId} + '/edit'}" method="post" th:object="${fullDog}">
 
-        <!-- TOP CARD: DOG'S PERSONAL INFO -->
-        <div class="d-flex justify-content-center">
-            <div class="dog-card-wrapper shadow-sm text-decoration-none text-dark mb-5 d-flex max-width-32 bg-paper rounded-3 overflow-hidden">
+            <h2 class="display-6 mb-4 text-center text-white" th:text="${fullDog.name} + '\'s Profile'"></h2>
 
-                <!-- AVATAR IMAGE -->
-                <div class="dog-card-img position-relative" style="flex:0 0 40%;">
-                    <img th:src="${dog.avatarUrl != null ? '/images/' + dog.avatarUrl : '/images/dogs/presets/paw.jpg'}"
-                         alt="dog avatar" class="dog-avatar-img">
-                    <button type="button" id="changeAvatarBtn"
-                            class="btn btn-dark btn-sm position-absolute bottom-0 end-0 m-2 p-2 rounded-circle border-white border-1"
-                            data-bs-toggle="modal" data-bs-target="#avatarModal">
-                        <i class="bi bi-image fs-5"></i>
-                    </button>
-                </div>
+            <!-- TOP CARD: DOG'S PERSONAL INFO -->
+            <div class="d-flex justify-content-center">
+                <div class="dog-card-wrapper shadow-sm text-decoration-none text-dark mb-5 d-flex max-width-32 bg-paper rounded-3 overflow-hidden">
+
+                    <!-- AVATAR IMAGE -->
+                    <div class="dog-card-img position-relative col-5">
+                        <img th:src="${fullDog.avatarUrl != null ? '/images/' + fullDog.avatarUrl : '/images/dogs/presets/paw.jpg'}"
+                             alt="dog avatar" class="dog-avatar-img">
+                        <button type="button" id="changeAvatarBtn"
+                                class="btn btn-dark btn-sm position-absolute bottom-0 end-0 m-2 p-2 rounded-circle border-white border-1"
+                                data-bs-toggle="modal" data-bs-target="#avatarModal">
+                            <i class="bi bi-image fs-5"></i>
+                        </button>
+                    </div>
 
 
-                <div class="flex-grow-1 p-2 bg-paper d-flex flex-column">
-                    <form th:action="@{'/dog/' + ${dog.id} + '/edit'}" method="post" id="editDogForm"
-                          class="card-body text-secondary mb-0" th:object="${dog}">
+                    <div class="flex-grow-1 p-2 bg-paper d-flex flex-column col-7">
+                        <div id="editDogForm" class="card-body text-secondary mb-0">
 
-                        <!-- CSRF TOKEN -->
-                        <input type="hidden" name="_csrf" th:if="${_csrf}" th:value="${_csrf.token}">
+                            <!-- CSRF TOKEN -->
+                            <input type="hidden" name="_csrf" th:if="${_csrf}" th:value="${_csrf.token}">
 
-                        <!-- NAME -->
-                        <div class="form-floating mb-2">
-                            <input type="text" th:value="${dog.name}" th:field="*{name}" placeholder="Name" class="form-control" id="name" required disabled>
-                            <label for="name">Name <span class="text-danger">*</span></label>
+                            <!-- NAME -->
+                            <div class="form-floating mb-2">
+                                <input type="text" th:field="*{name}" placeholder="Name" class="form-control" id="name" required disabled>
+                                <label for="name">Name <span class="text-danger">*</span></label>
+                            </div>
+
+                            <!-- BREED -->
+                            <div class="form-floating mb-2">
+                                <input type="text" th:field="*{breed}" placeholder="Breed" class="form-control" id="breed" disabled>
+                                <label for="breed">Breed</label>
+                            </div>
+
+                            <!-- WEIGHT -->
+                            <div class="form-floating mb-2">
+                                <input type="number" step="0.1" th:field="*{weight}" placeholder="Weight" class="form-control" id="weight" disabled>
+                                <label for="weight">Weight <span class="text-secondary">(kg)</span></label>
+                            </div>
+
+                            <!-- SEX -->
+                            <div class="form-floating mb-2">
+                                <select th:field="*{sex}" class="form-select" id="sex" disabled>
+                                    <option value="" selected>–</option>
+                                    <option th:each="choice : ${T(be.kdg.integration3.pawth.domain.dog.BiologicalSex).values()}"
+                                            th:value="${choice}" th:text="${choice}" th:selected="${choice == fullDog.sex}">
+                                    </option>
+                                </select>
+                                <label for="sex">Sex</label>
+                                <div class="text-danger small" th:if="${#fields.hasErrors('sex')}" th:errors="*{sex}"></div>
+                            </div>
+
+                            <!-- AGE (READ-ONLY) -->
+                            <div class="form-floating mb-2" id="ageWrapper">
+                                <input type="text" class="form-control" id="age" disabled
+                                       th:value="${fullDog.birthdate != null ? T(java.time.Period).between(fullDog.birthdate, T(java.time.LocalDate).now()).getYears() : '—'} + ' y.o.'">
+                                <label for="age">Age</label>
+                            </div>
+
+                            <!-- BIRTHDATE (WRITE-ONLY) -->
+                            <div class="form-floating mb-2 d-none" id="birthdateWrapper">
+                                <input type="date" class="form-control" th:field="*{birthdate}" placeholder="Birthdate" id="birthdate">
+                                <label for="birthdate">Birthdate</label>
+                            </div>
+
+                            <!-- CONTROL BUTTONS -->
+                            <div class="d-flex justify-content-end align-bottom gap-2">
+
+                                <button type="button" id="editBtn" class="btn btn-primary btn-sm p-2">
+                                    <i class="bi bi-pencil-square fs-5"></i>
+                                </button>
+
+                                <a id="discardBtn" onclick="location.reload()" class="btn btn-warning btn-sm p-2">
+                                    <i class="bi bi-eraser fs-5 text-white"></i>
+                                </a>
+
+                                <button type="submit" id="saveBtn" class="btn btn-success btn-sm p-2">
+                                    <i class="bi bi-floppy fs-5"></i>
+                                </button>
+
+                                <button type="button" class="btn btn-danger btn-sm p-2"
+                                        data-bs-toggle="modal" data-bs-target="#confirmDeleteModal"
+                                        th:attr="data-dog-id=${dogId}">
+                                    <i class="bi bi-trash fs-5"></i>
+                                </button>
+
+                            </div>
                         </div>
-
-                        <!-- BREED -->
-                        <div class="form-floating mb-2">
-                            <input type="text" th:value="${dog.breed}" th:field="*{breed}" placeholder="Breed" class="form-control" id="breed" disabled>
-                            <label for="breed">Breed</label>
-                        </div>
-
-                        <!-- WEIGHT -->
-                        <div class="form-floating mb-2">
-                            <input type="number" step="0.1" th:value="${dog.weight}" th:field="*{weight}" placeholder="Weight" class="form-control" id="weight" disabled>
-                            <label for="weight">Weight (kg)</label>
-                        </div>
-
-                        <!-- SEX -->
-                        <div class="form-floating mb-2">
-                            <select th:field="*{sex}" class="form-select" id="sex" disabled>
-                                <option th:each="choice : ${T(be.kdg.integration3.pawth.domain.dog.BiologicalSex).values()}"
-                                        th:value="${choice}" th:text="${choice}" th:selected="${choice == sex}">
-                                </option>
-                                <option value="" selected>–</option>
-                            </select>
-                            <label for="sex">Sex</label>
-                            <div class="text-danger small" th:if="${#fields.hasErrors('sex')}" th:errors="*{sex}"></div>
-                        </div>
-
-                        <!-- AGE (READ-ONLY) -->
-                        <div class="form-floating mb-2" id="ageWrapper">
-                            <input type="text" class="form-control" id="age" disabled
-                                   th:value="${dog.birthdate != null ? T(java.time.Period).between(dog.birthdate, T(java.time.LocalDate).now()).getYears() + ' y.o.' : '— y.o.'}">
-                            <label for="age">Age</label>
-                        </div>
-
-                        <!-- BIRTHDATE (WRITE-ONLY) -->
-                        <div class="form-floating mb-2 d-none" id="birthdateWrapper">
-                            <input type="date" class="form-control"  th:field="*{birthdate}" placeholder="Birthdate"
-                                   th:value="${dog.birthdate}" id="birthdate">
-                            <label for="birthdate">Birthdate</label>
-                        </div>
-
-                        <!-- CONTROL BUTTONS -->
-                        <div class="d-flex justify-content-end align-bottom gap-2">
-
-                            <button type="button" id="editBtn" class="btn btn-primary btn-sm p-2">
-                                <i class="bi bi-pencil-square fs-5"></i>
-                            </button>
-
-                            <a id="discardBtn" onclick="location.reload()" class="btn btn-warning btn-sm p-2">
-                                <i class="bi bi-eraser fs-5 text-white"></i>
-                            </a>
-
-                            <button type="submit" id="saveBtn" class="btn btn-success btn-sm p-2">
-                                <i class="bi bi-floppy fs-5"></i>
-                            </button>
-
-                            <button type="button" class="btn btn-danger btn-sm p-2"
-                                    data-bs-toggle="modal" data-bs-target="#confirmDeleteModal"
-                                    th:attr="data-dog-id=${dog.id}">
-                                <i class="bi bi-trash fs-5"></i>
-                            </button>
-
-                        </div>
-                    </form>
+                    </div>
                 </div>
             </div>
-        </div>
 
-        <h3 class="display-6 mb-4 text-white text-center"
-            th:text="${dog.sex.name() == 'M' ? 'His' : (dog.sex.name() == 'F' ? 'Her' : 'Their')} + ' Preferences'">
-        </h3>
+            <h3 class="display-6 mb-4 text-white text-center"
+                th:text="${fullDog.sex == null ? 'Its' : (fullDog.sex.name() == 'M' ? 'His' : (fullDog.sex.name() == 'F' ? 'Her' : 'Their'))} + ' Preferences'">
+            </h3>
 
-        <!-- BOTTOM CARD: DOG'S WALK PREFERENCES -->
-        <div class="d-flex justify-content-center">
-            <form class="bg-light rounded-4 p-4 mb-5 max-width-32 m-0 my-auto"
-                  th:action="@{'/dog/' + ${dog.id} + '/preferences/edit'}"
-                  method="post"
-                  id="preferencesForm">
-                <div class="row g-3">
-                    <div class="col-12">
-                        <div class="form-floating">
-                            <select class="form-select" name="routeStyle" disabled>
-                                <option value="NONE" th:selected="${dog.preferences.routeStyle == null || dog.preferences.routeStyle.toString() == 'NONE'}">None</option>
-                                <option value="PARK" th:selected="${dog.preferences.routeStyle != null and dog.preferences.routeStyle.toString() == 'PARK'}">Park</option>
-                                <option value="ROAD" th:selected="${dog.preferences.routeStyle != null and dog.preferences.routeStyle.toString() == 'ROAD'}">Road</option>
-                            </select>
-                            <label>Route style</label>
+            <!-- BOTTOM CARD: DOG'S WALK PREFERENCES -->
+            <div class="d-flex justify-content-center">
+                <div class="bg-light rounded-4 p-4 mb-5 max-width-32 m-0 my-auto" id="preferencesForm">
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <div class="form-floating">
+                                <select class="form-select" name="routeStyle" disabled>
+                                    <option value="NONE" th:selected="${fullDog.routeStyle == null || fullDog.routeStyle.toString() == 'NONE'}">None</option>
+                                    <option value="PARK" th:selected="${fullDog.routeStyle != null and fullDog.routeStyle.toString() == 'PARK'}">Park</option>
+                                    <option value="ROAD" th:selected="${fullDog.routeStyle != null and fullDog.routeStyle.toString() == 'ROAD'}">Road</option>
+                                </select>
+                                <label>Route style</label>
+                            </div>
                         </div>
-                    </div>
 
-                    <div class="col-12 col-md-6">
-                        <div class="form-floating input-group">
-                            <input class="form-control" type="number" name="maxDistance"
-                                   th:value="${dog.preferences.maxDistance}" disabled>
-                            <label>Max distance</label>
-                            <span class="input-group-text">m</span>
+                        <div class="col-12 col-md-6">
+                            <div class="form-floating input-group">
+                                <input class="form-control" type="number" name="maxDistance"
+                                       th:value="${fullDog.maxDistance}" disabled>
+                                <label>Max distance</label>
+                                <span class="input-group-text">m</span>
+                            </div>
                         </div>
-                    </div>
 
-                    <div class="col-12 col-md-6">
-                        <div class="form-floating input-group">
-                            <input class="form-control" type="number" name="maxDuration"
-                                   th:value="${dog.preferences.maxDuration}" disabled>
-                            <label>Max duration</label>
-                            <span class="input-group-text">s</span>
+                        <div class="col-12 col-md-6">
+                            <div class="form-floating input-group">
+                                <input class="form-control" type="number" name="maxDuration"
+                                       th:value="${fullDog.maxDuration}" disabled>
+                                <label>Max duration</label>
+                                <span class="input-group-text">s</span>
+                            </div>
                         </div>
-                    </div>
 
-                    <div class="col-12" id="weeklyGoalView">
-                      <div class="form-floating">
-                        <input class="form-control" disabled
-                               th:value="${dog.preferences.weeklyGoal} + ' ' + ${dog.preferences.goalType != null ? dog.preferences.goalType.name().toLowerCase() : 'times'}">
-                        <label>Weekly goal</label>
-                      </div>
-                    </div>
-                    <div class="col-12 d-none" id="weeklyGoalEdit">
-                      <div class="input-group form-floating">
-                        <input class="form-control" type="number" name="weeklyGoal"
-                               th:value="${dog.preferences.weeklyGoal}">
-                        <select class="form-select" name="goalType" id="goalTypeSelect">
-                          <option value="METERS" th:selected="${dog.preferences.goalType != null && dog.preferences.goalType.name() == 'METERS'}">Meters</option>
-                          <option value="MINUTES" th:selected="${dog.preferences.goalType != null && dog.preferences.goalType.name() == 'MINUTES'}">Minutes</option>
-                          <option value="TIMES" th:selected="${dog.preferences.goalType != null && dog.preferences.goalType.name() == 'TIMES'}">Times</option>
-                        </select>
-                        <label>Weekly goal</label>
-                      </div>
+                        <div class="col-12" id="weeklyGoalView">
+                            <div class="form-floating">
+                                <input class="form-control" disabled
+                                       th:value="${fullDog.weeklyGoal} + ' ' + ${fullDog.goalType != null ? fullDog.goalType.name().toLowerCase() : 'times'}">
+                                <label>Weekly goal</label>
+                            </div>
+                        </div>
+                        <div class="col-12 d-none" id="weeklyGoalEdit">
+                            <div class="input-group form-floating">
+                                <input class="form-control" type="number" name="weeklyGoal"
+                                       th:value="${fullDog.weeklyGoal}">
+                                <select class="form-select" name="goalType" id="goalTypeSelect">
+                                    <option value="METERS" th:selected="${fullDog.goalType != null && fullDog.goalType.name() == 'METERS'}">Meters</option>
+                                    <option value="MINUTES" th:selected="${fullDog.goalType != null && fullDog.goalType.name() == 'MINUTES'}">Minutes</option>
+                                    <option value="TIMES" th:selected="${fullDog.goalType != null && fullDog.goalType.name() == 'TIMES'}">Times</option>
+                                </select>
+                                <label>Weekly goal</label>
+                            </div>
+                        </div>
                     </div>
                 </div>
-            </form>
-        </div>
+            </div>
+
+        </form>
+
     </div>
 
     <!-- DELETE CONFIRMATION -->
