@@ -1,0 +1,109 @@
+.dog-selector {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    scrollbar-width: none;
+}
+
+@media (max-width: 768px) {
+    .dog-selector {
+        flex-direction: row;
+        overflow-x: auto;
+        overflow-y: hidden;
+        width: 100%;
+        justify-content: flex-start;
+    }
+}
+
+.dog-selector::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+}
+
+.dog-avatar-btn,
+.dog-avatar-img,
+.add-dog-btn {
+    width: 60px;
+    height: 60px;
+    min-width: 60px;
+    min-height: 60px;
+    border-radius: 50%;
+}
+
+.dog-avatar-btn,
+.add-dog-btn {
+    border: 2px solid rgba(255,255,255,0.6);
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    aspect-ratio: 1 / 1;
+    box-sizing: border-box;
+}
+
+.dog-avatar-btn.active .dog-avatar-img {
+    opacity: .5;
+    background: grey;
+}
+
+.dog-avatar-img {
+    object-fit: cover;
+}
+
+.dog-card-wrapper {
+    width: 100%;
+    max-width: 520px;
+    min-height: 220px;
+    border-radius: 24px;
+    background: #f3efe9;
+    overflow: hidden;
+    display: flex;
+    color: #000;
+}
+
+@media (max-width: 600px) {
+
+    .dog-card-wrapper {
+        flex-direction: column;
+    }
+
+    .dog-card-img {
+        width: 100% !important;
+        height: 180px;
+        display: block;
+    }
+
+    .dog-card-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+}
+
+.dog-card-img {
+    width: 42%;
+    display: flex;
+}
+
+.dog-card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.carousel-control-prev,
+.carousel-control-next {
+    width: 8%;
+    opacity: 1 !important;
+}
+
+.card-body p,
+.card-header {
+    text-align: left;
+    color: #000;
+}

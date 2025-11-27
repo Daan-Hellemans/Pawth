@@ -5,6 +5,7 @@ import be.kdg.integration3.pawth.domain.preferences.DogPreferences;
 import be.kdg.integration3.pawth.domain.preferences.UserPreferences;
 import be.kdg.integration3.pawth.domain.user.User;
 
+import be.kdg.integration3.pawth.service.dog.DogService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
@@ -35,7 +36,7 @@ public class PreferencesServiceImpl implements PreferencesService {
 
     @Override
     public DogPreferences getDogPreferences(Long dogId) {
-        Dog dog = dogService.getDog(dogId);
+        Dog dog = dogService.getDogById(dogId);
         return dog.getPreferences();
     }
 
@@ -49,7 +50,7 @@ public class PreferencesServiceImpl implements PreferencesService {
 
     @Override
     public void updateDogPreferences(Long dogId, DogPreferences prefs) {
-        Dog dog = dogService.getDog(dogId);
+        Dog dog = dogService.getDogById(dogId);
         dog.setPreferences(prefs);
         dogService.save(dog);
     }

@@ -7,6 +7,7 @@ import be.kdg.integration3.pawth.domain.user.User;
 import be.kdg.integration3.pawth.domain.weather.WeatherRecord;
 import be.kdg.integration3.pawth.domain.weather.WeatherStation;
 import be.kdg.integration3.pawth.presentation.viewmodel.ActivationForm;
+import be.kdg.integration3.pawth.service.dog.DogService;
 import be.kdg.integration3.pawth.repository.achievements.EarnedBadgeRepository;
 import be.kdg.integration3.pawth.service.UserService;
 import be.kdg.integration3.pawth.service.weather.WeatherService;
@@ -28,13 +29,13 @@ public class DashboardController {
 
     private final WeatherService weatherService;
     private final UserService userService;
+    private final DogService dogService;
     private final EarnedBadgeRepository earnedBadgeRepository;
 
-    public DashboardController(WeatherService weatherService,
-                               UserService userService,
-                               EarnedBadgeRepository earnedBadgeRepository) {
+    public DashboardController(WeatherService weatherService, UserService userService, DogService dogService, EarnedBadgeRepository earnedBadgeRepository) {
         this.weatherService = weatherService;
         this.userService = userService;
+        this.dogService = dogService;
         this.earnedBadgeRepository = earnedBadgeRepository;
     }
 
@@ -70,7 +71,7 @@ public class DashboardController {
         model.addAttribute("name", user.getName());
         model.addAttribute("bio", user.getBio());
         model.addAttribute("profilePicture", user.getProfilePictureUrl());
-        model.addAttribute("dogCount", 2);
+        model.addAttribute("dogCount", dogService.getCurrentUsersDogs().size());
 
         UserPreferences prefs = user.getPreferences();
         boolean remindersEnabled =
