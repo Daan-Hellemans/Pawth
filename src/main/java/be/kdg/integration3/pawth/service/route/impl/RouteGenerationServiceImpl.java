@@ -4,8 +4,6 @@ import be.kdg.integration3.pawth.domain.route.generated.GeneratedRoute;
 import be.kdg.integration3.pawth.domain.route.generated.Point;
 import be.kdg.integration3.pawth.service.route.OSRMService;
 import be.kdg.integration3.pawth.service.route.RouteGenerationService;
-import be.kdg.integration3.pawth.service.route.strategy.BasicRouteGenerationStrategy;
-import be.kdg.integration3.pawth.service.route.strategy.RouteGenerationStrategy;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -15,10 +13,12 @@ import org.springframework.stereotype.Service;
 public class RouteGenerationServiceImpl implements RouteGenerationService {
 
     private final OSRMService osrmService;
-    private final RouteGenerationStrategy strategy = new BasicRouteGenerationStrategy();
+
 
     public RouteGenerationServiceImpl(OSRMService osrmService) {
         this.osrmService = osrmService;
+
+
     }
 
     @Override
@@ -41,11 +41,6 @@ public class RouteGenerationServiceImpl implements RouteGenerationService {
             log.error("JSON Processing Exception - OSRM response incomprehensible");
             return null;
         }
-    }
-
-    @Override
-    public GeneratedRoute generateRoute(Point start, int targetDistance) {
-        return strategy.generate(start, targetDistance, this);
     }
 
 }

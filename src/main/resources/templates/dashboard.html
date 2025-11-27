@@ -1,17 +1,24 @@
+<!DOCTYPE html>
+
 <html xmlns:th="http://www.thymeleaf.org" lang="en">
 <head th:fragment="head">
     <title>Dashboard - Pawth</title>
+
     <script defer th:src="@{/js/dashboard.js}"></script>
     <script defer th:src="@{/js/weather-tab.js}"></script>
-    <script defer th:src="@{/js/reminders.js}"></script>
+
+    <script th:inline="javascript">
+        /*<![CDATA[*/
+        window.REMINDERS_ENABLED = /*[[${remindersEnabled}]]*/ false;
+        /*]]>*/
+    </script>
+
+    <script defer th:if="${remindersEnabled}" th:src="@{/js/reminders.js}"></script>
 </head>
 <body th:replace="~{layouts/layout :: layout(~{::content}, ~{::head})}">
 <div th:fragment="content">
     <div class="container d-flex flex-column align-items-center">
 
-        <button id="notifyBtn" class="btn btn-secondary mb-3" type="button" onclick="enableNotifications()">
-            Enable Notifications
-        </button>
 
         <div class="card mb-3" style="max-width: 540px;">
             <div class="row g-0">
@@ -30,7 +37,9 @@
                         <p class="card-text">
                             <small class="text-body-secondary">
                                 <img src="/images/dog_icon.svg" class="icon-inline" alt="Dog Icon">
-                                <span th:text="${dogCount} + ' dog' + (${dogCount} == 1 ? '' : 's')">Two dogs</span>
+                                <a th:href="@{/dog/all-dogs}">
+                                    <span th:text="${dogCount} + ' dog' + (${dogCount} == 1 ? '' : 's')">Two dogs</span>
+                                </a>
                             </small>
                         </p>
                         <form th:action="@{/auth/logout}" method="post" class="card-text">

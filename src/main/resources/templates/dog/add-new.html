@@ -1,0 +1,128 @@
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:fragment="head">
+    <title>Add Dog - Pawth</title>
+    <link rel="stylesheet" th:href="@{/style/add-new-dog.css}">
+    <script defer th:src="@{/js/add-new-dog.js}"></script>
+</head>
+<body th:replace="~{layouts/layout :: layout(~{::content}, ~{::head})}">
+<div th:fragment="content">
+    <div class="container min-vh-100 d-flex flex-column align-items-center justify-content-start pt-4" id="main">
+
+        <!-- DISCARD CHANGES LINK -->
+        <div class="text-center mb-3">
+            <a th:href="@{/dog/all-dogs}" class="text-decoration-none text-white-50 small">Discard</a>
+        </div>
+
+        <h2 class="display-6 mb-4 text-white">Add a new dog</h2>
+
+        <!-- AVATAR IMAGE PREVIEW -->
+        <div class="mb-3 text-center">
+            <img id="avatarPreview" alt="Dog avatar"
+                 th:src="@{/images/dogs/presets/paw.jpg}"
+                 class="rounded-circle border">
+        </div>
+
+        <!-- ALL INPUT FIELDS -->
+        <form th:action="@{/dog/add-new}" th:object="${dog}"
+              method="post" enctype="multipart/form-data"
+              class="w-100 d-flex flex-column align-items-center max-width-24">
+
+            <!-- CSRF TOKEN + PRESET AVATAR URL -->
+            <input type="hidden" name="_csrf" th:if="${_csrf}" th:value="${_csrf.token}">
+            <input type="hidden" th:field="*{avatarUrl}" id="avatarUrl">
+
+            <button type="button" class="btn btn-light rounded-pill px-4 mb-4"
+                    data-bs-toggle="modal" data-bs-target="#avatarModal">
+                Choose Avatar
+            </button>
+
+            <div class="alert alert-danger" th:if="${#fields.hasAnyErrors()}">
+                Please correct the highlighted errors.
+            </div>
+
+            <!-- NAME -->
+            <div class="form-floating mb-3 w-100">
+                <input type="text" id="name" maxlength="32" placeholder="Name" required
+                       th:field="*{name}" class="form-control">
+                <label for="name">Name <span class="text-danger">*</span></label>
+                <div class="text-danger small" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+            </div>
+
+            <!-- BREED -->
+            <div class="form-floating mb-3 w-100">
+                <input type="text" id="breed" maxlength="32" placeholder="Breed"
+                       th:field="*{breed}" class="form-control">
+                <label for="breed">Breed</label>
+                <div class="text-danger small" th:if="${#fields.hasErrors('breed')}" th:errors="*{breed}"></div>
+            </div>
+
+            <!-- BIRTHDATE -->
+            <div class="form-floating mb-3 w-100">
+                <input type="date" id="birthdate" placeholder="Birthdate"
+                       th:field="*{birthdate}" class="form-control">
+                <label for="birthdate">Birthdate</label>
+                <div class="text-danger small" th:if="${#fields.hasErrors('birthdate')}" th:errors="*{birthdate}"></div>
+            </div>
+
+            <!-- WEIGHT -->
+            <div class="form-floating mb-3 w-100">
+                <input type="number" id="weight" min="0.1" max="300" step="0.1" placeholder="Weight"
+                       th:field="*{weight}" class="form-control">
+                <label for="weight">Weight <span class="text-secondary">(kg)</span></label>
+                <div class="text-danger small" th:if="${#fields.hasErrors('weight')}" th:errors="*{weight}"></div>
+            </div>
+
+            <!-- SEX -->
+            <div class="form-floating mb-4 w-100">
+                <select th:field="*{sex}" class="form-select" id="sex">
+                    <option value="" selected>Select sex</option>
+                    <option th:each="choice : ${T(be.kdg.integration3.pawth.domain.dog.BiologicalSex).values()}"
+                            th:value="${choice}" th:text="${choice}">
+                    </option>
+                    <option value="">–</option>
+                </select>
+                <label for="sex">Sex</label>
+                <div class="text-danger small" th:if="${#fields.hasErrors('sex')}" th:errors="*{sex}"></div>
+            </div>
+
+            <!-- SUBMIT FORM 1/2 -->
+            <button type="submit" class="btn btn-light rounded-pill px-5 py-2 fw-semibold mb-4">
+                Next
+            </button>
+
+            <!-- AVATAR MODAL (POP-UP) -->
+            <div class="modal fade" id="avatarModal" tabindex="-1">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content">
+
+                        <div class="modal-header">
+                            <h5 class="modal-title">Choose an avatar</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        </div>
+
+                        <div class="modal-body">
+                            <div class="d-flex flex-wrap justify-content-center gap-3">
+                                <img th:each="avatar : ${avatars}"
+                                     th:src="@{/images/{path}(path=${avatar})}"
+                                     th:attr="data-avatar=@{/images/{path}(path=${avatar})},
+                                              data-bs-title=${#strings.replace(avatar,'dogs/presets/','')}"
+                                     class="rounded-circle border avatar-option"
+                                     onclick="selectAvatar(this)" alt="Avatar Preset">
+                            </div>
+                        </div>
+
+                        <div class="mb-2 px-2 text-center">
+                            <label class="form-label fw-semibold">Or upload your own:</label>
+                            <input type="file" id="customAvatarInput" name="customAvatar"
+                                   accept="image/*" class="form-control">
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </form>
+    </div>
+</div>
+</body>
+</html>

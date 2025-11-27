@@ -3,6 +3,7 @@ package be.kdg.integration3.pawth.domain.dog;
 import be.kdg.integration3.pawth.domain.preferences.DogPreferences;
 import be.kdg.integration3.pawth.domain.route.completed.WalkedRoute;
 import be.kdg.integration3.pawth.domain.user.User;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.Data;
 import org.hibernate.annotations.Immutable;
@@ -13,7 +14,6 @@ import java.time.LocalDate;
 import java.util.List;
 
 @Entity
-@Immutable
 @Table(name = "vw_dog_profile")
 @Data
 public class Dog {
@@ -26,7 +26,7 @@ public class Dog {
     private String name;
 
     @Column(name = "avatar", length = 32)
-    private String avatarUrl;
+    private String avatarUrl = "dogs/presets/paw.jpg";
 
     @Column(length = 32)
     private String breed;
@@ -47,6 +47,7 @@ public class Dog {
 
     @ManyToOne
     @JoinColumn(name = "user_id", nullable = false)
+    @JsonIgnore
     private User user;
 
     @ManyToMany(mappedBy = "dogs")

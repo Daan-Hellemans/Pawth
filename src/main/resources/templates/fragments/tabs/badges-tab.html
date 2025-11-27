@@ -1,36 +1,20 @@
 <div th:fragment="badges-tab">
-    <!-- TODO: update dynamically -->
-    <h2 class="mb-3 text-center">Badges</h2>
+    <h2 class="mb-3 text-center">Achievements</h2>
 
     <div class="row justify-content-center text-center g-3">
-        <div class="col-6 col-md-4 col-lg-3">
+
+        <div th:if="${achievements.isEmpty()}" class="col-12">
+            <p class="text-muted">You haven’t unlocked any achievements yet!</p>
+        </div>
+
+        <div th:each="achievement : ${achievements}" class="col-6 col-md-4 col-lg-3">
             <div class="card shadow-sm">
-                <img src="" class="card-img-top p-3" alt="Top Walker Badge">
+                <img th:src="${achievement.imageUrl}" th:alt="${achievement.description}" class="card-img-top p-3">
                 <div class="card-body">
-                    <h6 class="card-title mb-1">Top Walker</h6>
-                    <p class="small text-muted mb-0">Walked 100 km</p>
+                    <h6 class="card-title mb-1" th:text="${achievement.description}">Achievement Name</h6>
                 </div>
             </div>
         </div>
 
-        <div class="col-6 col-md-4 col-lg-3">
-            <div class="card shadow-sm">
-                <img src="" class="card-img-top p-3" alt="Weather Master Badge">
-                <div class="card-body">
-                    <h6 class="card-title mb-1">Weather Master</h6>
-                    <p class="small text-muted mb-0">Logged 50 weather reports</p>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-6 col-md-4 col-lg-3">
-            <div class="card shadow-sm">
-                <img src="" class="card-img-top p-3" alt="Daily Streak Badge">
-                <div class="card-body">
-                    <h6 class="card-title mb-1">Daily Streak</h6>
-                    <p class="small text-muted mb-0">7 days active in a row</p>
-                </div>
-            </div>
-        </div>
     </div>
 </div>
