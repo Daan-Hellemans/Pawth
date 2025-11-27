@@ -40,7 +40,6 @@ public class SecurityConfig {
                     auth
                             .requestMatchers(
                                     "/auth/**",
-                                    "/webjars/**",
                                     "/js/**",
                                     "/script/**",
                                     "/style/**",
