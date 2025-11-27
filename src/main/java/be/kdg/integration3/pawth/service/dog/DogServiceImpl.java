@@ -18,11 +18,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.time.Duration;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Objects;
-import java.util.UUID;
-import java.util.Base64;
+import java.util.*;
 
 @Service
 public class DogServiceImpl implements DogService {
@@ -83,7 +79,18 @@ public class DogServiceImpl implements DogService {
     @Override
     @Transactional
     public List<Dog> getCurrentUsersDogs() {
-        return List.copyOf(userService.getCurrentUser().getDogs());
+        return new ArrayList<>(userService.getCurrentUser().getDogs());
+    }
+
+    @Override
+    @Transactional
+    public List<Dog> getCurrentUsersDogsSorted() {
+        List<Dog> dogs = getCurrentUsersDogs();
+        dogs.sort(Comparator.comparing(
+                Dog::getName,
+                Comparator.nullsLast(String.CASE_INSENSITIVE_ORDER)
+        ));
+        return dogs;
     }
 
     @Override

@@ -15,6 +15,7 @@ public interface DogService {
     void removeDog(Long dogId);
     Dog getDogById(Long dogId);
     List<Dog> getCurrentUsersDogs();
+    List<Dog> getCurrentUsersDogsSorted();
     List<String> getAvatarUrls();
     void addPreferences(Long dogId, DogPreferencesForm form);
     FullDogForm getDogByIdWithPreferencesAsForm(Long id);

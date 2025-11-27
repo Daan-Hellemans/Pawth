@@ -25,7 +25,7 @@ public class DogController {
 
     @GetMapping(value = {"", "/all", "/all-dogs"})
     public String fetchDogs(Model model) {
-        model.addAttribute("dogs", dogService.getCurrentUsersDogs());
+        model.addAttribute("dogs", dogService.getCurrentUsersDogsSorted());
         return "dog/all-dogs";
     }
 
