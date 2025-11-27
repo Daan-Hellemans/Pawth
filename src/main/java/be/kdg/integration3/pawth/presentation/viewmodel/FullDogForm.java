@@ -24,6 +24,7 @@ public class FullDogForm {
     private String breed;
 
     @PastOrPresent(message = "Birthdate must be before today")
+    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
     private LocalDate birthdate;
 
     @DecimalMin(value = "0.1", message = "Weight cannot be less than 100 grams")
