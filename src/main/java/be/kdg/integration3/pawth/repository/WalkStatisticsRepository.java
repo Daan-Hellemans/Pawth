@@ -1,10 +1,9 @@
 package be.kdg.integration3.pawth.repository;
 
-import be.kdg.integration3.pawth.domain.*;
 import be.kdg.integration3.pawth.domain.dog.Dog;
+import be.kdg.integration3.pawth.domain.dtos.*;
 import be.kdg.integration3.pawth.domain.route.completed.WalkedRoute;
 import be.kdg.integration3.pawth.domain.user.User;
-import org.springframework.boot.logging.DeferredLogs;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;

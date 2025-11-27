@@ -1,15 +1,16 @@
 package be.kdg.integration3.pawth.presentation.controller;
 
-import be.kdg.integration3.pawth.domain.*;
+import be.kdg.integration3.pawth.domain.dtos.WalkConditionCountDto;
+import be.kdg.integration3.pawth.domain.dtos.WeatherDistanceDTO;
+import be.kdg.integration3.pawth.domain.dtos.WeekDistanceComparisonDto;
+import be.kdg.integration3.pawth.domain.dtos.WeeklyGoalProgressDto;
 import be.kdg.integration3.pawth.service.WalkStatisticsService;
 import be.kdg.integration3.pawth.service.WalkStatisticsServiceImpl;
-import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.time.LocalDate;
 import java.util.List;
 
 @RestController

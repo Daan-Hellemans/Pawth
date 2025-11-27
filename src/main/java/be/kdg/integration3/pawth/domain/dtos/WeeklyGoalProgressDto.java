@@ -1,4 +1,4 @@
-package be.kdg.integration3.pawth.domain;
+package be.kdg.integration3.pawth.domain.dtos;
 
 public class WeeklyGoalProgressDto {
     private int year;

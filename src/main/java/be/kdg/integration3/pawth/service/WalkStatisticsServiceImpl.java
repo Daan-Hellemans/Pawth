@@ -1,13 +1,12 @@
 package be.kdg.integration3.pawth.service;
 
-import be.kdg.integration3.pawth.domain.*;
 import be.kdg.integration3.pawth.domain.dog.Dog;
+import be.kdg.integration3.pawth.domain.dtos.*;
 import be.kdg.integration3.pawth.repository.WalkStatisticsRepository;
 import org.springframework.stereotype.Service;
 
 import java.sql.Timestamp;
 import java.time.LocalDate;
-import java.util.Arrays;
 import java.util.List;
 
 import static java.time.temporal.ChronoUnit.DAYS;

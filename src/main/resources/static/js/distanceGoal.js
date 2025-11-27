@@ -84,9 +84,7 @@ function renderWeeklyGoalChart(weeksArray) {
     });
 }
 
-
-// Wait for DOM content to be loaded
-document.addEventListener("DOMContentLoaded", function () {
+async function initGoalChart() {
     const dogSelect = document.getElementById("dog");
     if (dogSelect) {
         dogSelect.addEventListener("change", async function () {
@@ -99,4 +97,6 @@ document.addEventListener("DOMContentLoaded", function () {
     } else {
         console.error("No element with id='dog' found in the DOM.");
     }
-});
+};
+
+window.initGoalChart = initGoalChart;

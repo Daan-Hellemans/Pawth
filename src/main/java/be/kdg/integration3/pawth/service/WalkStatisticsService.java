@@ -1,7 +1,7 @@
 package be.kdg.integration3.pawth.service;
 
-import be.kdg.integration3.pawth.domain.*;
 import be.kdg.integration3.pawth.domain.dog.Dog;
+import be.kdg.integration3.pawth.domain.dtos.*;
 
 import java.sql.Timestamp;
 import java.time.LocalDate;

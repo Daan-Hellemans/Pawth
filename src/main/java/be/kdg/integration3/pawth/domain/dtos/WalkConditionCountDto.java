@@ -1,4 +1,4 @@
-package be.kdg.integration3.pawth.domain;
+package be.kdg.integration3.pawth.domain.dtos;
 
 public class WalkConditionCountDto {
     private String condition;

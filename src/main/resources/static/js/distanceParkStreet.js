@@ -47,8 +47,10 @@ function renderParkVsStreetChart(labels, parkData, streetData) {
     });
 }
 
-document.addEventListener("DOMContentLoaded", async () => {
+async function initParkStreetChart() {
     const data = await fetchParkVsStreet(userId);
     const { labels, parkData, streetData } = prepareChartData(data);
     renderParkVsStreetChart(labels, parkData, streetData);
-});
+}
+
+window.initParkStreetChart = initParkStreetChart;

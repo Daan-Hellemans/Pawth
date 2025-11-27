@@ -1,12 +1,7 @@
-
-
-
 const dayLabels = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 
-// === Load Heatmap Data from API ===
 async function loadHeatmap() {
     try {
-        // Use globally provided variables: userId, startDate, endDate
         let url = `/api/stats/distance-heatmap?userId=${userId}`;
         let res = await fetch(url);
         let heatmapData = await res.json();
@@ -14,21 +9,17 @@ async function loadHeatmap() {
             alert('No data available');
             return;
         }
-        // Call chart drawing routine
         drawHeatmap(heatmapData);
     } catch (err) {
         console.error('Error loading heatmap:', err);
-        // Optionally display error message in the DOM
     }
 }
 
-// === Chart.js Matrix Chart Rendering ===
 function drawHeatmap(heatmapData) {
     const weeks = heatmapData.length;
     const days = weeks > 0 ? heatmapData[0].length : 7;
     const weekLabels = Array.from({length: weeks}, (_, i) => `Week ${i+1}`);
 
-    // Prepare matrix format
     let matrixData = [];
     for (let w = 0; w < weeks; w++) {
         for (let d = 0; d < days; d++) {
@@ -41,12 +32,11 @@ function drawHeatmap(heatmapData) {
     }
     const maxValue = Math.max(...matrixData.map(cell => cell.v), 1); // Always >= 1 to avoid NaN
 
-    // Defensive: Delete previous chart
-    if (window.heatmapChart) {
+    if (window.heatmapChart && typeof window.heatmapChart.destroy === 'function') {
         window.heatmapChart.destroy();
     }
-    // Create the matrix chart
-    window.heatmapChart = new Chart(document.getElementById('heatmapCanvas'), {
+
+    window.heatmapChart = new Chart(document.getElementById('heatmapChart'), {
         type: 'matrix',
         data: {
             datasets: [{
@@ -54,10 +44,9 @@ function drawHeatmap(heatmapData) {
                 data: matrixData,
                 backgroundColor(ctx) {
                     const val = ctx.dataset.data[ctx.dataIndex].v;
-                    if (val === 0) return '#eee'; // white/gray for zero
-                    // Blue scale, higher value is darker blue
+                    if (val === 0) return '#eee';
                     const lightness = 90 - 60 * (val / maxValue);
-                    return `hsl(210,80%,${lightness}%)`;
+                    return `hsl(140,80%,${lightness}%)`;
                 },
                 borderColor: '#bbb',
                 width: ({chart}) => (chart.chartArea || {}).width / days - 2,
@@ -65,6 +54,8 @@ function drawHeatmap(heatmapData) {
             }]
         },
         options: {
+            responsive: true,
+            maintainAspectRatio: false,
             scales: {
                 x: {
                     type: 'category',
@@ -90,13 +81,11 @@ function drawHeatmap(heatmapData) {
     });
 }
 
-// === Only call AFTER Chart.js and chartjs-chart-matrix have loaded! ===
-document.addEventListener('DOMContentLoaded', function() {
-    // Register Matrix plugin if present
+async function initHeatmapChart() {
     if (window.MatrixController && window.MatrixElement && window.Chart) {
         window.Chart.register(window.MatrixController, window.MatrixElement);
     }
-    // Now start fetching data and drawing charts
     loadHeatmap();
-});
+};
 
+window.initHeatmapChart = initHeatmapChart;

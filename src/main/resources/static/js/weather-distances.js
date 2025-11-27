@@ -84,7 +84,7 @@ function renderWeatherDistanceChart(data) {
     });
 }
 
-document.addEventListener('DOMContentLoaded', () => {
+async function initWeatherChart() {
     fetchWeatherDistanceData(userId)
         .then(data => {
             if (Array.isArray(data)) {
@@ -103,4 +103,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 ctx.fillText("Error loading weather/distance data.", 10, 50);
             }
         });
-});
+};
+
+window.initWeatherChart = initWeatherChart;

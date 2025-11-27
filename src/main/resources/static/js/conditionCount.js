@@ -40,8 +40,9 @@ function renderWalkConditionPieChart(data) {
     });
 }
 
-// Combine everything on page load
-document.addEventListener("DOMContentLoaded", async () => {
+async function initConditionChart() {
     const data = await fetchWalkConditionCounts(userId);
     renderWalkConditionPieChart(data);
-});
+};
+
+window.initConditionChart = initConditionChart;

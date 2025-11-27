@@ -22,12 +22,11 @@ public class StatsPageController {
         this.userService = userService;
     }
 
-    @GetMapping("/heatmap")
-    public String showStatistics(Model model) {
+    @GetMapping("/main")
+    public String showStatsPage(Model model){
         Long userId = userService.getCurrentUser().getId();
-        double[][] heatmap = walkStatisticsService.getDistanceHeatmapFullHistory(userId);
-        model.addAttribute("heatmap", heatmap == null ? new double[0][0] : heatmap);
         model.addAttribute("userId", userId);
+        model.addAttribute("dogs", walkStatisticsService.getDogs(userId));
         Timestamp[] dateRange = walkStatisticsService.getUserWalkDateRange(userId);
         LocalDate startDate = null;
         LocalDate endDate = null;
@@ -37,35 +36,7 @@ public class StatsPageController {
         }
         model.addAttribute("startDate", startDate);
         model.addAttribute("endDate", endDate);
-        return "distance-heatmap";
-    }
-
-    @GetMapping("weatherDistances")
-    public String showWeatherDistances(Model model) {
-        Long userId = userService.getCurrentUser().getId();
-        model.addAttribute("userId", userId);
-        return "weather-distances";
-    }
-
-    @GetMapping("/distanceParkStreet")
-    public String showDistanceParkStreet(Model model) {
-        Long userId = userService.getCurrentUser().getId();
-        model.addAttribute("userId", userId);
-        return "distance-park-street";
-    }
-
-    @GetMapping("/distanceGoal")
-    public String showDistanceGoal(Model model) {
-        Long userId = userService.getCurrentUser().getId();
-        model.addAttribute("dogs", walkStatisticsService.getDogs(userId));
-        return "distance-goal";
-    }
-
-    @GetMapping("/conditionCount")
-    public String showWalkConditionsCount(Model model) {
-        Long userId = userService.getCurrentUser().getId();
-        model.addAttribute("userId", userId);
-        return "conditionCount";
+        return "statisticsMain";
     }
 }
 

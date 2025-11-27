@@ -1,4 +1,4 @@
-package be.kdg.integration3.pawth.domain;
+package be.kdg.integration3.pawth.domain.dtos;
 
 import java.sql.Date;
 import java.time.LocalDate;
