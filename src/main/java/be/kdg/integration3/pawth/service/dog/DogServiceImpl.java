@@ -8,11 +8,12 @@ import be.kdg.integration3.pawth.presentation.viewmodel.FullDogForm;
 import be.kdg.integration3.pawth.repository.DogRepository;
 import be.kdg.integration3.pawth.service.UserService;
 import jakarta.transaction.Transactional;
-import org.springframework.core.io.ClassPathResource;
+import org.springframework.core.io.Resource;
+import org.springframework.core.io.support.PathMatchingResourcePatternResolver;
+import org.springframework.core.io.support.ResourcePatternResolver;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
-import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -96,11 +97,10 @@ public class DogServiceImpl implements DogService {
     @Override
     public List<String> getAvatarUrls() {
         try {
-            File folder = new ClassPathResource("static/images/dogs/presets").getFile();
-            return Arrays.stream(Objects.requireNonNull(folder.listFiles()))
-                    .filter(File::isFile)
-                    .map(file -> "dogs/presets/" + file.getName())
-                    .toList();
+            ResourcePatternResolver resolver = new PathMatchingResourcePatternResolver();
+            Resource[] resources = resolver.getResources("classpath:static/images/dogs/presets/*");
+            return Arrays.stream(resources).map(Resource::getFilename).filter(Objects::nonNull)
+                    .map(name -> "dogs/presets/" + name).toList();
         } catch (IOException e) {
             return List.of();
         }
