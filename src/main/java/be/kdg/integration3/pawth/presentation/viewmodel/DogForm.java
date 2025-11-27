@@ -23,6 +23,7 @@ public class DogForm {
     private LocalDate birthdate;
 
     @DecimalMin(value = "0.1", message = "Weight cannot be less than 100 grams")
+    @DecimalMax(value = "300", message = "Weight cannot be more than 300 kg")
     private Double weight;
 
     private BiologicalSex sex;

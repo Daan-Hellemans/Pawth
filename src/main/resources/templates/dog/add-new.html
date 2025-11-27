@@ -42,7 +42,7 @@
 
             <!-- NAME -->
             <div class="form-floating mb-3 w-100">
-                <input type="text" id="name" placeholder="Name" required
+                <input type="text" id="name" maxlength="32" placeholder="Name" required
                        th:field="*{name}" class="form-control">
                 <label for="name">Name <span class="text-danger">*</span></label>
                 <div class="text-danger small" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
@@ -50,7 +50,7 @@
 
             <!-- BREED -->
             <div class="form-floating mb-3 w-100">
-                <input type="text" id="breed" placeholder="Breed"
+                <input type="text" id="breed" maxlength="32" placeholder="Breed"
                        th:field="*{breed}" class="form-control">
                 <label for="breed">Breed</label>
                 <div class="text-danger small" th:if="${#fields.hasErrors('breed')}" th:errors="*{breed}"></div>
@@ -66,7 +66,7 @@
 
             <!-- WEIGHT -->
             <div class="form-floating mb-3 w-100">
-                <input type="number" id="weight" min="0.1" step="0.1" placeholder="Weight"
+                <input type="number" id="weight" min="0.1" max="300" step="0.1" placeholder="Weight"
                        th:field="*{weight}" class="form-control">
                 <label for="weight">Weight <span class="text-secondary">(kg)</span></label>
                 <div class="text-danger small" th:if="${#fields.hasErrors('weight')}" th:errors="*{weight}"></div>

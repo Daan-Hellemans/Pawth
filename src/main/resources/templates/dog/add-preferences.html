@@ -33,7 +33,7 @@
             <div class="row g-2 input-group mb-4 w-100">
                 <div class="form-floating px-0">
                     <input type="number" class="form-control" th:field="*{weeklyGoal}"
-                           placeholder="Weekly goal" min="0" step="1" id="weekly-goal" required>
+                           placeholder="Weekly goal" min="0" max="991200" step="1" id="weekly-goal" required>
                     <label for="weekly-goal">Weekly goal <span class="text-danger">*</span></label>
                 </div>
                 <div class="form-floating px-0">
@@ -62,14 +62,14 @@
 
             <!-- MAX DISTANCE -->
             <div class="form-floating mb-4 w-100">
-                <input type="number" class="form-control" min="0" th:field="*{maxDistance}" placeholder="Max distance" id="max-distance">
+                <input type="number" class="form-control" min="0" max="141600" th:field="*{maxDistance}" placeholder="Max distance" id="max-distance">
                 <label for="max-distance">Max distance <span class="text-secondary">(in meters)</span></label>
                 <div class="text-danger small" th:if="${#fields.hasErrors('maxDistance')}" th:errors="*{maxDistance}"></div>
             </div>
 
             <!-- MAX DURATION -->
             <div class="form-floating mb-4 w-100">
-                <input type="number" class="form-control" min="0" th:field="*{maxDuration}" placeholder="Max duration" id="max-duration">
+                <input type="number" class="form-control" min="0" max="1440" th:field="*{maxDuration}" placeholder="Max duration" id="max-duration">
                 <label for="max-duration">Max duration <span class="text-secondary">(minutes)</span></label>
                 <div class="text-danger small" th:if="${#fields.hasErrors('maxDuration')}" th:errors="*{maxDuration}"></div>
             </div>

@@ -8,10 +8,18 @@ document.addEventListener("DOMContentLoaded", () => {
         TIMES: 7
     };
 
+    const maximums = {
+        METERS: 991200,
+        MINUTES: 10080,
+        TIMES: 168
+    };
+
     goalTypeSelect.addEventListener("change", () => {
         const selected = goalTypeSelect.value;
-        if (defaults[selected] !== undefined)
+        if (defaults[selected] !== undefined) {
             goalInput.value = defaults[selected];
+            goalInput.max = maximums[selected];
+        }
     });
 
     if (!goalInput.value) updateDefaultValue();

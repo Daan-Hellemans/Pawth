@@ -23,11 +23,11 @@ public class FullDogForm {
     @Size(max = 32, message = "Breed cannot be longer than 32 characters")
     private String breed;
 
-    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
     @PastOrPresent(message = "Birthdate must be before today")
     private LocalDate birthdate;
 
     @DecimalMin(value = "0.1", message = "Weight cannot be less than 100 grams")
+    @DecimalMax(value = "300", message = "Weight cannot be more than 300 kg")
     private Double weight;
 
     private BiologicalSex sex;
@@ -36,14 +36,18 @@ public class FullDogForm {
 
     private StepType routeStyle;
 
-    @Min(0)
+    @Min(value = 0, message = "Distance cannot be less than 0 m")
+    @Max(value = 141_600, message = "Distance cannot be more than 141600 m")
     private Integer maxDistance;
 
-    @Min(0)
+    @Min(value = 0, message = "Duration cannot be less than 0 min")
+    @Max(value = 1_440, message = "Duration cannot be more than 24 h")
     private Integer maxDuration;
 
     @NotNull(message = "You need to choose a weekly goal")
-    private Integer weeklyGoal = 61950;
+    @Min(value = 0, message = "Cannot be less than 0")
+    @Max(value = 991_200, message = "Cannot be more than 991200")
+    private Integer weeklyGoal = 61_950;
 
     @NotNull(message = "You need to provide a goal type")
     private GoalType goalType = GoalType.METERS;

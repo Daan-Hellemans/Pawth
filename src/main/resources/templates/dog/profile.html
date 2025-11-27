@@ -45,21 +45,21 @@
 
                             <!-- NAME -->
                             <div class="form-floating mb-2">
-                                <input type="text" th:field="*{name}" placeholder="Name" class="form-control" id="name" required disabled>
+                                <input type="text" th:field="*{name}" maxlength="32" placeholder="Name" class="form-control" id="name" required disabled>
                                 <label for="name">Name <span class="text-danger">*</span></label>
                                 <div class="text-danger small" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
                             </div>
 
                             <!-- BREED -->
                             <div class="form-floating mb-2">
-                                <input type="text" th:field="*{breed}" placeholder="Breed" class="form-control" id="breed" disabled>
+                                <input type="text" th:field="*{breed}" maxlength="32" placeholder="Breed" class="form-control" id="breed" disabled>
                                 <label for="breed">Breed</label>
                                 <div class="text-danger small" th:if="${#fields.hasErrors('breed')}" th:errors="*{breed}"></div>
                             </div>
 
                             <!-- WEIGHT -->
                             <div class="form-floating mb-2">
-                                <input type="number" step="0.1" th:field="*{weight}" min="0.1" placeholder="Weight" class="form-control" id="weight" disabled>
+                                <input type="number" step="0.1" th:field="*{weight}" min="0.1" max="300" placeholder="Weight" class="form-control" id="weight" disabled>
                                 <label for="weight">Weight <span class="text-secondary">(kg)</span></label>
                                 <div class="text-danger small" th:if="${#fields.hasErrors('weight')}" th:errors="*{weight}"></div>
                             </div>
@@ -144,7 +144,7 @@
                             <div class="input-group">
                                 <div class="form-floating">
                                     <input type="number" class="form-control" th:field="*{weeklyGoal}"
-                                           placeholder="Weekly goal" min="0" step="1" id="weekly-goal" required>
+                                           placeholder="Weekly goal" min="0" max="991200" step="1" id="weekly-goal" required>
                                     <label for="weekly-goal">Weekly goal <span class="text-danger">*</span></label>
                                 </div>
                                 <div class="form-floating">
@@ -178,7 +178,7 @@
                         <div class="col-12 col-md-6">
                             <div class="input-group">
                                 <div class="form-floating flex-grow-1">
-                                    <input class="form-control" type="number" min="0" th:field="*{maxDistance}" placeholder=" " id="max-distance" disabled>
+                                    <input class="form-control" type="number" min="0" max="141600" th:field="*{maxDistance}" placeholder=" " id="max-distance" disabled>
                                     <label for="max-distance">Max distance</label>
                                 </div>
                                 <span class="input-group-text">m</span>
@@ -190,7 +190,7 @@
                         <div class="col-12 col-md-6">
                             <div class="input-group">
                                 <div class="form-floating flex-grow-1">
-                                    <input class="form-control" type="number" min="0" th:field="*{maxDuration}" placeholder=" " id="max-duration" disabled>
+                                    <input class="form-control" type="number" min="0" max="1440" th:field="*{maxDuration}" placeholder=" " id="max-duration" disabled>
                                     <label for="max-duration">Max duration</label>
                                 </div>
                                 <span class="input-group-text">min</span>
