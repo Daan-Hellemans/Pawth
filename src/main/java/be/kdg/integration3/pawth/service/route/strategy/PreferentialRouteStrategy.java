@@ -9,7 +9,7 @@ import be.kdg.integration3.pawth.domain.route.generated.Point;
 import org.springframework.stereotype.Component;
 
 @Component("preferentialRouteStrategy")
-public class PreferentialRouteStrategy extends BasicRouteGenerationStrategy  {
+public class PreferentialRouteStrategy extends BasicRouteGenerationStrategy implements RouteGenerationStrategy  {
 
     @Override
     public GeneratedRoute generate(Point start, int targetDistance, RouteGenerationService generator, UserPreferences userPrefs, DogPreferences dogPrefs) {

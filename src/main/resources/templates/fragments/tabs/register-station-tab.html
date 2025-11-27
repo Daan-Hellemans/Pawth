@@ -5,6 +5,8 @@
           method="post"
           class="d-flex flex-column align-items-center">
 
+        <input type="hidden" name="_csrf" th:if="${_csrf}" th:value="${_csrf.token}">
+
         <label for="activationCode">Enter Activation Code:</label>
 
         <input id="activationCode" th:field="*{activationCode}"
