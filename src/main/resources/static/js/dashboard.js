@@ -49,6 +49,5 @@ document.addEventListener("DOMContentLoaded", () => {
         loadTabContent(tabId, urls[tabId]);
     });
 
-    //default tab
     loadTabContent("weather", "/dashboard/weather").then();
 });

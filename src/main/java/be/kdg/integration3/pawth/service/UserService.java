@@ -1,11 +1,16 @@
 package be.kdg.integration3.pawth.service;
 
 import be.kdg.integration3.pawth.domain.user.User;
+import be.kdg.integration3.pawth.presentation.viewmodel.FullUserForm;
+import jakarta.transaction.Transactional;
+import org.springframework.web.multipart.MultipartFile;
+
+import java.util.List;
 
 public interface UserService {
     User getCurrentUser();
 
-    void registerUser(String username, String email, String password, String name);
+    void registerUser(String username, String email, String password, String name, String timezone);
 
     User findByUsername(String username);
 
@@ -14,4 +19,15 @@ public interface UserService {
     boolean existsByEmail(String email);
 
     void save(User user);
+
+    @Transactional
+    FullUserForm getUserProfileAsForm();
+
+    @Transactional
+    void updateUserProfile(FullUserForm form);
+
+    @Transactional
+    void updateProfilePicture(String avatarUrl, MultipartFile customAvatar);
+
+    List<String> getAvatarUrls();
 }
