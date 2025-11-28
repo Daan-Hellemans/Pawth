@@ -2,6 +2,8 @@ function initializeWeatherTab() {
     const uidInput = document.getElementById("deviceUidInput");
     const card = document.getElementById("weatherCard");
     const activationForm = document.getElementById("weatherActivationForm");
+    const timezoneInput = document.getElementById("userTimezoneInput");
+    const userTimezone = timezoneInput ? timezoneInput.value : undefined;
 
     if (activationForm) {
         activationForm.addEventListener("submit", async (e) => {
@@ -51,7 +53,20 @@ function initializeWeatherTab() {
             document.getElementById("press").textContent = `${data.pressureHPa.toFixed(2)} hPa`;
             document.getElementById("gas").textContent = data.aqIndex;
             document.getElementById("uv").textContent = data.uvIndex;
-            document.getElementById("time").textContent = new Date(data.timestamp).toLocaleString();
+            const date = new Date(data.timestamp);
+            try {
+                const utcDate = data.timestamp.endsWith('Z')
+                    ? new Date(data.timestamp)
+                    : new Date(data.timestamp + 'Z');
+
+                document.getElementById("time").textContent = utcDate.toLocaleString(undefined, {
+                    timeZone: userTimezone,
+                    dateStyle: 'medium',
+                    timeStyle: 'medium'
+                });
+            } catch (e) {
+                document.getElementById("time").textContent = date.toLocaleString();
+            }
 
         } catch (err) {
             console.error("Weather fetch failed:", err);

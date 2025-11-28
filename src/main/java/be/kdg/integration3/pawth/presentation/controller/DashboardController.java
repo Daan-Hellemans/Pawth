@@ -55,17 +55,6 @@ public class DashboardController {
             model.addAttribute("activationForm", new ActivationForm());
         }
 
-        if (user == null) {
-            model.addAttribute("username", "Guest");
-            model.addAttribute("email", "guest@example.com");
-            model.addAttribute("name", "Demo User");
-            model.addAttribute("bio", "Logged out");
-            model.addAttribute("profilePicture", "/images/placeholder_user.jpg");
-            model.addAttribute("dogCount", 10);
-            model.addAttribute("remindersEnabled", false);
-            return "dashboard";
-        }
-
         model.addAttribute("username", user.getUsername());
         model.addAttribute("email", user.getEmail());
         model.addAttribute("name", user.getName());
@@ -93,6 +82,7 @@ public class DashboardController {
 
         WeatherStation station = stationOptional.get();
         model.addAttribute("deviceUid", station.getDeviceUid());
+        model.addAttribute("userTimezone", getUserTimezone(user));
 
         return "fragments/tabs/weather-tab :: weather-tab";
     }
@@ -104,16 +94,15 @@ public class DashboardController {
             Model model) {
 
         User user = userService.getCurrentUser();
+        model.addAttribute("activationForm", form);
 
         if (result.hasErrors()) {
-            model.addAttribute("activationForm", form);
             return "fragments/tabs/register-station-tab :: register-station-tab";
         }
 
         boolean success = weatherService.activateStation(form.getActivationCode(), user);
 
         if (!success) {
-            model.addAttribute("activationForm", form);
             model.addAttribute("activationError", "Invalid activation code or station already linked.");
             return "fragments/tabs/register-station-tab :: register-station-tab";
         }
@@ -163,4 +152,11 @@ public class DashboardController {
     }
 
     record Leader(String username, int points) {}
+
+    private String getUserTimezone(User user) {
+        if (user.getPreferences() != null && user.getPreferences().getTimezoneCode() != null) {
+            return user.getPreferences().getTimezoneCode();
+        }
+        return "UTC";
+    }
 }
