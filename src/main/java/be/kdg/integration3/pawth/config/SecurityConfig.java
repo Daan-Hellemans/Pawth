@@ -1,6 +1,6 @@
 package be.kdg.integration3.pawth.config;
 
-import be.kdg.integration3.pawth.service.CustomUserDetailsServiceImpl;
+import be.kdg.integration3.pawth.service.CustomUserDetailsService;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.env.Environment;
@@ -14,10 +14,10 @@ import org.springframework.security.web.SecurityFilterChain;
 @EnableWebSecurity
 public class SecurityConfig {
 
-    private final CustomUserDetailsServiceImpl userDetailsService;
+    private final CustomUserDetailsService userDetailsService;
     private final Environment environment;
 
-    public SecurityConfig(CustomUserDetailsServiceImpl userDetailsService, Environment environment) {
+    public SecurityConfig(CustomUserDetailsService userDetailsService, Environment environment) {
         this.userDetailsService = userDetailsService;
         this.environment = environment;
     }
@@ -40,7 +40,6 @@ public class SecurityConfig {
                     auth
                             .requestMatchers(
                                     "/auth/**",
-                                    "/webjars/**",
                                     "/js/**",
                                     "/script/**",
                                     "/style/**",
@@ -71,6 +70,12 @@ public class SecurityConfig {
                         .clearAuthentication(true)
                         .deleteCookies("JSESSIONID")
                         .permitAll()
+                )
+
+                .rememberMe(remember -> remember
+                        .key("pawth-secret-key")
+                        .tokenValiditySeconds(60 * 60 * 24 * 7) // = a week
+                        .userDetailsService(userDetailsService)
                 );
 
         return http.build();

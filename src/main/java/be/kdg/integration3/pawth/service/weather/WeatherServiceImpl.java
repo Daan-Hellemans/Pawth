@@ -1,4 +1,4 @@
-package be.kdg.integration3.pawth.service;
+package be.kdg.integration3.pawth.service.weather;
 
 import be.kdg.integration3.pawth.domain.user.User;
 import be.kdg.integration3.pawth.domain.weather.WeatherRecord;

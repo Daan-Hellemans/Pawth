@@ -14,12 +14,12 @@ public class ReminderController {
     }
 
     @GetMapping("/api/reminders/{userId}")
-    public Reminder getSetting(@PathVariable Long userId) {
+    public Reminder getSetting(@PathVariable("userId") Long userId) {
         return reminderRepo.findById(userId).orElse(null);
     }
 
     @PostMapping("/api/reminders/{userId}/settings")
-    public void updateSetting(@PathVariable Long userId, @RequestBody Reminder setting) {
+    public void updateSetting(@PathVariable("userId") Long userId, @RequestBody Reminder setting) {
         reminderRepo.save(setting);
     }
 }

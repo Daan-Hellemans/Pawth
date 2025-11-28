@@ -1,30 +1,34 @@
 window.addEventListener('DOMContentLoaded', () => {
-    const btn = document.getElementById("notifyBtn");
-
-    if ("Notification" in window) {
-        if (Notification.permission === "default") {
-            Notification.requestPermission().then(permission => {
-                if (permission === "granted") {
-                    new Notification("Pawth", {body: "Welcome to Pawth! Reminders are enabled."});
-                }
-            });
-        } else if (Notification.permission === "granted") {
-            new Notification("Pawth", {body: "Welcome to Pawth! Reminders are enabled."});
-            btn?.style.setProperty("display", "none");
-        }
+    if (window.__PAWTH_REMINDER_SHOWN__) {
+        return;
     }
-});
+    window.__PAWTH_REMINDER_SHOWN__ = true;
+
+    if (window.REMINDERS_ENABLED === false) {
+        return;
+    }
+
+    if (!("Notification" in window)) {
+        console.log("Notifications are not supported in this browser.");
+        return;
+    }
+
+    if (Notification.permission === "granted") {
+        new Notification("Pawth", { body: "Time to walk your dog! (test reminder)" });
+    }
+}, { once: true });
 
 function enableNotifications() {
-    const btn = document.getElementById("notifyBtn");
+    if (window.REMINDERS_ENABLED === false) {
+        return;
+    }
 
-    if ("Notification" in window) {
-        Notification.requestPermission().then(permission => {
-            if (permission === "granted") {
-                new Notification("Pawth", {body: "Welcome to Pawth! Reminders are enabled."});
-                btn?.style.setProperty("display", "none");
-            }
-        });
+    if (!("Notification" in window)) {
+        console.log("Notifications are not supported in this browser.");
+        return;
+    }
+
+    if (Notification.permission === "default") {
+        Notification.requestPermission();
     }
 }
-

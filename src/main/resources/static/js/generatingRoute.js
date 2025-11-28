@@ -73,7 +73,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     refreshButton.addEventListener("click", () => {
         message.textContent = "Generating Route...";
-            navigator.geolocation.getCurrentPosition(pos => {
+        navigator.geolocation.getCurrentPosition(pos => {
             document.getElementById("startLatitude").value = pos.coords.latitude;
             document.getElementById("startLongitude").value = pos.coords.longitude;
             autoForm.submit();
@@ -81,14 +81,14 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     let chooseButton = document.getElementById("chooseBtn");
-    if(!chooseButton){
+    if (!chooseButton) {
         chooseButton = document.createElement("button");
         chooseButton.classList.add("chooseBtn", "mt-2", "py-2", "px-5", "rounded-pill");
         chooseButton.textContent = "Choose this route";
         paper3.append(chooseButton);
     }
 
-    chooseButton.addEventListener("click", () =>{
+    chooseButton.addEventListener("click", () => {
         const extraFieldsDiv = document.getElementById("after-walk");
         const paper3Children = Array.from(paper3.children);
 
@@ -146,7 +146,7 @@ document.addEventListener("DOMContentLoaded", function () {
             latitude: latitude,
             longitude: longitude,
             legs: legs
-        }
+        };
 
         fetch("/route/save", {
             method: "POST",
@@ -158,8 +158,12 @@ document.addEventListener("DOMContentLoaded", function () {
             } else {
                 throw new Error("Failed to save walk.");
             }
-        }). then(data => {
-            alert("Walk saved successfully!");
+        }).then(data => {
+            if (data.walkId) {
+                window.location.href = `/walks/${data.walkId}/summary`;
+            } else {
+                alert("Walk saved, but no walk ID returned.");
+            }
         }).catch(error => {
             alert("Error: " + error.message);
         });

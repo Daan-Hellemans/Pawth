@@ -3,6 +3,7 @@ package be.kdg.integration3.pawth.domain.weather;
 import jakarta.persistence.*;
 import lombok.Data;
 import org.hibernate.annotations.Immutable;
+import org.springframework.format.annotation.DateTimeFormat;
 
 import java.time.LocalDateTime;
 
@@ -31,6 +32,7 @@ public class WeatherRecord {
     @Column(name = "uv_index", nullable = false)
     private double uvIndex;
 
+    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
     @Column(name = "measured_at", nullable = false, columnDefinition = "TIMESTAMP(0)")
     private LocalDateTime timestamp = LocalDateTime.now();
 

@@ -64,7 +64,8 @@ public class AuthController {
                 form.getUsername(),
                 form.getEmail(),
                 form.getPassword(),
-                form.getUsername()
+                form.getUsername(),
+                "Europe/Brussels"
         );
 
         model.addAttribute("signupSuccess", true);

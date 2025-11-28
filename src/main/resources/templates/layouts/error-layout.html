@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en" th:fragment="layout(content)">
+
+<head>
+    <title th:text="${status} + ' - ' + ${error}">Error</title>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/style/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/style/bootstrap-icons.css}">
+    <script defer th:src="@{/js/bootstrap.bundle.min.js}"></script>
+    <link rel="stylesheet" th:href="@{/style/style.css}">
+</head>
+
+<body class="d-flex flex-column min-vh-100 bg-light">
+
+<main class="flex-fill d-flex justify-content-center align-items-center">
+    <div class="text-center error-container p-5">
+        <h1 class="display-4 fw-bold text-white" th:text="${status} ?: 'Error'">Error</h1>
+        <p class="lead mt-3 text-white" th:text="${error} ?: 'Something went wrong.'">
+            Something went wrong.
+        </p>
+        <p class="text-white-50 mb-4" th:text="${message} ?: 'An unexpected error has occurred.'">
+            An unexpected error has occurred.
+        </p>
+        <hr class="border-2 bg-white border-white">
+        <div class="mt-4" th:replace="${content}"></div>
+        <a th:href="@{/}" class="btn btn-dark mt-2">Home</a>
+    </div>
+</main>
+
+</body>
+</html>
