@@ -5,7 +5,6 @@ import be.kdg.integration3.pawth.domain.user.User;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Size;
 import lombok.Data;
-import org.hibernate.annotations.Immutable;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 
@@ -15,7 +14,6 @@ import java.time.format.DateTimeFormatter;
 import java.util.List;
 
 @Entity
-@Immutable
 @Table(name = "vw_walked_route")
 @Data
 public class WalkedRoute {
@@ -73,7 +71,4 @@ public class WalkedRoute {
         return startedAt.format(DateTimeFormatter.ofPattern("dd MMM yyyy HH:mm"));
     }
 
-    public void setDuration(Duration duration) {
-        this.duration = duration;
-    }
 }
