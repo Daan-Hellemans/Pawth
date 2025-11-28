@@ -10,6 +10,7 @@ import be.kdg.integration3.pawth.domain.weather.WeatherStation;
 import be.kdg.integration3.pawth.service.UserService;
 import be.kdg.integration3.pawth.service.route.RouteGenerationService;
 import be.kdg.integration3.pawth.service.weather.WeatherConditionCalculatorImpl;
+import jakarta.transaction.Transactional;
 import lombok.Setter;
 import org.springframework.stereotype.Component;
 
@@ -45,6 +46,7 @@ public class WeatherRouteGenerationStrategy implements RouteGenerationStrategy {
     }
 
     @Override
+    @Transactional
     public GeneratedRoute generate(Point start, int targetDistance, RouteGenerationService generator, UserPreferences userPreferences, DogPreferences dogPreferences) {
 
         User user = userService.getCurrentUser();
