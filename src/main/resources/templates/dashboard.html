@@ -17,7 +17,7 @@
 </head>
 <body th:replace="~{layouts/layout :: layout(~{::content}, ~{::head})}">
 <div th:fragment="content">
-    <div class="container d-flex flex-column align-items-center">
+    <div class="container d-flex flex-column align-items-center bg-paper p-3 rounded">
 
 
         <div class="card mb-3" style="max-width: 540px;">
@@ -29,7 +29,7 @@
                 </div>
                 <div class="col-md-8">
                     <div class="card-body">
-                        <h5 class="card-title mb-0" th:text="${username}">Username</h5>
+                        <h5 class="card-title mb-0" th:text="${name}">Name</h5>
                         <p class="card-text">
                             <small class="text-body-secondary" th:text="${email}">user@name.com</small>
                         </p>

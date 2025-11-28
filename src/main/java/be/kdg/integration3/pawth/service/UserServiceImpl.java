@@ -1,45 +1,51 @@
 package be.kdg.integration3.pawth.service;
 
+import be.kdg.integration3.pawth.domain.preferences.UserPreferences;
 import be.kdg.integration3.pawth.domain.user.User;
-import be.kdg.integration3.pawth.domain.user.UserType;
+import be.kdg.integration3.pawth.presentation.viewmodel.FullUserForm;
 import be.kdg.integration3.pawth.repository.UserRepository;
 import jakarta.transaction.Transactional;
-import org.springframework.security.core.Authentication;
+import org.springframework.core.io.ClassPathResource;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
+
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.util.*;
 
 @Service
 public class UserServiceImpl implements UserService {
 
     private final UserRepository userRepository;
-    private final PasswordEncoder encoder;
+    private final PasswordEncoder passwordEncoder;
 
-    public UserServiceImpl(UserRepository userRepository, PasswordEncoder encoder) {
+    public UserServiceImpl(UserRepository userRepository, PasswordEncoder passwordEncoder) {
         this.userRepository = userRepository;
-        this.encoder = encoder;
+        this.passwordEncoder = passwordEncoder;
     }
 
     @Override
     public User getCurrentUser() {
-        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-
-        if (authentication == null || !authentication.isAuthenticated()) {
-            return null;
-        }
-
-        String username = authentication.getName();
-        return userRepository.findUserWithWeatherAndRecords(username)
-                .orElse(null);
+        String username = SecurityContextHolder.getContext().getAuthentication().getName();
+        return userRepository.findByUsername(username)
+                .orElseThrow(() -> new RuntimeException("User not found: " + username));
     }
+
     @Override
-    public void registerUser(String username, String email, String password, String name) {
+    public void registerUser(String username, String email, String password, String name, String timezone) {
         User user = new User();
         user.setUsername(username);
         user.setEmail(email);
+        user.setPasswordHash(passwordEncoder.encode(password));
         user.setName(name);
-        user.setPasswordHash(encoder.encode(password));
-        user.setUserType(UserType.NORMAL);
+        UserPreferences userPreferences = new UserPreferences();
+        userPreferences.setTimezoneCode(timezone);
+        user.setPreferences(userPreferences);
         userRepository.save(user);
     }
 
@@ -61,5 +67,135 @@ public class UserServiceImpl implements UserService {
     @Override
     public void save(User user) {
         userRepository.save(user);
+    }
+
+    @Transactional
+    @Override
+    public FullUserForm getUserProfileAsForm() {
+        User user = getCurrentUser();
+        FullUserForm form = new FullUserForm();
+        UserPreferences prefs = user.getPreferences();
+        if (prefs == null) prefs = new UserPreferences();
+        map(user, prefs, form);
+        return form;
+    }
+
+    @Transactional
+    @Override
+    public void updateUserProfile(FullUserForm form) {
+        User user = getCurrentUser();
+        UserPreferences prefs = user.getPreferences();
+        if (prefs == null) prefs = new UserPreferences();
+
+        map(form, user, prefs);
+
+        if (form.getNewPassword() != null && !form.getNewPassword().isBlank()) {
+            user.setPasswordHash(passwordEncoder.encode(form.getNewPassword()));
+        }
+
+        user.setPreferences(prefs);
+        userRepository.save(user);
+    }
+
+    @Transactional
+    @Override
+    public void updateProfilePicture(String avatarUrl, MultipartFile customAvatar) {
+        User user = getCurrentUser();
+        String newAvatarUrl = buildAvatarUrl(avatarUrl, customAvatar);
+
+        deleteCustomAvatarIfExists(user.getProfilePictureUrl());
+        user.setProfilePictureUrl(newAvatarUrl);
+        userRepository.save(user);
+    }
+
+    @Override
+    public List<String> getAvatarUrls() {
+        try {
+            File folder = new ClassPathResource("static/images/users/presets").getFile();
+            return Arrays.stream(Objects.requireNonNull(folder.listFiles()))
+                    .filter(File::isFile)
+                    .map(file -> "users/presets/" + file.getName())
+                    .toList();
+        } catch (IOException e) {
+            return List.of();
+        }
+    }
+
+    private void map(FullUserForm form, User user, UserPreferences prefs) {
+        if (form.getName() != null && !form.getName().isBlank()) {
+            user.setName(form.getName());
+        } else {
+            user.setName(user.getUsername());
+        }
+
+        user.setEmail(form.getEmail());
+        user.setBio(form.getBio());
+
+        prefs.setTimezoneCode(form.getTimezoneCode());
+        prefs.setUnits(form.getUnits());
+        prefs.setRemindersEnabled(form.getRemindersEnabled());
+        prefs.setReminderTime(form.getReminderTime());
+        prefs.setLitRoutesPreferred(form.getLitRoutesPreferred());
+        prefs.setPreferredDailyWalks(form.getPreferredDailyWalks());
+    }
+
+
+    private void map(User user, UserPreferences prefs, FullUserForm form) {
+        form.setName(user.getName());
+
+        form.setEmail(user.getEmail());
+        form.setBio(user.getBio());
+        form.setProfilePictureUrl(user.getProfilePictureUrl());
+
+        form.setTimezoneCode(prefs.getTimezoneCode());
+        form.setUnits(prefs.getUnits());
+        form.setRemindersEnabled(prefs.getRemindersEnabled());
+        form.setReminderTime(prefs.getReminderTime());
+        form.setLitRoutesPreferred(prefs.getLitRoutesPreferred());
+        form.setPreferredDailyWalks(prefs.getPreferredDailyWalks());
+    }
+
+
+    private String buildAvatarUrl(String avatarUrl, MultipartFile customAvatar) {
+        try {
+            if (customAvatar != null && !customAvatar.isEmpty())
+                return saveCustomAvatar(customAvatar);
+            if (avatarUrl != null && !avatarUrl.isBlank())
+                return avatarUrl.replaceAll("^/images/", "");
+            return "users/presets/default.jpg";
+        } catch (IOException e) {
+            throw new RuntimeException("Error saving avatar", e);
+        }
+    }
+
+    private String saveCustomAvatar(MultipartFile customAvatar) throws IOException {
+        String extension = "";
+        if (customAvatar.getOriginalFilename() != null && customAvatar.getOriginalFilename().contains(".")) {
+            extension = customAvatar.getOriginalFilename().substring(customAvatar.getOriginalFilename().lastIndexOf('.'));
+        }
+
+        String base = Base64.getUrlEncoder()
+                .withoutPadding()
+                .encodeToString(UUID.randomUUID().toString().getBytes())
+                .substring(0, 20);
+
+        String filename = base + extension;
+        Path filePath = Paths.get("uploads/images/users/", filename);
+
+        Files.createDirectories(filePath.getParent());
+        Files.write(filePath, customAvatar.getBytes());
+
+        return "users/" + filename;
+    }
+
+    private void deleteCustomAvatarIfExists(String avatarUrl) {
+        if (avatarUrl != null && avatarUrl.startsWith("users/") && !avatarUrl.startsWith("users/presets/")) {
+            Path avatarPath = Paths.get("uploads/images/", avatarUrl);
+            try {
+                Files.deleteIfExists(avatarPath);
+            } catch (IOException e) {
+                throw new RuntimeException("Error deleting avatar image: " + avatarPath, e);
+            }
+        }
     }
 }
