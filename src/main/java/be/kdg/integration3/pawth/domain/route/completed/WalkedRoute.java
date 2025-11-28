@@ -54,7 +54,7 @@ public class WalkedRoute {
     private List<Leg> legs;
 
     @ManyToMany
-    @JoinTable(name = "walked_dogs", joinColumns = @JoinColumn(name = "walk_id"), inverseJoinColumns = @JoinColumn(name = "dog_id"))
+    @JoinTable(name = "vw_walked_dogs", joinColumns = @JoinColumn(name = "walk_id"), inverseJoinColumns = @JoinColumn(name = "dog_id"))
     private List<Dog> dogs;
 
     public String getFormattedDuration() {

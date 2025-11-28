@@ -7,6 +7,7 @@ import be.kdg.integration3.pawth.domain.route.generated.Point;
 import be.kdg.integration3.pawth.domain.route.generated.GeneratedRoute;
 import be.kdg.integration3.pawth.repository.RouteRepository;
 import be.kdg.integration3.pawth.service.PreferencesService;
+import be.kdg.integration3.pawth.service.UserService;
 import be.kdg.integration3.pawth.service.route.RouteGenerationService;
 import be.kdg.integration3.pawth.service.route.RouteService;
 import jakarta.transaction.Transactional;
@@ -14,6 +15,8 @@ import be.kdg.integration3.pawth.service.route.strategy.RouteGenerationStrategy;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
+
+import java.util.ArrayList;
 
 @Slf4j
 @Service
@@ -25,19 +28,21 @@ public class RouteServiceImpl implements RouteService {
     private final RouteGenerationStrategy basicStrategy;
     private final RouteGenerationStrategy preferentialStrategy;
     private final RouteGenerationStrategy weatherStrategy;
+    private final UserService userService;
 
     public RouteServiceImpl(RouteGenerationService generator,
                             PreferencesService preferencesService,
                             @Qualifier("basicRouteStrategy") RouteGenerationStrategy basicStrategy,
                             @Qualifier("preferentialRouteStrategy") RouteGenerationStrategy preferentialStrategy,
                             @Qualifier("weatherRouteStrategy" ) RouteGenerationStrategy weatherStrategy,
-                            RouteRepository routeRepository) {
+                            RouteRepository routeRepository, UserService userService) {
         this.generator = generator;
         this.routeRepository = routeRepository;
         this.preferencesService = preferencesService;
         this.basicStrategy = basicStrategy;
         this.preferentialStrategy = preferentialStrategy;
         this.weatherStrategy = weatherStrategy;
+        this.userService = userService;
     }
 
     @Override
@@ -79,6 +84,7 @@ public class RouteServiceImpl implements RouteService {
     @Override
     @Transactional
     public WalkedRoute saveRoute(WalkedRoute route) {
+        route.setDogs(new ArrayList<>(userService.getCurrentUser().getDogs())); // TODO: Actually be able to choose which ones
         return routeRepository.save(route);
     }
 
