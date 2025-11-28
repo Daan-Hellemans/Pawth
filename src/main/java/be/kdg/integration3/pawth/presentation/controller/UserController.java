@@ -1,0 +1,78 @@
+package be.kdg.integration3.pawth.presentation.controller;
+import be.kdg.integration3.pawth.presentation.viewmodel.FullUserForm;
+import be.kdg.integration3.pawth.service.UserService;
+import jakarta.validation.Valid;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
+import java.time.ZoneId;
+import java.util.List;
+import java.util.stream.Collectors;
+
+@Slf4j
+@Controller
+@RequestMapping("/user")
+public class UserController {
+
+    private final UserService userService;
+
+    public UserController(UserService userService) {
+        this.userService = userService;
+    }
+
+    @GetMapping("/profile")
+    public String fetchUserProfile(Model model) {
+        model.addAttribute("userForm", userService.getUserProfileAsForm());
+        model.addAttribute("currentUser", userService.getCurrentUser());
+        model.addAttribute("avatars", userService.getAvatarUrls());
+        model.addAttribute("timezones", getCommonTimezones());
+        return "user";
+    }
+
+    @PostMapping("/profile/edit")
+    public String updateUserProfile(@Valid @ModelAttribute("userForm") FullUserForm form,
+                                    BindingResult result, Model model) {
+
+        if (form.getNewPassword() != null && !form.getNewPassword().isBlank()) {
+            if (form.getNewPassword().length() < 8) {
+                result.rejectValue("newPassword", "error.userForm", "Password must be at least 8 characters.");
+            }
+        }
+
+        if (result.hasErrors()) {
+            FullUserForm current = userService.getUserProfileAsForm();
+            form.setProfilePictureUrl(current.getProfilePictureUrl());
+
+            model.addAttribute("avatars", userService.getAvatarUrls());
+            model.addAttribute("currentUser", userService.getCurrentUser());
+            model.addAttribute("timezones", getCommonTimezones());
+            model.addAttribute("userForm", form);
+
+            return "user";
+        }
+
+        userService.updateUserProfile(form);
+        return "redirect:/user/profile";
+    }
+
+    @PostMapping("/profile/edit-avatar")
+    public String updateUserAvatar(@RequestParam(value = "avatarUrl", required = false) String avatarUrl,
+                                   @RequestParam(value = "customAvatar", required = false) MultipartFile customAvatar) {
+        userService.updateProfilePicture(avatarUrl, customAvatar);
+        return "redirect:/user/profile";
+    }
+
+    private List<String> getCommonTimezones() {
+        return ZoneId.getAvailableZoneIds().stream()
+                .filter(z -> z.startsWith("Europe/"))
+                .filter(z -> {
+                    ZoneId zone = ZoneId.of(z);
+                    return zone.getId().equals(z);
+                })
+                .sorted()
+                .collect(Collectors.toList());
+    }
+}

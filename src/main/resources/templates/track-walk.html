@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:fragment="head">
+    <title>Track walk - Pawth</title>
+    <link rel="stylesheet" th:href="@{/style/generatingRoute.css}"/>
+    <link rel="stylesheet" th:href="@{/style/track-walk.css}">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script defer th:src="@{/js/track-walk.js}"></script>
+</head>
+<body th:replace="~{layouts/layout :: layout(~{::content}, ~{::head})}">
+<div th:fragment="content">
+
+    <script th:inline="javascript">
+        const route = /*[[${route}]]*/ null;
+    </script>
+
+    <div class="container d-flex justify-content-center align-items-start pt-2 pb-4">
+        <div class="walk-card w-100 d-flex flex-column align-items-center">
+
+            <!-- MAP CONTAINER -->
+            <div class="map-wrapper" id="map-preview">
+                <div id="live-instruction" class="fw-semibold">
+                    Waiting for GPS...
+                </div>
+
+                <div id="map"></div>
+
+                <div id="map-stats-bar">
+                    <div class="stat-value" id="distance">0 m</div>
+                    <div class="stat-value" id="time">00:00</div>
+                    <div class="stat-value" id="leg">Leg 1 / 2</div>
+                </div>
+            </div>
+
+            <!-- STATS + CONTROLS -->
+            <div class="d-flex flex-column gap-3 align-items-center w-100">
+                <!-- CONTROLS -->
+                <div class="d-flex justify-content-center gap-4">
+                    <button id="mainBtn"
+                            class="btn btn-success px-4">
+                        ▶ Start
+                    </button>
+
+                    <button id="legBtn"
+                            class="btn btn-primary px-4"
+                            disabled>
+                        Next leg →
+                    </button>
+                </div>
+            </div>
+
+            <!-- Hidden data (for later submit) -->
+            <form method="post" th:action="@{/walk/save}" id="walkForm">
+                <input type="hidden" name="stepsLeg1" id="stepsLeg1">
+                <input type="hidden" name="stepsLeg2" id="stepsLeg2">
+                <input type="hidden" name="totalDistance" id="totalDistance">
+                <input type="hidden" name="totalDuration" id="totalDuration">
+            </form>
+
+        </div>
+    </div>
+</div>
+</body>
+</html>

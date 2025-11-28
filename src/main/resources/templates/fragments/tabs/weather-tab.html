@@ -1,0 +1,17 @@
+<div th:fragment="weather-tab" id="weather-content">
+    <input type="hidden" id="deviceUidInput" th:value="${deviceUid}">
+    <input type="hidden" id="userTimezoneInput" th:value="${userTimezone}">
+
+    <h2 class="mb-3 text-center">Weather Dashboard</h2>
+    <div class="card" id="weatherCard">
+        <div class="card-body">
+            <h5 class="card-title">Latest Reading</h5>
+            <p>Last updated: <span id="time"></span></p>
+            <p>Temperature: <span id="temp"></span></p>
+            <p>Humidity: <span id="hum"></span></p>
+            <p>Pressure: <span id="press"></span></p>
+            <p>Gas (Air Quality): <span id="gas"></span></p>
+            <p>UV Index: <span id="uv"></span></p>
+        </div>
+    </div>
+</div>

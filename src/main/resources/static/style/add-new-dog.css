@@ -1,0 +1,26 @@
+#avatarPreview {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+}
+
+.avatar-option {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    cursor: pointer;
+}
+
+.avatar-option.selected-avatar {
+    border: 3px solid #9a7c69;
+    box-shadow: 0 0 0 4px rgba(75, 48, 30, 0.5);
+}
+
+.form-floating input:not(:placeholder-shown)[required] + label span.text-danger {
+    display: none;
+}
+
+.avatar-option.selected-avatar {
+    border: 3px solid #9a7c69 !important;
+    box-shadow: 0 0 0 4px rgba(75, 48, 30, 0.5);
+}

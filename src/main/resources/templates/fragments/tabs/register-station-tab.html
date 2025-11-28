@@ -1,0 +1,24 @@
+<div th:fragment="register-station-tab" class="text-center">
+    <h2 class="mb-3">No Weather Station Linked</h2>
+
+    <form id="weatherActivationForm" th:action="@{/dashboard/weather/activate}" th:object="${activationForm}"
+          method="post"
+          class="d-flex flex-column align-items-center">
+
+        <input type="hidden" name="_csrf" th:if="${_csrf}" th:value="${_csrf.token}">
+
+        <label for="activationCode">Enter Activation Code:</label>
+
+        <input id="activationCode" th:field="*{activationCode}"
+               th:classappend="${#fields.hasErrors('activationCode')} ? 'is-invalid' : ''" placeholder="ABCDE-12345"
+               class="form-control text-center mb-2" style="max-width: 250px">
+
+        <div th:if="${#fields.hasErrors('activationCode')}" class="invalid-feedback d-block text-center">
+            <p th:each="err : ${#fields.errors('activationCode')}" th:text="${err}" class="mb-0"></p>
+        </div>
+
+        <p th:if="${activationError}" th:text="${activationError}" class="text-danger text-center mt-2"></p>
+
+        <button type="submit" class="btn btn-primary mt-2">Activate</button>
+    </form>
+</div>
