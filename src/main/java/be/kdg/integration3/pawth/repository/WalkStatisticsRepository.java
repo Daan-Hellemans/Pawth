@@ -6,6 +6,7 @@ import be.kdg.integration3.pawth.domain.route.completed.WalkedRoute;
 import be.kdg.integration3.pawth.domain.user.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.sql.Timestamp;
@@ -24,13 +25,13 @@ public interface WalkStatisticsRepository extends JpaRepository<WalkedRoute, Int
         AND wr.started_at <= :endDate
         GROUP BY wr.user_id, DATE(wr.started_at)
         ORDER BY walk_date;""", nativeQuery = true)
-    List<DailyDistanceDto> findDailyDistances(Long userId, LocalDate startDate, LocalDate endDate);
+    List<DailyDistanceDto> findDailyDistances(@Param("userId") Long userId, @Param("startDate") LocalDate startDate, @Param("endDate") LocalDate endDate);
 
     @Query(value="SELECT MIN(wr.started_at) FROM walked_route wr WHERE wr.user_id = :userId", nativeQuery = true)
-    Timestamp findMinWalkStartedAt(Long userId);
+    Timestamp findMinWalkStartedAt(@Param("userId") Long userId);
 
     @Query(value="SELECT MAX(wr.started_at) FROM walked_route wr WHERE wr.user_id = :userId", nativeQuery = true)
-    Timestamp findMaxWalkStartedAt(Long userId);
+    Timestamp findMaxWalkStartedAt(@Param("userId") Long userId);
 
     @Query(value = """
     SELECT DATE(wr.started_at) AS day,
@@ -45,7 +46,7 @@ public interface WalkStatisticsRepository extends JpaRepository<WalkedRoute, Int
                  GROUP BY DATE(wr.started_at)
                  ORDER BY day;
 """, nativeQuery = true)
-    List<WeatherDistanceDTO> findWeatherDistances(Long userId);
+    List<WeatherDistanceDTO> findWeatherDistances(@Param("userId") Long userId);
 
     @Query(value = """
    SELECT
@@ -59,7 +60,7 @@ public interface WalkStatisticsRepository extends JpaRepository<WalkedRoute, Int
    GROUP BY week
    ORDER BY week;
 """, nativeQuery = true)
-    List<WeekDistanceComparisonDto> getDistanceParkVsStreet(Long userId);
+    List<WeekDistanceComparisonDto> getDistanceParkVsStreet(@Param("userId") Long userId);
 
     @Query(value = """
     SELECT EXTRACT(YEAR FROM wr.started_at) AS year,
@@ -78,14 +79,14 @@ public interface WalkStatisticsRepository extends JpaRepository<WalkedRoute, Int
     GROUP BY year,week, goalType, goal
     ORDER BY year, week, goalType, goal;
 """, nativeQuery = true)
-    List<WeeklyGoalProgressDto> getWeeklyGoalProgress(Long dogId);
+    List<WeeklyGoalProgressDto> getWeeklyGoalProgress(@Param("dogId") Long dogId);
 
     @Query(value= """
     SELECT *
     FROM vw_dog_profile
     WHERE user_id = :userID;
 """, nativeQuery = true)
-    List<Dog> getDogs(Long userID);
+    List<Dog> getDogs(@Param("userID") Long userID);
 
     @Query(value= """
 SELECT
@@ -95,7 +96,7 @@ FROM walked_route wr
 WHERE wr.user_id = :userId
 GROUP BY wr.conditions;
 """, nativeQuery = true)
-    List<WalkConditionCountDto> getConditionCounts(Long userId);
+    List<WalkConditionCountDto> getConditionCounts(@Param("userId") Long userId);
 
     Long user(User user);
 }

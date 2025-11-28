@@ -24,27 +24,27 @@ public class WalkStatisticsController {
     }
 
     @GetMapping("/distance-heatmap")
-    public double[][] getDistanceHeatmap(@RequestParam Long userId) {
+    public double[][] getDistanceHeatmap(@RequestParam("userId") Long userId) {
         return service.getDistanceHeatmapFullHistory(userId);
     }
 
     @GetMapping("/weather-vs-distance")
-    public List<WeatherDistanceDTO> getWeatherVsDistance(@RequestParam Long userId) {
+    public List<WeatherDistanceDTO> getWeatherVsDistance(@RequestParam("userId") Long userId) {
         return service.getWeatherDistances(userId);
     }
 
     @GetMapping("/distance-park-street")
-    public List<WeekDistanceComparisonDto> getDistanceParkStreet(@RequestParam Long userId) {
+    public List<WeekDistanceComparisonDto> getDistanceParkStreet(@RequestParam("userId") Long userId) {
         return service.getDistanceParkVsStreet(userId);
     }
 
     @GetMapping("/distance-goal")
-    public List<WeeklyGoalProgressDto> getDistanceGoal(@RequestParam Long dogId) {
+    public List<WeeklyGoalProgressDto> getDistanceGoal(@RequestParam("dogId") Long dogId) {
         return service.getProgress(dogId);
     }
 
     @GetMapping("/conditions-count")
-    public List<WalkConditionCountDto> getWalkConditionsCount(@RequestParam Long userId) {
+    public List<WalkConditionCountDto> getWalkConditionsCount(@RequestParam("userId") Long userId) {
         return service.getWalkConditionCounts(userId);
     }
 }
