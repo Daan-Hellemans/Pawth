@@ -5,7 +5,6 @@ async function fetchWeatherDistanceData(userId) {
         let data = await res.json();
         return data;
     } catch (err) {
-        console.error('Error loading heatmap:', err)
         return [];
     }
 }
@@ -57,6 +56,7 @@ function renderWeatherDistanceChart(data) {
         },
         options: {
             responsive: true,
+            maintainAspectRatio: false,
             plugins: {
                 title: {
                     display: true,
@@ -95,13 +95,6 @@ async function initWeatherChart() {
         })
         .catch(err => {
             console.error(err);
-            const canvas = document.getElementById('weatherDistanceChart');
-            if (canvas) {
-                const ctx = canvas.getContext('2d');
-                ctx.font = "20px Arial";
-                ctx.fillStyle = "red";
-                ctx.fillText("Error loading weather/distance data.", 10, 50);
-            }
         });
 };
 

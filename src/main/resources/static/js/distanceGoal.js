@@ -1,4 +1,4 @@
-let weeklyGoalChartInstance = null; // for reusing or updating Chart
+let weeklyGoalChartInstance = null;
 
 async function fetchWeeklyGoalChart(dogId) {
     const res = await fetch(`/api/stats/distance-goal?dogId=${dogId}`);
@@ -15,7 +15,6 @@ function renderWeeklyGoalChart(weeksArray) {
         `Week ${week.week}/${week.year % 100}`
     );
 
-    // Use first week's goalType & goal for chart. Adjust if these can differ by week.
     const base = weeksArray[0];
 
     let barData, goalValue, yLabel;
@@ -68,11 +67,12 @@ function renderWeeklyGoalChart(weeksArray) {
             ]
         },
         options: {
+            responsive: true,
+            maintainAspectRatio: false,
             plugins: {
                 title: { display: true, text: "Weekly Progress vs. Goal" },
                 legend: { position: 'top' }
             },
-            responsive: true,
             scales: {
                 y: {
                     title: { display: true, text: yLabel },

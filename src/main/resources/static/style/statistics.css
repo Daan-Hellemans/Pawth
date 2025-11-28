@@ -8,10 +8,16 @@ body {
 }
 
 .chart-container {
+    position: relative;
+    width: 100%;
+    height: 50vh;
     display: none;
 }
 
 .chart-container.active{
+    position: relative;
+    width: 100%;
+    height: 50vh;
     display: block;
 }
 

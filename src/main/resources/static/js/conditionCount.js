@@ -1,4 +1,3 @@
-// Fetch condition counts data for the chart
 async function fetchWalkConditionCounts(userId) {
     const res = await fetch(`/api/stats/conditions-count?userId=${userId}`);
     return await res.json();
@@ -32,6 +31,8 @@ function renderWalkConditionPieChart(data) {
             }]
         },
         options: {
+            responsive: true,
+            maintainAspectRatio: false,
             plugins: {
                 title: { display: true, text: "Distribution of Walk Conditions" },
                 legend: { position: 'bottom', labels: { boxWidth: 24 } }

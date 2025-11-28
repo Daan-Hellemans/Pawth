@@ -5,10 +5,6 @@ async function loadHeatmap() {
         let url = `/api/stats/distance-heatmap?userId=${userId}`;
         let res = await fetch(url);
         let heatmapData = await res.json();
-        if (!Array.isArray(heatmapData) || heatmapData.length === 0) {
-            alert('No data available');
-            return;
-        }
         drawHeatmap(heatmapData);
     } catch (err) {
         console.error('Error loading heatmap:', err);
@@ -26,11 +22,11 @@ function drawHeatmap(heatmapData) {
             matrixData.push({
                 x: dayLabels[d],
                 y: weekLabels[w],
-                v: Math.round(heatmapData[w][d] / 1000 * 100) / 100 // meters to km
+                v: Math.round(heatmapData[w][d] / 1000 * 100) / 100
             });
         }
     }
-    const maxValue = Math.max(...matrixData.map(cell => cell.v), 1); // Always >= 1 to avoid NaN
+    const maxValue = Math.max(...matrixData.map(cell => cell.v), 1);
 
     if (window.heatmapChart && typeof window.heatmapChart.destroy === 'function') {
         window.heatmapChart.destroy();
@@ -49,8 +45,8 @@ function drawHeatmap(heatmapData) {
                     return `hsl(140,80%,${lightness}%)`;
                 },
                 borderColor: '#bbb',
-                width: ({chart}) => (chart.chartArea || {}).width / days - 2,
-                height: ({chart}) => (chart.chartArea || {}).height / weeks - 2
+                width: ({chart}) => (chart.chartArea || {}).width / days ,
+                height: ({chart}) => (chart.chartArea || {}).height / weeks
             }]
         },
         options: {
@@ -60,12 +56,14 @@ function drawHeatmap(heatmapData) {
                 x: {
                     type: 'category',
                     labels: dayLabels,
-                    title: { display: true, text: 'Day' }
+                    title: { display: true, text: 'Day' },
+                    ticks: { padding: 15 }
                 },
                 y: {
                     type: 'category',
                     labels: weekLabels,
-                    title: { display: true, text: 'Week' }
+                    title: { display: true, text: 'Week' },
+                    ticks: {padding: 6}
                 }
             },
             plugins: {
@@ -75,6 +73,11 @@ function drawHeatmap(heatmapData) {
                         title: ctx => `Week: ${ctx[0].parsed.y}, Day: ${ctx[0].parsed.x}`,
                         label: ctx => `Distance: ${ctx.raw.v} km`
                     }
+                },
+                title: {
+                    text: 'Distance Heatmap',
+                    display: true,
+                    padding: 20
                 }
             }
         }

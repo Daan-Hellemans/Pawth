@@ -29,6 +29,8 @@ function renderParkVsStreetChart(labels, parkData, streetData) {
             ]
         },
         options: {
+            responsive: true,
+            maintainAspectRatio: false,
             plugins: {
                 title: { display: true, text: "Walking Distance: Park vs. Street" },
                 legend: { position: 'top' }
@@ -40,7 +42,7 @@ function renderParkVsStreetChart(labels, parkData, streetData) {
                     stacked: true,
                     title: { display: true, text: "km" },
                     beginAtZero: true,
-                    suggestedMax: 25 // Adjust based on your data
+                    suggestedMax: 25
                 }
             }
         }
