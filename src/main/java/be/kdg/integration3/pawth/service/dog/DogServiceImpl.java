@@ -2,9 +2,11 @@ package be.kdg.integration3.pawth.service.dog;
 
 import be.kdg.integration3.pawth.domain.dog.Dog;
 import be.kdg.integration3.pawth.domain.preferences.DogPreferences;
+import be.kdg.integration3.pawth.domain.preferences.GoalType;
 import be.kdg.integration3.pawth.presentation.viewmodel.DogForm;
 import be.kdg.integration3.pawth.presentation.viewmodel.DogPreferencesForm;
 import be.kdg.integration3.pawth.presentation.viewmodel.FullDogForm;
+import be.kdg.integration3.pawth.presentation.viewmodel.WeeklyProgressViewModel;
 import be.kdg.integration3.pawth.repository.DogRepository;
 import be.kdg.integration3.pawth.service.UserService;
 import jakarta.transaction.Transactional;
@@ -20,6 +22,7 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.time.Duration;
 import java.util.*;
+import java.util.function.Function;
 
 @Service
 public class DogServiceImpl implements DogService {
@@ -199,6 +202,40 @@ public class DogServiceImpl implements DogService {
         } catch (IOException e) {
             throw new RuntimeException("Error saving avatar", e);
         }
+    }
+
+    @Transactional
+    public WeeklyProgressViewModel getWeeklyProgressForUser(Long userId) {
+        WeeklyProgressViewModel result = new WeeklyProgressViewModel();
+        fillProgress(userId, GoalType.METERS, dogRepository::sumDistanceByDogIds, result.getDistance());
+        fillProgress(userId, GoalType.TIMES, dogRepository::countWalksByDogIds, result.getTimes());
+        fillProgress(userId, GoalType.MINUTES, dogRepository::sumDurationByDogIds, result.getDuration());
+        return result;
+    }
+
+    private void fillProgress(Long userId, GoalType goalType, Function<List<Long>, List<Object[]>> achievedFetcher, WeeklyProgressViewModel.Goal progress) {
+        List<Object[]> goals = dogRepository.findDogIdAndTargetByUserAndType(userId, goalType);
+        if (goals.isEmpty()) return;
+
+        List<Long> dogIds = new ArrayList<>();
+        long targetSum = 0L;
+
+        for (Object[] row : goals) {
+            Number target = (Number) row[1];
+            dogIds.add(((Number) row[0]).longValue());
+            targetSum += (target == null ? 0L : target.longValue());
+        }
+
+        progress.setTarget(targetSum);
+        List<Object[]> achievedRows = achievedFetcher.apply(dogIds);
+
+        double achievedSum = 0;
+        for (Object[] r : achievedRows) {
+            Number achieved = (Number) r[1];
+            achievedSum += (achieved == null ? 0 : achieved.doubleValue());
+        }
+
+        progress.setAchieved((long) achievedSum);
     }
 
     private String saveCustomAvatar(MultipartFile customAvatar) throws IOException {

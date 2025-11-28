@@ -7,6 +7,7 @@ import be.kdg.integration3.pawth.domain.user.User;
 import be.kdg.integration3.pawth.domain.weather.WeatherRecord;
 import be.kdg.integration3.pawth.domain.weather.WeatherStation;
 import be.kdg.integration3.pawth.presentation.viewmodel.ActivationForm;
+import be.kdg.integration3.pawth.presentation.viewmodel.WeeklyProgressViewModel;
 import be.kdg.integration3.pawth.service.dog.DogService;
 import be.kdg.integration3.pawth.repository.achievements.EarnedBadgeRepository;
 import be.kdg.integration3.pawth.service.UserService;
@@ -66,6 +67,9 @@ public class DashboardController {
         boolean remindersEnabled =
                 prefs != null && Boolean.TRUE.equals(prefs.getRemindersEnabled());
         model.addAttribute("remindersEnabled", remindersEnabled);
+
+        WeeklyProgressViewModel progress = dogService.getWeeklyProgressForUser(user.getId());
+        model.addAttribute("weeklyProgress", progress);
 
         return "dashboard";
     }

@@ -17,7 +17,7 @@ public class WalkSummaryController {
     }
 
     @GetMapping("/walks/{walkId}/summary")
-    public String showSummary(@PathVariable Long walkId, Model model) {
+    public String showSummary(@PathVariable("walkId") Long walkId, Model model) {
         WalkSummary summary = walkSummaryService.getWalkSummary(walkId);
         model.addAttribute("summary", summary);
         return "walk-summary";
