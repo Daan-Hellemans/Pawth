@@ -148,9 +148,15 @@ document.addEventListener("DOMContentLoaded", function () {
             legs: legs
         };
 
+        const token = document.querySelector('meta[name="_csrf"]').getAttribute('content');
+        const headerName = document.querySelector('meta[name="_csrf_header"]').getAttribute('content');
+
         fetch("/route/save", {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: {
+                "Content-Type": "application/json",
+                [headerName]: token
+            },
             body: JSON.stringify(fullWalkData)
         }).then(response => {
             if (response.ok) {
