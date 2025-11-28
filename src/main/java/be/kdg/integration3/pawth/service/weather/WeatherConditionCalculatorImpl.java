@@ -10,7 +10,7 @@ import java.util.Comparator;
 import java.util.List;
 
 @Component
-public class WeatherConditionCalculatorImpl {
+public class WeatherConditionCalculatorImpl implements WeatherCalculatorService {
 
     public RouteConditions getRouteConditions(WeatherStation station) {
 

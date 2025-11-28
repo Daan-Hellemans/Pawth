@@ -8,7 +8,7 @@ import be.kdg.integration3.pawth.presentation.viewmodel.route.FinishRouteForm;
 import be.kdg.integration3.pawth.service.UserService;
 import be.kdg.integration3.pawth.service.achievements.AchievementsMonthlyService;
 import be.kdg.integration3.pawth.service.achievements.AchievementsWalksService;
-import be.kdg.integration3.pawth.service.route.impl.RouteServiceImpl;
+import be.kdg.integration3.pawth.service.route.RouteService;
 import jakarta.servlet.http.HttpSession;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
@@ -27,12 +27,12 @@ import java.util.stream.Collectors;
 @RequestMapping("/route")
 public class RouteController {
 
-    private final RouteServiceImpl routeService;
+    private final RouteService routeService;
     private final UserService userService;
     private final AchievementsMonthlyService achievementsMonthlyService;
     private final AchievementsWalksService achievementsWalksService;
 
-    public RouteController(RouteServiceImpl routeService, UserService userService, AchievementsMonthlyService achievementsMonthlyService, AchievementsWalksService achievementsWalksService) {
+    public RouteController(RouteService routeService, UserService userService, AchievementsMonthlyService achievementsMonthlyService, AchievementsWalksService achievementsWalksService) {
         this.routeService = routeService;
         this.userService = userService;
         this.achievementsMonthlyService = achievementsMonthlyService;
