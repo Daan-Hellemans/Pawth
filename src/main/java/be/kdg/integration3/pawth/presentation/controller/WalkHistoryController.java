@@ -31,7 +31,7 @@ public class WalkHistoryController {
         return "history";
     }
     @GetMapping("/history/{id}")
-    public String walkDetails(@PathVariable int id, Model model) {
+    public String walkDetails(@PathVariable("id") int id, Model model) {
 
         WalkedRoute walk = service.getWalkById(id);
         model.addAttribute("walk", walk);

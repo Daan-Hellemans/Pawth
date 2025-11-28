@@ -5,6 +5,7 @@ import be.kdg.integration3.pawth.domain.preferences.DogPreferences;
 import be.kdg.integration3.pawth.presentation.viewmodel.DogForm;
 import be.kdg.integration3.pawth.presentation.viewmodel.DogPreferencesForm;
 import be.kdg.integration3.pawth.presentation.viewmodel.FullDogForm;
+import be.kdg.integration3.pawth.presentation.viewmodel.WeeklyProgressViewModel;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.util.List;
@@ -23,4 +24,5 @@ public interface DogService {
     void map(FullDogForm form, Dog dog, DogPreferences preferences);
     void map(Dog dog, DogPreferences preferences, FullDogForm form);
     void save(Dog dog);
+    WeeklyProgressViewModel getWeeklyProgressForUser(Long id);
 }
