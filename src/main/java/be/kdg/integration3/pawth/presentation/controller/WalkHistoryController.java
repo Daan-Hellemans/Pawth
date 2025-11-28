@@ -5,13 +5,13 @@ import be.kdg.integration3.pawth.service.UserService;
 import be.kdg.integration3.pawth.service.WalkHistoryService;
 import be.kdg.integration3.pawth.domain.route.completed.WalkedRoute;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.PathVariable;
 
 import java.util.List;
 
 @Controller
+@RequestMapping("/history")
 public class WalkHistoryController {
 
     private final WalkHistoryService service;
@@ -22,7 +22,7 @@ public class WalkHistoryController {
         this.userService = userService;
     }
 
-    @GetMapping("/history")
+    @GetMapping
     public String history(Model model) {
         User user = userService.getCurrentUser();
         List<WalkedRoute> walks = service.getWalkHistory(user.getId().intValue());
@@ -30,7 +30,8 @@ public class WalkHistoryController {
         model.addAttribute("walks", walks);
         return "history";
     }
-    @GetMapping("/history/{id}")
+
+    @GetMapping("/{id}")
     public String walkDetails(@PathVariable("id") int id, Model model) {
 
         WalkedRoute walk = service.getWalkById(id);
@@ -38,4 +39,11 @@ public class WalkHistoryController {
 
         return "walk-details";
     }
+
+    @PostMapping(value = {"/{id}/edit-note", "/{id}/edit/note"})
+    public String editWalkNote(@PathVariable("id") Long id, @RequestParam(name = "note", required = false) String note) {
+        service.updateNote(id, note);
+        return "redirect:/history/" + id;
+    }
+
 }

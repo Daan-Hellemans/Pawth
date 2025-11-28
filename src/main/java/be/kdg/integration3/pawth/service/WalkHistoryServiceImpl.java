@@ -2,6 +2,8 @@ package be.kdg.integration3.pawth.service;
 
 import be.kdg.integration3.pawth.domain.route.completed.WalkedRoute;
 import be.kdg.integration3.pawth.repository.RouteRepository;
+import jakarta.transaction.Transactional;
+import org.apache.logging.log4j.util.Strings;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -20,7 +22,14 @@ public class WalkHistoryServiceImpl implements WalkHistoryService {
         return routeRepository.findByUser_Id(userId);
     }
 
+    @Override
     public WalkedRoute getWalkById(int id) {
         return this.routeRepository.findById(id).orElse(null);
+    }
+
+    @Override
+    @Transactional
+    public void updateNote(Long walkId, String note) {
+        routeRepository.updateNoteById(walkId, Strings.isBlank(note) ? null : note.trim());
     }
 }
