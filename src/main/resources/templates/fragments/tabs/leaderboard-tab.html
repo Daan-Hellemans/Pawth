@@ -2,30 +2,25 @@
     <h2 class="mb-3 text-center">Leaderboard</h2>
 
     <div class="list-group">
-        <div class="list-group-item d-flex justify-content-between align-items-center">
-            <div>
-                <strong>1. Alice</strong>
-                <p class="mb-0 small text-muted">Total walks: 42</p>
+
+        <div th:each="entry, iterStat : ${entries}"
+             class="list-group-item d-flex justify-content-between align-items-center">
+
+            <div th:classappend="${iterStat.index > 2} ? 'text-secondary' : ''">
+                <strong th:text="${iterStat.index + 1} + '. ' + ${entry.name}"></strong>
+                <p class="mb-0 small text-muted">
+                    Total walks: <span th:text="${entry.totalWalks}"></span>
+                </p>
             </div>
-            <span class="badge bg-primary rounded-pill">150 pts</span>
+
+            <span class="badge rounded-pill "
+                  th:classappend="${iterStat.index == 0} ? 'bg-gold' :
+                                  (${iterStat.index == 1} ? 'bg-silver' :
+                                  (${iterStat.index == 2} ? 'bg-bronze' : 'bg-secondary'))"
+                  th:text="${entry.points + ' pts'}">
+            </span>
+
         </div>
 
-        <div class="list-group-item d-flex justify-content-between align-items-center">
-            <div>
-                <strong>2. Bob</strong>
-                <p class="mb-0 small text-muted">Total walks: 38</p>
-            </div>
-            <span class="badge bg-secondary rounded-pill">130 pts</span>
-        </div>
-
-        <div class="list-group-item d-flex justify-content-between align-items-center">
-            <div>
-                <strong>3. Charlie</strong>
-                <p class="mb-0 small text-muted">Total walks: 35</p>
-            </div>
-            <span class="badge bg-info rounded-pill">120 pts</span>
-        </div>
     </div>
-
-    <p class="text-muted mt-3 text-center">Leaderboard data will be fetched dynamically later.</p>
 </div>

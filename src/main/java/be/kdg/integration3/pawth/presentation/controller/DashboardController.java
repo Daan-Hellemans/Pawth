@@ -11,6 +11,7 @@ import be.kdg.integration3.pawth.presentation.viewmodel.WeeklyProgressViewModel;
 import be.kdg.integration3.pawth.service.dog.DogService;
 import be.kdg.integration3.pawth.repository.achievements.EarnedBadgeRepository;
 import be.kdg.integration3.pawth.service.UserService;
+import be.kdg.integration3.pawth.service.leaderboard.LeaderboardService;
 import be.kdg.integration3.pawth.service.weather.WeatherService;
 import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
@@ -31,12 +32,14 @@ public class DashboardController {
     private final WeatherService weatherService;
     private final UserService userService;
     private final DogService dogService;
+    private final LeaderboardService leaderboardService;
     private final EarnedBadgeRepository earnedBadgeRepository;
 
-    public DashboardController(WeatherService weatherService, UserService userService, DogService dogService, EarnedBadgeRepository earnedBadgeRepository) {
+    public DashboardController(WeatherService weatherService, UserService userService, DogService dogService, LeaderboardService leaderboardService, EarnedBadgeRepository earnedBadgeRepository) {
         this.weatherService = weatherService;
         this.userService = userService;
         this.dogService = dogService;
+        this.leaderboardService = leaderboardService;
         this.earnedBadgeRepository = earnedBadgeRepository;
     }
 
@@ -118,11 +121,7 @@ public class DashboardController {
 
     @GetMapping("/dashboard/leaderboard")
     public String leaderboardTab(Model model) {
-        model.addAttribute("leaders", List.of(
-                new Leader("Alice", 150),
-                new Leader("Bob", 130),
-                new Leader("Charlie", 120)
-        ));
+        model.addAttribute("entries", leaderboardService.getLeaderboardEntries());
         return "fragments/tabs/leaderboard-tab :: leaderboard-tab";
     }
 

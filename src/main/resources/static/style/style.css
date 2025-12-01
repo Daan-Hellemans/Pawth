@@ -27,3 +27,7 @@ p {
 .max-width-32 {
     max-width: 32em;
 }
+
+.bg-gold { background-color: #AF9500; }
+.bg-silver { background-color: #B4B4B4; }
+.bg-bronze { background-color: #6A3805; }
