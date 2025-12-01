@@ -1,7 +1,5 @@
 package be.kdg.integration3.pawth.service;
 
-import be.kdg.integration3.pawth.domain.user.User;
-import be.kdg.integration3.pawth.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.Resource;
 import org.springframework.stereotype.Service;
@@ -19,15 +17,12 @@ public class AnonymizerService {
 
     private final List<String> adjectives;
     private final List<String> nouns;
-    private final UserRepository userRepository;
 
     public AnonymizerService(
             @Value("classpath:static/anonymous-names/adjectives.txt") Resource adjectivesResource,
-            @Value("classpath:static/anonymous-names/nouns.txt") Resource nounsResource,
-            UserRepository userRepository) throws IOException {
+            @Value("classpath:static/anonymous-names/nouns.txt") Resource nounsResource) throws IOException {
         this.adjectives = loadWordsFromResource(adjectivesResource);
         this.nouns = loadWordsFromResource(nounsResource);
-        this.userRepository = userRepository;
     }
 
     private List<String> loadWordsFromResource(Resource resource) throws IOException {
@@ -35,7 +30,6 @@ public class AnonymizerService {
 
         try (BufferedReader reader = new BufferedReader(
                 new InputStreamReader(resource.getInputStream(), StandardCharsets.UTF_8))) {
-
             String line;
             while ((line = reader.readLine()) != null) {
                 line = line.trim();
@@ -44,30 +38,15 @@ public class AnonymizerService {
                 }
             }
         }
-
         return words;
     }
 
-    public String generateUniqueAnonymousName() {
+    public String generateAnonymousName() {
         Random random = new Random();
-        String name;
-        int maxAttempts = 100;
-        int attempt = 0;
-
-        do {
-            String adjective1 = adjectives.get(random.nextInt(adjectives.size()));
-            String adjective2 = adjectives.get(random.nextInt(adjectives.size()));
-            String noun = nouns.get(random.nextInt(nouns.size()));
-            int number = random.nextInt(99) + 1;
-            name = String.format("%s%s%s%02d", adjective1, adjective2, noun, number);
-            attempt++;
-
-            if (attempt >= maxAttempts) {
-                name = name + System.currentTimeMillis() % 1000;
-                break;
-            }
-        } while (userRepository.findByName(name).isPresent());
-
-        return name;
+        String adjective1 = adjectives.get(random.nextInt(adjectives.size()));
+        String adjective2 = adjectives.get(random.nextInt(adjectives.size()));
+        String noun = nouns.get(random.nextInt(nouns.size()));
+        int number = random.nextInt(99) + 1;
+        return String.format("%s%s%s%02d", adjective1, adjective2, noun, number);
     }
 }

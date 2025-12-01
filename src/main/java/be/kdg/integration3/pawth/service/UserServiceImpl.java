@@ -5,6 +5,7 @@ import be.kdg.integration3.pawth.domain.user.User;
 import be.kdg.integration3.pawth.presentation.viewmodel.FullUserForm;
 import be.kdg.integration3.pawth.repository.UserRepository;
 import jakarta.transaction.Transactional;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -18,6 +19,7 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.*;
 
+@Slf4j
 @Service
 public class UserServiceImpl implements UserService {
 
@@ -44,11 +46,30 @@ public class UserServiceImpl implements UserService {
         user.setUsername(username);
         user.setEmail(email);
         user.setPasswordHash(passwordEncoder.encode(password));
-        user.setName(anonymizerService.generateUniqueAnonymousName());
+        user.setName(generateUniqueAnonymousName());
         UserPreferences userPreferences = new UserPreferences();
         userPreferences.setTimezoneCode(timezone);
         user.setPreferences(userPreferences);
         userRepository.save(user);
+    }
+
+    private String generateUniqueAnonymousName() {
+        String name;
+        int maxAttempts = 100;
+        int attempt = 0;
+
+        do {
+            name = anonymizerService.generateAnonymousName();
+            attempt++;
+
+            if (attempt >= maxAttempts) {
+                log.info("Hit maximum tries to generate unique name. Using fallback option");
+                name = name + System.currentTimeMillis() % 1000;
+                break;
+            }
+        } while (userRepository.findByName(name).isPresent());
+        log.info("Generated name after {} attempt(s)", attempt);
+        return name;
     }
 
     @Override
@@ -119,7 +140,7 @@ public class UserServiceImpl implements UserService {
     @Override
     public String regenerateRandomName() {
         User user = getCurrentUser();
-        String newName = anonymizerService.generateUniqueAnonymousName();
+        String newName = generateUniqueAnonymousName();
         user.setName(newName);
         userRepository.save(user);
         return newName;
