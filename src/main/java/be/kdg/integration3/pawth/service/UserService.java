@@ -12,6 +12,8 @@ public interface UserService {
 
     void registerUser(String username, String email, String password, String name, String timezone);
 
+    String generateUniqueAnonymousName();
+
     User findByUsername(String username);
 
     User findByName(String name);

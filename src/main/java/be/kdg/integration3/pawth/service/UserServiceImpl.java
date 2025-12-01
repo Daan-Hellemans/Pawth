@@ -53,7 +53,8 @@ public class UserServiceImpl implements UserService {
         userRepository.save(user);
     }
 
-    private String generateUniqueAnonymousName() {
+    @Override
+    public String generateUniqueAnonymousName() {
         String name;
         int maxAttempts = 100;
         int attempt = 0;
