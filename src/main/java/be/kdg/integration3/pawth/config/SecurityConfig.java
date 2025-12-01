@@ -45,8 +45,15 @@ public class SecurityConfig {
                                     "/style/**",
                                     "/images/**"
                             ).permitAll()
+                            .requestMatchers("/tiers/**").hasRole("ADMIN")
                             .anyRequest().authenticated();
                 })
+
+                .exceptionHandling(ex -> ex
+                        .accessDeniedHandler((request, response, accessDeniedException) -> {
+                            response.sendError(403, "Access Denied");
+                        })
+                )
 
                 .csrf(csrf -> {
                     /* only DEV! */

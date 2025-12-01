@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:fragment="head">
+    <title>Create Tier - Pawth</title>
+</head>
+<body th:replace="~{layouts/layout :: layout(~{::content}, ~{::head})}">
+<div th:fragment="content">
+    <div class="container">
+        <h2>Create New Package Tier</h2>
+
+        <form th:action="@{/templates/tiers/create}" th:object="${tierForm}" method="post">
+            <input type="hidden" name="_csrf" th:if="${_csrf}" th:value="${_csrf.token}">
+
+            <!-- TODO: Add form fields for tier creation -->
+            <!-- Fields needed: name, description, price, maxDogs, maxRoutes, maxWalks -->
+            <!-- Checkboxes: isActive, adsRequired, canCustomize, seesWeather, hasBadges, hasDetails, hasReminders -->
+
+            <button type="submit">Create Tier</button>
+        </form>
+    </div>
+</div>
+</body>
+</html>
