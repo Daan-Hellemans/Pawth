@@ -28,7 +28,7 @@ public class UserController {
         model.addAttribute("userForm", userService.getUserProfileAsForm());
         model.addAttribute("currentUser", userService.getCurrentUser());
         model.addAttribute("avatars", userService.getAvatarUrls());
-        model.addAttribute("timezones", getCommonTimezones());
+        model.addAttribute("timezones", getEuropeanTimezones());
         return "user";
     }
 
@@ -48,7 +48,7 @@ public class UserController {
 
             model.addAttribute("avatars", userService.getAvatarUrls());
             model.addAttribute("currentUser", userService.getCurrentUser());
-            model.addAttribute("timezones", getCommonTimezones());
+            model.addAttribute("timezones", getEuropeanTimezones());
             model.addAttribute("userForm", form);
 
             return "user";
@@ -65,7 +65,13 @@ public class UserController {
         return "redirect:/user/profile";
     }
 
-    private List<String> getCommonTimezones() {
+    @PostMapping("/profile/regenerate-name")
+    @ResponseBody
+    public String regenerateRandomName() {
+        return userService.regenerateRandomName();
+    }
+
+    private List<String> getEuropeanTimezones() {
         return ZoneId.getAvailableZoneIds().stream()
                 .filter(z -> z.startsWith("Europe/"))
                 .filter(z -> {
@@ -73,6 +79,7 @@ public class UserController {
                     return zone.getId().equals(z);
                 })
                 .sorted()
+                .map(z -> z.replace("_", " "))
                 .collect(Collectors.toList());
     }
 }

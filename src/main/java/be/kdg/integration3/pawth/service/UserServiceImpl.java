@@ -23,10 +23,12 @@ public class UserServiceImpl implements UserService {
 
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
+    private final AnonymizerService anonymizerService;
 
-    public UserServiceImpl(UserRepository userRepository, PasswordEncoder passwordEncoder) {
+    public UserServiceImpl(UserRepository userRepository, PasswordEncoder passwordEncoder, AnonymizerService anonymizerService) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
+        this.anonymizerService = anonymizerService;
     }
 
     @Override
@@ -42,7 +44,7 @@ public class UserServiceImpl implements UserService {
         user.setUsername(username);
         user.setEmail(email);
         user.setPasswordHash(passwordEncoder.encode(password));
-        user.setName(name);
+        user.setName(anonymizerService.generateUniqueAnonymousName());
         UserPreferences userPreferences = new UserPreferences();
         userPreferences.setTimezoneCode(timezone);
         user.setPreferences(userPreferences);
@@ -52,6 +54,11 @@ public class UserServiceImpl implements UserService {
     @Override
     public User findByUsername(String username) {
         return userRepository.findByUsername(username).orElse(null);
+    }
+
+    @Override
+    public User findByName(String name) {
+        return userRepository.findByName(name).orElse(null);
     }
 
     @Override
@@ -106,6 +113,16 @@ public class UserServiceImpl implements UserService {
         deleteCustomAvatarIfExists(user.getProfilePictureUrl());
         user.setProfilePictureUrl(newAvatarUrl);
         userRepository.save(user);
+    }
+
+    @Transactional
+    @Override
+    public String regenerateRandomName() {
+        User user = getCurrentUser();
+        String newName = anonymizerService.generateUniqueAnonymousName();
+        user.setName(newName);
+        userRepository.save(user);
+        return newName;
     }
 
     @Override

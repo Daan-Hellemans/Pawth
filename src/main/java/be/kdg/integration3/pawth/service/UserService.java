@@ -14,6 +14,8 @@ public interface UserService {
 
     User findByUsername(String username);
 
+    User findByName(String name);
+
     boolean existsByUsername(String username);
 
     boolean existsByEmail(String email);
@@ -28,6 +30,9 @@ public interface UserService {
 
     @Transactional
     void updateProfilePicture(String avatarUrl, MultipartFile customAvatar);
+
+    @Transactional
+    String regenerateRandomName();
 
     List<String> getAvatarUrls();
 }
