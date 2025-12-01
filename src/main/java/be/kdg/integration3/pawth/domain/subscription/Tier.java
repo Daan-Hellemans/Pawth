@@ -2,12 +2,10 @@ package be.kdg.integration3.pawth.domain.subscription;
 
 import jakarta.persistence.*;
 import lombok.Data;
-import org.hibernate.annotations.Immutable;
 
 import java.util.List;
 
 @Entity
-@Immutable
 @Table(name = "vw_tier")
 @Data
 public class Tier {
