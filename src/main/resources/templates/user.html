@@ -1,13 +1,24 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" lang="en">
-<head th:fragment="head">
-    <title th:text="${currentUser.username} + ' - Pawth'">User - Pawth</title>
+<html xmlns:th="http://www.thymeleaf.org" lang="en" th:fragment="layout(content, head)">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" th:href="@{/favicon.ico}" />
+    <link rel="stylesheet" th:href="@{/style/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/style/bootstrap-icons.css}">
+    <link rel="stylesheet" th:href="@{../static/style/footer.css}">
     <link rel="stylesheet" th:href="@{/style/dog-profile.css}">
     <link rel="stylesheet" th:href="@{/style/add-new-dog.css}">
+    <link rel="stylesheet" th:href="@{/style/style.css}">
+    <title th:text="${currentUser.username} + ' - Pawth'">User - Pawth</title>
+
+    <script defer th:src="@{/js/bootstrap.bundle.min.js}"></script>
     <script defer th:src="@{/js/user-profile.js}"></script>
 </head>
-<body th:replace="~{layouts/layout :: layout(~{::content}, ~{::head})}">
-<div th:fragment="content">
+
+<body class="d-flex flex-column min-vh-100">
+<div th:replace="~{fragments/navbar :: navbar(1)}"></div>
     <div class="container pt-4">
 
         <div class="text-center mb-3">
@@ -21,7 +32,7 @@
             <input type="hidden" name="_csrf" th:if="${_csrf}" th:value="${_csrf.token}">
             <script th:if="${#fields.hasAnyErrors()}">window.hasFormErrors = true;</script>
 
-            <h2 class="display-6 mb-4 text-center text-white" th:text="${currentUser.username} + '\'s Profile'"></h2>
+            <h2 class="display-6 mb-4 text-center text-white" th:text="${currentUser.name} + '\'s Profile'"></h2>
 
             <div class="d-flex justify-content-center">
                 <div class="dog-card-wrapper shadow-sm text-decoration-none text-dark mb-5 d-flex max-width-32 bg-paper rounded-3 overflow-hidden">
@@ -46,9 +57,16 @@
                                 <label for="username">Username</label>
                             </div>
 
-                            <div class="form-floating mb-2">
-                                <input type="text" th:field="*{name}" maxlength="128" placeholder="Name" class="form-control" id="displayName" disabled>
-                                <label for="displayName">Display Name</label>
+                            <div class="mb-2 position-relative">
+                                <div class="form-floating">
+                                    <input type="text" th:field="*{name}" maxlength="128" placeholder="Name" class="form-control" id="displayName" disabled>
+                                    <label for="displayName">Display Name</label>
+                                </div>
+                                <button type="button" id="regenerateNameBtn"
+                                        class="btn btn-sm btn-outline-secondary position-absolute top-50 end-0 translate-middle-y me-2 d-none"
+                                        data-bs-title="Generate random name">
+                                    <i class="bi bi-dice-5"></i>
+                                </button>
                                 <div class="text-danger small" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
                             </div>
 
@@ -193,6 +211,5 @@
             </form>
         </div>
     </div>
-</div>
 </body>
 </html>
