@@ -6,7 +6,6 @@ import jakarta.persistence.*;
 import lombok.Data;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -51,6 +50,4 @@ public class WeatherStation {
     @JsonIgnore
     private List<WeatherRecord> records;
 
-    @Transient
-    public static final Double PRICE = 19.99;
 }
