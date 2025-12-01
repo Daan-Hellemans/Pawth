@@ -17,8 +17,7 @@
                         <b>Price:</b>
                         <span class="ms-2" th:text="'€' + ${stationPrice} + ' one-time'"></span>
                     </div>
-                    <button class="btn btn-primary w-100" id="buy-device-btn">Buy Device</button>
-                </div>
+                    <a th:href="@{/order-station}" class="btn btn-primary w-100" id="buy-device-btn"> Buy Device </a>                </div>
             </div>
         </section>
 
