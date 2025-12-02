@@ -6,4 +6,5 @@ import java.util.List;
 
 public interface SubscriptionService {
     List<Tier> findAll();
+    void requestSubscription(Long userId, Long tierId);
 }
