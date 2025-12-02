@@ -1,13 +1,15 @@
 <!DOCTYPE html>
-
-<html xmlns:th="http://www.thymeleaf.org" lang="en">
-<head th:fragment="head">
-    <title>User Preferences - Pawth</title>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/layout}"
+      lang="en">
+<head>
+    <title>User Preferences</title>
 </head>
 
-<body th:replace="~{layouts/layout :: layout(~{::content}, ~{::head})}">
+<body th:with="navIndex=7">
 
-<div th:fragment="content" class="container mt-4" style="max-width: 600px;">
+<main layout:fragment="content" class="container mt-4" style="max-width: 600px;">
 
     <h2 class="mb-4 text-center">User Preferences</h2>
 
@@ -60,6 +62,6 @@
         <button class="btn btn-primary w-100" type="submit">Save Preferences</button>
     </form>
 
-</div>
+</main>
 </body>
 </html>

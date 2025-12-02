@@ -1,13 +1,16 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" lang="en">
-<head th:fragment="head">
-    <title th:text="${fullDog.name} + ' - Pawth'">Dog - Pawth</title>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/layout}"
+      lang="en">
+<head>
+    <title th:text="${fullDog.name}">Dog</title>
     <link rel="stylesheet" th:href="@{/style/dog-profile.css}">
     <link rel="stylesheet" th:href="@{/style/add-new-dog.css}">
     <script defer th:src="@{/js/dog-profile.js}"></script>
 </head>
-<body th:replace="~{layouts/layout :: layout(~{::content}, ~{::head})}">
-<div th:fragment="content">
+<body th:with="navIndex=7">
+<main layout:fragment="content">
     <div class="container pt-4">
 
         <!-- RETURN BACK LINK -->
@@ -268,6 +271,6 @@
             </form>
         </div>
     </div>
-</div>
+</main>
 </body>
 </html>

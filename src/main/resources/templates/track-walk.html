@@ -1,15 +1,18 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" lang="en">
-<head th:fragment="head">
-    <title>Track walk - Pawth</title>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/layout}"
+      lang="en">
+<head>
+    <title>Track walk</title>
     <link rel="stylesheet" th:href="@{/style/generatingRoute.css}"/>
     <link rel="stylesheet" th:href="@{/style/track-walk.css}">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script defer th:src="@{/js/track-walk.js}"></script>
 </head>
-<body th:replace="~{layouts/layout :: layout(~{::content}, ~{::head})}">
-<div th:fragment="content">
+<body th:with="navIndex=3">
+<main layout:fragment="content">
 
     <script th:inline="javascript">
         const route = /*[[${route}]]*/ null;
@@ -60,6 +63,6 @@
 
         </div>
     </div>
-</div>
+</main>
 </body>
 </html>

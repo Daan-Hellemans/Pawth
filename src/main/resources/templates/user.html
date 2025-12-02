@@ -1,24 +1,18 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" lang="en" th:fragment="layout(content, head)">
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/layout}"
+      lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" th:href="@{/favicon.ico}" />
-    <link rel="stylesheet" th:href="@{/style/bootstrap.min.css}">
-    <link rel="stylesheet" th:href="@{/style/bootstrap-icons.css}">
-    <link rel="stylesheet" th:href="@{../static/style/footer.css}">
+    <title th:text="${currentUser.username}">User</title>
     <link rel="stylesheet" th:href="@{/style/dog-profile.css}">
     <link rel="stylesheet" th:href="@{/style/add-new-dog.css}">
-    <link rel="stylesheet" th:href="@{/style/style.css}">
-    <title th:text="${currentUser.username} + ' - Pawth'">User - Pawth</title>
-
-    <script defer th:src="@{/js/bootstrap.bundle.min.js}"></script>
     <script defer th:src="@{/js/user-profile.js}"></script>
 </head>
 
-<body class="d-flex flex-column min-vh-100">
-<div th:replace="~{fragments/navbar :: navbar(1)}"></div>
+<body th:with="navIndex=7">
+    <main layout:fragment="content">
     <div class="container pt-4">
 
         <div class="text-center mb-3">
@@ -171,8 +165,6 @@
 
         </form>
 
-    </div>
-
     <div class="modal fade" id="avatarModal" tabindex="-1">
         <div class="modal-dialog modal-dialog-centered">
             <form th:action="@{/user/profile/edit-avatar}" method="post" enctype="multipart/form-data">
@@ -211,5 +203,8 @@
             </form>
         </div>
     </div>
+
+    </div>
+    </main>
 </body>
 </html>
