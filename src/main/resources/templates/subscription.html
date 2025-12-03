@@ -61,7 +61,11 @@
                                     <span th:text="${tier.seesWeather ? 'Yes' : 'No'}"></span>
                                 </li>
                             </ul>
-                            <button class="btn btn-outline-primary w-100">Choose this tier</button>
+                            <form th:action="@{'/subscription/request/' + ${tier.id}}" method="post">
+                                <button type="submit" class="btn btn-outline-primary w-100">
+                                    Choose this tier
+                                </button>
+                            </form>
                         </div>
                     </div>
                 </div>
