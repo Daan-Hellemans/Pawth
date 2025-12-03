@@ -36,7 +36,7 @@ public class SubscriptionController {
     }
 
     @PostMapping("/request/{tierId}")
-    public String requestSubscription(@PathVariable Long tierId) {
+    public String requestSubscription(@PathVariable("tierId") Long tierId) {
         Long userId = userService.getCurrentUser().getId();
         subscriptionService.requestSubscription(userId, tierId);
         return "redirect:/subscription/pending";

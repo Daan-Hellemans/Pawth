@@ -40,7 +40,7 @@ public class SubscriptionApprovalController {
     }
 
     @PostMapping("/subscription/{id}/confirm")
-    public String confirm(@PathVariable Long id){
+    public String confirm(@PathVariable("id") Long id){
         User current = userService.getCurrentUser();
         if (current == null || current.getUserType() != UserType.ADMIN) {
             return "redirect:/error/403";

@@ -17,5 +17,5 @@ public interface SubscriptionRepository extends JpaRepository<Subscription, Long
     @Modifying
     @Query(value="UPDATE vw_subscription " +
             "SET is_paid = TRUE WHERE id = :id", nativeQuery=true)
-    void modifyStatus(Long id);
+    void modifyStatus(@Param("id") Long id);
 }
