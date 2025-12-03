@@ -6,12 +6,12 @@ import be.kdg.integration3.pawth.domain.user.User;
 import be.kdg.integration3.pawth.repository.SubscriptionRepository;
 import be.kdg.integration3.pawth.repository.TierRepository;
 import be.kdg.integration3.pawth.repository.UserRepository;
+import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 
 import java.time.Duration;
 import java.time.LocalDateTime;
 import java.util.List;
-import java.util.Optional;
 
 @Service
 public class SubscriptionServiceImpl implements SubscriptionService {
@@ -32,12 +32,13 @@ public class SubscriptionServiceImpl implements SubscriptionService {
         return tierRepository.findAll();
     }
 
+    @Override
     public void requestSubscription(Long userId, Long tierId) {
         Tier tier = tierRepository.findById(tierId).orElseThrow(() -> new IllegalArgumentException("Tier not found: " + tierId));
 
         Subscription subscription = new Subscription();
         subscription.setTier(tier);
-        subscription.setDuration(Duration.ofDays(30)); // or your rule
+        subscription.setDuration(Duration.ofDays(30));
         subscription.setStartedOn(LocalDateTime.now());
         subscription.setPaid(false);
 
@@ -45,5 +46,26 @@ public class SubscriptionServiceImpl implements SubscriptionService {
         subscription.setUsers(List.of(user));
 
         subscriptionRepository.save(subscription);
+    }
+
+    @Override
+    public List<Subscription> findIsPaidFalse() {
+        return subscriptionRepository.findByIsPaidFalse();
+    }
+
+    @Override
+    public Subscription findById(Long id) {
+        return subscriptionRepository.findById(id).orElseThrow(() -> new IllegalArgumentException("Subscription not found"));
+    }
+
+    @Override
+    @Transactional
+    public void modifyStatus(Subscription subscription) {
+        subscriptionRepository.modifyStatus(subscription.getId());
+    }
+
+    @Transactional
+    public void deleteSubscription(Long id) {
+        subscriptionRepository.deleteById(id);
     }
 }
