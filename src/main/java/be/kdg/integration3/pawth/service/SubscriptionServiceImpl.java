@@ -33,6 +33,7 @@ public class SubscriptionServiceImpl implements SubscriptionService {
     }
 
     @Override
+    @Transactional
     public void requestSubscription(Long userId, Long tierId) {
         Tier tier = tierRepository.findById(tierId).orElseThrow(() -> new IllegalArgumentException("Tier not found: " + tierId));
 
@@ -44,8 +45,8 @@ public class SubscriptionServiceImpl implements SubscriptionService {
 
         User user = userRepository.findById(userId).get();
         subscription.setUsers(List.of(user));
-
-        subscriptionRepository.save(subscription);
+        Subscription saved = subscriptionRepository.save(subscription);
+        userRepository.setSubscriptionForUser(userId, saved.getId());
     }
 
     @Override
