@@ -23,11 +23,11 @@ public class StepViewModel {
         this.type = type;
     }
 
-    public Boolean getLit() {
+    public Boolean getIsLit() {
         return isLit;
     }
 
-    public void setLit(Boolean lit) {
+    public void setIsLit(Boolean lit) {
         isLit = lit;
     }
 

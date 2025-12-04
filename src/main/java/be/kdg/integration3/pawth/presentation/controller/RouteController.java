@@ -14,6 +14,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.util.RouteMatcher;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.Duration;
@@ -86,12 +87,17 @@ public class RouteController {
     public ResponseEntity<?> save(@RequestBody WalkedRouteViewModel routeViewModel) {
         WalkedRoute walkedRoute = new WalkedRoute();
 
+        System.out.println(routeViewModel.getLegs().size());
+
         walkedRoute.setUser(userService.getCurrentUser());
         walkedRoute.setStartedAt(OffsetDateTime.parse(routeViewModel.getStartedAt()).toLocalDateTime());
         walkedRoute.setDuration(Duration.ofSeconds(routeViewModel.getDurationSeconds()));
         walkedRoute.setNote(routeViewModel.getNote());
         walkedRoute.setIsSatisfied(routeViewModel.getIsSatisfied());
-        walkedRoute.setConditions(RouteConditions.valueOf(routeViewModel.getConditions()));
+        if (routeViewModel.getConditions() == null || routeViewModel.getConditions().isEmpty()) {
+            walkedRoute.setConditions(null);
+        } else {
+        walkedRoute.setConditions(RouteConditions.valueOf(routeViewModel.getConditions()));}
         walkedRoute.setLatitude(routeViewModel.getLatitude());
         walkedRoute.setLongitude(routeViewModel.getLongitude());
 
@@ -106,7 +112,7 @@ public class RouteController {
                         step.setLeg(leg);
                         step.setDistance(stepVM.getDistance());
                         step.setType(StepType.valueOf(stepVM.getType().toUpperCase()));
-                        step.setIsLit(stepVM.getLit());
+                        step.setIsLit(stepVM.getIsLit());
                         step.setLatitude(stepVM.getLatitude());
                         step.setLongitude(stepVM.getLongitude());
                         return step;
