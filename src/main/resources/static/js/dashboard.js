@@ -46,8 +46,17 @@ document.addEventListener("DOMContentLoaded", () => {
             leaderboard: "/dashboard/leaderboard",
             badges: "/dashboard/badges"
         };
-        loadTabContent(tabId, urls[tabId]);
+        loadTabContent(tabId, urls[tabId]).then();
     });
 
     loadTabContent("weather", "/dashboard/weather").then();
+});
+
+document.addEventListener("click", event => {
+    const link = event.target.closest(".pagination .page-link[data-page]");
+    if (link) {
+        event.preventDefault();
+        const page = link.getAttribute("data-page");
+        if (page !== null) loadTabContent("leaderboard", `/dashboard/leaderboard?page=${page}`).then();
+    }
 });

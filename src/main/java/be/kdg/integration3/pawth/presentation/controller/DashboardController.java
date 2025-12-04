@@ -8,6 +8,7 @@ import be.kdg.integration3.pawth.domain.weather.WeatherRecord;
 import be.kdg.integration3.pawth.domain.weather.WeatherStation;
 import be.kdg.integration3.pawth.presentation.viewmodel.ActivationForm;
 import be.kdg.integration3.pawth.presentation.viewmodel.WeeklyProgressViewModel;
+import be.kdg.integration3.pawth.repository.projection.LeaderboardEntry;
 import be.kdg.integration3.pawth.service.dog.DogService;
 import be.kdg.integration3.pawth.repository.achievements.EarnedBadgeRepository;
 import be.kdg.integration3.pawth.service.UserService;
@@ -15,6 +16,7 @@ import be.kdg.integration3.pawth.service.leaderboard.LeaderboardService;
 import be.kdg.integration3.pawth.service.weather.WeatherService;
 import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
@@ -22,6 +24,8 @@ import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Optional;
 
@@ -120,8 +124,21 @@ public class DashboardController {
     }
 
     @GetMapping("/dashboard/leaderboard")
-    public String leaderboardTab(Model model) {
-        model.addAttribute("entries", leaderboardService.getLeaderboardEntries());
+    public String leaderboardTab(@RequestParam(defaultValue = "0", name = "page") int page, Model model) {
+        Page<LeaderboardEntry> entriesPage = leaderboardService.getLeaderboardEntries(page, 10);
+
+        LocalDate today = LocalDate.now();
+        LocalDate startOfWeek = today.with(java.time.DayOfWeek.MONDAY);
+        LocalDate endOfWeek = today.with(java.time.DayOfWeek.SUNDAY);
+
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("d MMM yyyy");
+        String weekRange = startOfWeek.format(formatter) + " – " + endOfWeek.format(formatter);
+
+        model.addAttribute("weekRange", weekRange);
+        model.addAttribute("entries", entriesPage.getContent());
+        model.addAttribute("page", page);
+        model.addAttribute("totalPages", entriesPage.getTotalPages());
+        model.addAttribute("currentUser", userService.getCurrentUser().getName());
         return "fragments/tabs/leaderboard-tab :: leaderboard-tab";
     }
 

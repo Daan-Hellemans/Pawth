@@ -3,9 +3,10 @@ package be.kdg.integration3.pawth.service.leaderboard;
 import be.kdg.integration3.pawth.repository.projection.LeaderboardEntry;
 import be.kdg.integration3.pawth.repository.UserRepository;
 import jakarta.transaction.Transactional;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
-
-import java.util.List;
 
 @Service
 public class LeaderboardServiceImpl implements LeaderboardService {
@@ -18,8 +19,9 @@ public class LeaderboardServiceImpl implements LeaderboardService {
 
     @Override
     @Transactional
-    public List<LeaderboardEntry> getLeaderboardEntries() {
-        return repository.fetchLeaderboard();
+    public Page<LeaderboardEntry> getLeaderboardEntries(int page, int size) {
+        Pageable pageable = PageRequest.of(page, size);
+        return repository.fetchLeaderboard(pageable);
     }
 
 }

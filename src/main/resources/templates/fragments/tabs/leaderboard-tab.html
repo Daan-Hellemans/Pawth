@@ -1,26 +1,64 @@
 <div th:fragment="leaderboard-tab">
-    <h2 class="mb-3 text-center">Leaderboard</h2>
-
+    <h2 class="mb-2 text-center">Leaderboard</h2>
+    <h5 class="mb-3 text-center text-body-secondary" th:text="${weekRange}">Week</h5>
     <div class="list-group">
 
         <div th:each="entry, iterStat : ${entries}"
-             class="list-group-item d-flex justify-content-between align-items-center">
+             class="list-group-item list-group-item-alternating d-flex justify-content-start align-items-center"
+             th:classappend="${iterStat.index} % 2 == 0 ? 'bg-paper-50' : ''">
 
-            <div th:classappend="${iterStat.index > 2} ? 'text-secondary' : ''">
-                <strong th:text="${iterStat.index + 1} + '. ' + ${entry.name}"></strong>
+            <img th:src="@{${entry.profilePicture}}" alt="Profile"
+                 class="rounded-1" style="width: 3em; height: 3em; object-fit:cover;">
+
+            <div class="ms-2" th:classappend="${iterStat.index > 2 or page != 0} ? 'text-secondary' : ''">
+                <strong th:text="${page * 10 + iterStat.index + 1} + '. ' + ${entry.name}"
+                        th:classappend="${entry.name == currentUser} ? 'text-bg-warning' : ''">
+                </strong>
+                <small class="text-body-secondary">
+                    <img src="/images/dog_icon.svg" class="icon-inline ms-1" alt="Dog Icon">
+                    <span th:text="${entry.dogCount}"></span>
+                    <img src="/images/badge_icon.svg" class="icon-inline ms-1" alt="Badge Icon">
+                    <span th:text="${entry.badgeCount}"></span>
+                </small>
+                <span class="badge rounded-pill bg-info ms-1"
+                      th:text="${entry.tierName}"></span>
                 <p class="mb-0 small text-muted">
                     Total walks: <span th:text="${entry.totalWalks}"></span>
                 </p>
             </div>
 
-            <span class="badge rounded-pill "
-                  th:classappend="${iterStat.index == 0} ? 'bg-gold' :
+            <span class="badge rounded-pill ms-auto"
+                  th:classappend="${page != 0} ? 'bg-secondary' :
+                                  (${iterStat.index == 0} ? 'bg-gold' :
                                   (${iterStat.index == 1} ? 'bg-silver' :
-                                  (${iterStat.index == 2} ? 'bg-bronze' : 'bg-secondary'))"
+                                  (${iterStat.index == 2} ? 'bg-bronze' : 'bg-secondary')))"
                   th:text="${entry.points + ' pts'}">
             </span>
 
         </div>
 
+    </div>
+    <div class="d-flex justify-content-center mt-3">
+        <nav>
+            <ul class="pagination">
+                <li class="page-item" th:classappend="${page} == 0 ? 'disabled' : ''">
+                    <a class="page-link" href="#" th:data-page="${page} - 1"
+                       th:classappend="${page} == 0 ? ' disabled' : ''">
+                        <i class="bi bi-chevron-left fw-bold"></i>
+                    </a>
+                </li>
+                <li class="page-item disabled">
+                    <a class="page-link">
+                        Page <span th:text="${page} + 1"></span> of <span th:text="${totalPages}"></span>
+                    </a>
+                </li>
+                <li class="page-item" th:classappend="${page} + 1 == ${totalPages} ? 'disabled' : ''">
+                    <a class="page-link" href="#" th:data-page="${page} + 1"
+                       th:classappend="${page} + 1 == totalPages ? ' disabled' : ''">
+                        <i class="bi bi-chevron-right fw-bold"></i>
+                    </a>
+                </li>
+            </ul>
+        </nav>
     </div>
 </div>
