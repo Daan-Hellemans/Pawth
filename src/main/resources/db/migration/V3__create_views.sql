@@ -99,6 +99,14 @@ SELECT wr.user_id,
 FROM vw_walked_route wr
 GROUP BY wr.user_id;
 
+CREATE OR REPLACE VIEW vw_weekly_walk_count AS
+SELECT user_id,
+       COUNT(*) AS weekly_walks
+FROM vw_walk_distance
+WHERE started_at >= date_trunc('week', now())
+  AND started_at <  date_trunc('week', now()) + interval '1 week'
+GROUP BY user_id;
+
 /* GRANT PRIVILEGES */
 
 GRANT USAGE ON SCHEMA public TO pawthuser;
@@ -165,3 +173,6 @@ GRANT SELECT, INSERT, UPDATE, DELETE
 
 GRANT SELECT, INSERT, UPDATE, DELETE
     ON vw_user_walk_count TO pawthuser;
+
+GRANT SELECT, INSERT, UPDATE, DELETE
+    ON vw_weekly_walk_count TO pawthuser;
