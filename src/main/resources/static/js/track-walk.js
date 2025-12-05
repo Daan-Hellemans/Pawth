@@ -346,30 +346,6 @@ function buildLegsFromPositions(pos) {
 }
 
 function saveWalk(walk) {
-    // try {
-    //     //const token = document.querySelector('meta[name="_csrf"]').getAttribute('content');
-    //     //const headerName = document.querySelector('meta[name="_csrf_header"]').getAttribute('content');
-    //
-    //     const res = await fetch('/route/save', {
-    //         method:'POST',
-    //         headers: {
-    //             'Content-type': 'application/json'
-    //                // [headerName]: token
-    //         },
-    //         body: JSON.stringify(walk)
-    //     });
-    //
-    //     if (!res.ok) {
-    //         console.error('Failed to save walk', res.status)
-    //         return;
-    //     }
-    //
-    //     const saved = await res.json();
-    //     console.log('Walk saved', saved)
-    // } catch (err) {
-    //     console.error('Error saving walk', err);
-    // }
-
     fetch("/route/save", {
         method: 'POST',
         headers: {
@@ -382,6 +358,8 @@ function saveWalk(walk) {
         } else {
             throw new Error("failed to save walk");
         }
+    }).then( data => {
+        window.location.href=`/route/walk/${data.walkId}`;
     }).catch(error => {
         alert("Error: " + error.message);
     })
@@ -473,5 +451,6 @@ legBtn.addEventListener('click', () => {
         saveWalk(walk);
 
         stopVoice();
+
     }
 });

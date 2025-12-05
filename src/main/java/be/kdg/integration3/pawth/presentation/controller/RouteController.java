@@ -145,4 +145,19 @@ public class RouteController {
         return "track-walk";
     }
 
+    @GetMapping("/walk/{id}")
+    public String showWalkFeedback(@PathVariable Long id, Model model) {
+       // WalkedRoute walkedRoute = routeService.findById(id);
+        model.addAttribute("walkId", id);
+        return "walkFeedback";
+    }
+
+    @PostMapping("/walk/{id}/feedback")
+    public String updateFeedback(@PathVariable Long id,
+                                 @RequestParam(required = false) Boolean isSatisfied,
+                                 @RequestParam String conditions,
+                                 @RequestParam(required = false) String notes){
+        routeService.updateFeedback(id, isSatisfied, conditions, notes);
+        return "redirect:/walks/" + id + "/summary";
+    }
 }
