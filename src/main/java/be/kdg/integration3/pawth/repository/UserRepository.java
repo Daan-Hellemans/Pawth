@@ -54,9 +54,10 @@ public interface UserRepository extends JpaRepository<User, Long> {
                     AND sub.started_on IS NOT NULL
                     AND (sub.started_on + sub.duration * INTERVAL '1 second') > NOW()
                          LEFT JOIN vw_tier t ON sub.tier_id = t.id
+                WHERE (:q IS NULL OR LOWER(up.name) LIKE LOWER(CONCAT('%', :q, '%')))
                 GROUP BY up.id, uwc.total_walks, wwc.weekly_walks, udc.dog_count, ubc.badge_count, t.name, up.is_active
                 ORDER BY points DESC, totalWalks DESC, badgeCount DESC, dogCount DESC
             """, nativeQuery = true)
-    Page<LeaderboardEntry> fetchLeaderboard(Pageable pageable);
+    Page<LeaderboardEntry> fetchLeaderboard(Pageable pageable, @Param("q") String q);
 
 }

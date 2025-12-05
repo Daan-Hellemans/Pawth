@@ -124,8 +124,10 @@ public class DashboardController {
     }
 
     @GetMapping("/dashboard/leaderboard")
-    public String leaderboardTab(@RequestParam(defaultValue = "0", name = "page") int page, Model model) {
-        Page<LeaderboardEntry> entriesPage = leaderboardService.getLeaderboardEntries(page, 10);
+    public String leaderboardTab(@RequestParam(defaultValue = "0", name = "page") int page,
+                                 @RequestParam(required = false, name = "q") String q,
+                                 Model model) {
+        Page<LeaderboardEntry> entriesPage = leaderboardService.getLeaderboardEntries(page, 10, q);
 
         LocalDate today = LocalDate.now();
         LocalDate startOfWeek = today.with(java.time.DayOfWeek.MONDAY);
@@ -139,6 +141,7 @@ public class DashboardController {
         model.addAttribute("page", page);
         model.addAttribute("totalPages", entriesPage.getTotalPages());
         model.addAttribute("currentUser", userService.getCurrentUser().getName());
+        model.addAttribute("searchQuery", q);
         return "fragments/tabs/leaderboard-tab :: leaderboard-tab";
     }
 

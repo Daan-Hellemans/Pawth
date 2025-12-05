@@ -19,9 +19,9 @@ public class LeaderboardServiceImpl implements LeaderboardService {
 
     @Override
     @Transactional
-    public Page<LeaderboardEntry> getLeaderboardEntries(int page, int size) {
+    public Page<LeaderboardEntry> getLeaderboardEntries(int page, int size, String q) {
         Pageable pageable = PageRequest.of(page, size);
-        return repository.fetchLeaderboard(pageable);
+        return repository.fetchLeaderboard(pageable, q);
     }
 
 }

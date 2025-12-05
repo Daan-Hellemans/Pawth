@@ -14,6 +14,10 @@ async function loadTabContent(tabId, url) {
         if (tabId === "weather" && typeof initializeWeatherTab === "function") {
             initializeWeatherTab();
         }
+
+        if (tabId === "leaderboard") {
+            initializeLeaderboardTab();
+        }
     } catch (err) {
         console.error("Error loading tab:", err);
         container.innerHTML = "<p class='text-danger'>Error fetching data.</p>";
@@ -50,13 +54,4 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     loadTabContent("weather", "/dashboard/weather").then();
-});
-
-document.addEventListener("click", event => {
-    const link = event.target.closest(".pagination .page-link[data-page]");
-    if (link) {
-        event.preventDefault();
-        const page = link.getAttribute("data-page");
-        if (page !== null) loadTabContent("leaderboard", `/dashboard/leaderboard?page=${page}`).then();
-    }
 });

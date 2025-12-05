@@ -1,6 +1,28 @@
-<div th:fragment="leaderboard-tab">
-    <h2 class="mb-2 text-center">Leaderboard</h2>
-    <h5 class="mb-3 text-center text-body-secondary" th:text="${weekRange}">Week</h5>
+<div th:fragment="leaderboard-tab" class="container">
+    <div class="row">
+        <div class="col-sm-6 col-12 mt-auto">
+            <h2 class="mb-2 text-center">Leaderboard</h2>
+            <h5 class="mb-3 text-center text-body-secondary" th:text="${weekRange}">Week</h5>
+        </div>
+
+        <div class="col-12 col-sm-6 mt-auto">
+            <div th:insert="~{this :: page-nav}" class="pe-sm-2 d-flex justify-content-center"></div>
+            <form id="leaderboard-search-form" class="d-flex mb-2">
+                <button type="button" class="btn btn-outline-secondary border-0 rounded-5 text-nowrap">
+                    <i class="bi bi-filter-square-fill"></i>
+                </button>
+                <div class="input-group me-2">
+                    <input type="text" id="leaderboard-search" name="q" placeholder="Search by name"
+                           th:value="${searchQuery}" class="form-control ms-auto" oninput="highlightAll()">
+                    <label for="leaderboard-search" hidden>Search name</label>
+                    <button type="submit" class="btn btn-secondary">
+                        <i class="bi bi-search"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <div class="list-group">
 
         <div th:each="entry, iterStat : ${entries}"
@@ -11,9 +33,10 @@
                  alt="Profile" class="rounded-1" style="width: 3em; height: 3em; object-fit:cover;">
 
             <div class="ms-2" th:classappend="${iterStat.index > 2 or page != 0} ? 'text-secondary' : ''">
-                <strong th:text="${page * 10 + iterStat.index + 1} + '. ' + ${entry.name}"
-                        th:classappend="${entry.name == currentUser} ? 'text-bg-warning' : ''">
-                </strong><sup th:if="${entry.isActive and entry.name != currentUser}" class="text-success"><sup><i class="bi bi-circle-fill" style="font-size: .75em"></i></sup></sup>
+                <strong th:classappend="${entry.name == currentUser} ? 'fst-italic' : ''">
+                    <span th:text="${page * 10 + iterStat.index + 1} + '. '"></span>
+                    <span data-name th:attr="data-name=${entry.name}" th:text="${entry.name}"></span>
+                </strong><sup th:if="${entry.isActive}" class="text-success"><sup><i class="bi bi-circle-fill" style="font-size: .75em"></i></sup></sup>
                 <small class="text-body-secondary">
                     <img src="/images/dog_icon.svg" class="icon-inline ms-1" alt="Dog Icon">
                     <span th:text="${entry.dogCount}"></span>
@@ -38,9 +61,9 @@
         </div>
 
     </div>
-    <div class="d-flex justify-content-center mt-3">
-        <nav>
-            <ul class="pagination">
+    <div class="d-flex justify-content-center mt-2">
+        <nav th:fragment="page-nav">
+            <ul class="pagination mb-2">
                 <li class="page-item" th:classappend="${page} == 0 ? 'disabled' : ''">
                     <a class="page-link" href="#" th:data-page="${page} - 1"
                        th:classappend="${page} == 0 ? ' disabled' : ''">
