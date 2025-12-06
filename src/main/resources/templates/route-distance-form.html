@@ -35,6 +35,15 @@
                         <option value="km">Kilometers</option>
                     </select>
                 </div>
+                <div class="mb-3">
+                    <label for="dogId">Which dog walks this route?</label>
+                    <select id="dogId" name="dogId" class="form-select" required>
+                        <option th:each="dog : ${dogs}"
+                                th:value="${dog.id}"
+                                th:text="${dog.name}">
+                        </option>
+                    </select>
+                </div>
                 <button type="submit" class="btn btn-primary">Generate route</button>
             </form>
         </div>

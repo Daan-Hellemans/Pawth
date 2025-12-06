@@ -1,5 +1,6 @@
 package be.kdg.integration3.pawth.presentation.controller;
 
+import be.kdg.integration3.pawth.domain.dog.Dog;
 import be.kdg.integration3.pawth.domain.route.completed.*;
 import be.kdg.integration3.pawth.domain.route.generated.GeneratedRoute;
 import be.kdg.integration3.pawth.presentation.viewmodel.WalkedRouteViewModel;
@@ -8,6 +9,7 @@ import be.kdg.integration3.pawth.presentation.viewmodel.route.FinishRouteForm;
 import be.kdg.integration3.pawth.service.UserService;
 import be.kdg.integration3.pawth.service.achievements.AchievementsMonthlyService;
 import be.kdg.integration3.pawth.service.achievements.AchievementsWalksService;
+import be.kdg.integration3.pawth.service.dog.DogService;
 import be.kdg.integration3.pawth.service.route.RouteService;
 import jakarta.servlet.http.HttpSession;
 import lombok.extern.slf4j.Slf4j;
@@ -32,18 +34,24 @@ public class RouteController {
     private final UserService userService;
     private final AchievementsMonthlyService achievementsMonthlyService;
     private final AchievementsWalksService achievementsWalksService;
+    private final DogService dogService;
 
-    public RouteController(RouteService routeService, UserService userService, AchievementsMonthlyService achievementsMonthlyService, AchievementsWalksService achievementsWalksService) {
+    public RouteController(RouteService routeService, UserService userService, AchievementsMonthlyService achievementsMonthlyService, AchievementsWalksService achievementsWalksService, DogService dogService) {
         this.routeService = routeService;
         this.userService = userService;
         this.achievementsMonthlyService = achievementsMonthlyService;
         this.achievementsWalksService = achievementsWalksService;
+        this.dogService = dogService;
     }
 
     @GetMapping("/generate")
     public String promptRouteMetrics(Model model) {
         log.info("Route generation form requested.");
         model.addAttribute("form", new DistanceRouteForm(200, "m"));
+
+        List<Dog> dogs = dogService.getCurrentUsersDogs();
+
+        model.addAttribute("dogs", dogs);
         return "route-distance-form";
     }
 
@@ -64,7 +72,7 @@ public class RouteController {
     }
 
     @PostMapping(value = "/generate", params = {"distanceAmount", "distanceUnit"})
-    public String generateRoute(Model model, @ModelAttribute DistanceRouteForm form, HttpSession session) {
+    public String generateRoute(Model model, @ModelAttribute DistanceRouteForm form, @RequestParam(required = false) Long dogId, HttpSession session) {
         log.info("Route generation requested with distance.");
 
         int multiplier = form.getDistanceUnit().equals("km") ? 1000 : 1;
@@ -77,6 +85,7 @@ public class RouteController {
         );
 
         session.setAttribute("CURRENT_ROUTE", route);
+        session.setAttribute("CURRENT_DOG_ID",dogId);
 
         model.addAttribute("form", form);
         model.addAttribute("route", route);
@@ -84,7 +93,7 @@ public class RouteController {
     }
 
     @PostMapping("/save")
-    public ResponseEntity<?> save(@RequestBody WalkedRouteViewModel routeViewModel) {
+    public ResponseEntity<?> save(@RequestBody WalkedRouteViewModel routeViewModel, HttpSession session) {
         WalkedRoute walkedRoute = new WalkedRoute();
 
         System.out.println(routeViewModel.getLegs().size());
@@ -126,6 +135,7 @@ public class RouteController {
         }
 
         WalkedRoute saved = routeService.saveRoute(walkedRoute);
+
         achievementsMonthlyService.unlockMonthlyWalkAchievements(saved.getUser());
         achievementsWalksService.unlockWalkAchievements(saved.getUser());
 
