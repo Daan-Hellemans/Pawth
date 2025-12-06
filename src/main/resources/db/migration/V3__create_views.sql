@@ -107,6 +107,35 @@ WHERE started_at >= date_trunc('week', now())
   AND started_at <  date_trunc('week', now()) + interval '1 week'
 GROUP BY user_id;
 
+CREATE OR REPLACE VIEW vw_leaderboard AS
+SELECT up.id                                  AS user_id,
+       COALESCE(SUM(CASE
+                        WHEN wd.started_at >= DATE_TRUNC('week', now())
+                            AND wd.started_at < DATE_TRUNC('week', now()) + INTERVAL '1 week'
+                            THEN wd.distance * COALESCE(wdc.dog_count, 0)
+                        ELSE 0
+           END), 0)::INTEGER                  AS points,
+       COALESCE(uwc.total_walks, 0)           AS total_walks,
+       COALESCE(wwc.weekly_walks, 0)::INTEGER AS weekly_walks,
+       COALESCE(ubc.badge_count, 0)           AS badge_count,
+       COALESCE(udc.dog_count, 0)             AS dog_count,
+       up.is_active                           AS is_active,
+       MIN(t.name)                            AS tier_name,
+       MIN(up.name)                           AS name,
+       MIN(up.profile_picture)                AS profile_picture
+FROM vw_user_profile up
+         LEFT JOIN vw_user_walk_count uwc ON up.id = uwc.user_id
+         LEFT JOIN vw_user_dog_count udc ON up.id = udc.user_id
+         LEFT JOIN vw_user_badge_count ubc ON up.id = ubc.user_id
+         LEFT JOIN vw_walk_distance wd ON up.id = wd.user_id
+         LEFT JOIN vw_walk_dog_count wdc ON wd.walk_id = wdc.walk_id
+         LEFT JOIN vw_weekly_walk_count wwc ON up.id = wwc.user_id
+         LEFT JOIN vw_subscription sub ON up.subscription_id = sub.id
+    AND sub.started_on IS NOT NULL
+    AND (sub.started_on + sub.duration * INTERVAL '1 second') > NOW()
+         LEFT JOIN vw_tier t ON sub.tier_id = t.id
+GROUP BY up.id, uwc.total_walks, wwc.weekly_walks, udc.dog_count, ubc.badge_count, t.name, up.is_active;
+
 /* GRANT PRIVILEGES */
 
 GRANT USAGE ON SCHEMA public TO pawthuser;
@@ -176,3 +205,6 @@ GRANT SELECT, INSERT, UPDATE, DELETE
 
 GRANT SELECT, INSERT, UPDATE, DELETE
     ON vw_weekly_walk_count TO pawthuser;
+
+GRANT SELECT, INSERT, UPDATE, DELETE
+    ON vw_leaderboard TO pawthuser;

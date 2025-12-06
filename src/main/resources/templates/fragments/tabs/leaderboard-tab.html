@@ -1,23 +1,59 @@
 <div th:fragment="leaderboard-tab" class="container">
     <div class="row">
+
         <div class="col-sm-6 col-12 mt-auto">
             <h2 class="mb-2 text-center">Leaderboard</h2>
             <h5 class="mb-3 text-center text-body-secondary" th:text="${weekRange}">Week</h5>
         </div>
 
         <div class="col-12 col-sm-6 mt-auto">
-            <div th:insert="~{this :: page-nav}" class="pe-sm-2 d-flex justify-content-center"></div>
-            <form id="leaderboard-search-form" class="d-flex mb-2">
-                <button type="button" class="btn btn-outline-secondary border-0 rounded-5 text-nowrap">
-                    <i class="bi bi-filter-square-fill"></i>
-                </button>
-                <div class="input-group me-2">
-                    <input type="text" id="leaderboard-search" name="q" placeholder="Search by name"
-                           th:value="${searchQuery}" class="form-control ms-auto" oninput="highlightAll()">
-                    <label for="leaderboard-search" hidden>Search name</label>
-                    <button type="submit" class="btn btn-secondary">
-                        <i class="bi bi-search"></i>
+            <div th:insert="~{fragments/leaderboard-elements :: page-nav}"
+                 class="pe-sm-2 d-flex justify-content-center">
+            </div>
+            <form id="leaderboard-search-form" class="col mb-2">
+                <div class="d-flex">
+                    <button type="button" id="toggle-sorting" class="btn btn-outline-secondary border-0 rounded-5 text-nowrap">
+                        <i class="bi bi-filter-square-fill"></i>
                     </button>
+                    <div class="input-group me-2">
+                        <input type="text" id="leaderboard-search" name="q" placeholder="Search by name"
+                               th:value="${searchQuery}" class="form-control ms-auto" oninput="highlightAll()">
+                        <label for="leaderboard-search" hidden>Search name</label>
+                        <button type="submit" class="btn btn-secondary" id="search-submit">
+                            <i class="bi bi-search"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="card bg-paper-50 px-2 py-1 mt-1 position-absolute shadow d-none" id="sorting-list" style="z-index: 67">
+
+                    <input type="hidden" id="leaderboard-sort" th:value="${sortQuery}">
+
+                    <h6 class="text-center text-secondary my-1">Sort by:</h6>
+                    <ul id="sort-list" class="list-group mb-2">
+                        <li th:replace="~{fragments/leaderboard-elements :: list-item(1, sort-num, 'Points')}"></li>
+                        <li th:replace="~{fragments/leaderboard-elements :: list-item(2, sort-num, 'Total walks')}"></li>
+                        <li th:replace="~{fragments/leaderboard-elements :: list-item(3, sort-num, 'Walks this week')}"></li>
+                        <li th:replace="~{fragments/leaderboard-elements :: list-item(4, sort-num, 'Badges earned')}"></li>
+                        <li th:replace="~{fragments/leaderboard-elements :: list-item(5, sort-num, 'Dogs')}"></li>
+                        <li th:replace="~{fragments/leaderboard-elements :: list-item(6, sort-other, 'Activity')}"></li>
+                        <li th:replace="~{fragments/leaderboard-elements :: list-item(7, sort-alpha, 'Tier name')}"></li>
+                        <li th:replace="~{fragments/leaderboard-elements :: list-item(8, sort-alpha, 'Display name')}"></li>
+                    </ul>
+
+                    <h6 class="text-center text-secondary mb-1">Ignore:</h6>
+                    <ul id="ignore-list" class="list-group mb-1">
+
+                    </ul>
+
+                    <div class="my-1 text-center">
+                        <button type="button" class="btn btn-secondary p-1 px-2 me-1" id="apply-sorting">
+                            Apply <i class="bi bi-funnel"></i>
+                        </button>
+                        <button type="button" class="btn btn-danger p-1 px-2" id="reset-sorting">
+                            Reset <i class="bi bi-arrow-counterclockwise"></i>
+                        </button>
+                    </div>
+
                 </div>
             </form>
         </div>
@@ -43,7 +79,7 @@
                     <img src="/images/badge_icon.png" class="icon-inline ms-1" alt="Badge Icon">
                     <span th:text="${entry.badgeCount}"></span>
                 </small>
-                <span class="badge rounded-pill bg-info ms-1"
+                <span class="badge rounded-pill bg-info bg-gradient ms-1"
                       th:text="${entry.tierName}" th:classappend="${entry.tierName == 'Pawtastic'} ? 'text-primary-emphasis'"></span>
                 <p class="mb-0 small text-muted">
                     Total walks: <span th:text="${entry.totalWalks}"></span>
@@ -61,27 +97,7 @@
         </div>
 
     </div>
-    <div class="d-flex justify-content-center mt-2">
-        <nav th:fragment="page-nav">
-            <ul class="pagination mb-2">
-                <li class="page-item" th:classappend="${page} == 0 ? 'disabled' : ''">
-                    <a class="page-link" href="#" th:data-page="${page} - 1"
-                       th:classappend="${page} == 0 ? ' disabled' : ''">
-                        <i class="bi bi-chevron-left fw-bold"></i>
-                    </a>
-                </li>
-                <li class="page-item disabled">
-                    <a class="page-link">
-                        Page <span th:text="${page} + 1"></span> of <span th:text="${totalPages}"></span>
-                    </a>
-                </li>
-                <li class="page-item" th:classappend="${page} + 1 == ${totalPages} ? 'disabled' : ''">
-                    <a class="page-link" href="#" th:data-page="${page} + 1"
-                       th:classappend="${page} + 1 == totalPages ? ' disabled' : ''">
-                        <i class="bi bi-chevron-right fw-bold"></i>
-                    </a>
-                </li>
-            </ul>
-        </nav>
+    <div class="d-flex justify-content-center mt-2"
+         th:insert="~{fragments/leaderboard-elements :: page-nav}">
     </div>
 </div>

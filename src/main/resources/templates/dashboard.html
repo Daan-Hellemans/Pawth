@@ -15,6 +15,7 @@
     </script>
 
     <script defer th:if="${remindersEnabled}" th:src="@{/js/reminders.js}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
 </head>
 <body th:replace="~{layouts/layout :: layout(~{::content}, ~{::head})}">
 <div th:fragment="content">
@@ -139,7 +140,11 @@
                 <div id="weather-content">Loading...</div>
             </div>
             <div class="tab-pane fade" id="leaderboard-pane" role="tabpanel">
-                <div id="leaderboard-content">Loading...</div>
+                <div id="leaderboard-content">
+                    <div class="text-center">
+                        <span class="spinner-border spinner-border mx-auto"></span>
+                    </div>
+                </div>
             </div>
             <div class="tab-pane fade" id="badges-pane" role="tabpanel">
                 <div id="badges-content">Loading...</div>

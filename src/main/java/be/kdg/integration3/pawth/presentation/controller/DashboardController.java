@@ -3,12 +3,12 @@ package be.kdg.integration3.pawth.presentation.controller;
 import be.kdg.integration3.pawth.domain.badge.Achievement;
 import be.kdg.integration3.pawth.domain.badge.EarnedBadge;
 import be.kdg.integration3.pawth.domain.preferences.UserPreferences;
+import be.kdg.integration3.pawth.domain.user.LeaderboardRow;
 import be.kdg.integration3.pawth.domain.user.User;
 import be.kdg.integration3.pawth.domain.weather.WeatherRecord;
 import be.kdg.integration3.pawth.domain.weather.WeatherStation;
 import be.kdg.integration3.pawth.presentation.viewmodel.ActivationForm;
 import be.kdg.integration3.pawth.presentation.viewmodel.WeeklyProgressViewModel;
-import be.kdg.integration3.pawth.repository.projection.LeaderboardEntry;
 import be.kdg.integration3.pawth.service.dog.DogService;
 import be.kdg.integration3.pawth.repository.achievements.EarnedBadgeRepository;
 import be.kdg.integration3.pawth.service.UserService;
@@ -28,6 +28,8 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
+import java.util.stream.IntStream;
 
 @Slf4j
 @Controller
@@ -126,8 +128,11 @@ public class DashboardController {
     @GetMapping("/dashboard/leaderboard")
     public String leaderboardTab(@RequestParam(defaultValue = "0", name = "page") int page,
                                  @RequestParam(required = false, name = "q") String q,
+                                 @RequestParam(required = false, name = "o") String o,
                                  Model model) {
-        Page<LeaderboardEntry> entriesPage = leaderboardService.getLeaderboardEntries(page, 10, q);
+        if (o == null || o.isBlank()) o = IntStream.range(1, 3).mapToObj(n -> n + "d").collect(Collectors.joining("-"));
+        System.out.println(o);
+        Page<LeaderboardRow> entriesPage = leaderboardService.getLeaderboard(page, 10, q, o);
 
         LocalDate today = LocalDate.now();
         LocalDate startOfWeek = today.with(java.time.DayOfWeek.MONDAY);
@@ -142,6 +147,7 @@ public class DashboardController {
         model.addAttribute("totalPages", entriesPage.getTotalPages());
         model.addAttribute("currentUser", userService.getCurrentUser().getName());
         model.addAttribute("searchQuery", q);
+        model.addAttribute("sortQuery", o);
         return "fragments/tabs/leaderboard-tab :: leaderboard-tab";
     }
 

@@ -1,8 +1,8 @@
 package be.kdg.integration3.pawth.service.leaderboard;
 
-import be.kdg.integration3.pawth.repository.projection.LeaderboardEntry;
+import be.kdg.integration3.pawth.domain.user.LeaderboardRow;
 import org.springframework.data.domain.Page;
 
 public interface LeaderboardService {
-    Page<LeaderboardEntry> getLeaderboardEntries(int page, int size, String q);
+    Page<LeaderboardRow> getLeaderboard(int page, int size, String q, String o);
 }
