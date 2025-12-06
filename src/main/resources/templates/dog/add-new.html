@@ -1,12 +1,15 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" lang="en">
-<head th:fragment="head">
-    <title>Add Dog - Pawth</title>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/layout}"
+      lang="en">
+<head>
+    <title>Add Dog</title>
     <link rel="stylesheet" th:href="@{/style/add-new-dog.css}">
     <script defer th:src="@{/js/add-new-dog.js}"></script>
 </head>
-<body th:replace="~{layouts/layout :: layout(~{::content}, ~{::head})}">
-<div th:fragment="content">
+<body th:with="navIndex=7">
+<main layout:fragment="content">
     <div class="container min-vh-100 d-flex flex-column align-items-center justify-content-start pt-4" id="main">
 
         <!-- DISCARD CHANGES LINK -->
@@ -124,6 +127,6 @@
 
         </form>
     </div>
-</div>
+</main>
 </body>
 </html>

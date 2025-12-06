@@ -1,11 +1,14 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/layout}"
+      lang="en">
 <head>
     <title>Order received</title>
     <link rel="stylesheet" th:href="@{/style/subscriptions.css}">
 </head>
-<body th:replace="~{layouts/layout :: layout(~{::content}, ~{::head})}">
-<div th:fragment="content">
+<body th:with="navIndex=8">
+<main layout:fragment="content">
     <div class="container py-5">
         <div class="row justify-content-center">
             <div class="col-md-8 col-lg-6">
@@ -23,6 +26,6 @@
             </div>
         </div>
     </div>
-</div>
+</main>
 </body>
 </html>

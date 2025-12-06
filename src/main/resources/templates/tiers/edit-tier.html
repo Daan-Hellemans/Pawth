@@ -1,10 +1,13 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" lang="en">
-<head th:fragment="head">
-    <title>Edit Tier - Pawth</title>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/layout}"
+      lang="en">
+<head>
+    <title>Edit Tier</title>
 </head>
-<body th:replace="~{layouts/layout :: layout(~{::content}, ~{::head})}">
-<div th:fragment="content">
+<body th:with="navIndex=8">
+<main layout:fragment="content">
     <div class="container">
         <h2>Edit Package Tier</h2>
 
@@ -27,6 +30,6 @@
             <button type="submit" class="btn btn-danger">Delete Tier</button>
         </form>
     </div>
-</div>
+</main>
 </body>
 </html>
