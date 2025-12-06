@@ -19,13 +19,6 @@
             let route = /*[[${route}]]*/ null;
             /*]]>*/
         </script>
-        <form id="auto-route-form" method="post" th:object="${form}">
-            <input type="hidden" name="_csrf" th:if="${_csrf}" th:value="${_csrf.token}">
-            <input type="hidden" th:field="*{startLatitude}" id="startLatitude">
-            <input type="hidden" th:field="*{startLongitude}" id="startLongitude">
-            <input type="hidden" th:field="*{distanceAmount}">
-            <input type="hidden" th:field="*{distanceUnit}">
-        </form>
         <div class="container d-flex flex-row align-items-start justify-content-start min-vh-100 w-100">
             <div id="map-preview">
                 <div id="map"></div>
@@ -36,7 +29,14 @@
                 <div class="paper paper-1"></div>
                 <div class="paper paper-2"></div>
                 <div class="paper-3 d-flex flex-column justify-content-center align-items-center p-4">
-                    <p class="mb-4 py-2 px-4 text-center fw-normal">Generating Route...</p>
+                    <form id="auto-route-form" th:action="@{/route/generate}" th:object="${form}" method="post">
+                        <input type="hidden" name="_csrf" th:if="${_csrf}" th:value="${_csrf.token}">
+                        <input type="hidden" th:field="*{startLatitude}" id="startLatitude">
+                        <input type="hidden" th:field="*{startLongitude}" id="startLongitude">
+                        <input type="hidden" th:field="*{distanceAmount}" id="distanceAmount">
+                        <input type="hidden" th:field="*{distanceUnit}" id="distanceUnit">
+                    </form>
+                        <p class="mb-4 py-2 px-4 text-center fw-normal">Generating Route...</p>
                     <div id="lap-controls" class="mt-2" th:if="${route != null}">
                         <label><input type="checkbox" id="show-first" checked> Lap 1</label>
                         <label class="ms-3"><input type="checkbox" id="show-second" checked> Lap 2</label>

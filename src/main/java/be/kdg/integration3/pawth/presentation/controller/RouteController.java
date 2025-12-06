@@ -44,7 +44,7 @@ public class RouteController {
     public String promptRouteMetrics(Model model) {
         log.info("Route generation form requested.");
         model.addAttribute("form", new DistanceRouteForm(200, "m"));
-        return "generatingRoute";
+        return "route-distance-form";
     }
 
     @PostMapping(value = "/generate", params = {"finishLatitude", "finishLongitude"})

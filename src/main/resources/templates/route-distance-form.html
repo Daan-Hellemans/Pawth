@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:fragment="head">
+    <title>Page Title - Pawth</title>
+    <link rel="stylesheet" th:href="@{/style/generatingRoute.css}">
+    <meta name="_csrf" th:if="${_csrf}" th:content="${_csrf.token}" />
+    <meta name="_csrf_header" th:if="${_csrf}" th:content="${_csrf.headerName}" />
+    <script th:src="@{/js/distanceForm.js}"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+</head>
+<body th:replace="~{layouts/layout :: layout(~{::content}, ~{::head})}">
+<div th:fragment="content">
+    <div class="container d-flex flex-row align-items-start justify-content-start min-vh-100 w-100">
+        <div id="map-preview">
+            <img th:src="@{/images/loading-map.jpg}" alt="Generating Map" id="map-image">
+        </div>
+        <div class="paper-stack">
+        <div class="paper-1 d-flex flex-column justify-content-center align-items-center p-4">
+            <h3>Plan your walk</h3>
+            <form id="distance-form" th:action="@{/route/generate}" th:object="${form}" method="post">
+                <input type="hidden" name="_csrf" th:if="${_csrf}" th:value="${_csrf.token}">
+                <input type="hidden" th:field="*{startLatitude}" id="startLatitude">
+                <input type="hidden" th:field="*{startLongitude}" id="startLongitude">
+
+                <div class="mb-2">
+                    <label for="distanceAmount">Distance</label>
+                    <input type="number" step="0.1" min="0.1" th:field="*{distanceAmount}" id="distanceAmount" class="form-control">
+                </div>
+                <div class="mb-3">
+                    <label for="distanceUnit">Unit</label>
+                    <select th:field="*{distanceUnit}" id="distanceUnit" class="form-select">
+                        <option value="m">Meters</option>
+                        <option value="km">Kilometers</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">Generate route</button>
+            </form>
+        </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
