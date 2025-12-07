@@ -21,4 +21,21 @@ public class DistanceRouteForm extends RouteForm {
     @Pattern(regexp = "^(m|km)$")
     private String distanceUnit;
 
+
+    public double getDistanceAmount() {
+        return distanceAmount;
+    }
+
+    public void setDistanceAmount(double distanceAmount) {
+        this.distanceAmount = distanceAmount;
+    }
+
+    public String getDistanceUnit() {
+        return distanceUnit;
+    }
+
+    public void setDistanceUnit(String distanceUnit) {
+        this.distanceUnit = distanceUnit;
+    }
+
 }

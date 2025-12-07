@@ -1,5 +1,6 @@
 package be.kdg.integration3.pawth.service.route.impl;
 
+import be.kdg.integration3.pawth.domain.route.completed.RouteConditions;
 import be.kdg.integration3.pawth.domain.route.completed.WalkedRoute;
 import be.kdg.integration3.pawth.domain.preferences.DogPreferences;
 import be.kdg.integration3.pawth.domain.preferences.UserPreferences;
@@ -72,6 +73,34 @@ public class RouteServiceImpl implements RouteService {
         log.info("Using strategy: {}", strategy.getClass().getSimpleName());
 
         return strategy.generate(start, targetDistance, generator, userPrefs, dogPrefs);
+    }
+
+    @Override
+    @Transactional
+    public WalkedRoute findById(Long id) {
+        WalkedRoute wr = routeRepository.findById(id);
+
+        // Initialize legs
+        wr.getLegs().size();
+
+        // Initialize steps for each leg
+        wr.getLegs().forEach(leg -> leg.getSteps().size());
+
+        return wr;
+    }
+
+    @Override
+    @Transactional
+    public void updateFeedback(Long id, Boolean isSatisfied, String conditions, String note) {
+        WalkedRoute route = routeRepository.findById(id);
+
+        route.setIsSatisfied(isSatisfied);
+        if (conditions != null) {
+            route.setConditions(RouteConditions.valueOf(conditions));
+        }
+        route.setNote(note);
+
+        routeRepository.save(route);
     }
 
 

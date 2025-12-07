@@ -25,4 +25,5 @@ public interface DogService {
     void map(Dog dog, DogPreferences preferences, FullDogForm form);
     void save(Dog dog);
     WeeklyProgressViewModel getWeeklyProgressForUser(Long id);
+    Long getOwnerIdByDogId(Long dogId);
 }

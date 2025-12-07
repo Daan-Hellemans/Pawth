@@ -213,6 +213,11 @@ public class DogServiceImpl implements DogService {
         return result;
     }
 
+    @Override
+    public Long getOwnerIdByDogId(Long dogId) {
+        return dogRepository.findOwnerIdById(dogId);
+    }
+
     private void fillProgress(Long userId, GoalType goalType, Function<List<Long>, List<Object[]>> achievedFetcher, WeeklyProgressViewModel.Goal progress) {
         List<Object[]> goals = dogRepository.findDogIdAndTargetByUserAndType(userId, goalType);
         if (goals.isEmpty()) return;

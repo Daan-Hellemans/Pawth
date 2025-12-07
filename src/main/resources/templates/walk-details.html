@@ -1,12 +1,15 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" lang="en">
-<head th:fragment="head">
-    <title>Walk Details - Pawth</title>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/layout}"
+      lang="en">
+<head>
+    <title>Walk Details</title>
     <script defer th:src="@{/js/walk-details.js}"></script>
 </head>
 
-<body th:replace="~{layouts/layout :: layout(~{::content}, ~{::head})}">
-<div th:fragment="content">
+<body th:with="navIndex=3">
+<main layout:fragment="content">
 
     <h1>Walk Details</h1>
 
@@ -69,6 +72,6 @@
 
     <a th:href="@{/history}" class="btn btn-secondary mt-3">Back</a>
 
-</div>
+</main>
 </body>
 </html>

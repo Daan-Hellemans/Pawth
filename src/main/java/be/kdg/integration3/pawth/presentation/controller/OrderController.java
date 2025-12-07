@@ -1,0 +1,43 @@
+package be.kdg.integration3.pawth.presentation.controller;
+
+import be.kdg.integration3.pawth.domain.order.Order;
+import be.kdg.integration3.pawth.repository.OrderRepository;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
+
+import java.time.LocalDateTime;
+
+@Controller
+public class OrderController {
+
+    private final OrderRepository orderRepository;
+
+    public OrderController(OrderRepository orderRepository) {
+        this.orderRepository = orderRepository;
+    }
+
+    @GetMapping("/order-station")
+    public String showOrderForm(Model model) {
+        Order order = new Order();
+        order.setPaid(false);
+        model.addAttribute("order", order);
+        return "order";
+    }
+
+    @PostMapping("/order-station")
+    public String submitOrder(@ModelAttribute("order") Order order) {
+        order.setCreatedAt(LocalDateTime.now());
+        order.setPaid(false);
+        orderRepository.save(order);
+        return "redirect:/order-confirmation";
+    }
+
+    @GetMapping("/order-confirmation")
+    public String showOrderConfirmation() {
+        return "order-confirmation";
+    }
+
+}

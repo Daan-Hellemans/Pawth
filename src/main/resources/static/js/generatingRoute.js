@@ -148,15 +148,25 @@ document.addEventListener("DOMContentLoaded", function () {
             legs: legs
         };
 
-        const token = document.querySelector('meta[name="_csrf"]').getAttribute('content');
-        const headerName = document.querySelector('meta[name="_csrf_header"]').getAttribute('content');
+        const csrfMeta = document.querySelector('meta[name="_csrf"]');
+        const csrfHeaderMeta = document.querySelector('meta[name="_csrf_header"]');
+
+        let token = null;
+        let headerName = null;
+
+        if (csrfMeta && csrfHeaderMeta) {
+            token = csrfMeta.getAttribute('content');
+            headerName = csrfHeaderMeta.getAttribute('content');
+        }
+
+        const headers = { "Content-Type": "application/json" };
+        if (token && headerName) {
+            headers[headerName] = token;
+        }
 
         fetch("/route/save", {
             method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-                [headerName]: token
-            },
+            headers,
             body: JSON.stringify(fullWalkData)
         }).then(response => {
             if (response.ok) {

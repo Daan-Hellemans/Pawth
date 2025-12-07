@@ -10,7 +10,6 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 @Entity
-@Immutable
 @Table(name = "vw_subscription")
 @Data
 public class Subscription {

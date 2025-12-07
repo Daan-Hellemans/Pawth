@@ -12,7 +12,11 @@ public interface UserService {
 
     void registerUser(String username, String email, String password, String name, String timezone);
 
+    String generateUniqueAnonymousName();
+
     User findByUsername(String username);
+
+    User findByName(String name);
 
     boolean existsByUsername(String username);
 
@@ -28,6 +32,9 @@ public interface UserService {
 
     @Transactional
     void updateProfilePicture(String avatarUrl, MultipartFile customAvatar);
+
+    @Transactional
+    String regenerateRandomName();
 
     List<String> getAvatarUrls();
 }

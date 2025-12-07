@@ -8,9 +8,10 @@ import be.kdg.integration3.pawth.domain.weather.WeatherRecord;
 import be.kdg.integration3.pawth.domain.weather.WeatherStation;
 import be.kdg.integration3.pawth.presentation.viewmodel.ActivationForm;
 import be.kdg.integration3.pawth.presentation.viewmodel.WeeklyProgressViewModel;
-import be.kdg.integration3.pawth.service.dog.DogService;
 import be.kdg.integration3.pawth.repository.achievements.EarnedBadgeRepository;
+import be.kdg.integration3.pawth.service.NotificationService;
 import be.kdg.integration3.pawth.service.UserService;
+import be.kdg.integration3.pawth.service.dog.DogService;
 import be.kdg.integration3.pawth.service.weather.WeatherService;
 import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
@@ -32,12 +33,18 @@ public class DashboardController {
     private final UserService userService;
     private final DogService dogService;
     private final EarnedBadgeRepository earnedBadgeRepository;
+    private final NotificationService notificationService;
 
-    public DashboardController(WeatherService weatherService, UserService userService, DogService dogService, EarnedBadgeRepository earnedBadgeRepository) {
+    public DashboardController(WeatherService weatherService,
+                               UserService userService,
+                               DogService dogService,
+                               EarnedBadgeRepository earnedBadgeRepository,
+                               NotificationService notificationService) {
         this.weatherService = weatherService;
         this.userService = userService;
         this.dogService = dogService;
         this.earnedBadgeRepository = earnedBadgeRepository;
+        this.notificationService = notificationService;
     }
 
     @GetMapping("/")
@@ -153,6 +160,19 @@ public class DashboardController {
         return (weather != null)
                 ? ResponseEntity.ok(weather)
                 : ResponseEntity.notFound().build();
+    }
+
+    // Polling endpoint for scheduled reminders
+    @GetMapping("/api/reminders/latest")
+    @ResponseBody
+    public ResponseEntity<String> latestReminder() {
+        User user = userService.getCurrentUser();
+        return notificationService.getLatestReminder(user.getId())
+                .map(msg -> {
+                    notificationService.clearLatestReminder(user.getId());
+                    return ResponseEntity.ok(msg);
+                })
+                .orElseGet(() -> ResponseEntity.noContent().build());
     }
 
     record Leader(String username, int points) {}

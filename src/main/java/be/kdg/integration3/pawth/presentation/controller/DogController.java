@@ -6,6 +6,8 @@ import be.kdg.integration3.pawth.presentation.viewmodel.FullDogForm;
 import be.kdg.integration3.pawth.service.dog.DogService;
 import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.parameters.P;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -30,7 +32,8 @@ public class DogController {
     }
 
     @GetMapping("/{id}")
-    public String fetchDog(@PathVariable("id") Long id, Model model) {
+    @PreAuthorize("@dogSecurity.canAccessDog(#id)")
+    public String fetchDog(@P("id") @PathVariable("id") Long id, Model model) {
         model.addAttribute("fullDog", dogService.getDogByIdWithPreferencesAsForm(id));
         model.addAttribute("dogId", id);
         model.addAttribute("avatars", dogService.getAvatarUrls());
@@ -58,7 +61,8 @@ public class DogController {
     }
 
     @GetMapping("/{id}/preferences")
-    public String showPreferencesForm(@PathVariable("id") Long id, Model model) {
+    @PreAuthorize("@dogSecurity.canAccessDog(#id)")
+    public String showPreferencesForm(@P("id") @PathVariable("id") Long id, Model model) {
         model.addAttribute("preferences", new DogPreferencesForm());
         model.addAttribute("dogId", id);
         model.addAttribute("dogName", dogService.getDogById(id).getName());
@@ -66,7 +70,8 @@ public class DogController {
     }
 
     @PostMapping("/{id}/preferences")
-    public String savePreferences(@Valid @ModelAttribute("preferences") DogPreferencesForm form,
+    @PreAuthorize("@dogSecurity.canAccessDog(#id)")
+    public String savePreferences(@P("id") @Valid @ModelAttribute("preferences") DogPreferencesForm form,
                                   BindingResult result, @PathVariable("id") Long id, Model model) {
         if (result.hasErrors()) {
             model.addAttribute("preferences", form);
@@ -79,7 +84,8 @@ public class DogController {
     }
 
     @PostMapping("/{id}/edit")
-    public String updateDog(@PathVariable("id") Long id, @Valid @ModelAttribute("fullDog") FullDogForm form, BindingResult result, Model model) {
+    @PreAuthorize("@dogSecurity.canAccessDog(#id)")
+    public String updateDog(@P("id") @PathVariable("id") Long id, @Valid @ModelAttribute("fullDog") FullDogForm form, BindingResult result, Model model) {
         if (result.hasErrors()) {
             FullDogForm current = dogService.getDogByIdWithPreferencesAsForm(id);
             form.setAvatarUrl(current.getAvatarUrl());
@@ -93,7 +99,8 @@ public class DogController {
     }
 
     @PostMapping("/{id}/edit-avatar")
-    public String updateDogAvatar(@PathVariable("id") Long id,
+    @PreAuthorize("@dogSecurity.canAccessDog(#id)")
+    public String updateDogAvatar(@P("id") @PathVariable("id") Long id,
                                   @RequestParam(value = "avatarUrl", required = false) String avatarUrl,
                                   @RequestParam(value = "customAvatar", required = false) MultipartFile customAvatar, Model model) {
         dogService.updateDogAvatar(id, avatarUrl, customAvatar);
@@ -101,7 +108,8 @@ public class DogController {
     }
 
     @PostMapping("/{id}/delete")
-    public String deleteDog(@PathVariable("id") Long id) {
+    @PreAuthorize("@dogSecurity.canAccessDog(#id)")
+    public String deleteDog(@P("id") @PathVariable("id") Long id) {
         dogService.removeDog(id);
         return "redirect:/dog/all-dogs";
     }

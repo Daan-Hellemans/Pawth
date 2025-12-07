@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" xmlns="http://www.w3.org/1999/html"
+      layout:decorate="~{layouts/layout}"
+      lang="en">
+<head>
+    <title>Subscription Pending</title>
+    <link rel="stylesheet" th:href="@{/style/subscriptions.css}">
+</head>
+<body>
+    <main layout:fragment="content">
+    <div class="container">
+        <div class="container py-5">
+            <h1 class="mb-4 text-center text-light">Subscription requested</h1>
+            <p class="text-center text-light">
+                Your subscription request has been sent to the admin. You will get access once it is confirmed.
+            </p>
+        </div>
+    </div>
+</main>
+</body>
+</html>

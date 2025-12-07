@@ -1,42 +1,46 @@
 package be.kdg.integration3.pawth.service;
 
-import be.kdg.integration3.pawth.domain.preferences.UserPreferences;
 import be.kdg.integration3.pawth.domain.user.User;
-import be.kdg.integration3.pawth.repository.ReminderSettingRepository;
+import be.kdg.integration3.pawth.repository.UserRepository;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
+
+import java.time.LocalTime;
+import java.time.temporal.ChronoUnit;
+import java.util.List;
 
 @Service
 public class ReminderService {
 
-    private final ReminderSettingRepository reminderRepo;
     private final NotificationService notificationService;
-    private final UserService userService;
+    private final UserRepository userRepository;
 
-    public ReminderService(ReminderSettingRepository reminderRepo,
-                           NotificationService notificationService,
-                           UserService userService) {
-        this.reminderRepo = reminderRepo;
+    public ReminderService(NotificationService notificationService,
+                           UserRepository userRepository) {
         this.notificationService = notificationService;
-        this.userService = userService;
+        this.userRepository = userRepository;
     }
 
+    // Every minute
     @Scheduled(cron = "0 * * * * *")
     public void sendReminders() {
-        User user = userService.getCurrentUser();
-        if (user == null) {
-            return;
+        LocalTime now = LocalTime.now().truncatedTo(ChronoUnit.MINUTES);
+        System.out.println("sendReminders tick at " + now);
+
+        List<User> users = userRepository.findAllWithReminderAt(now);
+        System.out.println("Users found for reminder at " + now + ": " + users.size());
+
+        for (User user : users) {
+            if (user.getPreferences() == null || !user.getPreferences().isRemindersActive()) {
+                System.out.println("Skipping user " + user.getId() + " (preferences inactive)");
+                continue;
+            }
+
+            System.out.println("Sending reminder to user " + user.getId());
+            notificationService.sendReminder(
+                    user.getId(),
+                    "Time to walk your dog!"
+            );
         }
-
-        UserPreferences prefs = user.getPreferences();
-
-        if (prefs == null || !Boolean.TRUE.equals(prefs.getRemindersEnabled())) {
-            return;
-        }
-
-        notificationService.sendReminder(
-                user.getId(),
-                "Time to walk your dog! (test reminder)"
-        );
     }
 }

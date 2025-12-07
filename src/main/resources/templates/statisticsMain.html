@@ -1,6 +1,9 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" lang="en">
-<head th:fragment="head">
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/layout}"
+      lang="en">
+<head>
     <title>Statistics Dashboard</title>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chartjs-chart-matrix"></script>
@@ -15,8 +18,8 @@
         let userId = /*[[${userId}]]*/;
     </script>
 </head>
-<body th:replace="~{layouts/layout :: layout(~{::content}, ~{::head})}">
-    <div th:fragment="content">
+<body th:with="navIndex=8">
+    <main layout:fragment="content">
         <div class="container">
             <div id="chart-buttons">
                 <button class="chart-btn" data-chart="heatmap">Heatmap</button>
@@ -52,6 +55,6 @@
                 </div>
             </div>
         </div>
-    </div>
+    </main>
 </body>
 </html>

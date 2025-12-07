@@ -41,7 +41,7 @@ public class User {
     @Column(name = "profile_picture", length = 32)
     private String profilePictureUrl = "/images/placeholder_user.jpg";
 
-    @Column(length = 128)
+    @Column(nullable = false, length = 128)
     private String name;
 
     @Column(columnDefinition = "TEXT")

@@ -162,6 +162,8 @@ let totalDistance = 0;
 let totalSeconds = 0;
 let currentLeg = 1;
 let timerInterval;
+let startTime = Date.now();
+const legs = [];
 
 let plannedPolyline = null;
 let completedPolyline = null;
@@ -264,7 +266,16 @@ function onLocation(position) {
         distanceEl.textContent = Math.round(totalDistance) + " m";
     }
 
-    positions.push(newPoint);
+    const point = {
+        lat,
+        lng,
+        timestamp: position.timestamp,
+        leg: currentLeg,
+        cumulativeDistance: totalDistance || 0
+    }
+
+    positions.push(point);
+
     completedPolyline.addLatLng(newPoint);
 
     if (!userMarker) {
@@ -295,11 +306,63 @@ function startTracking() {
 }
 
 function stopTracking() {
-    if (watchId !== null)
+    if (watchId !== null && navigator.geolocation) {
         navigator.geolocation.clearWatch(watchId);
-    watchId = null;
+        watchId = null;
+    }
+    if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+    }
+}
 
-    clearInterval(timerInterval);
+function buildLegsFromPositions(pos) {
+    const legMap = new Map();
+
+    pos.forEach(p => {
+        const legIndex = p.leg || 1;
+        if (!legMap.has(legIndex)) {
+            legMap.set(legIndex,[]);
+        }
+        legMap.get(legIndex).push(p);
+    });
+
+    console.log(legMap.size);
+
+    for (const [, legPositions] of legMap.entries()){
+        console.log("step");
+        const steps = legPositions.map((p,idx) => ({
+            distance: idx===0 ? 0 : p.cumulativeDistance - legPositions[idx-1].cumulativeDistance,
+            type: "ROAD",
+            isLit: true,
+            latitude: p.lat,
+            longitude: p.lng
+        }));
+        legs.push({steps});
+    }
+
+    console.log(legs);
+
+}
+
+function saveWalk(walk) {
+    fetch("/route/save", {
+        method: 'POST',
+        headers: {
+            'Content-type': 'application/json'
+        },
+        body: JSON.stringify(walk)
+    }).then( response => {
+        if(response.ok) {
+            return response.json();
+        } else {
+            throw new Error("failed to save walk");
+        }
+    }).then( data => {
+        window.location.href=`/route/walk/${data.walkId}`;
+    }).catch(error => {
+        alert("Error: " + error.message);
+    })
 }
 
 // --- BUTTONS ---
@@ -335,11 +398,12 @@ legBtn.addEventListener('click', () => {
     if (currentLeg === 1) {
         stopTracking();
 
-        document.getElementById("stepsLeg1").value = JSON.stringify(positions);
+        //document.getElementById("stepsLeg1").value = JSON.stringify(positions);
         currentLeg = 2;
         currentStepIndex = 0;
         legEl.textContent = "Leg 2 / 2";
 
+        buildLegsFromPositions(positions);
         positions = [];
         completedPolyline.setLatLngs([]);
         activeRoute = plannedLeg2;
@@ -370,11 +434,23 @@ legBtn.addEventListener('click', () => {
     else {
         stopTracking();
 
-        document.getElementById("stepsLeg2").value = JSON.stringify(positions);
-        document.getElementById("totalDistance").value = totalDistance;
-        document.getElementById("totalDuration").value = totalSeconds;
+
+        const finishedAt = Date.now();
+        buildLegsFromPositions(positions);
+        const walk = {
+            startedAt: new Date(startTime).toISOString(),
+            durationSeconds: totalSeconds,
+            note: null,
+            isSatisfied: null,
+            conditions: null,
+            latitude: positions[0]?.lat ?? null,
+            longitude: positions[0]?.lng ?? null,
+            legs: legs
+        };
+
+        saveWalk(walk);
 
         stopVoice();
-        document.getElementById("walkForm").submit();
+
     }
 });
