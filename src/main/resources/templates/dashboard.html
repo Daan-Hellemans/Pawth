@@ -112,6 +112,13 @@
             </div>
         </div>
 
+        <!-- NEW: reminder alert -->
+        <div th:if="${reminderMessage}" class="mb-3" style="max-width: 540px; width: 100%;">
+            <div class="alert alert-info text-center" th:text="${reminderMessage}">
+                Time to walk your dog!
+            </div>
+        </div>
+
         <ul class="nav nav-tabs" id="dashboardTabs" role="tablist">
             <li class="nav-item">
                 <button class="nav-link active" id="weather-tab"
