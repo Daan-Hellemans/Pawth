@@ -75,13 +75,6 @@ public class DashboardController {
                 prefs != null && Boolean.TRUE.equals(prefs.getRemindersEnabled());
         model.addAttribute("remindersEnabled", remindersEnabled);
 
-        // NEW: expose latest reminder for this user, if any
-        notificationService.getLatestReminder(user.getId())
-                .ifPresent(msg -> {
-                    model.addAttribute("reminderMessage", msg);
-                    notificationService.clearLatestReminder(user.getId());
-                });
-
         WeeklyProgressViewModel progress = dogService.getWeeklyProgressForUser(user.getId());
         model.addAttribute("weeklyProgress", progress);
 
@@ -167,6 +160,19 @@ public class DashboardController {
         return (weather != null)
                 ? ResponseEntity.ok(weather)
                 : ResponseEntity.notFound().build();
+    }
+
+    // Polling endpoint for scheduled reminders
+    @GetMapping("/api/reminders/latest")
+    @ResponseBody
+    public ResponseEntity<String> latestReminder() {
+        User user = userService.getCurrentUser();
+        return notificationService.getLatestReminder(user.getId())
+                .map(msg -> {
+                    notificationService.clearLatestReminder(user.getId());
+                    return ResponseEntity.ok(msg);
+                })
+                .orElseGet(() -> ResponseEntity.noContent().build());
     }
 
     record Leader(String username, int points) {}

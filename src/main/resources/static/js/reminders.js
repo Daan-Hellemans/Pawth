@@ -1,8 +1,7 @@
-window.addEventListener('DOMContentLoaded', () => {
-    if (window.__PAWTH_REMINDER_SHOWN__) {
-        return;
-    }
-    window.__PAWTH_REMINDER_SHOWN__ = true;
+// reminders.js
+
+function showPawthReminder(message) {
+    console.log("showPawthReminder called with:", message);
 
     if (window.REMINDERS_ENABLED === false) {
         return;
@@ -14,9 +13,15 @@ window.addEventListener('DOMContentLoaded', () => {
     }
 
     if (Notification.permission === "granted") {
-        new Notification("Pawth", { body: "Time to walk your dog! (test reminder)" });
+        new Notification("Pawth", { body: message });
+    } else if (Notification.permission === "default") {
+        Notification.requestPermission().then(permission => {
+            if (permission === "granted") {
+                new Notification("Pawth", { body: message });
+            }
+        });
     }
-}, { once: true });
+}
 
 function enableNotifications() {
     if (window.REMINDERS_ENABLED === false) {

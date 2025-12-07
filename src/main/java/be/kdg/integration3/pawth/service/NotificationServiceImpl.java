@@ -14,16 +14,19 @@ public class NotificationServiceImpl implements NotificationService {
     @Override
     public void sendReminder(Long userId, String message) {
         latestReminderByUser.put(userId, message);
-        System.out.println("Reminder for user " + userId + ": " + message);
+        System.out.println("Stored reminder for user " + userId + ": " + message);
     }
 
     @Override
     public Optional<String> getLatestReminder(Long userId) {
-        return Optional.ofNullable(latestReminderByUser.get(userId));
+        String value = latestReminderByUser.get(userId);
+        System.out.println("Fetching reminder for user " + userId + " -> " + value);
+        return Optional.ofNullable(value);
     }
 
     @Override
     public void clearLatestReminder(Long userId) {
         latestReminderByUser.remove(userId);
+        System.out.println("Cleared reminder for user " + userId);
     }
 }
