@@ -8,12 +8,60 @@
     <div class="container">
         <h2>Create New Package Tier</h2>
 
-        <form th:action="@{/templates/tiers/create}" th:object="${tierForm}" method="post">
-            <input type="hidden" name="_csrf" th:if="${_csrf}" th:value="${_csrf.token}">
+        <form th:action="@{/tiers/create}" th:object="${tierForm}" method="post" class="mt-3">
 
-            <!-- TODO: Add form fields for tier creation -->
-            <!-- Fields needed: name, description, price, maxDogs, maxRoutes, maxWalks -->
-            <!-- Checkboxes: isActive, adsRequired, canCustomize, seesWeather, hasBadges, hasDetails, hasReminders -->
+            <input type="hidden" name="_csrf" th:if="${_csrf}" th:value="${_csrf.token}"/>
+            <div class="mb-3">
+                <label class="form-label">Name</label>
+                <input type="text" th:field="*{name}" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Description</label>
+                <textarea th:field="*{description}" class="form-control" rows="3"></textarea>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Price (€)</label>
+                <input type="number" th:field="*{price}" class="form-control" step="0.01" min="0" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Max Dogs</label>
+                <input type="number" th:field="*{maxDogs}" class="form-control" min="0" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Max Routes</label>
+                <input type="number" th:field="*{maxRoutes}" class="form-control" min="0" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Max Walks</label>
+                <input type="number" th:field="*{maxWalks}" class="form-control" min="0" required>
+            </div>
+
+            <h4 class="mt-4">Features</h4>
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" th:field="*{active}">
+                <label class="form-check-label">Active</label>
+            </div>
+
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" th:field="*{adsRequired}">
+                <label class="form-check-label">Ads Required</label>
+            </div>
+
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" th:field="*{canCustomize}">
+                <label class="form-check-label">Customization</label>
+            </div>
+
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" th:field="*{seesWeather}">
+                <label class="form-check-label">Weather Access</label>
+            </div>
+
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" th:field="*{hasBadges}">
+                <label class="form-check-label">Badges</label>
+            </div>
 
             <button type="submit">Create Tier</button>
         </form>
