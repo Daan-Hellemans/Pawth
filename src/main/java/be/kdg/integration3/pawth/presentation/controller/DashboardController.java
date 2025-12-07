@@ -135,6 +135,7 @@ public class DashboardController {
                                  @RequestParam(required = false, name = "o") String o,
                                  Model model) {
         o = leaderboardService.processOrderQuery(o);
+        log.info("Leaderboard requested (p{}) { q: '{}', o: '{}' }", page, q, o);
         Page<LeaderboardRow> entriesPage = leaderboardService.getLeaderboard(page, 10, q, o);
         model.addAttribute("weekRange", leaderboardService.getWeekRange());
         model.addAttribute("currentUser", userService.getCurrentUser().getName());
