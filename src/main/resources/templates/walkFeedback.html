@@ -1,12 +1,15 @@
 <!DOCTYPE html>
 
-<html xmlns:th="http://www.thymeleaf.org" lang="en">
-<head th:fragment="head">
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/layout}"
+      lang="en">
+<head>
     <title>Page Title - Pawth</title>
     <link rel="stylesheet" th:href="@{/style/generatingRoute.css}">
 </head>
-<body th:replace="~{layouts/layout :: layout(~{::content}, ~{::head})}">
-<div th:fragment="content">
+<body>
+<main layout:fragment="content">
     <div class="container d-flex flex-row align-items-start justify-content-start min-vh-100 w-100">
         <div id="map-preview">
             <img th:src="@{/images/loading-map.jpg}" alt="Generating Map" id="map-image">
@@ -40,6 +43,6 @@
             </div>
         </div>
     </div>
-</div>
+</main>
 </body>
 </html>
