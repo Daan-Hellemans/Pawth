@@ -13,17 +13,18 @@ import java.util.Optional;
 
 @Repository
 public interface UserRepository extends JpaRepository<User, Long> {
+
     Optional<User> findByUsername(String username);
     Optional<User> findByName(String name);
     boolean existsByUsername(String username);
     boolean existsByEmail(String email);
 
     @Query("""
-        SELECT u FROM User u
-        LEFT JOIN FETCH u.weatherStation ws
-        LEFT JOIN FETCH ws.records
-        WHERE u.username = :username
-    """)
+                SELECT u FROM User u
+                LEFT JOIN FETCH u.weatherStation ws
+                LEFT JOIN FETCH ws.records
+                WHERE u.username = :username
+            """)
     Optional<User> findUserWithWeatherAndRecords(@Param("username") String username);
 
     @Modifying
@@ -41,4 +42,5 @@ public interface UserRepository extends JpaRepository<User, Long> {
           AND u.preferences.reminderTime = :time
     """)
     List<User> findAllWithReminderAt(@Param("time") LocalTime time);
+
 }
