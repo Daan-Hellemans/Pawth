@@ -7,6 +7,8 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
+import java.time.LocalTime;
+import java.util.List;
 import java.util.Optional;
 
 @Repository
@@ -15,6 +17,7 @@ public interface UserRepository extends JpaRepository<User, Long> {
     Optional<User> findByName(String name);
     boolean existsByUsername(String username);
     boolean existsByEmail(String email);
+
     @Query("""
         SELECT u FROM User u
         LEFT JOIN FETCH u.weatherStation ws
@@ -25,9 +28,17 @@ public interface UserRepository extends JpaRepository<User, Long> {
 
     @Modifying
     @Query(value= """
-    UPDATE vw_user_profile
-    SET subscription_id = :subscription_id
-    WHERE id = :id
-""", nativeQuery=true)
+        UPDATE vw_user_profile
+        SET subscription_id = :subscription_id
+        WHERE id = :id
+    """, nativeQuery=true)
     void setSubscriptionForUser(@Param("id") Long userId, @Param("subscription_id") Long subscriptionId);
+
+    @Query("""
+        SELECT u
+        FROM User u
+        WHERE u.preferences.remindersEnabled = true
+          AND u.preferences.reminderTime = :time
+    """)
+    List<User> findAllWithReminderAt(@Param("time") LocalTime time);
 }

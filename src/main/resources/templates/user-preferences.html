@@ -5,6 +5,17 @@
       lang="en">
 <head>
     <title>User Preferences</title>
+
+    <!-- Load reminder JS and show one-time notification when reminders were just enabled -->
+    <script th:if="${remindersJustEnabled}" th:src="@{/js/reminders.js}"></script>
+    <script th:if="${remindersJustEnabled}" th:inline="javascript">
+        /*<![CDATA[*/
+        window.REMINDERS_ENABLED = true;
+        document.addEventListener('DOMContentLoaded', function () {
+            showPawthReminder("Reminders are enabled. You’ll get a notification at your preferred time.");
+        });
+        /*]]>*/
+    </script>
 </head>
 
 <body th:with="navIndex=7">
@@ -16,7 +27,6 @@
     <div th:if="${success}" class="alert alert-success text-center">
         Preferences saved successfully!
     </div>
-
 
     <form th:action="@{/preferences}" th:object="${preferencesForm}" method="post">
 

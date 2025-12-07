@@ -5,11 +5,8 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
-import java.util.Optional;
 
 @Repository
-public interface ReminderSettingRepository extends JpaRepository<Reminder, Long> {
-    List<Reminder> findAllByIsSentTrue();
-    Optional<Reminder> findByUserId(Long userId);
-
+public interface ReminderRepository extends JpaRepository<Reminder, Long> {
+    List<Reminder> findAllByUser_Id(Long userId);
 }
