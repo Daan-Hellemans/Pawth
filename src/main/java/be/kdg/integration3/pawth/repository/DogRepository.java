@@ -55,4 +55,6 @@ public interface DogRepository extends JpaRepository<Dog, Long> {
             """, nativeQuery = true)
     List<Object[]> sumDurationByDogIds(@Param("dogIds") List<Long> dogIds);
 
+    @Query(value = "SELECT d.user_id FROM vw_dog_profile d WHERE d.id = :id", nativeQuery = true)
+    Long findOwnerIdById(@Param("id") Long id);
 }

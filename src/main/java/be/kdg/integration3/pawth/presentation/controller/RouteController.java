@@ -1,5 +1,6 @@
 package be.kdg.integration3.pawth.presentation.controller;
 
+import be.kdg.integration3.pawth.domain.dog.Dog;
 import be.kdg.integration3.pawth.domain.route.completed.*;
 import be.kdg.integration3.pawth.domain.route.generated.GeneratedRoute;
 import be.kdg.integration3.pawth.presentation.viewmodel.WalkedRouteViewModel;
@@ -8,12 +9,14 @@ import be.kdg.integration3.pawth.presentation.viewmodel.route.FinishRouteForm;
 import be.kdg.integration3.pawth.service.UserService;
 import be.kdg.integration3.pawth.service.achievements.AchievementsMonthlyService;
 import be.kdg.integration3.pawth.service.achievements.AchievementsWalksService;
+import be.kdg.integration3.pawth.service.dog.DogService;
 import be.kdg.integration3.pawth.service.route.RouteService;
 import jakarta.servlet.http.HttpSession;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.util.RouteMatcher;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.Duration;
@@ -31,19 +34,25 @@ public class RouteController {
     private final UserService userService;
     private final AchievementsMonthlyService achievementsMonthlyService;
     private final AchievementsWalksService achievementsWalksService;
+    private final DogService dogService;
 
-    public RouteController(RouteService routeService, UserService userService, AchievementsMonthlyService achievementsMonthlyService, AchievementsWalksService achievementsWalksService) {
+    public RouteController(RouteService routeService, UserService userService, AchievementsMonthlyService achievementsMonthlyService, AchievementsWalksService achievementsWalksService, DogService dogService) {
         this.routeService = routeService;
         this.userService = userService;
         this.achievementsMonthlyService = achievementsMonthlyService;
         this.achievementsWalksService = achievementsWalksService;
+        this.dogService = dogService;
     }
 
     @GetMapping("/generate")
     public String promptRouteMetrics(Model model) {
         log.info("Route generation form requested.");
         model.addAttribute("form", new DistanceRouteForm(200, "m"));
-        return "generatingRoute";
+
+        List<Dog> dogs = dogService.getCurrentUsersDogs();
+
+        model.addAttribute("dogs", dogs);
+        return "route-distance-form";
     }
 
     @PostMapping(value = "/generate", params = {"finishLatitude", "finishLongitude"})
@@ -63,7 +72,7 @@ public class RouteController {
     }
 
     @PostMapping(value = "/generate", params = {"distanceAmount", "distanceUnit"})
-    public String generateRoute(Model model, @ModelAttribute DistanceRouteForm form, HttpSession session) {
+    public String generateRoute(Model model, @ModelAttribute DistanceRouteForm form, @RequestParam(required = false) Long dogId, HttpSession session) {
         log.info("Route generation requested with distance.");
 
         int multiplier = form.getDistanceUnit().equals("km") ? 1000 : 1;
@@ -76,6 +85,7 @@ public class RouteController {
         );
 
         session.setAttribute("CURRENT_ROUTE", route);
+        session.setAttribute("CURRENT_DOG_ID",dogId);
 
         model.addAttribute("form", form);
         model.addAttribute("route", route);
@@ -83,15 +93,20 @@ public class RouteController {
     }
 
     @PostMapping("/save")
-    public ResponseEntity<?> save(@RequestBody WalkedRouteViewModel routeViewModel) {
+    public ResponseEntity<?> save(@RequestBody WalkedRouteViewModel routeViewModel, HttpSession session) {
         WalkedRoute walkedRoute = new WalkedRoute();
+
+        System.out.println(routeViewModel.getLegs().size());
 
         walkedRoute.setUser(userService.getCurrentUser());
         walkedRoute.setStartedAt(OffsetDateTime.parse(routeViewModel.getStartedAt()).toLocalDateTime());
         walkedRoute.setDuration(Duration.ofSeconds(routeViewModel.getDurationSeconds()));
         walkedRoute.setNote(routeViewModel.getNote());
         walkedRoute.setIsSatisfied(routeViewModel.getIsSatisfied());
-        walkedRoute.setConditions(RouteConditions.valueOf(routeViewModel.getConditions()));
+        if (routeViewModel.getConditions() == null || routeViewModel.getConditions().isEmpty()) {
+            walkedRoute.setConditions(null);
+        } else {
+        walkedRoute.setConditions(RouteConditions.valueOf(routeViewModel.getConditions()));}
         walkedRoute.setLatitude(routeViewModel.getLatitude());
         walkedRoute.setLongitude(routeViewModel.getLongitude());
 
@@ -106,7 +121,7 @@ public class RouteController {
                         step.setLeg(leg);
                         step.setDistance(stepVM.getDistance());
                         step.setType(StepType.valueOf(stepVM.getType().toUpperCase()));
-                        step.setIsLit(stepVM.getLit());
+                        step.setIsLit(stepVM.getIsLit());
                         step.setLatitude(stepVM.getLatitude());
                         step.setLongitude(stepVM.getLongitude());
                         return step;
@@ -120,6 +135,7 @@ public class RouteController {
         }
 
         WalkedRoute saved = routeService.saveRoute(walkedRoute);
+
         achievementsMonthlyService.unlockMonthlyWalkAchievements(saved.getUser());
         achievementsWalksService.unlockWalkAchievements(saved.getUser());
 
@@ -139,4 +155,19 @@ public class RouteController {
         return "track-walk";
     }
 
+    @GetMapping("/walk/{id}")
+    public String showWalkFeedback(@PathVariable Long id, Model model) {
+       // WalkedRoute walkedRoute = routeService.findById(id);
+        model.addAttribute("walkId", id);
+        return "walkFeedback";
+    }
+
+    @PostMapping("/walk/{id}/feedback")
+    public String updateFeedback(@PathVariable Long id,
+                                 @RequestParam(required = false) Boolean isSatisfied,
+                                 @RequestParam String conditions,
+                                 @RequestParam(required = false) String notes){
+        routeService.updateFeedback(id, isSatisfied, conditions, notes);
+        return "redirect:/walks/" + id + "/summary";
+    }
 }

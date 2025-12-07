@@ -1,18 +1,21 @@
 <!DOCTYPE html>
 
-<html xmlns:th="http://www.thymeleaf.org" lang="en">
-<head th:fragment="head">
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/layout}"
+      lang="en">
+<head>
     <!-- Set title for page here -->
-    <title>Page Title - Pawth</title>
+    <title>Page Title</title>
     <!-- Optional: page-specific styles/scripts below - Example:
     <link rel="stylesheet" th:href="@{/style/map.css}">
     -->
 </head>
-<body th:replace="~{layouts/layout :: layout(~{::content}, ~{::head})}">
-    <div th:fragment="content">
+<body>
+    <main layout:fragment="content">
         <div class="container">
             <!-- Your content here -->
         </div>
-    </div>
+    </main>
 </body>
 </html>

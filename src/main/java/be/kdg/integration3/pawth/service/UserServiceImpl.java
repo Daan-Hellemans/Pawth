@@ -5,6 +5,7 @@ import be.kdg.integration3.pawth.domain.user.User;
 import be.kdg.integration3.pawth.presentation.viewmodel.FullUserForm;
 import be.kdg.integration3.pawth.repository.UserRepository;
 import jakarta.transaction.Transactional;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -18,15 +19,18 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.*;
 
+@Slf4j
 @Service
 public class UserServiceImpl implements UserService {
 
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
+    private final AnonymizerService anonymizerService;
 
-    public UserServiceImpl(UserRepository userRepository, PasswordEncoder passwordEncoder) {
+    public UserServiceImpl(UserRepository userRepository, PasswordEncoder passwordEncoder, AnonymizerService anonymizerService) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
+        this.anonymizerService = anonymizerService;
     }
 
     @Override
@@ -42,7 +46,7 @@ public class UserServiceImpl implements UserService {
         user.setUsername(username);
         user.setEmail(email);
         user.setPasswordHash(passwordEncoder.encode(password));
-        user.setName(name);
+        user.setName(generateUniqueAnonymousName());
         UserPreferences userPreferences = new UserPreferences();
         userPreferences.setTimezoneCode(timezone);
         user.setPreferences(userPreferences);
@@ -50,8 +54,33 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
+    public String generateUniqueAnonymousName() {
+        String name;
+        int maxAttempts = 100;
+        int attempt = 0;
+
+        do {
+            name = anonymizerService.generateAnonymousName();
+            attempt++;
+
+            if (attempt >= maxAttempts) {
+                log.info("Hit maximum tries to generate unique name. Using fallback option");
+                name = name + System.currentTimeMillis() % 1000;
+                break;
+            }
+        } while (userRepository.findByName(name).isPresent());
+        log.info("Generated name after {} attempt(s)", attempt);
+        return name;
+    }
+
+    @Override
     public User findByUsername(String username) {
         return userRepository.findByUsername(username).orElse(null);
+    }
+
+    @Override
+    public User findByName(String name) {
+        return userRepository.findByName(name).orElse(null);
     }
 
     @Override
@@ -106,6 +135,16 @@ public class UserServiceImpl implements UserService {
         deleteCustomAvatarIfExists(user.getProfilePictureUrl());
         user.setProfilePictureUrl(newAvatarUrl);
         userRepository.save(user);
+    }
+
+    @Transactional
+    @Override
+    public String regenerateRandomName() {
+        User user = getCurrentUser();
+        String newName = generateUniqueAnonymousName();
+        user.setName(newName);
+        userRepository.save(user);
+        return newName;
     }
 
     @Override

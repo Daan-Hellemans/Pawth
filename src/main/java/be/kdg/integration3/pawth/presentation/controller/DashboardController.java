@@ -9,9 +9,10 @@ import be.kdg.integration3.pawth.domain.weather.WeatherRecord;
 import be.kdg.integration3.pawth.domain.weather.WeatherStation;
 import be.kdg.integration3.pawth.presentation.viewmodel.ActivationForm;
 import be.kdg.integration3.pawth.presentation.viewmodel.WeeklyProgressViewModel;
-import be.kdg.integration3.pawth.service.dog.DogService;
 import be.kdg.integration3.pawth.repository.achievements.EarnedBadgeRepository;
+import be.kdg.integration3.pawth.service.NotificationService;
 import be.kdg.integration3.pawth.service.UserService;
+import be.kdg.integration3.pawth.service.dog.DogService;
 import be.kdg.integration3.pawth.service.leaderboard.LeaderboardService;
 import be.kdg.integration3.pawth.service.weather.WeatherService;
 import jakarta.validation.Valid;
@@ -24,12 +25,8 @@ import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
-import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Optional;
-import java.util.stream.Collectors;
-import java.util.stream.IntStream;
 
 @Slf4j
 @Controller
@@ -40,13 +37,20 @@ public class DashboardController {
     private final DogService dogService;
     private final LeaderboardService leaderboardService;
     private final EarnedBadgeRepository earnedBadgeRepository;
+    private final NotificationService notificationService;
 
-    public DashboardController(WeatherService weatherService, UserService userService, DogService dogService, LeaderboardService leaderboardService, EarnedBadgeRepository earnedBadgeRepository) {
+    public DashboardController(WeatherService weatherService,
+                               UserService userService,
+                               DogService dogService,
+                               LeaderboardService leaderboardService,
+                               EarnedBadgeRepository earnedBadgeRepository,
+                               NotificationService notificationService) {
         this.weatherService = weatherService;
         this.userService = userService;
         this.dogService = dogService;
         this.leaderboardService = leaderboardService;
         this.earnedBadgeRepository = earnedBadgeRepository;
+        this.notificationService = notificationService;
     }
 
     @GetMapping("/")
@@ -169,6 +173,19 @@ public class DashboardController {
         return (weather != null)
                 ? ResponseEntity.ok(weather)
                 : ResponseEntity.notFound().build();
+    }
+
+    // Polling endpoint for scheduled reminders
+    @GetMapping("/api/reminders/latest")
+    @ResponseBody
+    public ResponseEntity<String> latestReminder() {
+        User user = userService.getCurrentUser();
+        return notificationService.getLatestReminder(user.getId())
+                .map(msg -> {
+                    notificationService.clearLatestReminder(user.getId());
+                    return ResponseEntity.ok(msg);
+                })
+                .orElseGet(() -> ResponseEntity.noContent().build());
     }
 
     record Leader(String username, int points) {}

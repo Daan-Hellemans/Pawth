@@ -17,4 +17,5 @@ public interface RouteRepository extends JpaRepository<WalkedRoute, Integer> {
     @Query("UPDATE WalkedRoute wr SET wr.note = :note WHERE wr.id = :id")
     void updateNoteById(@Param("id") Long id, @Param("note") String note);
 
+    WalkedRoute findById(@Param("id") Long id);
 }

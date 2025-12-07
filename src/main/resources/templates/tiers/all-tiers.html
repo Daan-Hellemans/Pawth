@@ -1,10 +1,13 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" lang="en">
-<head th:fragment="head">
-    <title>All Tiers - Pawth</title>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/layout}"
+      lang="en">
+<head>
+    <title>All Tiers</title>
 </head>
-<body th:replace="~{layouts/layout :: layout(~{::content}, ~{::head})}">
-<div th:fragment="content">
+<body th:with="navIndex=8">
+<main layout:fragment="content">
     <div class="container">
         <h2>Package Tiers</h2>
 
@@ -16,6 +19,6 @@
         <!-- feel free to change and implement this however you want -->
 
     </div>
-</div>
+</main>
 </body>
 </html>

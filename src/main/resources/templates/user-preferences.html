@@ -1,20 +1,32 @@
 <!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/layout}"
+      lang="en">
+<head>
+    <title>User Preferences</title>
 
-<html xmlns:th="http://www.thymeleaf.org" lang="en">
-<head th:fragment="head">
-    <title>User Preferences - Pawth</title>
+    <!-- Load reminder JS and show one-time notification when reminders were just enabled -->
+    <script th:if="${remindersJustEnabled}" th:src="@{/js/reminders.js}"></script>
+    <script th:if="${remindersJustEnabled}" th:inline="javascript">
+        /*<![CDATA[*/
+        window.REMINDERS_ENABLED = true;
+        document.addEventListener('DOMContentLoaded', function () {
+            showPawthReminder("Reminders are enabled. You’ll get a notification at your preferred time.");
+        });
+        /*]]>*/
+    </script>
 </head>
 
-<body th:replace="~{layouts/layout :: layout(~{::content}, ~{::head})}">
+<body th:with="navIndex=7">
 
-<div th:fragment="content" class="container mt-4" style="max-width: 600px;">
+<main layout:fragment="content" class="container mt-4" style="max-width: 600px;">
 
     <h2 class="mb-4 text-center">User Preferences</h2>
 
     <div th:if="${success}" class="alert alert-success text-center">
         Preferences saved successfully!
     </div>
-
 
     <form th:action="@{/preferences}" th:object="${preferencesForm}" method="post">
 
@@ -60,6 +72,6 @@
         <button class="btn btn-primary w-100" type="submit">Save Preferences</button>
     </form>
 
-</div>
+</main>
 </body>
 </html>

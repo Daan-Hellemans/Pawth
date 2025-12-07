@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-
-<html xmlns:th="http://www.thymeleaf.org" lang="en">
-<head th:fragment="head">
-    <title>Dashboard - Pawth</title>
-
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/layout}"
+      lang="en">
+<head>
+    <title>Dashboard</title>
     <script defer th:src="@{/js/dashboard.js}"></script>
     <script defer th:src="@{/js/weather-tab.js}"></script>
     <script defer th:src="@{/js/leaderboard-tab.js}"></script>
@@ -14,13 +15,34 @@
         /*]]>*/
     </script>
 
-    <script defer th:if="${remindersEnabled}" th:src="@{/js/reminders.js}"></script>
-    <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script> <!-- : used for the draggable items in the filter menu of the leaderboard -->
-</head>
-<body th:replace="~{layouts/layout :: layout(~{::content}, ~{::head})}">
-<div th:fragment="content">
-    <div class="container d-flex flex-column align-items-center bg-paper p-3 rounded">
+    <!-- Load reminders.js and poll only when reminders are enabled -->
+    <script th:if="${remindersEnabled}" th:src="@{/js/reminders.js}"></script>
+    <script th:if="${remindersEnabled}" th:inline="javascript">
+        /*<![CDATA[*/
+        async function checkScheduledReminder() {
+            console.log("Polling /api/reminders/latest...");
+            try {
+                const resp = await fetch('/api/reminders/latest', { cache: 'no-store' });
+                if (resp.status === 200) {
+                    const text = await resp.text();
+                    if (text) {
+                        showPawthReminder(text);
+                    }
+                }
+            } catch (e) {
+                console.error('Error checking reminder', e);
+            }
+        }
 
+        if (window.REMINDERS_ENABLED) {
+            setInterval(checkScheduledReminder, 30000);
+        }
+        /*]]>*/
+    </script>
+</head>
+<body th:with="navIndex=1">
+<main layout:fragment="content">
+    <div class="container d-flex flex-column align-items-center bg-paper p-3 rounded">
 
         <div class="card mb-3" style="max-width: 540px;">
             <div class="row g-0">
@@ -45,7 +67,9 @@
                                     <small class="text-body-secondary">
                                         <img src="/images/dog_icon.svg" class="icon-inline" alt="Dog Icon">
                                         <a th:href="@{/dog/all-dogs}">
-                                            <span th:text="${dogCount} + ' dog' + (${dogCount} == 1 ? '' : 's')">Two dogs</span>
+                                            <span th:text="${dogCount} + ' dog' + (${dogCount} == 1 ? '' : 's')">
+                                                Two dogs
+                                            </span>
                                         </a>
                                     </small>
                                 </p>
@@ -64,7 +88,9 @@
                                         <small class="me-2">Distance</small>
                                         <div class="flex-grow-1">
                                             <div class="progress">
-                                                <div class="progress-bar bg-success" th:style="${'width: ' + weeklyProgress.distancePercent + '%'}"></div>
+                                                <div class="progress-bar bg-success"
+                                                     th:style="${'width: ' + weeklyProgress.distancePercent + '%'}">
+                                                </div>
                                             </div>
                                         </div>
                                         <small class="ms-2 text-nowrap"
@@ -80,7 +106,9 @@
                                         <small class="me-2">Duration</small>
                                         <div class="flex-grow-1">
                                             <div class="progress">
-                                                <div class="progress-bar bg-warning" th:style="${'width: ' + weeklyProgress.durationPercent + '%'}"></div>
+                                                <div class="progress-bar bg-warning"
+                                                     th:style="${'width: ' + weeklyProgress.durationPercent + '%'}">
+                                                </div>
                                             </div>
                                         </div>
                                         <small class="ms-2 text-nowrap"
@@ -96,7 +124,9 @@
                                         <small class="me-2">Times</small>
                                         <div class="flex-grow-1">
                                             <div class="progress">
-                                                <div class="progress-bar bg-primary" th:style="${'width: ' + weeklyProgress.timesPercent + '%'}"></div>
+                                                <div class="progress-bar bg-primary"
+                                                     th:style="${'width: ' + weeklyProgress.timesPercent + '%'}">
+                                                </div>
                                             </div>
                                         </div>
                                         <small class="ms-2 text-nowrap"
@@ -135,7 +165,8 @@
             </li>
         </ul>
 
-        <div class="tab-content mt-3" id="dashboardTabsContent" style="width:100%; max-width:600px;">
+        <div class="tab-content mt-3" id="dashboardTabsContent"
+             style="width:100%; max-width:600px;">
             <div class="tab-pane fade show active" id="weather-pane" role="tabpanel">
                 <div id="weather-content">Loading...</div>
             </div>
@@ -151,6 +182,6 @@
             </div>
         </div>
     </div>
-</div>
+</main>
 </body>
 </html>
