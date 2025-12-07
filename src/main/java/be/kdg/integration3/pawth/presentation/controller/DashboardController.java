@@ -130,22 +130,13 @@ public class DashboardController {
                                  @RequestParam(required = false, name = "q") String q,
                                  @RequestParam(required = false, name = "o") String o,
                                  Model model) {
-        if (o == null || o.isBlank()) o = IntStream.range(1, 3).mapToObj(n -> n + "d").collect(Collectors.joining("-"));
-        System.out.println(o);
+        o = leaderboardService.processOrderQuery(o);
         Page<LeaderboardRow> entriesPage = leaderboardService.getLeaderboard(page, 10, q, o);
-
-        LocalDate today = LocalDate.now();
-        LocalDate startOfWeek = today.with(java.time.DayOfWeek.MONDAY);
-        LocalDate endOfWeek = today.with(java.time.DayOfWeek.SUNDAY);
-
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("d MMM yyyy");
-        String weekRange = startOfWeek.format(formatter) + " – " + endOfWeek.format(formatter);
-
-        model.addAttribute("weekRange", weekRange);
-        model.addAttribute("entries", entriesPage.getContent());
-        model.addAttribute("page", page);
-        model.addAttribute("totalPages", entriesPage.getTotalPages());
+        model.addAttribute("weekRange", leaderboardService.getWeekRange());
         model.addAttribute("currentUser", userService.getCurrentUser().getName());
+        model.addAttribute("entries", entriesPage.getContent());
+        model.addAttribute("totalPages", entriesPage.getTotalPages());
+        model.addAttribute("page", page);
         model.addAttribute("searchQuery", q);
         model.addAttribute("sortQuery", o);
         return "fragments/tabs/leaderboard-tab :: leaderboard-tab";

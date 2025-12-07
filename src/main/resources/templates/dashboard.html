@@ -15,7 +15,7 @@
     </script>
 
     <script defer th:if="${remindersEnabled}" th:src="@{/js/reminders.js}"></script>
-    <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script> <!-- : used for the draggable items in the filter menu of the leaderboard -->
 </head>
 <body th:replace="~{layouts/layout :: layout(~{::content}, ~{::head})}">
 <div th:fragment="content">
