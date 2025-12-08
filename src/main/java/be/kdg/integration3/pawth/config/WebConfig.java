@@ -13,7 +13,7 @@ public class WebConfig implements WebMvcConfigurer {
                 .addResourceLocations("classpath:/static/images/dogs/presets/");
 
         registry.addResourceHandler("/images/dogs/**")
-                .addResourceLocations("file:/opt/pawth/uploads/images/dogs/");
+                .addResourceLocations("file:uploads/images/dogs/");
     }
 
 }
