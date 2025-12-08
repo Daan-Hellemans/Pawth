@@ -65,6 +65,15 @@
                 <input class="form-check-input" type="checkbox" th:field="*{hasBadges}">
                 <label class="form-check-label">Badges</label>
             </div>
+            <div class="form-check">
+                <input type="checkbox" class="form-check-input" th:field="*{hasDetails}">
+                <label class="form-check-label">Details</label>
+            </div>
+
+            <div class="form-check mb-4">
+                <input type="checkbox" class="form-check-input" th:field="*{hasReminders}">
+                <label class="form-check-label">Reminders</label>
+            </div>
 
             <button type="submit">Create Tier</button>
         </form>
