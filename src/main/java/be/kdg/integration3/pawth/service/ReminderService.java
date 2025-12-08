@@ -25,18 +25,14 @@ public class ReminderService {
     @Scheduled(cron = "0 * * * * *")
     public void sendReminders() {
         LocalTime now = LocalTime.now().truncatedTo(ChronoUnit.MINUTES);
-        System.out.println("sendReminders tick at " + now);
 
         List<User> users = userRepository.findAllWithReminderAt(now);
-        System.out.println("Users found for reminder at " + now + ": " + users.size());
 
         for (User user : users) {
             if (user.getPreferences() == null || !user.getPreferences().isRemindersActive()) {
-                System.out.println("Skipping user " + user.getId() + " (preferences inactive)");
                 continue;
             }
 
-            System.out.println("Sending reminder to user " + user.getId());
             notificationService.sendReminder(
                     user.getId(),
                     "Time to walk your dog!"

@@ -6,7 +6,6 @@
 <head>
     <title>User Preferences</title>
 
-    <!-- Load reminder JS and show one-time notification when reminders were just enabled -->
     <script th:if="${remindersJustEnabled}" th:src="@{/js/reminders.js}"></script>
     <script th:if="${remindersJustEnabled}" th:inline="javascript">
         /*<![CDATA[*/

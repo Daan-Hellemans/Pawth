@@ -36,7 +36,6 @@ public class UserController {
         model.addAttribute("avatars", userService.getAvatarUrls());
         model.addAttribute("timezones", getEuropeanTimezones());
 
-        System.out.println("fetchUserProfile remindersEnabledParam=" + remindersEnabledParam);
 
         if (Boolean.TRUE.equals(remindersEnabledParam)) {
             model.addAttribute("remindersJustEnabled", true);
@@ -68,17 +67,14 @@ public class UserController {
             return "user";
         }
 
-        // Detect change from reminders disabled -> enabled
         UserPreferences existingPrefs = userService.getCurrentUser().getPreferences();
         boolean wasEnabledBefore = existingPrefs != null && Boolean.TRUE.equals(existingPrefs.getRemindersEnabled());
         boolean isEnabledNow = Boolean.TRUE.equals(form.getRemindersEnabled());
 
-        System.out.println("updateUserProfile wasEnabledBefore=" + wasEnabledBefore + ", isEnabledNow=" + isEnabledNow);
 
         userService.updateUserProfile(form);
 
         if (!wasEnabledBefore && isEnabledNow) {
-            System.out.println("Redirecting with remindersEnabled=true");
             return "redirect:/user/profile?remindersEnabled=true";
         }
 
