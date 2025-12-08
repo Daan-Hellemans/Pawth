@@ -19,9 +19,4 @@ public class GlobalTierAdvice {
         return tierService.getCurrentTier();
     }
 
-    @ModelAttribute("adIndex")
-    public int getRandomAdIndex() {
-        return ThreadLocalRandom.current().nextInt(0, 5);
-    }
-
 }

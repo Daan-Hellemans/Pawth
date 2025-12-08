@@ -1,15 +1,25 @@
-<div th:fragment="ad-hor" class="w-100 my-3 px-3 text-center"
-     th:if="${currentTier.adsRequired}">
+<!-- HORIZONTAL –— -->
+<div th:fragment="ad-hor"
+     th:if="${currentTier.adsRequired}"
+     th:with="i=${@adHelper.randomH()}"
+     class="w-100 my-3 px-3 text-center">
+
     <a href="#" title="Upgrade to remove ads!">
-        <img th:src="@{'/images/ads/h-ad-' + ${adIndex} + '.png'}"
-             alt="Ad" class="w-100 mx-auto rounded-2 border border-secondary border-2 max-width-24 shadow">
+        <img th:src="@{'/images/ads/h-ad-' + ${i} + '.png'}"
+             alt="Ad"
+             class="w-100 mx-auto rounded-2 border border-secondary border-2 max-width-24 shadow">
     </a>
 </div>
 
-<div th:fragment="ad-ver" class="w-100 my-3 px-2 text-center"
-     th:if="${currentTier.adsRequired}">
+<!-- VERTICAL | -->
+<div th:fragment="ad-ver"
+     th:if="${currentTier.adsRequired}"
+     th:with="i=${@adHelper.randomV()}"
+     class="w-100 my-3 px-2 text-center">
+
     <a href="#" title="Upgrade to remove ads!">
-        <img th:src="@{'/images/ads/v-ad-' + ${adIndex} + '.png'}"
-             alt="Ad" class="w-100 mx-auto rounded-2 border border-secondary border-2 max-width-8 shadow">
+        <img th:src="@{'/images/ads/v-ad-' + ${i} + '.png'}"
+             alt="Ad"
+             class="w-100 mx-3 rounded-2 border border-secondary border-2 max-width-12 shadow">
     </a>
 </div>

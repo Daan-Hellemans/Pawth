@@ -24,8 +24,8 @@ p {
     background-color: #f6f4f1 !important;
 }
 
-.max-width-8 {
-    max-width: 8em;
+.max-width-12 {
+    max-width: 12em;
 }
 
 .max-width-24 {
@@ -34,6 +34,10 @@ p {
 
 .max-width-32 {
     max-width: 32em;
+}
+
+.max-width-96 {
+    max-width: 96em;
 }
 
 .bg-gold { background-color: #AF9500; }
