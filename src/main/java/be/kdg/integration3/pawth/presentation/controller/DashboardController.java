@@ -3,6 +3,7 @@ package be.kdg.integration3.pawth.presentation.controller;
 import be.kdg.integration3.pawth.domain.badge.Achievement;
 import be.kdg.integration3.pawth.domain.badge.EarnedBadge;
 import be.kdg.integration3.pawth.domain.preferences.UserPreferences;
+import be.kdg.integration3.pawth.domain.user.LeaderboardRow;
 import be.kdg.integration3.pawth.domain.user.User;
 import be.kdg.integration3.pawth.domain.weather.WeatherRecord;
 import be.kdg.integration3.pawth.domain.weather.WeatherStation;
@@ -12,9 +13,11 @@ import be.kdg.integration3.pawth.repository.achievements.EarnedBadgeRepository;
 import be.kdg.integration3.pawth.service.NotificationService;
 import be.kdg.integration3.pawth.service.UserService;
 import be.kdg.integration3.pawth.service.dog.DogService;
+import be.kdg.integration3.pawth.service.leaderboard.LeaderboardService;
 import be.kdg.integration3.pawth.service.weather.WeatherService;
 import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
@@ -32,17 +35,20 @@ public class DashboardController {
     private final WeatherService weatherService;
     private final UserService userService;
     private final DogService dogService;
+    private final LeaderboardService leaderboardService;
     private final EarnedBadgeRepository earnedBadgeRepository;
     private final NotificationService notificationService;
 
     public DashboardController(WeatherService weatherService,
                                UserService userService,
                                DogService dogService,
+                               LeaderboardService leaderboardService,
                                EarnedBadgeRepository earnedBadgeRepository,
                                NotificationService notificationService) {
         this.weatherService = weatherService;
         this.userService = userService;
         this.dogService = dogService;
+        this.leaderboardService = leaderboardService;
         this.earnedBadgeRepository = earnedBadgeRepository;
         this.notificationService = notificationService;
     }
@@ -124,12 +130,20 @@ public class DashboardController {
     }
 
     @GetMapping("/dashboard/leaderboard")
-    public String leaderboardTab(Model model) {
-        model.addAttribute("leaders", List.of(
-                new Leader("Alice", 150),
-                new Leader("Bob", 130),
-                new Leader("Charlie", 120)
-        ));
+    public String leaderboardTab(@RequestParam(defaultValue = "0", name = "page") int page,
+                                 @RequestParam(required = false, name = "q") String q,
+                                 @RequestParam(required = false, name = "o") String o,
+                                 Model model) {
+        o = leaderboardService.processOrderQuery(o);
+        log.info("Leaderboard requested (p{}) { q: '{}', o: '{}' }", page, q, o);
+        Page<LeaderboardRow> entriesPage = leaderboardService.getLeaderboard(page, 10, q, o);
+        model.addAttribute("weekRange", leaderboardService.getWeekRange());
+        model.addAttribute("currentUser", userService.getCurrentUser().getName());
+        model.addAttribute("entries", entriesPage.getContent());
+        model.addAttribute("totalPages", entriesPage.getTotalPages());
+        model.addAttribute("page", page);
+        model.addAttribute("searchQuery", q);
+        model.addAttribute("sortQuery", o);
         return "fragments/tabs/leaderboard-tab :: leaderboard-tab";
     }
 
