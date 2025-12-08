@@ -8,12 +8,15 @@
         </div>
 
         <div th:each="achievement : ${achievements}" class="col-6 col-md-4 col-lg-3">
-            <div class="card shadow-sm">
-                <img th:src="${achievement.imageUrl}" th:alt="${achievement.description}" class="card-img-top p-3">
-                <div class="card-body">
-                    <h6 class="card-title mb-1" th:text="${achievement.description}">Achievement Name</h6>
+            <a th:href="@{/user/{userId}/achievements/{achievementId}(userId=${currentUser.id}, achievementId=${achievement.id})}"
+               class="text-decoration-none">
+                <div class="card shadow-sm">
+                    <img th:src="${achievement.imageUrl}" th:alt="${achievement.description}" class="card-img-top p-3">
+                    <div class="card-body">
+                        <h6 class="card-title mb-1" th:text="${achievement.description}">Achievement Name</h6>
+                    </div>
                 </div>
-            </div>
+            </a>
         </div>
 
     </div>
