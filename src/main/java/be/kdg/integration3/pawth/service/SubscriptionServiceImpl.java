@@ -35,10 +35,8 @@ public class SubscriptionServiceImpl implements SubscriptionService {
     @Override
     @Transactional
     public void requestSubscription(Long userId, Long tierId) {
-        Tier tier = tierRepository.findById(tierId).orElseThrow(() -> new IllegalArgumentException("Tier not found: " + tierId));
-
         Subscription subscription = new Subscription();
-        subscription.setTier(tier);
+        subscription.setTier(null);
         subscription.setDuration(Duration.ofDays(30));
         subscription.setStartedOn(LocalDateTime.now());
         subscription.setPaid(false);
