@@ -10,7 +10,6 @@
     <link rel="stylesheet" th:href="@{/style/add-new-dog.css}">
     <script defer th:src="@{/js/user-profile.js}"></script>
 
-    <!-- One-time notification when reminders were just enabled on this page -->
     <script th:if="${remindersJustEnabled}" th:src="@{/js/reminders.js}"></script>
     <script th:if="${remindersJustEnabled}" th:inline="javascript">
         /*<![CDATA[*/

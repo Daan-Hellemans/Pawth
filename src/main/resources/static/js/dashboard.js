@@ -14,6 +14,10 @@ async function loadTabContent(tabId, url) {
         if (tabId === "weather" && typeof initializeWeatherTab === "function") {
             initializeWeatherTab();
         }
+
+        if (tabId === "leaderboard") {
+            initializeLeaderboardTab();
+        }
     } catch (err) {
         console.error("Error loading tab:", err);
         container.innerHTML = "<p class='text-danger'>Error fetching data.</p>";
