@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/layout}"
+      lang="en">
+<head>
+    <title th:text="|${user.name} earned ${achievement.description}|">Badge Achievement</title>
+    <script defer th:src="@{/js/share-badge.js}"></script>
+</head>
+<body>
+<main layout:fragment="content">
+    <div class="container">
+        <div class="row justify-content-center">
+                <div class="card shadow-lg text-center p-4 bg-paper max-width-24">
+                    <h2 th:text="${user.name}">User</h2>
+                    <p class="text-muted mb-0">earned this achievement</p>
+
+                    <div class="my-4">
+                        <img th:src="${achievement.imageUrl}"
+                             th:alt="${achievement.description}"
+                             class="img-fluid"
+                             style="max-width: 200px; height: auto;">
+                    </div>
+
+                    <h3 th:text="${achievement.description}" class="mb-2">Achievement Name</h3>
+
+                    <p class="text-muted mb-0" th:if="${achievement.period != null and achievement.period.getYear() < 9999}">
+                        Period: <span th:text="${#temporals.format(achievement.period,'MMMM yyyy')}"></span>
+                    </p>
+
+                    <p class="text-muted" th:if="${achievement.walksRequired != null}">
+                        Required walks: <span th:text="${achievement.walksRequired}"></span>
+                    </p>
+
+                    <div class="my-4">
+                        <label for="shareLink" class="form-label text-muted small">Share this achievement</label>
+                        <div class="input-group">
+                            <input type="text" class="form-control" id="shareLink" readonly>
+                            <button class="btn btn-primary" type="button" onclick="copyToClipboard()">
+                                <i class="bi bi-clipboard"></i> Copy
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="text-center mb-3" th:insert="~{fragments/back-button::back-btn}"></div>
+                </div>
+            </div>
+        </div>
+</main>
+</body>
+</html>
