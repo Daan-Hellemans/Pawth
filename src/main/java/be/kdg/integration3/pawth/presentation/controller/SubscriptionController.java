@@ -46,4 +46,18 @@ public class SubscriptionController {
     public String pendingPage() {
         return "subscriptionPending";
     }
+    @GetMapping("/cancel")
+    public String cancelSubscriptionPage(Model model) {
+        Long userId = userService.getCurrentUser().getId();
+        model.addAttribute("currentSubscription", subscriptionService.getCurrentSubscription(userId));
+        return "subscriptionCancel";
+    }
+
+    @PostMapping("/cancel")
+    public String cancelSubscription() {
+        Long userId = userService.getCurrentUser().getId();
+        subscriptionService.cancelSubscription(userId);
+        return "redirect:/subscription";
+    }
 }
+
