@@ -3,22 +3,88 @@
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
       layout:decorate="~{layouts/layout}"
       lang="en">
+
 <head>
-    <title>All Tiers</title>
+    <title>All Tiers - Pawth</title>
 </head>
+
 <body th:with="navIndex=8">
+
 <main layout:fragment="content">
     <div class="container">
         <h2>Package Tiers</h2>
 
-        <a th:href="@{/tiers/create}">Create New Tier</a>
+        <div class="mb-3">
+            <a class="btn btn-primary" th:href="@{/tiers/create}">Create New Tier</a>
+        </div>
 
-        <!-- TODO: Display list of tiers ${tiers} -->
-        <!-- For each tier in the list, you can add a button to edit: <a th:href="@{/tiers/edit/{id}(id=${tier.id})}">Edit</a> -->
-        <!-- and delete with form POST to /tiers/delete/{id} -->
-        <!-- feel free to change and implement this however you want -->
+        <table class="table table-striped table-bordered mt-3">
+            <thead>
+            <tr>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Max Routes</th>
+                <th>Max Walks</th>
+                <th>Max Dogs</th>
+                <th>Features</th>
+                <th>Active</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:each="tier : ${tiers}">
+
+                <td th:text="${tier.name}"></td>
+                <td th:text="${tier.price + ' €'}"></td>
+                <td th:text="${tier.maxRoutes}"></td>
+                <td th:text="${tier.maxWalks}"></td>
+                <td th:text="${tier.maxDogs}"></td>
+
+                <td>
+                    <ul class="list-unstyled">
+                        <li th:if="${tier.adsRequired}">Ads Required</li>
+                        <li th:if="${tier.hasBadges}">Badges</li>
+                        <li th:if="${tier.hasReminders}">Reminders</li>
+                        <li th:if="${tier.hasDetails}">Details</li>
+                        <li th:if="${tier.canCustomize}">Customization</li>
+                        <li th:if="${tier.seesWeather}">Weather Access</li>
+                    </ul>
+                </td>
+
+                <td>
+                    <span th:text="${tier.active} ? 'Yes' : 'No'"
+                          th:classappend="${tier.active} ? ' text-success fw-bold' : ' text-danger fw-bold'">
+                    </span>
+                </td>
+
+                <td>
+                    <a class="btn btn-sm btn-warning"
+                       th:href="@{/tiers/edit/{id}(id=${tier.id})}">
+                        Edit
+                    </a>
+
+                    <form th:action="@{/tiers/delete/{id}(id=${tier.id})}"
+                          method="post"
+                          style="display:inline;">
+                        <button class="btn btn-sm btn-danger"
+                                type="submit"
+                                onclick="return confirm('Are you sure you want to delete this tier?');">
+                            Delete
+                        </button>
+                    </form>
+                </td>
+
+            </tr>
+            </tbody>
+        </table>
+
+        <div th:if="${tiers.size() == 0}" class="alert alert-info mt-3">
+            No tiers available.
+        </div>
 
     </div>
 </main>
+
 </body>
 </html>
