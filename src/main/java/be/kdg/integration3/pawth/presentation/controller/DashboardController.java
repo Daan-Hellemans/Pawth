@@ -1,5 +1,6 @@
 package be.kdg.integration3.pawth.presentation.controller;
 
+import be.kdg.integration3.pawth.config.PawthTiersApplied;
 import be.kdg.integration3.pawth.domain.badge.Achievement;
 import be.kdg.integration3.pawth.domain.badge.EarnedBadge;
 import be.kdg.integration3.pawth.domain.preferences.UserPreferences;
@@ -30,6 +31,7 @@ import java.util.Optional;
 
 @Slf4j
 @Controller
+@PawthTiersApplied
 public class DashboardController {
 
     private final WeatherService weatherService;

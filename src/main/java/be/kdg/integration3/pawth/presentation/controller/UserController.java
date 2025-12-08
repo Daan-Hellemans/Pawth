@@ -1,5 +1,6 @@
 package be.kdg.integration3.pawth.presentation.controller;
 
+import be.kdg.integration3.pawth.config.PawthTiersApplied;
 import be.kdg.integration3.pawth.domain.preferences.UserPreferences;
 import be.kdg.integration3.pawth.presentation.viewmodel.FullUserForm;
 import be.kdg.integration3.pawth.service.UserService;
@@ -18,6 +19,7 @@ import java.util.stream.Collectors;
 @Slf4j
 @Controller
 @RequestMapping("/user")
+@PawthTiersApplied
 public class UserController {
 
     private final UserService userService;

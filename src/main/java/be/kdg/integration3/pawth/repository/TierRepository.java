@@ -9,6 +9,7 @@ import java.util.Optional;
 
 @Repository
 public interface TierRepository extends JpaRepository<Tier, Long> {
+    long DEFAULT_TIER_ID = 1L;
     List<Tier> findByIsActiveTrue();
     List<Tier> findAll();
 }

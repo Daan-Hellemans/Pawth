@@ -23,6 +23,7 @@
     </div>
     <p class="error" th:if="${summary == null}">No summary available for this walk.</p>
     <a th:href="@{/dashboard}">← Go to dashboard</a>
+    <div th:replace="fragments/ads-presets :: ad-hor"></div>
 </main>
 </body>
 </html>

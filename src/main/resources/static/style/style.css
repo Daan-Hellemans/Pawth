@@ -24,6 +24,10 @@ p {
     background-color: #f6f4f1 !important;
 }
 
+.max-width-8 {
+    max-width: 8em;
+}
+
 .max-width-24 {
     max-width: 24em;
 }

@@ -55,7 +55,13 @@
                 </div>
                 <div class="col-md-8">
                     <div class="card-body">
-                        <h5 class="card-title mb-0" th:text="${name}">Name</h5>
+                        <h5 class="card-title mb-0 d-inline">
+                            <span th:text="${name}">Name</span>
+                            <sup class="fst-italic fw-bold" style="font-variant: small-caps"
+                                 th:text="${currentTier.getName().toLowerCase()}"
+                                 th:classappend="${currentTier.getId()} == 2 ? 'text-info' : (${currentTier.getId()} == 3 ? 'text-info-emphasis' : 'text-secondary')">
+                            </sup>
+                        </h5>
                         <p class="card-text">
                             <small class="text-body-secondary" th:text="${email}">user@name.com</small>
                         </p>
@@ -183,6 +189,9 @@
                 <div id="badges-content">Loading...</div>
             </div>
         </div>
+
+        <div th:replace="fragments/ads-presets :: ad-hor"></div>
+
     </div>
 </main>
 </body>

@@ -1,5 +1,6 @@
 package be.kdg.integration3.pawth.presentation.controller;
 
+import be.kdg.integration3.pawth.config.PawthTiersApplied;
 import be.kdg.integration3.pawth.presentation.viewmodel.TierForm;
 import be.kdg.integration3.pawth.service.tier.TierService;
 import jakarta.validation.Valid;

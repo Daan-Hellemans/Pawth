@@ -1,5 +1,6 @@
 package be.kdg.integration3.pawth.presentation.controller;
 
+import be.kdg.integration3.pawth.config.PawthTiersApplied;
 import be.kdg.integration3.pawth.domain.preferences.UserPreferences;
 import be.kdg.integration3.pawth.presentation.viewmodel.UserPreferencesForm;
 import be.kdg.integration3.pawth.service.PreferencesService;
@@ -14,6 +15,7 @@ import org.springframework.web.bind.annotation.*;
 @Controller
 @RequiredArgsConstructor
 @RequestMapping("/preferences")
+@PawthTiersApplied
 public class PreferencesController {
 
     private final PreferencesService preferencesService;

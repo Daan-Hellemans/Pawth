@@ -1,5 +1,6 @@
 package be.kdg.integration3.pawth.presentation.controller;
 
+import be.kdg.integration3.pawth.config.PawthTiersApplied;
 import be.kdg.integration3.pawth.domain.dog.Dog;
 import be.kdg.integration3.pawth.domain.route.completed.*;
 import be.kdg.integration3.pawth.domain.route.generated.GeneratedRoute;
@@ -28,6 +29,7 @@ import java.util.stream.Collectors;
 @Slf4j
 @Controller()
 @RequestMapping("/route")
+@PawthTiersApplied
 public class RouteController {
 
     private final RouteService routeService;
@@ -72,7 +74,7 @@ public class RouteController {
     }
 
     @PostMapping(value = "/generate", params = {"distanceAmount", "distanceUnit"})
-    public String generateRoute(Model model, @ModelAttribute DistanceRouteForm form, @RequestParam(required = false) Long dogId, HttpSession session) {
+    public String generateRoute(Model model, @ModelAttribute DistanceRouteForm form, @RequestParam(required = false, name = "dogId") Long dogId, HttpSession session) {
         log.info("Route generation requested with distance.");
 
         int multiplier = form.getDistanceUnit().equals("km") ? 1000 : 1;
@@ -156,17 +158,17 @@ public class RouteController {
     }
 
     @GetMapping("/walk/{id}")
-    public String showWalkFeedback(@PathVariable Long id, Model model) {
+    public String showWalkFeedback(@PathVariable("id") Long id, Model model) {
        // WalkedRoute walkedRoute = routeService.findById(id);
         model.addAttribute("walkId", id);
         return "walkFeedback";
     }
 
     @PostMapping("/walk/{id}/feedback")
-    public String updateFeedback(@PathVariable Long id,
-                                 @RequestParam(required = false) Boolean isSatisfied,
-                                 @RequestParam String conditions,
-                                 @RequestParam(required = false) String notes){
+    public String updateFeedback(@PathVariable(name = "id") Long id,
+                                 @RequestParam(required = false, name = "isSatisfied") Boolean isSatisfied,
+                                 @RequestParam(name = "conditions") String conditions,
+                                 @RequestParam(required = false, name = "notes") String notes){
         routeService.updateFeedback(id, isSatisfied, conditions, notes);
         return "redirect:/walks/" + id + "/summary";
     }

@@ -1,5 +1,6 @@
 package be.kdg.integration3.pawth.presentation.controller;
 
+import be.kdg.integration3.pawth.config.PawthTiersApplied;
 import be.kdg.integration3.pawth.domain.subscription.Tier;
 import be.kdg.integration3.pawth.domain.user.User;
 import be.kdg.integration3.pawth.domain.weather.WeatherStation;
@@ -17,6 +18,7 @@ import java.util.List;
 
 @Controller
 @RequestMapping("/subscription")
+@PawthTiersApplied
 public class SubscriptionController {
 
     private SubscriptionService subscriptionService;
