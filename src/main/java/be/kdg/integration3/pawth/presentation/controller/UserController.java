@@ -109,8 +109,8 @@ public class UserController {
     }
 
     @GetMapping("/{userId}/achievements/{achievementId}")
-    public String showUserAchievement(@PathVariable Long userId,
-                                     @PathVariable Long achievementId,
+    public String showUserAchievement(@PathVariable("userId") Long userId,
+                                     @PathVariable("achievementId") Long achievementId,
                                      Model model) {
         User user = userService.findById(userId);
         if (user == null) {
