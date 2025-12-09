@@ -25,6 +25,9 @@ async function loadTabContent(tabId, url) {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+    if (location.protocol === "http:")
+        document.getElementById("https-warning").classList.remove("d-none");
+
     const tabList = document.querySelectorAll('#dashboardTabs button');
     tabList.forEach(triggerEl => {
         const tabTrigger = new bootstrap.Tab(triggerEl);
