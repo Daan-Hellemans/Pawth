@@ -1,4 +1,7 @@
 document.addEventListener('DOMContentLoaded', () => {
+    if (location.protocol === "http:")
+        document.getElementById("https-warning").classList.remove("d-none");
+
     const form = document.getElementById('distance-form');
     const startLatInput = document.getElementById('startLatitude');
     const startLngInput = document.getElementById('startLongitude');

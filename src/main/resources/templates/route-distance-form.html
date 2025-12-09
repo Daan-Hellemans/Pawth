@@ -21,6 +21,12 @@
         </div>
         <div class="paper-stack">
         <div class="paper-1 d-flex flex-column justify-content-center align-items-center p-4">
+            <div id="https-warning" class="alert alert-warning text-center d-none">
+                <i class="bi bi-exclamation-triangle-fill"></i>
+                <strong>Pawth requires HTTPS for GPS to work.</strong><br>
+                Please switch to:
+                <a href="https://10.134.178.170/route/generate" class="fw-bold">https://10.134.178.170/...</a>
+            </div>
             <h3>Plan your walk</h3>
             <form id="distance-form" th:action="@{/route/generate}" th:object="${form}" method="post">
                 <input type="hidden" name="_csrf" th:if="${_csrf}" th:value="${_csrf.token}">
