@@ -1,9 +1,11 @@
 package be.kdg.integration3.pawth.service;
 
+import be.kdg.integration3.pawth.domain.badge.EarnedBadge;
 import be.kdg.integration3.pawth.domain.preferences.UserPreferences;
 import be.kdg.integration3.pawth.domain.user.User;
 import be.kdg.integration3.pawth.presentation.viewmodel.FullUserForm;
 import be.kdg.integration3.pawth.repository.UserRepository;
+import be.kdg.integration3.pawth.repository.achievements.EarnedBadgeRepository;
 import jakarta.transaction.Transactional;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.core.io.ClassPathResource;
@@ -26,11 +28,14 @@ public class UserServiceImpl implements UserService {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
     private final AnonymizerService anonymizerService;
+    private final EarnedBadgeRepository earnedBadgeRepository;
 
-    public UserServiceImpl(UserRepository userRepository, PasswordEncoder passwordEncoder, AnonymizerService anonymizerService) {
+    public UserServiceImpl(UserRepository userRepository, PasswordEncoder passwordEncoder,
+                          AnonymizerService anonymizerService, EarnedBadgeRepository earnedBadgeRepository) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
         this.anonymizerService = anonymizerService;
+        this.earnedBadgeRepository = earnedBadgeRepository;
     }
 
     @Override
@@ -81,6 +86,11 @@ public class UserServiceImpl implements UserService {
     @Override
     public User findByName(String name) {
         return userRepository.findByName(name).orElse(null);
+    }
+
+    @Override
+    public User findById(Long id) {
+        return userRepository.findById(id).orElse(null);
     }
 
     @Override
@@ -237,4 +247,19 @@ public class UserServiceImpl implements UserService {
             }
         }
     }
+
+    @Override
+    public List<EarnedBadge> getUserBadges(User user) {
+        return earnedBadgeRepository.findAllByUserId(user.getId());
+
+    }
+
+    @Override
+    public EarnedBadge getEarnedBadge(Long userId, Long achievementId) {
+        return earnedBadgeRepository.findAllByUserId(userId).stream()
+                .filter(eb -> eb.getBadge().getId().equals(achievementId))
+                .findFirst()
+                .orElse(null);
+    }
+
 }

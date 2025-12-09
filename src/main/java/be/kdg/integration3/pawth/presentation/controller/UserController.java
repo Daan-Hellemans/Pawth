@@ -1,7 +1,9 @@
 package be.kdg.integration3.pawth.presentation.controller;
 
+import be.kdg.integration3.pawth.domain.badge.EarnedBadge;
 import be.kdg.integration3.pawth.config.PawthTiersApplied;
 import be.kdg.integration3.pawth.domain.preferences.UserPreferences;
+import be.kdg.integration3.pawth.domain.user.User;
 import be.kdg.integration3.pawth.presentation.viewmodel.FullUserForm;
 import be.kdg.integration3.pawth.service.UserService;
 import jakarta.validation.Valid;
@@ -38,7 +40,6 @@ public class UserController {
         model.addAttribute("avatars", userService.getAvatarUrls());
         model.addAttribute("timezones", getEuropeanTimezones());
 
-        System.out.println("fetchUserProfile remindersEnabledParam=" + remindersEnabledParam);
 
         if (Boolean.TRUE.equals(remindersEnabledParam)) {
             model.addAttribute("remindersJustEnabled", true);
@@ -70,17 +71,14 @@ public class UserController {
             return "user";
         }
 
-        // Detect change from reminders disabled -> enabled
         UserPreferences existingPrefs = userService.getCurrentUser().getPreferences();
         boolean wasEnabledBefore = existingPrefs != null && Boolean.TRUE.equals(existingPrefs.getRemindersEnabled());
         boolean isEnabledNow = Boolean.TRUE.equals(form.getRemindersEnabled());
 
-        System.out.println("updateUserProfile wasEnabledBefore=" + wasEnabledBefore + ", isEnabledNow=" + isEnabledNow);
 
         userService.updateUserProfile(form);
 
         if (!wasEnabledBefore && isEnabledNow) {
-            System.out.println("Redirecting with remindersEnabled=true");
             return "redirect:/user/profile?remindersEnabled=true";
         }
 
@@ -110,5 +108,26 @@ public class UserController {
                 .sorted()
                 .map(z -> z.replace("_", " "))
                 .collect(Collectors.toList());
+    }
+
+    @GetMapping("/{userId}/achievements/{achievementId}")
+    public String showUserAchievement(@PathVariable("userId") Long userId,
+                                     @PathVariable("achievementId") Long achievementId,
+                                     Model model) {
+        User user = userService.findById(userId);
+        if (user == null) {
+            return "redirect:/error/404";
+        }
+
+        EarnedBadge earnedBadge = userService.getEarnedBadge(userId, achievementId);
+        if (earnedBadge == null) {
+            return "redirect:/error/404";
+        }
+
+        model.addAttribute("user", user);
+        model.addAttribute("earnedBadge", earnedBadge);
+        model.addAttribute("achievement", earnedBadge.getBadge());
+
+        return "share-badge";
     }
 }

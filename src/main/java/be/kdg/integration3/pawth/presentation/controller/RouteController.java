@@ -165,9 +165,9 @@ public class RouteController {
     }
 
     @PostMapping("/walk/{id}/feedback")
-    public String updateFeedback(@PathVariable(name = "id") Long id,
+    public String updateFeedback(@PathVariable("id") Long id,
                                  @RequestParam(required = false, name = "isSatisfied") Boolean isSatisfied,
-                                 @RequestParam(name = "conditions") String conditions,
+                                 @RequestParam("conditions") String conditions,
                                  @RequestParam(required = false, name = "notes") String notes){
         routeService.updateFeedback(id, isSatisfied, conditions, notes);
         return "redirect:/walks/" + id + "/summary";

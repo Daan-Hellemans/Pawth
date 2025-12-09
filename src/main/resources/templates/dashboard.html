@@ -15,7 +15,6 @@
         /*]]>*/
     </script>
 
-    <!-- Load reminders.js and poll only when reminders are enabled -->
     <script th:if="${remindersEnabled}" th:src="@{/js/reminders.js}"></script>
     <script th:if="${remindersEnabled}" th:inline="javascript">
         /*<![CDATA[*/
@@ -78,7 +77,6 @@
 
                                 <div class="d-flex flex-wrap gap-3 align-items-start mt-2">
 
-                                    <!-- LEFT GROUP: dogs + logout -->
                                     <div class="d-flex flex-column gap-2">
                                         <p class="card-text mb-0">
                                             <small class="text-body-secondary">
@@ -92,14 +90,12 @@
                                         </p>
 
                                         <form th:action="@{/auth/logout}" method="post">
-                                            <button type="submit" class="btn btn-outline-dark">Log out</button>
+                                                <button type="submit" class="btn btn-outline-dark">Log out</button>
                                         </form>
                                     </div>
 
-                                    <!-- RIGHT GROUP: weekly goals -->
                                     <div th:if="${weeklyProgress != null}" class="flex-grow-1 ms-md-3">
 
-                                        <!-- DISTANCE BAR -->
                                         <div th:if="${weeklyProgress.hasDistance()}">
                                             <div class="d-flex align-items-center">
                                                 <small class="me-2">Distance</small>
@@ -117,7 +113,6 @@
                                             </div>
                                         </div>
 
-                                        <!-- DURATION BAR -->
                                         <div th:if="${weeklyProgress.hasDuration()}" class="mt-1">
                                             <div class="d-flex align-items-center">
                                                 <small class="me-2">Duration</small>
@@ -135,7 +130,6 @@
                                             </div>
                                         </div>
 
-                                        <!-- TIMES BAR -->
                                         <div th:if="${weeklyProgress.hasTimes()}" class="mt-1">
                                             <div class="d-flex align-items-center">
                                                 <small class="me-2">Times</small>
@@ -150,8 +144,8 @@
                                                        th:text="${weeklyProgress.times.achieved + ' / ' + weeklyProgress.times.target}">
                                                     0 / 0
                                                 </small>
-                                            </div>
                                         </div>
+                                    </div>
 
                                     </div>
                                 </div>

@@ -11,4 +11,7 @@ public interface SubscriptionService {
     List<Subscription> findIsPaidFalse();
     Subscription findById(Long id);
     void modifyStatus(Subscription subscription);
+    void cancelSubscription(Long userId);
+    Subscription getCurrentSubscription(Long userId);
+
 }

@@ -10,7 +10,6 @@ import be.kdg.integration3.pawth.domain.weather.WeatherRecord;
 import be.kdg.integration3.pawth.domain.weather.WeatherStation;
 import be.kdg.integration3.pawth.presentation.viewmodel.ActivationForm;
 import be.kdg.integration3.pawth.presentation.viewmodel.WeeklyProgressViewModel;
-import be.kdg.integration3.pawth.repository.achievements.EarnedBadgeRepository;
 import be.kdg.integration3.pawth.service.NotificationService;
 import be.kdg.integration3.pawth.service.UserService;
 import be.kdg.integration3.pawth.service.dog.DogService;
@@ -38,20 +37,17 @@ public class DashboardController {
     private final UserService userService;
     private final DogService dogService;
     private final LeaderboardService leaderboardService;
-    private final EarnedBadgeRepository earnedBadgeRepository;
     private final NotificationService notificationService;
 
     public DashboardController(WeatherService weatherService,
                                UserService userService,
                                DogService dogService,
                                LeaderboardService leaderboardService,
-                               EarnedBadgeRepository earnedBadgeRepository,
                                NotificationService notificationService) {
         this.weatherService = weatherService;
         this.userService = userService;
         this.dogService = dogService;
         this.leaderboardService = leaderboardService;
-        this.earnedBadgeRepository = earnedBadgeRepository;
         this.notificationService = notificationService;
     }
 
@@ -158,13 +154,14 @@ public class DashboardController {
             return "fragments/tabs/badges-tab :: badges-tab";
         }
 
-        List<EarnedBadge> earnedBadges = earnedBadgeRepository.findAllByUserId(user.getId());
+        List<EarnedBadge> earnedBadges = userService.getUserBadges(user);
 
         List<Achievement> achievements = earnedBadges.stream()
                 .map(EarnedBadge::getBadge)
                 .toList();
 
         model.addAttribute("achievements", achievements);
+        model.addAttribute("currentUser", user);
 
         return "fragments/tabs/badges-tab :: badges-tab";
     }
@@ -190,8 +187,6 @@ public class DashboardController {
                 })
                 .orElseGet(() -> ResponseEntity.noContent().build());
     }
-
-    record Leader(String username, int points) {}
 
     private String getUserTimezone(User user) {
         if (user.getPreferences() != null && user.getPreferences().getTimezoneCode() != null) {
