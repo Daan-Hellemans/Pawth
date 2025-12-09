@@ -93,7 +93,7 @@ public class TierServiceImpl implements TierService {
     public Tier getCurrentTier() {
         User user = userService.getCurrentUser();
         Subscription sub = user.getSubscription();
-        if (sub == null) return defaultTier();
+        if (sub == null || !sub.isPaid()) return defaultTier();
         boolean active = LocalDateTime.now().isBefore(sub.getStartedOn().plus(sub.getDuration()));
         return active ? sub.getTier() : defaultTier();
     }

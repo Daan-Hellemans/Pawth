@@ -72,6 +72,7 @@ public class DashboardController {
         model.addAttribute("name", user.getName());
         model.addAttribute("bio", user.getBio());
         model.addAttribute("profilePicture", user.getProfilePictureUrl());
+        model.addAttribute("type", user.getUserType());
         model.addAttribute("dogCount", dogService.getCurrentUsersDogs().size());
 
         UserPreferences prefs = user.getPreferences();

@@ -11,16 +11,15 @@
 <main layout:fragment="content">
     <div class="container py-5">
         <h1 class="mb-4 text-center text-light">Buy your Mini Weather Station</h1>
-        <div class="text-center my-4">
-            <a th:href="@{/subscription/cancel}" class="btn btn-outline-danger">
-                Cancel Your Subscription
-            </a>
-        </div>
         <section>
             <div class="card mb-5 mx-auto shadow-sm">
                 <div class="card-body">
                     <h2 class="card-title mb-2">Mini Weather Station</h2>
-                    <p class="card-text text-muted mb-3">description</p>
+                    <p class="card-text text-muted mb-3">
+                        With our mini weather station you can keep up with localized and concurrent weather data.
+                        Not only that, but our route generation can use it to suggest the ultimate routes for you.
+                        As an alternative you can subscribe to the <strong class="text-secondary">'Pawtastic'</strong> tier.
+                    </p>
                     <div class="mb-2">
                         <b>Price:</b>
                         <span class="ms-2" th:text="'€' + ${stationPrice} + ' one-time'"></span>
@@ -34,11 +33,16 @@
             <div class="row justify-content-center">
                 <div class="col-md-4 mb-4" th:each="tier : ${tiers}">
                     <div class="card h-100 shadow-sm">
-                        <div class="card-body">
-                            <h3 class="card-title mb-1" th:text="${tier.name}">Tier Name</h3>
-                            <!-- PRICE -->
+                        <div class="card-body" th:with="subscribed=${currentTier.id == tier.id}">
+                            <h3 class="card-title mb-1">
+                                <span th:text="${tier.name}">Tier Name</span>
+                                <span th:if="${subscribed}">(Current)</span>
+                                <span th:if="${currentSubscription != null and currentSubscription.tier.id == tier.id and currentSubscription.isPaid == false}">(Pending)</span>
+                            </h3>
+                            <!-- PRICE / DAYS LEFT -->
                             <div class="mb-2" th:if="${tier.price} > 0">
-                                <b th:text="'€' + ${tier.price} + ' / month'">€X / month</b>
+                                <b th:if="${!subscribed}" th:text="'€' + ${tier.price} + ' / month'">€X / month</b>
+                                <b th:if="${subscribed}" th:text="${T(java.time.temporal.ChronoUnit).DAYS.between(T(java.time.LocalDateTime).now(), currentSubscription.startedOn.plus(currentSubscription.duration)) + 1} + ' day(s) left'"></b>
                             </div>
                             <div class="mb-2" th:if="${tier.price} <= 0">
                                 <b>FREE</b>
@@ -107,7 +111,7 @@
                                 </li>
                             </ul>
                             <form th:action="@{'/subscription/request/' + ${tier.id}}" method="post">
-                                <button type="submit" class="btn btn-outline-primary w-100">
+                                <button type="submit" class="btn btn-outline-primary w-100" th:classappend="${currentTier.id == tier.id} ? 'disabled'">
                                     Choose this tier
                                 </button>
                             </form>
@@ -118,6 +122,12 @@
         </section>
 
         <div th:replace="fragments/ads-presets :: ad-hor"></div>
+
+        <div class="text-center my-4" th:if="${currentTier.id != 1}">
+            <a th:href="@{/subscription/cancel}" class="btn btn-sm btn-outline-danger">
+                Cancel Subscription
+            </a>
+        </div>
     </div>
 </main>
 </body>

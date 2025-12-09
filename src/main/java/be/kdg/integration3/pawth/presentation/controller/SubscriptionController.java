@@ -33,9 +33,11 @@ public class SubscriptionController {
     @GetMapping()
     public String showSubscription(Model model) {
         List<Tier> tiers = subscriptionService.findAll();
+        Long userId = userService.getCurrentUser().getId();
         tiers.sort(Comparator.comparingLong(Tier::getId));
         model.addAttribute("tiers", tiers);
         model.addAttribute("stationPrice", WeatherStation.PRICE);
+        model.addAttribute("currentSubscription", subscriptionService.getCurrentSubscription(userId));
         return "subscription";
     }
 
@@ -50,6 +52,7 @@ public class SubscriptionController {
     public String pendingPage() {
         return "subscriptionPending";
     }
+
     @GetMapping("/cancel")
     public String cancelSubscriptionPage(Model model) {
         Long userId = userService.getCurrentUser().getId();

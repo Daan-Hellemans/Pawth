@@ -72,7 +72,9 @@
                             <div class="card-body">
                                 <h5 class="card-title mb-0 d-inline">
                                     <span th:text="${name}">Name</span>
+                                    <i class="bi bi-lock" th:if="${type == type.ADMIN}"></i>
                                     <sup class="fst-italic fw-bold" style="font-variant: small-caps"
+                                         th:if="${type != type.ADMIN}"
                                          th:text="${currentTier.getName().toLowerCase()}"
                                          th:classappend="${currentTier.getId()} == 2 ? 'text-info' : (${currentTier.getId()} == 3 ? 'text-info-emphasis' : 'text-secondary')">
                                     </sup>
