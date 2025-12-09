@@ -1,6 +1,7 @@
 package be.kdg.integration3.pawth.presentation.controller;
 
 import be.kdg.integration3.pawth.config.PawthTiersApplied;
+import be.kdg.integration3.pawth.domain.subscription.Tier;
 import be.kdg.integration3.pawth.presentation.viewmodel.TierForm;
 import be.kdg.integration3.pawth.service.tier.TierService;
 import jakarta.validation.Valid;
@@ -9,6 +10,8 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.Comparator;
 
 @Slf4j
 @Controller

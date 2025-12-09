@@ -76,7 +76,7 @@
                     <img src="/images/badge_icon.png" class="icon-inline ms-1" alt="Badge Icon">
                     <span th:text="${entry.badgeCount}"></span>
                 </small>
-                <span class="badge rounded-pill bg-info bg-gradient ms-1"
+                <span class="badge rounded-pill bg-info bg-gradient ms-1" th:if="${entry.tierName} != 'Pawr User'"
                       th:text="${entry.tierName}" th:classappend="${entry.tierName == 'Pawtastic'} ? 'text-primary-emphasis'"></span>
                 <p class="mb-0 small text-muted">
                     Total walks: <span th:text="${entry.totalWalks}"></span>

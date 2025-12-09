@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 @Controller
@@ -32,6 +33,7 @@ public class SubscriptionController {
     @GetMapping()
     public String showSubscription(Model model) {
         List<Tier> tiers = subscriptionService.findAll();
+        tiers.sort(Comparator.comparingLong(Tier::getId));
         model.addAttribute("tiers", tiers);
         model.addAttribute("stationPrice", WeatherStation.PRICE);
         return "subscription";
