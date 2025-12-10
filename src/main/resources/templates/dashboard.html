@@ -180,7 +180,7 @@
                     <li class="nav-item">
                         <button class="nav-link" id="badges-tab"
                                 data-bs-toggle="tab" data-bs-target="#badges-pane"
-                                type="button" role="tab">Badges
+                                type="button" role="tab" th:disabled="${!currentTier.hasBadges}">Badges
                         </button>
                     </li>
                 </ul>

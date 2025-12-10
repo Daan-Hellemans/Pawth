@@ -14,6 +14,7 @@ import be.kdg.integration3.pawth.service.NotificationService;
 import be.kdg.integration3.pawth.service.UserService;
 import be.kdg.integration3.pawth.service.dog.DogService;
 import be.kdg.integration3.pawth.service.leaderboard.LeaderboardService;
+import be.kdg.integration3.pawth.service.tier.TierService;
 import be.kdg.integration3.pawth.service.weather.WeatherService;
 import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
@@ -38,17 +39,20 @@ public class DashboardController {
     private final DogService dogService;
     private final LeaderboardService leaderboardService;
     private final NotificationService notificationService;
+    private final TierService tierService;
 
     public DashboardController(WeatherService weatherService,
                                UserService userService,
                                DogService dogService,
                                LeaderboardService leaderboardService,
-                               NotificationService notificationService) {
+                               NotificationService notificationService,
+                               TierService tierService) {
         this.weatherService = weatherService;
         this.userService = userService;
         this.dogService = dogService;
         this.leaderboardService = leaderboardService;
         this.notificationService = notificationService;
+        this.tierService = tierService;
     }
 
     @GetMapping("/")
@@ -159,6 +163,7 @@ public class DashboardController {
 
         List<Achievement> achievements = earnedBadges.stream()
                 .map(EarnedBadge::getBadge)
+                .filter(e -> tierService.getCurrentTier().isHasBadges())
                 .toList();
 
         model.addAttribute("achievements", achievements);
