@@ -71,8 +71,8 @@ public class DogController {
 
     @PostMapping("/{id}/preferences")
     @PreAuthorize("@dogSecurity.canAccessDog(#id)")
-    public String savePreferences(@P("id") @Valid @ModelAttribute("preferences") DogPreferencesForm form,
-                                  BindingResult result, @PathVariable("id") Long id, Model model) {
+    public String savePreferences(@Valid @ModelAttribute("preferences") DogPreferencesForm form,
+                                  BindingResult result, @P("id") @PathVariable("id") Long id, Model model) {
         if (result.hasErrors()) {
             model.addAttribute("preferences", form);
             model.addAttribute("dogId", id);
