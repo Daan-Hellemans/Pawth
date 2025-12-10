@@ -1,4 +1,4 @@
-package be.kdg.integration3.pawth.config;
+package be.kdg.integration3.pawth.config.component;
 
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;

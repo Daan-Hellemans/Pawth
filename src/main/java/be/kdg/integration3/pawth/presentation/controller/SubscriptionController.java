@@ -1,8 +1,7 @@
 package be.kdg.integration3.pawth.presentation.controller;
 
-import be.kdg.integration3.pawth.config.PawthTiersApplied;
+import be.kdg.integration3.pawth.config.component.PawthTiersApplied;
 import be.kdg.integration3.pawth.domain.subscription.Tier;
-import be.kdg.integration3.pawth.domain.user.User;
 import be.kdg.integration3.pawth.domain.weather.WeatherStation;
 import be.kdg.integration3.pawth.service.SubscriptionService;
 import be.kdg.integration3.pawth.service.UserService;
@@ -13,7 +12,6 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
-import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 

@@ -1,6 +1,7 @@
 package be.kdg.integration3.pawth.presentation.controller;
 
-import be.kdg.integration3.pawth.config.PawthTiersApplied;
+import be.kdg.integration3.pawth.config.component.PawthLimitedFeature;
+import be.kdg.integration3.pawth.config.component.PawthTiersApplied;
 import be.kdg.integration3.pawth.domain.dog.Dog;
 import be.kdg.integration3.pawth.domain.route.completed.*;
 import be.kdg.integration3.pawth.domain.route.generated.GeneratedRoute;
@@ -17,7 +18,6 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.util.RouteMatcher;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.Duration;
@@ -73,6 +73,7 @@ public class RouteController {
         return "generatingRoute";
     }
 
+    @PawthLimitedFeature(value = "maxRoutes", cacheName = "dailyRouteGenerations")
     @PostMapping(value = "/generate", params = {"distanceAmount", "distanceUnit"})
     public String generateRoute(Model model, @ModelAttribute DistanceRouteForm form, @RequestParam(required = false, name = "dogId") Long dogId, HttpSession session) {
         log.info("Route generation requested with distance.");
@@ -94,6 +95,7 @@ public class RouteController {
         return "generatingRoute";
     }
 
+    @PawthLimitedFeature(value = "maxWalks", cacheName = "dailyWalkGenerations")
     @PostMapping("/save")
     public ResponseEntity<?> save(@RequestBody WalkedRouteViewModel routeViewModel, HttpSession session) {
         WalkedRoute walkedRoute = new WalkedRoute();
@@ -164,6 +166,7 @@ public class RouteController {
         return "walkFeedback";
     }
 
+    @PawthLimitedFeature(value = "maxWalks", cacheName = "dailyWalkGenerations")
     @PostMapping("/walk/{id}/feedback")
     public String updateFeedback(@PathVariable("id") Long id,
                                  @RequestParam(required = false, name = "isSatisfied") Boolean isSatisfied,

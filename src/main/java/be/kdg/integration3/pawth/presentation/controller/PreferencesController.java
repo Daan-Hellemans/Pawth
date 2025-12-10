@@ -1,6 +1,6 @@
 package be.kdg.integration3.pawth.presentation.controller;
 
-import be.kdg.integration3.pawth.config.PawthTiersApplied;
+import be.kdg.integration3.pawth.config.component.PawthTiersApplied;
 import be.kdg.integration3.pawth.domain.preferences.UserPreferences;
 import be.kdg.integration3.pawth.presentation.viewmodel.UserPreferencesForm;
 import be.kdg.integration3.pawth.service.PreferencesService;

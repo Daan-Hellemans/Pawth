@@ -46,6 +46,21 @@
                             Track walk
                         </a>
                     </div>
+                    <div class="mt-2 text-center">
+                        <small class="text-secondary" th:if="${routesLeft != null and routesLeft - 1 != 0}">
+                            <span th:text="${routesLeft - 1}"></span>
+                            route(s) left
+                        </small>
+                    </div>
+                    <button class="btn py-2 px-5 rounded-pill" id="refresh-route-btn" th:classappend="${routesLeft != null and routesLeft - 1 != 0} ? '' : 'disabled'">Refresh Route</button>
+                    <div class="mt-2 text-center">
+                        <small class="text-secondary" th:if="${walksLeft != null}">
+                            <span th:text="${walksLeft}" th:classappend="${walksLeft == 0} ? 'text-danger fw-bold'"></span>
+                            walk(s) left
+                        </small>
+                    </div>
+                    <button class="chooseBtn py-2 px-5 rounded-pill" id="chooseBtn" th:disabled="${walksLeft == 0}">Choose this route</button>
+                    <div th:replace="~{fragments/ads-presets :: ad-hor}"></div>
                     <section class="d-none" id="after-walk">
                         <input type="hidden" name="_csrf" th:if="${_csrf}" th:value="${_csrf.token}">
 
@@ -68,7 +83,6 @@
                         </label>
                         <button id="confirmWalkBtn">Confirm Walk</button>
                     </section>
-                    <div th:replace="~{fragments/ads-presets :: ad-hor}"></div>
                 </div>
             </div>
         </div>
