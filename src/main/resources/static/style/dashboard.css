@@ -1,6 +1,8 @@
 /* Page background */
 body {
     background: url("../images/forest.jpeg") center/cover fixed no-repeat;
+    margin: 0;
+    min-height: 100vh;
 }
 
 /* Main container */
@@ -13,20 +15,40 @@ main > .container {
     width: 100%;
 }
 
-/* Card (Profile) */
+/* Card (Profile / Leaderboard / Badges) */
 .card {
     border-radius: 24px;
     border: none;
     box-shadow: 0 6px 15px rgba(0, 0, 0, 0.18);
     width: 100%;
-    max-width: 600px;     /* same max width as panel */
+    max-width: 600px;
     margin-bottom: 24px;
-    background-color: #f3e9dd; /* optional, for visual match */
+    display: flex;
+    flex-direction: column;
 }
 
 /* Card body padding */
 .card .card-body {
     padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    flex: 1; /* fill card height */
+    justify-content: space-between; /* push buttons/content to bottom */
+}
+
+/* Profile card color */
+.profile-card .card {
+    background-color: #f8f5f2;
+}
+
+/* Leaderboard cards color */
+#leaderboard-content .card {
+    background-color: #f8f5f2;
+}
+
+/* Badge cards color */
+#badges-content .card {
+    background-color: #f3e9dd; /* different lighter green */
 }
 
 /* Profile picture */
@@ -52,22 +74,22 @@ main > .container {
     justify-content: center;
     gap: 8px;
     flex-wrap: nowrap;
-    border-bottom: none; /* remove default underline */
+    border-bottom: none;
     margin-top: 10px;
     margin-bottom: 0;
 }
 
 /* Tab buttons */
 #dashboardTabs .nav-link {
-    flex: 1 1 auto;           /* grow/shrink equally */
+    flex: 1 1 auto;
     text-align: center;
     padding: 6px 12px;
     min-width: 80px;
     max-width: 200px;
-    border-radius: 999px;     /* full pill */
-    white-space: nowrap;       /* prevent line breaks */
-    border: none;              /* remove default border */
-    background-color: #e2d6c8;
+    border-radius: 999px; /* full pill */
+    white-space: nowrap;
+    border: none;
+    background-color: #f8f5f2;
     color: #333;
     font-weight: 500;
 }
@@ -80,13 +102,15 @@ main > .container {
 
 /* Large panel under tabs (Weather / Leaderboard / Badges) */
 #dashboardTabsContent {
-    background-color: #f3e9dd;
+    background-color: #f8f5f2;
     border-radius: 32px;
     padding: 24px 28px;
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
     width: 100%;
     max-width: 600px;
     margin-bottom: 32px;
+    display: flex;
+    flex-direction: column;
 }
 
 /* Weather content */
@@ -122,8 +146,46 @@ main > .container {
 /* Leaderboard / badges containers */
 #leaderboard-content,
 #badges-content {
-    min-height: 180px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
 }
+
+#leaderboard-content .card,
+#badges-content .card {
+    flex: 1 1 150px;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+#leaderboard-content .card .card-body,
+#badges-content .card .card-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* Logout button styling */
+.btn-logout {
+    background-color: #18343a; /* Bootstrap green */
+    color: #ffffff !important;
+    border: none;
+    border-radius: 999px;
+    padding: 8px 16px;
+    font-weight: 500;
+    transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.btn-logout:hover {
+    background-color: #1f6a45; /* darker green on hover */
+}
+
+.btn-logout:active {
+    transform: scale(0.97);
+}
+
 
 /* Responsive adjustments */
 @media (max-width: 768px) {
@@ -156,5 +218,16 @@ main > .container {
         max-width: 100%;
         width: 100%;
     }
-}
 
+    /* Badge/Leaderboard stack */
+    #leaderboard-content,
+    #badges-content {
+        flex-direction: column;
+    }
+
+    #leaderboard-content .card,
+    #badges-content .card {
+        width: 100%;
+        height: auto;
+    }
+}
