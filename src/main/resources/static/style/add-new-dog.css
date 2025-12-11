@@ -1,3 +1,24 @@
+body{
+    background-image: url("../images/forest.jpeg");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.skip-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.35rem 0.9rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    color: #f8f9fa;
+    text-decoration: none;
+    font-size: 0.9rem;
+    background: rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(6px);
+}
+
 #avatarPreview {
     width: 120px;
     height: 120px;
@@ -23,4 +44,18 @@
 .avatar-option.selected-avatar {
     border: 3px solid #9a7c69 !important;
     box-shadow: 0 0 0 4px rgba(75, 48, 30, 0.5);
+}
+
+.discardBtn{
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.35rem 0.9rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    color: #f8f9fa;
+    text-decoration: none;
+    font-size: 0.9rem;
+    background: rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(6px);
 }
