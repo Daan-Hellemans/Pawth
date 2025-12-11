@@ -1,13 +1,15 @@
 body {
     margin: 0;
     min-height: 100vh;
-    background: #243634;
+    background-image: url("../images/forest.jpeg");
+    background-size: cover;
+    background-repeat: no-repeat;
     font-family: 'Roboto', Arial, sans-serif;
     position: relative;
 }
 .logo {
     position: absolute;
-    top: 40px;
+    top: 100px;
     left: 60px;
     text-align: left;
 }

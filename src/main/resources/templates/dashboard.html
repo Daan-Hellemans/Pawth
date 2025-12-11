@@ -5,9 +5,12 @@
       lang="en">
 <head>
     <title>Dashboard</title>
+    <link rel="stylesheet" th:href="@{/style/dashboard.css}">
     <script defer th:src="@{/js/dashboard.js}"></script>
     <script defer th:src="@{/js/weather-tab.js}"></script>
     <script defer th:src="@{/js/leaderboard-tab.js}"></script>
+    <script defer th:src="@{/js/buttons-tab.js}"></script>
+
 
     <script th:inline="javascript">
         /*<![CDATA[*/
@@ -43,9 +46,9 @@
 </head>
 <body th:with="navIndex=1">
 <main layout:fragment="content">
-    <div class="container d-flex flex-column align-items-center bg-paper p-3 rounded">
+    <div class="container d-flex flex-column align-items-center  p-3 rounded">
 
-        <div class="card mb-3" style="max-width: 540px;">
+        <div class="card mb-3">
             <div class="row g-0">
                 <div class="col-md-4">
                     <img th:src="${profilePicture != null ? profilePicture : '/images/placeholder_user.jpg'}"

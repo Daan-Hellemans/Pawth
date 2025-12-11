@@ -1,0 +1,160 @@
+/* Page background */
+body {
+    background: url("../images/forest.jpeg") center/cover fixed no-repeat;
+}
+
+/* Main container */
+main > .container {
+    margin-top: 24px;
+    margin-bottom: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+/* Card (Profile) */
+.card {
+    border-radius: 24px;
+    border: none;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.18);
+    width: 100%;
+    max-width: 600px;     /* same max width as panel */
+    margin-bottom: 24px;
+    background-color: #f3e9dd; /* optional, for visual match */
+}
+
+/* Card body padding */
+.card .card-body {
+    padding: 18px 20px;
+}
+
+/* Profile picture */
+.card .profile-picture {
+    width: 100%;
+    aspect-ratio: 1 / 1;       /* keep square ratio */
+    object-fit: cover;         /* crop nicely */
+    border-radius: 24px 0 0 24px; /* desktop rounded left */
+}
+
+/* Dog icon fixed size */
+.icon-inline {
+    width: 18px !important;
+    height: 18px !important;
+    margin-right: 4px;
+    vertical-align: text-bottom;
+    flex-shrink: 0;
+}
+
+/* Tabs container */
+#dashboardTabs {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: nowrap;
+    border-bottom: none; /* remove default underline */
+    margin-top: 10px;
+    margin-bottom: 0;
+}
+
+/* Tab buttons */
+#dashboardTabs .nav-link {
+    flex: 1 1 auto;           /* grow/shrink equally */
+    text-align: center;
+    padding: 6px 12px;
+    min-width: 80px;
+    max-width: 200px;
+    border-radius: 999px;     /* full pill */
+    white-space: nowrap;       /* prevent line breaks */
+    border: none;              /* remove default border */
+    background-color: #e2d6c8;
+    color: #333;
+    font-weight: 500;
+}
+
+/* Active tab highlight */
+#dashboardTabs .nav-link.active {
+    background-color: #f3e9dd;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+}
+
+/* Large panel under tabs (Weather / Leaderboard / Badges) */
+#dashboardTabsContent {
+    background-color: #f3e9dd;
+    border-radius: 32px;
+    padding: 24px 28px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    width: 100%;
+    max-width: 600px;
+    margin-bottom: 32px;
+}
+
+/* Weather content */
+#weather-content {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 32px;
+    justify-content: center;
+}
+
+#weather-content .temperature-main {
+    font-size: 64px;
+    font-weight: 700;
+}
+
+#weather-content .weather-details {
+    font-size: 18px;
+    line-height: 1.4;
+}
+
+/* Weather icon placeholder */
+.weather-icon-large {
+    width: 170px;
+    height: 170px;
+    border-radius: 24px;
+    background-color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Leaderboard / badges containers */
+#leaderboard-content,
+#badges-content {
+    min-height: 180px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    /* Stack card image + text vertically */
+    .card .row {
+        flex-direction: column;
+    }
+
+    /* Profile picture for mobile */
+    .card .profile-picture {
+        border-radius: 24px 24px 0 0;
+        width: 100%;
+        aspect-ratio: 1 / 1; /* keep square */
+    }
+
+    /* Weather content stacked */
+    #weather-content {
+        flex-direction: column;
+    }
+
+    /* Tabs font/padding for small screens */
+    #dashboardTabs .nav-link {
+        font-size: 14px;
+        padding: 4px 8px;
+    }
+
+    /* Card + panel full width */
+    .card,
+    #dashboardTabsContent {
+        max-width: 100%;
+        width: 100%;
+    }
+}
+
