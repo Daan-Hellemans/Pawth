@@ -94,7 +94,11 @@ public class RouteServiceImpl implements RouteService {
     public void updateFeedback(Long id, Boolean isSatisfied, String conditions, String note) {
         WalkedRoute route = routeRepository.findById(id);
 
-        route.setIsSatisfied(isSatisfied);
+        if(isSatisfied != null){
+            route.setIsSatisfied(isSatisfied);
+        } else {
+            route.setIsSatisfied(false);
+        }
         if (conditions != null) {
             route.setConditions(RouteConditions.valueOf(conditions));
         }
