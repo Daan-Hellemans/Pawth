@@ -5,24 +5,19 @@
       lang="en">
 <head>
     <title>Walk Summary</title>
-    <style>
-        .summary-box { background: #f9f9f9; border-radius: 8px; padding: 1.5em; max-width: 400px; margin: auto; }
-        h1 { color: #357835; }
-        .label { font-weight: bold; }
-        .error { color: #b60000; margin: 1em 0; }
-    </style>
+    <link rel="stylesheet" th:href="@{/style/walkSummary.css}">
 </head>
 <body th:with="navIndex=3">
 <main layout:fragment="content">
     <h1>Walk Summary</h1>
     <div class="summary-box" th:if="${summary != null}">
-        <p><span class="label">Walk ID:</span> <span th:text="${summary.walkId}"></span></p>
-        <p><span class="label">Total Distance:</span> <span th:text="${summary.totalDistanceM}"></span> meters</p>
-        <p><span class="label">Duration:</span> <span th:text="${summary.durationS}"></span> seconds</p>
-        <p><span class="label">Average Speed:</span> <span th:text="${summary.avgSpeedKmh}"></span> km/h</p>
+        <p><span class="label">Walk ID:</span> <span class="value" th:text="${summary.walkId}"></span></p>
+        <p><span class="label">Total Distance:</span> <span class="value" th:text="${summary.totalDistanceM} + ' meters'"></span> </p>
+        <p><span class="label">Duration:</span> <span class="value" th:text="${summary.durationS} + ' seconds'"></span></p>
+        <p><span class="label">Average Speed:</span> <span class="value" th:text="${summary.avgSpeedKmh} + ' km/h'"></span></p>
     </div>
     <p class="error" th:if="${summary == null}">No summary available for this walk.</p>
-    <a th:href="@{/dashboard}">← Go to dashboard</a>
+    <a class="back-button" th:href="@{/dashboard}">← Go to dashboard</a>
 </main>
 </body>
 </html>
