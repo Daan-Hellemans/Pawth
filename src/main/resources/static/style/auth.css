@@ -97,3 +97,89 @@ input[type="text"], input[type="password"] {
     font-size: 0.98rem;
     margin-bottom: 12px;
 }
+
+/* ---------- MOBILE VIEW ---------- */
+@media (max-width: 768px) {
+    body {
+        background-position: center;
+        background-size: cover;
+    }
+
+    .logo {
+        top: 40px;
+        left: 20px;
+    }
+
+    .logo img {
+        width: 85px;
+    }
+
+    .center-container {
+        width: 88%;
+        right: 50%;
+        transform: translateX(50%);
+        top: 150px;
+        padding: 28px 22px 20px 22px;
+    }
+
+    .title {
+        font-size: 1.6rem;
+        margin-bottom: 24px;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+        font-size: 0.95rem;
+        padding: 10px;
+    }
+
+    .btn {
+        padding: 12px;
+        font-size: 1rem;
+    }
+
+    .divider {
+        margin: 24px 0 20px 0;
+    }
+
+    .divider span {
+        padding: 0 12px;
+    }
+
+    .footer-links {
+        position: static;
+        margin-top: 40px;
+        padding-bottom: 20px;
+        font-size: 0.9rem;
+    }
+
+    .footer-links a {
+        margin: 0 6px;
+    }
+}
+
+/* ---------- VERY SMALL DEVICES (≤480px) ---------- */
+@media (max-width: 480px) {
+    .center-container {
+        top: 130px;
+        padding: 24px 18px 18px 18px;
+    }
+
+    .title {
+        font-size: 1.4rem;
+    }
+
+    .logo {
+        top: 30px;
+        left: 15px;
+    }
+
+    .logo img {
+        width: 70px;
+    }
+
+    .footer-links {
+        font-size: 0.85rem;
+    }
+}
+
