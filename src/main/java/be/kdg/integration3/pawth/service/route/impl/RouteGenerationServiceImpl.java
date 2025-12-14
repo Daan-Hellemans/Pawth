@@ -1,5 +1,6 @@
 package be.kdg.integration3.pawth.service.route.impl;
 
+import be.kdg.integration3.pawth.domain.route.completed.StepType;
 import be.kdg.integration3.pawth.domain.route.generated.GeneratedRoute;
 import be.kdg.integration3.pawth.domain.route.generated.Point;
 import be.kdg.integration3.pawth.service.route.OSRMService;
@@ -31,6 +32,8 @@ public class RouteGenerationServiceImpl implements RouteGenerationService {
             route.setFirstHalf(osrmService.parseRoute(firstHalf));
             route.setSecondHalf(osrmService.parseRoute(secondHalf));
 
+            classifyStepTypes(route);
+
             route.setDistance(osrmService.parseDouble(firstHalf, "distance")
                     + osrmService.parseDouble(secondHalf, "distance"));
             route.setDuration(osrmService.parseDouble(firstHalf, "duration")
@@ -42,5 +45,49 @@ public class RouteGenerationServiceImpl implements RouteGenerationService {
             return null;
         }
     }
+
+    private void classifyStepTypes(GeneratedRoute route) {
+        if (route.getFirstHalf() != null) {
+            for (Point p : route.getFirstHalf()) {
+                String instruction = p.getInstruction();
+                if (instruction == null) continue;
+
+                String lower = instruction.toLowerCase();
+                boolean road =
+                        lower.contains("depart")
+                                || lower.contains("arrive")
+                                || lower.contains("straat")
+                                || lower.contains("vest")
+                                || lower.contains("weg")
+                                || lower.contains("laan")
+                                || lower.contains("road")
+                                || lower.contains("street")
+                                || lower.contains("avenue")
+                                || lower.contains("residential");
+                p.setStepType(road ? StepType.ROAD : StepType.PARK);
+            }
+        }
+        if (route.getSecondHalf() != null) {
+            for (Point p : route.getSecondHalf()) {
+                String instruction = p.getInstruction();
+                if (instruction == null) continue;
+
+                String lower = instruction.toLowerCase();
+                boolean road =
+                        lower.contains("depart")
+                                || lower.contains("arrive")
+                                || lower.contains("straat")
+                                || lower.contains("vest")
+                                || lower.contains("weg")
+                                || lower.contains("laan")
+                                || lower.contains("road")
+                                || lower.contains("street")
+                                || lower.contains("avenue")
+                                || lower.contains("residential");
+                p.setStepType(road ? StepType.ROAD : StepType.PARK);
+            }
+        }
+    }
+
 
 }
