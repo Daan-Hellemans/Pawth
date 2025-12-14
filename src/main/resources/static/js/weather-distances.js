@@ -57,8 +57,8 @@ function renderWeatherDistanceChart(data) {
                     label: "Distance (km)",
                     data: distances,
                     yAxisID: "y2",
-                    backgroundColor: "rgba(60,179,113,0.4)",
-                    borderColor: "rgba(60,179,113,1)",
+                    backgroundColor: "rgb(78,119,122)",
+                    borderColor: "rgb(115,174,179)",
                     borderWidth: 1
                 },
                 {
@@ -66,7 +66,7 @@ function renderWeatherDistanceChart(data) {
                     label: "Temperature (°C)",
                     data: temperatures,
                     yAxisID: "y1",
-                    borderColor: "darkgreen",
+                    borderColor: "rgb(83,227,165)",
                     backgroundColor: "transparent",
                     tension: 0.2,
                     pointRadius: 3,
@@ -77,7 +77,7 @@ function renderWeatherDistanceChart(data) {
                     label: "Humidity (%)",
                     data: humidities,
                     yAxisID: "y1",
-                    borderColor: "lightgreen",
+                    borderColor: "#09d880",
                     backgroundColor: "transparent",
                     borderDash: [6, 6],
                     tension: 0.2,

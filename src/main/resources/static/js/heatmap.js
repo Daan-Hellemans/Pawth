@@ -68,7 +68,7 @@ function drawHeatmap(heatmapData) {
                     const val = ctx.dataset.data[ctx.dataIndex].v;
                     if (val === 0) return '#eee';
                     const lightness = 90 - 60 * (val / maxValue);
-                    return `hsl(140,80%,${lightness}%)`;
+                    return `hsl(184,22%,${lightness}%)`;
                 },
                 borderColor: '#bbb',
                 width: ({ chart }) => (chart.chartArea || {}).width / days,

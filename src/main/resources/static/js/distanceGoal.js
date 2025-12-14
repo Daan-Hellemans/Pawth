@@ -69,15 +69,15 @@ function renderWeeklyGoalChart(weeksArray) {
                 {
                     label: yLabel,
                     data: barData,
-                    backgroundColor: "rgba(120,200,120,0.5)",
-                    borderColor: "rgba(120,200,120,1)",
+                    backgroundColor: "rgb(78,119,122)",
+                    borderColor: "rgb(120,183,188)",
                     borderWidth: 1
                 },
                 {
                     label: `Goal: ${goalValue} ${yLabel}`,
                     type: "line",
                     data: Array(labels.length).fill(goalValue),
-                    borderColor: "rgba(60,179,113,0.9)",
+                    borderColor: "rgb(78,119,122)",
                     borderWidth: 2,
                     borderDash: [6, 6],
                     pointRadius: 0,

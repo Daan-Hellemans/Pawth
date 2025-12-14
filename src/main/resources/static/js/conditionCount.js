@@ -10,9 +10,9 @@ function renderWalkConditionPieChart(data) {
         "NOT_OPTIMAL": "Not optimal"
     };
     const colorMap = {
-        "EXCELLENT": "rgba(200,255,200,0.9)",
-        "ACCEPTABLE": "rgba(150,230,150,1)",
-        "NOT_OPTIMAL": "rgba(100,200,100,1)"
+        "EXCELLENT": "rgba(174,231,236,0.9)",
+        "ACCEPTABLE": "rgb(129,179,182)",
+        "NOT_OPTIMAL": "rgb(78,119,122)"
     };
 
     const labels = data.map(d => labelMap[d.condition]);

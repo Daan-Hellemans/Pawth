@@ -42,12 +42,12 @@ function renderParkVsStreetChart(labels, parkData, streetData) {
                 {
                     label: "Park",
                     data: parkData,
-                    backgroundColor: "rgba(120, 200, 120, 0.8)"
+                    backgroundColor: "rgb(78,119,122)"
                 },
                 {
                     label: "Street",
                     data: streetData,
-                    backgroundColor: "rgba(40, 100, 40, 0.8)"
+                    backgroundColor: "rgb(118,180,184)"
                 }
             ]
         },
