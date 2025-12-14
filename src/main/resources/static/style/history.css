@@ -55,15 +55,15 @@ h1 {
 
 /* HOVER ROW */
 #table tbody tr:hover {
-    background-color: #f3e9dd;
+    background-color: #cfd7d7;
 }
 
 /* BUTTONS */
 .btn {
     display: inline-block;
     padding: 6px 12px;
-    border-radius: 8px;
-    background-color: #18343a;
+    border-radius: 999px;
+    background-color: #5ea7a6;
     color: #f3e9dd !important;
     text-decoration: none;
     font-size: 0.85rem;
@@ -72,7 +72,7 @@ h1 {
 }
 
 .btn:hover {
-    background-color: #142c33;
+    background-color: #407978;
 }
 
 .btn:active {

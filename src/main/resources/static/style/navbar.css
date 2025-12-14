@@ -35,13 +35,13 @@
 
 /* Active page */
 .navbar-nav .nav-link.active {
-    color: rgba(227, 169, 48, 0.88) !important;
+    color: rgb(94, 167, 166) !important;
     text-decoration: underline;
 }
 
 /* Toggle button styling */
 .navbar-toggler {
-    border: 2px solid #e1d458;
+    border: 2px solid #5ea7a6;
     border-radius: 0.375rem;
     padding: 0.5rem;
     z-index: 1040;

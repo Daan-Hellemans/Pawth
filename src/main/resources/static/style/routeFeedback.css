@@ -13,7 +13,7 @@
 
 .walk-feedback-form input[type="checkbox"] {
     margin-left: 1rem;
-    accent-color: #0077cc;
+    accent-color: #5ea7a6;
 }
 
 .walk-feedback-form select,
@@ -36,7 +36,7 @@
 .walk-feedback-form select:focus,
 .walk-feedback-form textarea:focus {
     outline: none;
-    border-color: #0077cc;
+    border-color: #5ea7a6;
     box-shadow: 0 0 0 2px rgba(0, 119, 204, 0.2);
 }
 
