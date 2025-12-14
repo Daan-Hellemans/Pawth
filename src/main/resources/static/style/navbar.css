@@ -24,7 +24,7 @@
     padding: 0.35rem 0.9rem;
     margin: 0 0.15rem;
     border-radius: 999px;
-    color: #7fa7df;
+    color: #ffffff;
     font-weight: 500;
     transition: background-color 0.15s ease, color 0.15s ease;
 }
@@ -35,8 +35,8 @@
 
 /* Active page */
 .navbar-nav .nav-link.active {
-    background-color: #e1d458;
-    color: rgba(24, 52, 58, 0.88) !important;
+    color: rgba(227, 169, 48, 0.88) !important;
+    text-decoration: underline;
 }
 
 /* Toggle button styling */

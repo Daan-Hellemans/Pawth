@@ -2,7 +2,7 @@
 body {
     margin: 0;
     min-height: 100vh;
-    background-image: url("../images/wood-background.png");
+    background-image: url("../images/forest.jpeg");
     background-position: center;
     background-size: cover;
     background-repeat: no-repeat;
@@ -47,7 +47,7 @@ main .container {
     border: none;
     border-radius: 999px;
     background: rgba(243, 233, 221, 0.9);
-    color: #18343a;
+    color: #033130;
     cursor: pointer;
     font-size: 0.9rem;
     font-weight: 600;
@@ -61,7 +61,7 @@ main .container {
 }
 
 .chart-btn.active {
-    background: #2f7d3b;
+    background: #5ea7a6;
     color: #fdfaf5;
 }
 
