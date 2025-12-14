@@ -6,8 +6,9 @@
 <head>
     <title th:text="${fullDog.name}">Dog</title>
     <link rel="stylesheet" th:href="@{/style/dog-profile.css}">
-    <link rel="stylesheet" th:href="@{/style/add-new-dog.css}">
+<!--    <link rel="stylesheet" th:href="@{/style/add-new-dog.css}">-->
     <script defer th:src="@{/js/dog-profile.js}"></script>
+    <link rel="stylesheet" th:href="@{/style/profile.css}">
 </head>
 <body th:with="navIndex=7">
 <main layout:fragment="content">
@@ -15,7 +16,7 @@
 
         <!-- RETURN BACK LINK -->
         <div class="text-center mb-3">
-            <a th:href="@{/dog/all-dogs}" class="text-decoration-none text-white-50 small">
+            <a th:href="@{/dog/all-dogs}" class="back-button">
                 <i class="bi bi-arrow-left"></i> Back to all
             </a>
         </div>
@@ -97,22 +98,22 @@
                             <!-- CONTROL BUTTONS -->
                             <div class="d-flex justify-content-end align-bottom gap-2">
 
-                                <button type="button" id="editBtn" class="btn btn-primary btn-sm p-2"
+                                <button type="button" id="editBtn"
                                         data-bs-title="Edit profile">
                                     <i class="bi bi-pencil-square fs-5"></i>
                                 </button>
 
-                                <a id="discardBtn" onclick="location.reload()" class="btn btn-warning btn-sm p-2"
+                                <a id="discardBtn" onclick="location.reload()"
                                    data-bs-title="Discard changes">
                                     <i class="bi bi-eraser fs-5 text-white"></i>
                                 </a>
 
-                                <button type="submit" id="saveBtn" class="btn btn-success btn-sm p-2"
+                                <button type="submit" id="saveBtn"
                                         data-bs-title="Save changes">
                                     <i class="bi bi-floppy fs-5"></i>
                                 </button>
 
-                                <button type="button" class="btn btn-danger btn-sm p-0"
+                                <button type="button" id="deleteBtn"
                                         data-bs-toggle="modal" data-bs-target="#confirmDeleteModal"
                                         th:attr="data-dog-id=${dogId}"
                                         data-bs-title="Remove dog">
@@ -131,7 +132,7 @@
 
             <!-- BOTTOM CARD: DOG'S WALK PREFERENCES -->
             <div class="d-flex justify-content-center">
-                <div class="bg-opacity-25 bg-white rounded-3 p-3 mb-5 max-width-32 m-0 my-auto" id="preferencesForm">
+                <div class="rounded-3 p-3 mb-5 max-width-32 m-0 my-auto" id="preferencesForm">
                     <div class="row g-2">
 
                         <!-- WEEKLY GOAL (READ-ONLY) -->
