@@ -12,7 +12,8 @@
 
 #mainBtn, #legBtn {
     width: 12rem;
-    background: #F3E9DDFF;
+    background: #5ea7a6;
+    color: #daeef3;
     font-size: 1.5rem;
     border: 0;
     border-radius: 50px;
