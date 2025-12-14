@@ -16,7 +16,6 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.util.RouteMatcher;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.Duration;
@@ -36,7 +35,11 @@ public class RouteController {
     private final AchievementsWalksService achievementsWalksService;
     private final DogService dogService;
 
-    public RouteController(RouteService routeService, UserService userService, AchievementsMonthlyService achievementsMonthlyService, AchievementsWalksService achievementsWalksService, DogService dogService) {
+    public RouteController(RouteService routeService,
+                           UserService userService,
+                           AchievementsMonthlyService achievementsMonthlyService,
+                           AchievementsWalksService achievementsWalksService,
+                           DogService dogService) {
         this.routeService = routeService;
         this.userService = userService;
         this.achievementsMonthlyService = achievementsMonthlyService;
@@ -50,8 +53,8 @@ public class RouteController {
         model.addAttribute("form", new DistanceRouteForm(200, "m"));
 
         List<Dog> dogs = dogService.getCurrentUsersDogs();
-
         model.addAttribute("dogs", dogs);
+
         return "route-distance-form";
     }
 
@@ -72,20 +75,25 @@ public class RouteController {
     }
 
     @PostMapping(value = "/generate", params = {"distanceAmount", "distanceUnit"})
-    public String generateRoute(Model model, @ModelAttribute DistanceRouteForm form, @RequestParam(required = false, name = "dogId") Long dogId, HttpSession session) {
+    public String generateRoute(Model model,
+                                @ModelAttribute DistanceRouteForm form,
+                                @RequestParam(required = false, name = "dogId") Long dogId,
+                                HttpSession session) {
         log.info("Route generation requested with distance.");
 
         int multiplier = form.getDistanceUnit().equals("km") ? 1000 : 1;
         int distance = (int) (form.getDistanceAmount() * multiplier);
 
+        // EDITED: call dog-aware overload so preferences are applied
         GeneratedRoute route = routeService.generateRoute(
+                dogId,
                 form.getStartLatitude(),
                 form.getStartLongitude(),
                 distance
         );
 
         session.setAttribute("CURRENT_ROUTE", route);
-        session.setAttribute("CURRENT_DOG_ID",dogId);
+        session.setAttribute("CURRENT_DOG_ID", dogId);
 
         model.addAttribute("form", form);
         model.addAttribute("route", route);
@@ -96,7 +104,6 @@ public class RouteController {
     public ResponseEntity<?> save(@RequestBody WalkedRouteViewModel routeViewModel, HttpSession session) {
         WalkedRoute walkedRoute = new WalkedRoute();
 
-        System.out.println(routeViewModel.getLegs().size());
 
         walkedRoute.setUser(userService.getCurrentUser());
         walkedRoute.setStartedAt(OffsetDateTime.parse(routeViewModel.getStartedAt()).toLocalDateTime());
@@ -106,7 +113,8 @@ public class RouteController {
         if (routeViewModel.getConditions() == null || routeViewModel.getConditions().isEmpty()) {
             walkedRoute.setConditions(null);
         } else {
-        walkedRoute.setConditions(RouteConditions.valueOf(routeViewModel.getConditions()));}
+            walkedRoute.setConditions(RouteConditions.valueOf(routeViewModel.getConditions()));
+        }
         walkedRoute.setLatitude(routeViewModel.getLatitude());
         walkedRoute.setLongitude(routeViewModel.getLongitude());
 
@@ -139,7 +147,6 @@ public class RouteController {
         achievementsMonthlyService.unlockMonthlyWalkAchievements(saved.getUser());
         achievementsWalksService.unlockWalkAchievements(saved.getUser());
 
-
         return ResponseEntity.ok(Map.of(
                 "message", "Saved",
                 "walkId", saved.getId()
@@ -157,7 +164,6 @@ public class RouteController {
 
     @GetMapping("/walk/{id}")
     public String showWalkFeedback(@PathVariable("id") Long id, Model model) {
-       // WalkedRoute walkedRoute = routeService.findById(id);
         model.addAttribute("walkId", id);
         return "walkFeedback";
     }
@@ -166,7 +172,7 @@ public class RouteController {
     public String updateFeedback(@PathVariable("id") Long id,
                                  @RequestParam(required = false, name = "isSatisfied") Boolean isSatisfied,
                                  @RequestParam("conditions") String conditions,
-                                 @RequestParam(required = false, name = "notes") String notes){
+                                 @RequestParam(required = false, name = "notes") String notes) {
         routeService.updateFeedback(id, isSatisfied, conditions, notes);
         return "redirect:/walks/" + id + "/summary";
     }

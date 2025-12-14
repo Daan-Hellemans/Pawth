@@ -1,7 +1,6 @@
 package be.kdg.integration3.pawth.service.route.impl;
 
 import jakarta.annotation.PostConstruct;
-import org.openstreetmap.osmosis.core.domain.v0_6.*;
 import org.openstreetmap.osmosis.osmbinary.BinaryParser;
 import org.openstreetmap.osmosis.osmbinary.Osmformat;
 import org.openstreetmap.osmosis.osmbinary.file.BlockInputStream;
@@ -23,7 +22,7 @@ public class OsmDataService {
     private final Map<Long, List<Long>> nodeToWays = new HashMap<>();
     private final Map<Long, Boolean> wayLit = new HashMap<>();
     private final Map<Long, List<Long>> wayNodes = new HashMap<>();
-    private final Map<Long, String> waySurface = new HashMap<>(); // Store surface tag
+    private final Map<Long, String> waySurface = new HashMap<>();
     private final Map<Long, Double> nodeLat = new HashMap<>();
     private final Map<Long, Double> nodeLon = new HashMap<>();
 
@@ -31,6 +30,8 @@ public class OsmDataService {
     public Map<Long, Boolean> getWayLit() { return wayLit; }
     public Map<Long, List<Long>> getWayNodes() { return wayNodes; }
     public Map<Long, String> getWaySurface() { return waySurface; }
+
+    // Not used by the current strategy
     public double getNodeLat(long id) { return nodeLat.get(id); }
     public double getNodeLon(long id) { return nodeLon.get(id); }
 
@@ -119,7 +120,8 @@ public class OsmDataService {
         List<Long> parks = new ArrayList<>();
         for (Map.Entry<Long, String> entry : waySurface.entrySet()) {
             String surface = entry.getValue();
-            if (surface != null && (surface.equals("grass") || surface.equals("dirt") || surface.equals("gravel"))) {
+            if (surface != null &&
+                    (surface.equals("grass") || surface.equals("dirt") || surface.equals("gravel"))) {
                 parks.add(entry.getKey());
             }
         }
