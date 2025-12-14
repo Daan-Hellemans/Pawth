@@ -14,7 +14,7 @@
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
     <link rel="stylesheet" th:href="@{/style/routeForm.css}">
 </head>
-<body>
+<body th:with="navIndex=2">
 <main layout:fragment="content">
     <div class="container d-flex align-items-start justify-content-start min-vh-100 w-100">
         <div id="map-preview">
