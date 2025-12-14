@@ -60,6 +60,6 @@ async function initConditionChart() {
 
     if (container) container.classList.remove('no-data');
     renderWalkConditionPieChart(cleanData);
-};
+}
 
 window.initConditionChart = initConditionChart;

@@ -11,16 +11,25 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     function showChart(name) {
+        // hide all charts
         containers.forEach(c => c.classList.remove('active'));
 
+        // show the selected chart
         const container = document.getElementById('chart-' + name);
         if (container) {
             container.classList.add('active');
         }
 
-        if(!initialized[name]) {
+        // update button states
+        buttons.forEach(btn => {
+            const chartName = btn.getAttribute('data-chart');
+            btn.classList.toggle('active', chartName === name);
+        });
+
+        // lazily init charts
+        if (!initialized[name]) {
             initialized[name] = true;
-            if(name === 'heatmap' && window.initHeatmapChart) {
+            if (name === 'heatmap' && window.initHeatmapChart) {
                 window.initHeatmapChart();
             } else if (name === 'weather' && window.initWeatherChart) {
                 window.initWeatherChart();
@@ -40,4 +49,10 @@ document.addEventListener('DOMContentLoaded', () => {
             showChart(name);
         });
     });
-})
+
+    // optional: show first chart by default
+    if (buttons[0]) {
+        const first = buttons[0].getAttribute('data-chart');
+        showChart(first);
+    }
+});
