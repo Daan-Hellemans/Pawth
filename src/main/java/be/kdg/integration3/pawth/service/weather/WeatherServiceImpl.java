@@ -56,4 +56,10 @@ public class WeatherServiceImpl implements WeatherService {
     public Optional<WeatherStation> findStationByUser(User user) {
         return weatherStationRepository.findByRegisteredUser(user);
     }
+
+    @Override
+    public Optional<WeatherStation> findClosestStationByUser(User user, double lon, double lat) {
+        return weatherStationRepository.findClosestRunningStation(lat, lon);
+    }
+
 }

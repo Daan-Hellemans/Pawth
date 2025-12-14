@@ -2,7 +2,10 @@
     <input type="hidden" id="deviceUidInput" th:value="${deviceUid}">
     <input type="hidden" id="userTimezoneInput" th:value="${userTimezone}">
 
-    <h2 class="mb-3 text-center">Weather Dashboard</h2>
+    <h2 class="mb-3 text-center">
+        <span th:if="${public}">Public</span>
+        Weather Dashboard
+    </h2>
     <div class="card" id="weatherCard">
         <div class="card-body">
             <h5 class="card-title">Latest Reading</h5>
@@ -14,4 +17,7 @@
             <p>UV Index: <span id="uv"></span></p>
         </div>
     </div>
+
+    <a th:if="${public}" type="button" id="openActivationFormBtn" class="w-100 text-center text-secondary fst-italic mt-3">Activate station?</a>
+
 </div>

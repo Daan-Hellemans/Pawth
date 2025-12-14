@@ -4,6 +4,7 @@ import be.kdg.integration3.pawth.config.component.PawthTiersApplied;
 import be.kdg.integration3.pawth.domain.badge.Achievement;
 import be.kdg.integration3.pawth.domain.badge.EarnedBadge;
 import be.kdg.integration3.pawth.domain.preferences.UserPreferences;
+import be.kdg.integration3.pawth.domain.subscription.Tier;
 import be.kdg.integration3.pawth.domain.user.LeaderboardRow;
 import be.kdg.integration3.pawth.domain.user.User;
 import be.kdg.integration3.pawth.domain.weather.WeatherRecord;
@@ -91,16 +92,23 @@ public class DashboardController {
     }
 
     @GetMapping("/dashboard/weather")
-    public String weatherTab(Model model) {
+    public String weatherTab(Model model, @RequestParam(required = false, name = "lon") Double lon, @RequestParam(required = false, name = "lat") Double lat) {
         User user = userService.getCurrentUser();
-        Optional<WeatherStation> stationOptional = weatherService.findStationByUser(user);
+        Tier tier = tierService.getCurrentTier();
 
-        if (stationOptional.isEmpty()) {
+        Optional<WeatherStation> stationOpt = weatherService.findStationByUser(user);
+
+        if (stationOpt.isEmpty() && tier.isSeesWeather() && lon != null && lat != null) {
+            stationOpt = weatherService.findClosestStationByUser(user, lon, lat);
+            model.addAttribute("public", true);
+        }
+
+        if (stationOpt.isEmpty()) {
             model.addAttribute("activationForm", new ActivationForm());
             return "fragments/tabs/register-station-tab :: register-station-tab";
         }
 
-        WeatherStation station = stationOptional.get();
+        WeatherStation station = stationOpt.get();
         model.addAttribute("deviceUid", station.getDeviceUid());
         model.addAttribute("userTimezone", getUserTimezone(user));
 

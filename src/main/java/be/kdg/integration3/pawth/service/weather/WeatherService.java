@@ -11,4 +11,5 @@ public interface WeatherService {
     boolean activateStation(String activationCode, User user);
     Optional<WeatherStation> findStationByActivationCode(String activationCode);
     Optional<WeatherStation> findStationByUser(User user);
+    Optional<WeatherStation> findClosestStationByUser(User user, double lon, double lat);
 }
