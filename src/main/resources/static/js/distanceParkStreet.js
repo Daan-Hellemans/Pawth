@@ -10,21 +10,44 @@ function prepareChartData(data) {
     return { labels, parkData, streetData };
 }
 
+let parkStreetChartInstance = null;
+
 function renderParkVsStreetChart(labels, parkData, streetData) {
-    new Chart(document.getElementById("parkStreetChart"), {
-        type: 'bar',
+    const canvas = document.getElementById("parkStreetChart");
+    const container = document.getElementById("chart-parkStreet");
+    if (!canvas) return;
+
+    // destroy previous chart if any
+    if (parkStreetChartInstance) {
+        parkStreetChartInstance.destroy();
+        parkStreetChartInstance = null;
+    }
+
+    // no data case: show label, hide canvas via CSS class
+    const hasData =
+        labels.length &&
+        (parkData.some(v => v > 0) || streetData.some(v => v > 0));
+
+    if (!hasData) {
+        if (container) container.classList.add("no-data-active");
+        return;
+    }
+    if (container) container.classList.remove("no-data-active");
+
+    parkStreetChartInstance = new Chart(canvas, {
+        type: "bar",
         data: {
-            labels: labels,
+            labels,
             datasets: [
                 {
                     label: "Park",
                     data: parkData,
-                    backgroundColor: "rgba(120, 200, 120, 0.8)",
+                    backgroundColor: "rgba(120, 200, 120, 0.8)"
                 },
                 {
                     label: "Street",
                     data: streetData,
-                    backgroundColor: "rgba(40, 100, 40, 0.8)",
+                    backgroundColor: "rgba(40, 100, 40, 0.8)"
                 }
             ]
         },
@@ -33,9 +56,8 @@ function renderParkVsStreetChart(labels, parkData, streetData) {
             maintainAspectRatio: false,
             plugins: {
                 title: { display: true, text: "Walking Distance: Park vs. Street" },
-                legend: { position: 'top' }
+                legend: { position: "top" }
             },
-            responsive: true,
             scales: {
                 x: { stacked: true },
                 y: {
@@ -50,8 +72,8 @@ function renderParkVsStreetChart(labels, parkData, streetData) {
 }
 
 async function initParkStreetChart() {
-    const data = await fetchParkVsStreet(userId);
-    const { labels, parkData, streetData } = prepareChartData(data);
+    const raw = await fetchParkVsStreet(userId);
+    const { labels, parkData, streetData } = prepareChartData(raw || []);
     renderParkVsStreetChart(labels, parkData, streetData);
 }
 

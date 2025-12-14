@@ -42,8 +42,24 @@ function renderWalkConditionPieChart(data) {
 }
 
 async function initConditionChart() {
+    const container = document.getElementById('chart-conditions'); // div that wraps the canvas + optional message
     const data = await fetchWalkConditionCounts(userId);
-    renderWalkConditionPieChart(data);
+
+    const cleanData = (data || []).filter(d =>
+        d &&
+        typeof d.count === "number" &&
+        d.count > 0 &&
+        d.condition
+    );
+
+    if (!cleanData.length) {
+        // optional: if you follow the .no-data pattern from earlier
+        if (container) container.classList.add('no-data');
+        return; // nothing to draw
+    }
+
+    if (container) container.classList.remove('no-data');
+    renderWalkConditionPieChart(cleanData);
 };
 
 window.initConditionChart = initConditionChart;

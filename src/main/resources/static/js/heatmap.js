@@ -2,21 +2,50 @@ const dayLabels = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 
 async function loadHeatmap() {
     try {
-        let url = `/api/stats/distance-heatmap?userId=${userId}`;
-        let res = await fetch(url);
-        let heatmapData = await res.json();
+        const url = `/api/stats/distance-heatmap?userId=${userId}`;
+        const res = await fetch(url);
+        const heatmapData = await res.json();
         drawHeatmap(heatmapData);
     } catch (err) {
         console.error('Error loading heatmap:', err);
     }
 }
 
-function drawHeatmap(heatmapData) {
-    const weeks = heatmapData.length;
-    const days = weeks > 0 ? heatmapData[0].length : 7;
-    const weekLabels = Array.from({length: weeks}, (_, i) => `Week ${i+1}`);
+// keep only the last 4 weeks (28 days) worth of rows
+function limitToLast4Weeks(heatmapData) {
+    const MAX_WEEKS = 4;
+    if (!Array.isArray(heatmapData)) return [];
+    if (heatmapData.length <= MAX_WEEKS) return heatmapData;
+    return heatmapData.slice(-MAX_WEEKS);
+}
 
-    let matrixData = [];
+function drawHeatmap(heatmapData) {
+    const container = document.getElementById('chart-heatmap');
+
+    // Filter to last 4 weeks
+    heatmapData = limitToLast4Weeks(heatmapData || []);
+
+    const weeks = heatmapData.length;
+
+    // If no weeks or all zeros -> show no-data state
+    const hasNonZero = weeks > 0 &&
+        heatmapData.some(week => Array.isArray(week) && week.some(v => v > 0));
+
+    if (window.heatmapChart && typeof window.heatmapChart.destroy === 'function') {
+        window.heatmapChart.destroy();
+        window.heatmapChart = null;
+    }
+
+    if (!hasNonZero) {
+        if (container) container.classList.add('no-data-active');
+        return;
+    }
+    if (container) container.classList.remove('no-data-active');
+
+    const days = heatmapData[0].length || 7;
+    const weekLabels = Array.from({ length: weeks }, (_, i) => `Week ${i + 1}`);
+
+    const matrixData = [];
     for (let w = 0; w < weeks; w++) {
         for (let d = 0; d < days; d++) {
             matrixData.push({
@@ -26,11 +55,8 @@ function drawHeatmap(heatmapData) {
             });
         }
     }
-    const maxValue = Math.max(...matrixData.map(cell => cell.v), 1);
 
-    if (window.heatmapChart && typeof window.heatmapChart.destroy === 'function') {
-        window.heatmapChart.destroy();
-    }
+    const maxValue = Math.max(...matrixData.map(cell => cell.v), 1);
 
     window.heatmapChart = new Chart(document.getElementById('heatmapChart'), {
         type: 'matrix',
@@ -45,8 +71,8 @@ function drawHeatmap(heatmapData) {
                     return `hsl(140,80%,${lightness}%)`;
                 },
                 borderColor: '#bbb',
-                width: ({chart}) => (chart.chartArea || {}).width / days ,
-                height: ({chart}) => (chart.chartArea || {}).height / weeks
+                width: ({ chart }) => (chart.chartArea || {}).width / days,
+                height: ({ chart }) => (chart.chartArea || {}).height / weeks
             }]
         },
         options: {
@@ -63,7 +89,7 @@ function drawHeatmap(heatmapData) {
                     type: 'category',
                     labels: weekLabels,
                     title: { display: true, text: 'Week' },
-                    ticks: {padding: 6}
+                    ticks: { padding: 6 }
                 }
             },
             plugins: {
@@ -89,6 +115,6 @@ async function initHeatmapChart() {
         window.Chart.register(window.MatrixController, window.MatrixElement);
     }
     loadHeatmap();
-};
+}
 
 window.initHeatmapChart = initHeatmapChart;

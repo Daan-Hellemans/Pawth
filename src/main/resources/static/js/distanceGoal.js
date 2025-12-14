@@ -6,63 +6,82 @@ async function fetchWeeklyGoalChart(dogId) {
 }
 
 function renderWeeklyGoalChart(weeksArray) {
-    if (!Array.isArray(weeksArray) || weeksArray.length === 0) {
-        console.error("API did not return an array or it's empty:", weeksArray);
+    const canvas = document.getElementById("distanceGoalChart");
+    const container = document.getElementById("chart-goal");
+    if (!canvas) {
+        console.error("Canvas #distanceGoalChart not found.");
+        return;
+    }
+    const ctx = canvas.getContext("2d");
+
+    // Always destroy previous chart
+    if (weeklyGoalChartInstance) {
+        weeklyGoalChartInstance.destroy();
+        weeklyGoalChartInstance = null;
+    }
+
+    const cleanWeeks = (weeksArray || []).filter(w =>
+        w &&
+        typeof w.week === "number" &&
+        typeof w.year === "number"
+    );
+
+    // No data: show message, leave canvas empty
+    if (!cleanWeeks.length) {
+        console.warn("No weekly goal data for this dog.", weeksArray);
+        if (container) container.classList.add("no-data");
         return;
     }
 
-    const labels = weeksArray.map(week =>
+    // We have data: hide message
+    if (container) container.classList.remove("no-data");
+
+    const labels = cleanWeeks.map(week =>
         `Week ${week.week}/${week.year % 100}`
     );
 
-    const base = weeksArray[0];
+    const base = cleanWeeks[0];
 
     let barData, goalValue, yLabel;
-    if (base.goalType === 'METERS') {
-        barData = weeksArray.map(w => w.totalDistanceMeters / 1000);
+    if (base.goalType === "METERS") {
+        barData = cleanWeeks.map(w => w.totalDistanceMeters / 1000);
         goalValue = base.goal / 1000;
-        yLabel = 'Distance (km)';
-    } else if (base.goalType === 'TIMES') {
-        barData = weeksArray.map(w => w.walks);
+        yLabel = "Distance (km)";
+    } else if (base.goalType === "TIMES") {
+        barData = cleanWeeks.map(w => w.walks);
         goalValue = base.goal;
-        yLabel = 'Number of Walks';
-    } else if (base.goalType === 'MINUTES') {
-        barData = weeksArray.map(w => w.totalMinutes);
+        yLabel = "Number of Walks";
+    } else if (base.goalType === "MINUTES") {
+        barData = cleanWeeks.map(w => w.totalMinutes);
         goalValue = base.goal;
-        yLabel = 'Minutes Walked';
+        yLabel = "Minutes Walked";
     } else {
-        barData = weeksArray.map(w => w.totalDistanceMeters / 1000);
+        barData = cleanWeeks.map(w => w.totalDistanceMeters / 1000);
         goalValue = base.goal / 1000;
-        yLabel = 'Distance (km)';
-    }
-
-    const ctx = document.getElementById("distanceGoalChart").getContext('2d');
-
-    if (weeklyGoalChartInstance) {
-        weeklyGoalChartInstance.destroy();
+        yLabel = "Distance (km)";
     }
 
     weeklyGoalChartInstance = new Chart(ctx, {
-        type: 'bar',
+        type: "bar",
         data: {
-            labels: labels,
+            labels,
             datasets: [
                 {
                     label: yLabel,
                     data: barData,
                     backgroundColor: "rgba(120,200,120,0.5)",
                     borderColor: "rgba(120,200,120,1)",
-                    borderWidth: 1,
+                    borderWidth: 1
                 },
                 {
                     label: `Goal: ${goalValue} ${yLabel}`,
-                    type: 'line',
+                    type: "line",
                     data: Array(labels.length).fill(goalValue),
                     borderColor: "rgba(60,179,113,0.9)",
                     borderWidth: 2,
                     borderDash: [6, 6],
                     pointRadius: 0,
-                    fill: false,
+                    fill: false
                 }
             ]
         },
@@ -71,7 +90,7 @@ function renderWeeklyGoalChart(weeksArray) {
             maintainAspectRatio: false,
             plugins: {
                 title: { display: true, text: "Weekly Progress vs. Goal" },
-                legend: { position: 'top' }
+                legend: { position: "top" }
             },
             scales: {
                 y: {
@@ -86,17 +105,30 @@ function renderWeeklyGoalChart(weeksArray) {
 
 async function initGoalChart() {
     const dogSelect = document.getElementById("dog");
-    if (dogSelect) {
-        dogSelect.addEventListener("change", async function () {
-            const dogId = this.value;
-            if (dogId) {
-                const data = await fetchWeeklyGoalChart(dogId);
-                renderWeeklyGoalChart(data);
-            }
-        });
-    } else {
+    if (!dogSelect) {
         console.error("No element with id='dog' found in the DOM.");
+        return;
     }
-};
+
+    // Load chart for initially selected dog (if any)
+    if (dogSelect.value) {
+        const initialData = await fetchWeeklyGoalChart(dogSelect.value);
+        console.log("Initial weekly data:", initialData);
+        renderWeeklyGoalChart(initialData);
+    }
+
+    dogSelect.addEventListener("change", async function () {
+        const dogId = this.value;
+        if (!dogId) {
+            // Clear the chart when nothing is selected
+            renderWeeklyGoalChart([]);
+            return;
+        }
+
+        const data = await fetchWeeklyGoalChart(dogId);
+        console.log("Weekly data for dog", dogId, ":", data);
+        renderWeeklyGoalChart(data);
+    });
+}
 
 window.initGoalChart = initGoalChart;
