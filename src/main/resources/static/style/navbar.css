@@ -1,0 +1,44 @@
+/* Base navbar styling */
+.navbar {
+    background-color: #ede8e0 !important; /* matches your card background */
+    box-shadow: 0 4px 20px rgba(40, 60, 60, 0.15);
+    border-bottom: none !important;
+}
+
+/* Brand */
+.navbar-brand {
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: #34495e !important;
+}
+
+/* Links */
+.navbar-nav .nav-link {
+    font-weight: 500;
+    color: #5f6b73 !important;
+    padding: 0.5rem 0.9rem;
+    border-radius: 999px;      /* pill-shaped */
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+/* Hover state */
+.navbar-nav .nav-link:hover {
+    background-color: rgba(52, 73, 94, 0.08);
+    color: #34495e !important;
+}
+
+/* Active tab */
+.navbar-nav .nav-link.active {
+    background-color: #4caf50; /* or your accent color */
+    color: #ffffff !important;
+    box-shadow: 0 2px 8px rgba(76, 175, 80, 0.4);
+}
+
+/* Mobile toggler icon visibility on light bg */
+.navbar-light .navbar-toggler {
+    border-color: transparent;
+}
+
+.navbar-light .navbar-toggler-icon {
+    filter: invert(30%);
+}

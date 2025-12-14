@@ -1,18 +1,21 @@
-<nav class="navbar navbar-expand-lg navbar-light bg-light border-bottom" th:fragment="navbar(index)">
-    <div class="container-fluid">
-        <a th:href="@{/}" class="navbar-brand">Pawth</a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse justify-content-between" id="navbarCollapse">
-            <div class="navbar-nav">
-                <a th:href="@{/}" th:class="${index==1} ? 'nav-item nav-link active' : 'nav-item nav-link'">Home</a>
-                <a th:href="@{/route/generate}" th:class="${index==3} ? 'nav-item nav-link active' : 'nav-item nav-link'">Start Walk</a>
-                <a th:href="@{/history}" th:class="${index==4} ? 'nav-item nav-link active' : 'nav-item nav-link'">History</a>
-                <a th:href="@{/user/profile}" th:class="${index==7} ? 'nav-item nav-link active' : 'nav-item nav-link'">Profile</a>
-                <a th:href="@{/stats/main}" th:class="${index==8} ? 'nav-item nav-link active' : 'nav-item nav-link'">Statistics</a>
-                <a th:href="@{/subscription}" th:class="${index==9} ? 'nav-item nav-link active' : 'nav-item nav-link'">Subscription</a>
-            </div>
+<nav th:fragment="navbar(index)" class="pawth-navbar">
+    <div class="pawth-navbar-container">
+        <a th:href="@{/}" class="pawth-brand">Pawth</a>
+
+        <div class="pawth-nav-links">
+            <a th:href="@{/}"
+               th:class="${index==1} ? 'pawth-nav-link active' : 'pawth-nav-link'">Home</a>
+            <a th:href="@{/route/generate}"
+               th:class="${index==3} ? 'pawth-nav-link active' : 'pawth-nav-link'">Start Walk</a>
+            <a th:href="@{/history}"
+               th:class="${index==4} ? 'pawth-nav-link active' : 'pawth-nav-link'">History</a>
+            <a th:href="@{/user/profile}"
+               th:class="${index==7} ? 'pawth-nav-link active' : 'pawth-nav-link'">Profile</a>
+            <a th:href="@{/stats/main}"
+               th:class="${index==8} ? 'pawth-nav-link active' : 'pawth-nav-link'">Statistics</a>
+            <a th:href="@{/subscription}"
+               th:class="${index==9} ? 'pawth-nav-link active' : 'pawth-nav-link'">Subscription</a>
         </div>
     </div>
 </nav>
+
