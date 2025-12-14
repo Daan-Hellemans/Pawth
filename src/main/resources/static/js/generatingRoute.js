@@ -122,8 +122,8 @@ document.addEventListener("DOMContentLoaded", function () {
                     latitude: p.latitude,
                     longitude: p.longitude,
                     distance: p.distance,
-                    type: "ROAD",
-                    isLit: true
+                    type: p.stepType || "ROAD",
+                    isLit: p.stepType === "ROAD"
                 }))
             },
             {
@@ -131,8 +131,8 @@ document.addEventListener("DOMContentLoaded", function () {
                     latitude: p.latitude,
                     longitude: p.longitude,
                     distance: p.distance,
-                    type: "PARK",
-                    isLit: false
+                    type: p.stepType || "ROAD",
+                    isLit: p.stepType === "ROAD"
                 }))
             }
         ];
