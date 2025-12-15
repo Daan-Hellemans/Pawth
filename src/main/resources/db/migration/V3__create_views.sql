@@ -64,6 +64,10 @@ CREATE OR REPLACE VIEW vw_reminder AS
 SELECT *
 FROM reminder;
 
+CREATE OR REPLACE VIEW vw_orders AS
+SELECT *
+FROM orders;
+
 CREATE OR REPLACE VIEW vw_walk_distance AS
 SELECT wr.id           AS walk_id,
        wr.user_id      AS user_id,
@@ -208,3 +212,6 @@ GRANT SELECT, INSERT, UPDATE, DELETE
 
 GRANT SELECT, INSERT, UPDATE, DELETE
     ON vw_leaderboard TO pawthuser;
+
+GRANT SELECT, INSERT, UPDATE, DELETE
+    ON vw_orders TO pawthuser;
