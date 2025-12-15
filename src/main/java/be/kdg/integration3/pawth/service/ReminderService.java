@@ -1,7 +1,10 @@
 package be.kdg.integration3.pawth.service;
 
+import be.kdg.integration3.pawth.domain.reminder.Reminder;
 import be.kdg.integration3.pawth.domain.user.User;
+import be.kdg.integration3.pawth.repository.ReminderRepository;
 import be.kdg.integration3.pawth.repository.UserRepository;
+import jakarta.transaction.Transactional;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 
@@ -13,12 +16,18 @@ import java.util.List;
 public class ReminderService {
 
     private final NotificationService notificationService;
+    private final UserService userService;
     private final UserRepository userRepository;
+    private final ReminderRepository reminderRepository;
 
     public ReminderService(NotificationService notificationService,
-                           UserRepository userRepository) {
+                           UserService userService,
+                           UserRepository userRepository,
+                           ReminderRepository reminderRepository) {
         this.notificationService = notificationService;
+        this.userService = userService;
         this.userRepository = userRepository;
+        this.reminderRepository = reminderRepository;
     }
 
     // Every minute
@@ -37,6 +46,18 @@ public class ReminderService {
                     user.getId(),
                     "Time to walk your dog!"
             );
+        }
+    }
+
+    @Scheduled(cron = "0 */5 * * * *")
+    @Transactional
+    public void sendNotifications() {
+        Long id = userService.getCurrentUser().getId();
+        List<Reminder> reminders = reminderRepository.findAllByUserIdAndIsSentFalse(id);
+        for (Reminder reminder : reminders) {
+            notificationService.sendReminder(id, reminder.getHeading() + " " + reminder.getContent());
+            reminder.setIsSent(true);
+            reminderRepository.save(reminder);
         }
     }
 }
