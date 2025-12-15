@@ -42,6 +42,38 @@ main .container {
     flex-wrap: wrap;
 }
 
+#chart-goal form {
+    margin-bottom: 1rem;
+    margin-top: 0;
+    padding-top: 0;
+    border-radius: 12px;
+}
+
+#chart-goal form label {
+    font-weight: 600;
+    color: #18343a;
+    margin-right: 0.5rem;
+    font-size: 0.95rem;
+}
+
+#chart-goal form select {
+    padding: 0.4rem 0.75rem;
+    border-radius: 8px;
+    border: 1px solid #d1d5db;
+    background-color: #ffffff;
+    color: #457978;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+#chart-goal form select:focus {
+    outline: none;
+    border-color: #5ea7a6;
+    box-shadow: 0 0 0 3px rgb(69, 121, 120);
+}
+
+
 .chart-btn {
     padding: 8px 18px;
     border: none;
@@ -88,7 +120,7 @@ main .container {
     display: flex;
     justify-content: center;
     align-items: center;
-    min-height: 380px;
+    height: 380px;
     background: #fafafa;
     border-radius: 14px;
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
@@ -143,9 +175,9 @@ main .container {
 
 /* ---------- Responsive tweaks ---------- */
 @media (max-width: 768px) {
-main .container {
-    margin-top: 20px;
-}
+    main .container {
+        margin-top: 20px;
+    }
 
     #charts {
         min-height: 280px;
