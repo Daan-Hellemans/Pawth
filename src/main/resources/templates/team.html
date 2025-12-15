@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/layout}"
+      lang="en">
+<head>
+  <title>Our Team</title>
+  <link rel="stylesheet" th:href="@{/style/team.css}">
+</head>
+<body th:with="navIndex=0">
+<main layout:fragment="content">
+
+  <section class="team-wrapper">
+    <div class="team-header">
+      <h1>Meet the Pawth Team</h1>
+      <p>
+        A small group of developers, designers and dog lovers building better walks for you and your pup.
+      </p>
+    </div>
+
+    <div class="team-grid">
+      <!-- Member 1 -->
+      <article class="team-card">
+        <div class="team-avatar">
+          <img th:src="@{/images/pawthicon.png}">
+        </div>
+        <h2 class="team-name">Alexandra</h2>
+        <p class="team-role">Backend Developer</p>
+        <p class="team-bio">
+          Works on route generation, performance, and all the services that keep Pawth fast and reliable.
+        </p>
+      </article>
+
+      <!-- Member 2 -->
+      <article class="team-card">
+        <div class="team-avatar">
+          <img th:src="@{/images/pawthicon.png}">
+        </div>
+        <h2 class="team-name">Ana</h2>
+        <p class="team-role">Frontend Developer</p>
+        <p class="team-bio">
+          Crafts the dashboards and maps you interact with every day, focusing on clarity and accessibility.
+        </p>
+      </article>
+
+      <!-- Member 3 -->
+      <article class="team-card">
+        <div class="team-avatar">
+          <img th:src="@{/images/pawthicon.png}">
+        </div>
+        <h2 class="team-name">Vivian</h2>
+        <p class="team-role">UX & Product</p>
+        <p class="team-bio">
+          Talks to dog owners, designs new features, and makes sure Pawth always fits real walks.
+        </p>
+      </article>
+
+
+      <!-- Member 4 -->
+      <article class="team-card">
+        <div class="team-avatar">
+          <img th:src="@{/images/pawthicon.png}">
+        </div>
+        <h2 class="team-name">Daan</h2>
+        <p class="team-role">Data & Weather</p>
+        <p class="team-bio">
+          Integrates weather data and insights so you can pick the best time and route for every walk.
+        </p>
+      </article>
+
+      <!-- Member 5 -->
+      <article class="team-card">
+        <div class="team-avatar">
+          <img th:src="@{/images/team/teodor.jpeg}" class="w-100 h-100" alt="teodor">
+        </div>
+        <h2 class="team-name">Teodor <span class="text-secondary">@tedkop</span></h2>
+        <p class="team-role">Full-Stack Developer</p>
+        <p class="team-bio">
+          Mostly focused on making sure all parts of Pawth interconnect correctly. Helped with different little tasks along the way.
+        </p>
+      </article>
+
+      <!-- Member 6: Why Pawth -->
+      <article class="team-card mission-card">
+        <div class="team-avatar">
+          <img th:src="@{/images/pawthicon.png}">
+        </div>
+        <h2 class="team-name">Our Mission</h2>
+        <p class="team-role">Better Walks, Happier Dogs</p>
+        <p class="team-bio">
+          Pawth helps dog owners choose safer, smarter routes using real-time data and thoughtful design.
+        </p>
+      </article>
+    </div>
+  </section>
+
+</main>
+</body>
+</html>

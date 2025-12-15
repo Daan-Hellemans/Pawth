@@ -1,0 +1,85 @@
+.walk-feedback-form {
+    width: 100%;
+    text-align: center;
+    padding-top: 1rem;
+}
+
+.walk-feedback-form label {
+    margin-bottom: 1rem;
+    font-weight: 500;
+    color: #333;
+    font-size: 1.5rem;
+}
+
+.walk-feedback-form input[type="checkbox"] {
+    margin-left: 1rem;
+    accent-color: #5ea7a6;
+}
+
+.walk-feedback-form select,
+.walk-feedback-form textarea {
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 1rem;
+    padding: 1rem 1.5rem;
+    border-radius: 1rem;
+    border: 0.1rem solid #ccc;
+    font: inherit;
+    background-color: #fff;
+}
+
+.walk-feedback-form textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+.walk-feedback-form select:focus,
+.walk-feedback-form textarea:focus {
+    outline: none;
+    border-color: #5ea7a6;
+    box-shadow: 0 0 0 2px rgba(0, 119, 204, 0.2);
+}
+
+.walk-feedback-form .button{
+    display: inline-block;
+    width: 50%;
+    padding: 0.6rem 1rem;
+    font-size: 1.11rem;
+    background: #5ea7a6;
+    color: #daeef3;
+    border: 0.07vw solid #bbb;
+    box-shadow: 0 0.3vw 0.8vw rgba(0,0,0,.09);
+    cursor: pointer;
+    transition: background 0.2s;
+    border-radius: 50px;
+}
+
+@media (max-width: 900px) {
+    .walk-feedback-form{
+        margin: 2rem;
+    }
+
+    .walk-feedback-form input[type="checkbox"] {
+        transform: scale(2);
+    }
+}
+
+@media (max-width: 600px) {
+    .walk-feedback-form label{
+        font-size: 1rem;
+    }
+
+    .walk-feedback-form input[type="checkbox"] {
+        transform: scale(1.2);
+    }
+}
+
+@media (max-width: 400px) {
+    .walk-feedback-form{
+        margin: 1rem;
+    }
+
+    .walk-feedback-form label{
+        font-size: 0.8rem;
+    }
+}

@@ -56,7 +56,7 @@ public class DashboardController {
         this.tierService = tierService;
     }
 
-    @GetMapping("/")
+    @GetMapping("/dash")
     public String home(Authentication authentication) {
         if (authentication != null && authentication.isAuthenticated()) {
             return "redirect:/dashboard";
@@ -189,7 +189,6 @@ public class DashboardController {
                 : ResponseEntity.notFound().build();
     }
 
-    // Polling endpoint for scheduled reminders
     @GetMapping("/api/reminders/latest")
     @ResponseBody
     public ResponseEntity<String> latestReminder() {

@@ -5,11 +5,12 @@
       lang="en">
 <head>
     <title>Create Tier</title>
+    <link rel="stylesheet" th:href="@{/style/create-tier.css}">
 </head>
 <body th:with="navIndex=8">
 <main layout:fragment="content">
     <div class="container">
-        <h2>Create New Package Tier</h2>
+        <h1>Create New Package Tier</h1>
 
         <form th:action="@{/tiers/create}" th:object="${tierForm}" method="post" class="mt-3">
 

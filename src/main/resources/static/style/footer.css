@@ -1,14 +1,17 @@
-html, body {
-    height: 100%;
-}
-
-body {
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
-}
-
 .footer {
+    font-size: 1rem;
+    background: transparent;
     width: 100%;
-    margin-top: auto;
+    text-align: center;
+    margin-top: 2rem;
+    margin-bottom: 1.5rem;
+}
+
+.footer a {
+    color: #7fa7df;
+    text-decoration: none;
+}
+
+.footer p{
+    color: #c5c4bb;
 }

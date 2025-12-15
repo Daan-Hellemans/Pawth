@@ -1,24 +1,157 @@
+.dog-card-wrapper {
+    display: flex;
+    flex-direction: row;
+    border-radius: 1.1rem;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.18);
+    width: 100%;
+    max-width: 600px;
+    margin-bottom: 24px;
+    background-color: #f3e9dd;
+}
+
+.dog-card-img {
+    flex: 0 0 40%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0.2rem;
+}
+
 .dog-avatar-img {
     width: 100%;
     height: 100%;
+    max-height: 100%;
+    aspect-ratio: 1 / 1;
     object-fit: cover;
+    border-radius: 0.9rem;
 }
 
-.avatar-option {
-    width: 90px;
-    height: 90px;
-    object-fit: cover;
-    cursor: pointer;
-    border: 3px solid transparent;
-    transition: 0.15s ease;
+#deleteBtn{
+    align-self: flex-end;
+    width: 2.3rem;
+    height: 2.3rem;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
 }
 
-.avatar-option:hover {
-    transform: scale(1.05);
-    border-color: #7a6e66;
+#deleteBtn {
+    color: #ec0d0d;
+    border-color: #ff0000;
 }
 
-.avatar-option.selected-avatar {
-    border-color: #9a7c69;
-    box-shadow: 0 0 0 4px rgba(75, 48, 30, 0.5);
+#deleteBtn:hover {
+    background: #ff0000;
+    color: #f3e9dd;
+}
+
+/* Form inputs on dog page: reuse profile look */
+#editDogForm .form-floating > .form-control,
+#editDogForm .form-floating > .form-select,
+#editDogForm textarea.form-control {
+    background-color: rgba(255, 255, 255, 0.96);
+    border-radius: 0.75rem;
+    border: 1px solid rgba(0, 0, 0, 0.09);
+    box-shadow: 0 3px 9px rgba(0, 0, 0, 0.06);
+    font-size: 0.9rem;
+}
+
+#editDogForm .form-floating > label {
+    color: #6c757d;
+}
+
+/* Disabled same as profile */
+#editDogForm .form-control[disabled],
+#editDogForm .form-select[disabled],
+#editDogForm textarea[disabled] {
+    background-color: #f3f4f7;
+    color: #6c757d;
+    opacity: 1;
+}
+
+@media (max-width: 768px) {
+    .dog-card-wrapper {
+        flex-direction: column;
+        max-width: 100%;
+    }
+
+    .dog-card-img {
+        flex: 0 0 auto;
+        padding: 1.2rem 1.2rem 0.8rem;
+        align-items: center;
+    }
+
+    .dog-avatar-img {
+        max-width: 190px;
+        width: 100%;
+    }
+
+    .flex-grow-1.p-2.bg-paper.d-flex.flex-column.col-7 {
+        flex: 0 0 auto;
+        width: 100%;
+        max-width: 600px;
+        padding: 0.9rem 1.1rem 1.2rem;
+    }
+
+    #preferencesForm {
+        max-width: 100%;
+    }
+}
+
+/* Outer wrapper: same shape and size as user preferences card */
+#preferencesForm {
+    display: flex;
+    flex-direction: column;
+    border-radius: 1.1rem;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.18);
+    width: 100%;
+    max-width: 600px;
+    margin-bottom: 24px;
+    background-color: #f3e9dd;
+    padding: 1rem 1.25rem;
+    box-sizing: border-box;
+}
+/* Floating inputs inside the dog preferences card */
+#preferencesForm .form-floating > .form-control,
+#preferencesForm .form-floating > .form-select {
+    background-color: rgba(255, 255, 255, 0.96);
+    border: 1px solid rgba(0, 0, 0, 0.09);
+    box-shadow: 0 3px 9px rgba(0, 0, 0, 0.06);
+    font-size: 0.9rem;
+    color: #000;
+}
+
+#preferencesForm .form-floating > label {
+    color: #6c757d;
+}
+
+/* Disabled state identical to user profile */
+#preferencesForm .form-control[disabled],
+#preferencesForm .form-select[disabled] {
+    background-color: #f3f4f7;
+    color: #6c757d;
+    opacity: 1;
+}
+
+/* Text inside helper / error messages */
+#preferencesForm .text-danger.small {
+    margin-top: 0.15rem;
+}
+
+/* Input-group addons (m, min) to fit the card */
+#preferencesForm .input-group-text {
+    background-color: #f3e9dd;
+    border-color: rgba(0, 0, 0, 0.09);
+}
+@media (max-width: 768px) {
+    #preferencesForm {
+        max-width: 100%;
+    }
 }

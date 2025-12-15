@@ -9,13 +9,13 @@
     <script defer th:src="@{/js/add-dog-preferences.js}"></script>
 </head>
 
-<body th:with="navIndex=7">
+<body th:with="navIndex=0">
 <main layout:fragment="content">
     <div class="container min-vh-100 d-flex flex-column align-items-center justify-content-start pt-4" id="main">
 
         <!-- SKIP PREFERENCES LINK -->
         <div class="text-center mb-3">
-            <a th:href="@{/dog/all-dogs}" class="text-decoration-none text-white-50 small">
+            <a th:href="@{/dog/all-dogs}" class="skip-button">
                 Skip <i class="bi bi-arrow-right"></i>
             </a>
         </div>

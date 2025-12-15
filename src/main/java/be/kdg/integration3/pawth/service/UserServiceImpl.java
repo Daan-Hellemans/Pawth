@@ -4,6 +4,9 @@ import be.kdg.integration3.pawth.domain.badge.EarnedBadge;
 import be.kdg.integration3.pawth.domain.preferences.UserPreferences;
 import be.kdg.integration3.pawth.domain.subscription.Tier;
 import be.kdg.integration3.pawth.domain.user.User;
+import be.kdg.integration3.pawth.exceptions.EmailTakenException;
+import be.kdg.integration3.pawth.exceptions.UserNotFoundException;
+import be.kdg.integration3.pawth.exceptions.UsernameTakenException;
 import be.kdg.integration3.pawth.presentation.viewmodel.FullUserForm;
 import be.kdg.integration3.pawth.repository.UserRepository;
 import be.kdg.integration3.pawth.repository.achievements.EarnedBadgeRepository;
@@ -43,11 +46,17 @@ public class UserServiceImpl implements UserService {
     public User getCurrentUser() {
         String username = SecurityContextHolder.getContext().getAuthentication().getName();
         return userRepository.findByUsername(username)
-                .orElseThrow(() -> new RuntimeException("User not found: " + username));
+                .orElseThrow(() -> new UserNotFoundException(username));
     }
 
     @Override
     public void registerUser(String username, String email, String password, String name, String timezone) {
+        if (userRepository.existsByUsername(username)) {
+            throw new UsernameTakenException(username);
+        }
+        if (userRepository.existsByEmail(email)) {
+            throw new EmailTakenException(email);
+        }
         User user = new User();
         user.setUsername(username);
         user.setEmail(email);

@@ -1,0 +1,277 @@
+body{
+    background-image: url("../images/forest.jpeg");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.back-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.35rem 0.9rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    color: #f8f9fa;
+    text-decoration: none;
+    font-size: 0.9rem;
+    background: rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(6px);
+}
+
+h2.display-6, h3.display-6 {
+    letter-spacing: 0.04em;
+}
+
+.card-wrapper, #preferencesForm {
+    display: flex;
+    flex-direction: row;
+    border-radius: 1.1rem;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.18);
+    width: 100%;
+    max-width: 600px;
+    margin-bottom: 24px;
+    background-color: #f3e9dd;
+}
+
+#preferencesForm{
+    padding: 1.25rem 1.5rem;
+}
+
+.card-img {
+    flex: 0 0 40%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0.2rem;
+}
+
+.avatar-img {
+    width: 100%;
+    height: 100%;
+    max-height: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 0.9rem 0.9rem 0.9rem 0.9rem;
+}
+
+#changeAvatarBtn, #editBtn,#saveBtn, #discardBtn {
+    align-self: flex-end;
+    width: 2.3rem;
+    height: 2.3rem;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+}
+
+#editUserForm {
+    font-size: 0.95rem;
+}
+
+.form-floating > .form-control, .form-floating > .form-select, textarea.form-control {
+    background-color: rgba(255, 255, 255, 0.96);
+    border-radius: 0.75rem;
+    border: 1px solid rgba(0, 0, 0, 0.09);
+    box-shadow: 0 3px 9px rgba(0, 0, 0, 0.06);
+    font-size: 0.9rem;
+}
+
+.form-floating > label {
+    color: #6c757d;
+}
+
+.form-control[disabled], .form-select[disabled], textarea[disabled] {
+    background-color: #f3f4f7;
+    color: #6c757d;
+    opacity: 1;
+}
+
+.text-danger.small {
+    margin-top: 0.15rem;
+}
+
+#regenerateNameBtn {
+    border-radius: 999px;
+}
+
+#editUserForm .d-flex.justify-content-end{
+    min-width: 2.4rem;
+    border-radius: 999px;
+    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.18);
+}
+
+#editBtn, #changeAvatarBtn {
+    background: #f8f5f2;
+    color: #18343a;
+    border: 1px solid #18343a !important;
+}
+
+#editBtn:hover, #changeAvatarBtn:hover {
+    background: #18343a;
+    color: #f8f5f2;
+}
+
+#saveBtn {
+    color: #1f6a45;
+    border-color: #1f6a45;
+}
+
+#saveBtn:hover {
+    background: #1f6a45;
+    color: #f3e9dd;
+}
+
+#discardBtn {
+    color: #9c6b00;
+    border-color: #9c6b00;
+}
+
+#discardBtn:hover {
+    background: #9c6b00;
+    color: #f3e9dd;
+}
+
+.form-floating > .form-control,
+.form-floating > .form-select,
+textarea.form-control {
+    background-color: rgba(255, 255, 255, 0.96);
+    border-radius: 0.75rem;
+    border: 1px solid rgba(0, 0, 0, 0.09);
+    box-shadow: 0 3px 9px rgba(0, 0, 0, 0.06);
+    font-size: 0.9rem;
+}
+
+.form-floating > label {
+    color: #6c757d;
+}
+
+.form-control[disabled],
+.form-select[disabled],
+textarea[disabled] {
+    background-color: #f3f4f7;
+    color: #6c757d;
+    opacity: 1;
+}
+
+.text-danger.small {
+    margin-top: 0.15rem;
+}
+
+#regenerateNameBtn {
+    border-radius: 999px;
+}
+
+#preferencesForm .form-floating > .form-control,
+#preferencesForm .form-floating > .form-select {
+    color: #000000;
+    border-color: rgba(255, 255, 255, 0.16);
+}
+
+#preferencesForm .form-floating > label {
+    color: rgba(0, 0, 0, 0.75);
+}
+
+.form-check.form-switch {
+    border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+#preferencesForm .form-check.form-switch {
+    border-color: rgba(255, 255, 255, 0.26);
+}
+
+#avatarModal .modal-content {
+    border-radius: 1rem;
+    border: none;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+.avatar-option {
+    width: 74px;
+    height: 74px;
+    object-fit: cover;
+    cursor: pointer;
+    border-width: 3px !important;
+    border-color: transparent;
+    transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.avatar-option:hover {
+    transform: translateY(-2px) scale(1.04);
+    box-shadow: 0 9px 18px rgba(0, 0, 0, 0.4);
+    border-color: #0d6efd;
+}
+
+.avatar-option.selected {
+    border-color: #0d6efd;
+}
+
+#avatarModal .btn.btn-secondary {
+    box-shadow: 0 7px 18px rgba(0, 0, 0, 0.45);
+}
+
+@media (max-width: 768px) {
+    .card-wrapper {
+        flex-direction: column;
+        max-width: 100%;
+    }
+
+    .card-img {
+        flex: 0 0 auto;
+        padding: 1.2rem 1.2rem 0.8rem;
+        align-items: center;
+    }
+
+    .avatar-img {
+        max-width: 190px;
+        width: 100%;
+    }
+
+    .card-img,
+    .card-img #changeAvatarBtn {
+        align-self: center;
+    }
+
+    .flex-grow-1.p-2.bg-paper.d-flex.flex-column.col-7 {
+        flex: 0 0 auto;
+        width: 100%;
+        max-width: 600px;
+        padding: 0.9rem 1.1rem 1.2rem;
+    }
+
+    /* Inputs full width and easier to tap */
+    #editUserForm .form-floating > .form-control,
+    #editUserForm .form-floating > .form-select,
+    #editUserForm textarea.form-control {
+        font-size: 0.95rem;
+        padding-top: 1.1rem;
+        padding-bottom: 0.9rem;
+    }
+
+    /* Buttons wrap instead of squeezing */
+    #editUserForm .d-flex.justify-content-end {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        box-shadow: none;
+    }
+
+    #preferencesForm {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    /* Slightly larger text on very small phones */
+    #editUserForm {
+        font-size: 1rem;
+    }
+
+    h2.display-6 {
+        font-size: 1.4rem;
+    }
+}

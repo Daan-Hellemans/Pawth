@@ -13,7 +13,7 @@
 <!--    <meta name="_csrf" th:if="${_csrf}" th:content="${_csrf.token}" />-->
 <!--    <meta name="_csrf_header" th:if="${_csrf}" th:content="${_csrf.headerName}" />-->
 </head>
-<body th:with="navIndex=3">
+<body th:with="navIndex=2">
 <main layout:fragment="content">
 
     <script th:inline="javascript">
@@ -45,14 +45,11 @@
                 <!-- CONTROLS -->
                 <div class="d-flex justify-content-center gap-4">
 <!--                    <input type="hidden" name="_csrf" th:if="${_csrf}" th:value="${_csrf.token}">-->
-                    <button id="mainBtn"
-                            class="btn btn-success px-4">
+                    <button id="mainBtn">
                         ▶ Start
                     </button>
 
-                    <button id="legBtn"
-                            class="btn btn-primary px-4"
-                            disabled>
+                    <button id="legBtn" disabled>
                         Next leg →
                     </button>
                 </div>
