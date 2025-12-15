@@ -2,11 +2,13 @@ package be.kdg.integration3.pawth.presentation.controller;
 
 import be.kdg.integration3.pawth.presentation.viewmodel.WalkSummary;
 import be.kdg.integration3.pawth.service.route.WalkSummaryService;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 
+@Slf4j
 @Controller
 public class WalkSummaryController {
 
@@ -20,6 +22,7 @@ public class WalkSummaryController {
     public String showSummary(@PathVariable("walkId") Long walkId, Model model) {
         WalkSummary summary = walkSummaryService.getWalkSummary(walkId);
         model.addAttribute("summary", summary);
+        log.info("Walk summary showing");
         return "walk-summary";
     }
 }

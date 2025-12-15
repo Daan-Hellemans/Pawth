@@ -2,6 +2,7 @@ package be.kdg.integration3.pawth.presentation.controller;
 
 import be.kdg.integration3.pawth.domain.order.Order;
 import be.kdg.integration3.pawth.repository.OrderRepository;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -10,6 +11,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 
 import java.time.LocalDateTime;
 
+@Slf4j
 @Controller
 public class OrderController {
 
@@ -32,6 +34,7 @@ public class OrderController {
         order.setCreatedAt(LocalDateTime.now());
         order.setPaid(false);
         orderRepository.save(order);
+        log.info("Weather station ordered by '{}'", order.getFullName());
         return "redirect:/order-confirmation";
     }
 

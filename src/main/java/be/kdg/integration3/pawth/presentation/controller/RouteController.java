@@ -151,6 +151,8 @@ public class RouteController {
         achievementsMonthlyService.unlockMonthlyWalkAchievements(saved.getUser());
         achievementsWalksService.unlockWalkAchievements(saved.getUser());
 
+        log.info("Route saved and performed.");
+
         return ResponseEntity.ok(Map.of(
                 "message", "Saved",
                 "walkId", saved.getId()
