@@ -44,6 +44,8 @@ dependencies {
     testImplementation("io.cucumber:cucumber-java:6.10.4")
     testImplementation("net.java.dev.jna:jna-platform:5.13.0")
     implementation("com.github.openstreetmap:osmosis:0.48.3")
+    implementation ("com.microsoft.onnxruntime:onnxruntime:1.18.0")
+
 }
 
 tasks.withType<Test> {
