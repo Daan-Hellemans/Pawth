@@ -20,9 +20,14 @@ public class OSRMServiceImpl implements OSRMService {
     @Value("${osrm.url}")
     private String osrmUrl;
 
+    private final RestTemplate restTemplate;
+
+    public OSRMServiceImpl(RestTemplate restTemplate) {
+        this.restTemplate = restTemplate;
+    }
+
     @Override
     public String fetchRoute(Point start, Point finish) {
-        RestTemplate restTemplate = new RestTemplate();
         String url = String.format(Locale.US,
                 "%s/route/v1/foot/%f,%f;%f,%f?%s",
                 osrmUrl,

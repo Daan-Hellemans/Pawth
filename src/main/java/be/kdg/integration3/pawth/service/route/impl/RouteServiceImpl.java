@@ -11,10 +11,10 @@ import be.kdg.integration3.pawth.service.PreferencesService;
 import be.kdg.integration3.pawth.service.UserService;
 import be.kdg.integration3.pawth.service.route.RouteGenerationService;
 import be.kdg.integration3.pawth.service.route.RouteService;
-import be.kdg.integration3.pawth.service.route.strategy.RouteGenerationStrategy;
+import be.kdg.integration3.pawth.service.route.decorator.RouteGenerator;
+import be.kdg.integration3.pawth.service.route.decorator.RouteGeneratorFactory;
 import jakarta.transaction.Transactional;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -26,25 +26,19 @@ public class RouteServiceImpl implements RouteService {
     private final RouteGenerationService generator;
     private final RouteRepository routeRepository;
     private final PreferencesService preferencesService;
-    private final RouteGenerationStrategy basicStrategy;
-    private final RouteGenerationStrategy preferentialStrategy;
-    private final RouteGenerationStrategy weatherStrategy;
     private final UserService userService;
+    private final RouteGeneratorFactory generatorFactory;
 
     public RouteServiceImpl(RouteGenerationService generator,
                             PreferencesService preferencesService,
-                            @Qualifier("basicRouteStrategy") RouteGenerationStrategy basicStrategy,
-                            @Qualifier("preferentialRouteStrategy") RouteGenerationStrategy preferentialStrategy,
-                            @Qualifier("weatherRouteStrategy") RouteGenerationStrategy weatherStrategy,
                             RouteRepository routeRepository,
-                            UserService userService) {
+                            UserService userService,
+                            RouteGeneratorFactory generatorFactory) {
         this.generator = generator;
         this.routeRepository = routeRepository;
         this.preferencesService = preferencesService;
-        this.basicStrategy = basicStrategy;
-        this.preferentialStrategy = preferentialStrategy;
-        this.weatherStrategy = weatherStrategy;
         this.userService = userService;
+        this.generatorFactory = generatorFactory;
     }
 
     @Override
@@ -57,10 +51,9 @@ public class RouteServiceImpl implements RouteService {
 
     @Override
     public GeneratedRoute generateRoute(double startLatitude, double startLongitude, int targetDistance) {
-        // No dog context: just use weather-based strategy with global user prefs
         Point start = new Point(startLatitude, startLongitude);
-        UserPreferences userPrefs = preferencesService.getUserPreferences();
-        return weatherStrategy.generate(start, targetDistance, generator, userPrefs, null);
+        RouteGenerator routeGenerator = generatorFactory.createWeatherOnlyGenerator();
+        return routeGenerator.generate(start, targetDistance, generator);
     }
 
     @Override
@@ -75,12 +68,14 @@ public class RouteServiceImpl implements RouteService {
         DogPreferences dogPrefs = preferencesService.getDogPreferences(dogId);
 
         boolean usePreferences = shouldUsePreferences(userPrefs, dogPrefs);
-        RouteGenerationStrategy strategy = usePreferences ? preferentialStrategy : weatherStrategy;
+        boolean includeWeather = !usePreferences;
 
-        log.info("Using strategy {} for dog {} (distance {} m)",
-                strategy.getClass().getSimpleName(), dogId, targetDistance);
+        RouteGenerator routeGenerator = generatorFactory.createGenerator(userPrefs, dogPrefs, includeWeather);
 
-        return strategy.generate(start, targetDistance, generator, userPrefs, dogPrefs);
+        log.info("Using generator {} for dog {} (distance {} m)",
+                routeGenerator.getClass().getSimpleName(), dogId, targetDistance);
+
+        return routeGenerator.generate(start, targetDistance, generator);
     }
 
     @Override
