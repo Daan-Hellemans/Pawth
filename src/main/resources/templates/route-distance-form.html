@@ -28,23 +28,12 @@
                 <div class="row justify-content-center">
                     <div class="col-12 col-sm-10 col-md-8 col-lg-6">
                         <div class="paper-3 d-flex flex-column justify-content-center align-items-center p-4">
-                            <h3>Plan your walk</h3>
+                            <h3>Start your walk</h3>
                             <form id="distance-form" th:action="@{/route/generate}" th:object="${form}" method="post">
                                 <input type="hidden" name="_csrf" th:if="${_csrf}" th:value="${_csrf.token}">
                                 <input type="hidden" th:field="*{startLatitude}" id="startLatitude">
                                 <input type="hidden" th:field="*{startLongitude}" id="startLongitude">
 
-                                <div class="mb-2">
-                                    <label for="distanceAmount">Distance</label>
-                                    <input type="number" step="0.1" min="0.1" th:field="*{distanceAmount}" id="distanceAmount" class="form-control">
-                                </div>
-                                <div class="mb-3">
-                                    <label for="distanceUnit">Unit</label>
-                                    <select th:field="*{distanceUnit}" id="distanceUnit" class="form-select">
-                                        <option value="m">Meters</option>
-                                        <option value="km">Kilometers</option>
-                                    </select>
-                                </div>
                                 <div  class="mb-3">
                                     <label for="dogId">Which dog walks this route?</label>
                                     <select id="dogId" name="dogId" class="form-select" required>

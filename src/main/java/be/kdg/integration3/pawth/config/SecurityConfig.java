@@ -41,6 +41,7 @@ public class SecurityConfig {
                     /* PROD */
                     auth
                             .requestMatchers(
+                                    "/",
                                     "/auth/**",
                                     "/js/**",
                                     "/script/**",

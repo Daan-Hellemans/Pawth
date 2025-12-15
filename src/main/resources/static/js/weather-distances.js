@@ -59,7 +59,8 @@ function renderWeatherDistanceChart(data) {
                     yAxisID: "y2",
                     backgroundColor: "rgb(78,119,122)",
                     borderColor: "rgb(115,174,179)",
-                    borderWidth: 1
+                    borderWidth: 1,
+                    order: 2
                 },
                 {
                     type: "line",
@@ -70,7 +71,8 @@ function renderWeatherDistanceChart(data) {
                     backgroundColor: "transparent",
                     tension: 0.2,
                     pointRadius: 3,
-                    fill: false
+                    fill: false,
+                    order: 1
                 },
                 {
                     type: "line",
@@ -82,7 +84,8 @@ function renderWeatherDistanceChart(data) {
                     borderDash: [6, 6],
                     tension: 0.2,
                     pointRadius: 3,
-                    fill: false
+                    fill: false,
+                    order: 1
                 }
             ]
         },
