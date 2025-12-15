@@ -1,6 +1,6 @@
 package be.kdg.integration3.pawth.presentation.controller;
 
-import be.kdg.integration3.pawth.config.component.PawthTiersApplied;
+import be.kdg.integration3.pawth.config.component.tier.PawthTiersApplied;
 import be.kdg.integration3.pawth.domain.subscription.Tier;
 import be.kdg.integration3.pawth.domain.weather.WeatherStation;
 import be.kdg.integration3.pawth.service.SubscriptionService;

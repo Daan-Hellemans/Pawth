@@ -1,4 +1,4 @@
-package be.kdg.integration3.pawth.config.component;
+package be.kdg.integration3.pawth.config.component.tier;
 
 import org.springframework.cache.concurrent.ConcurrentMapCache;
 

@@ -1,4 +1,4 @@
-package be.kdg.integration3.pawth.config.component;
+package be.kdg.integration3.pawth.config.component.tier;
 
 import be.kdg.integration3.pawth.domain.subscription.Tier;
 import be.kdg.integration3.pawth.domain.user.User;

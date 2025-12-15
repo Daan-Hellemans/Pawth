@@ -1,6 +1,6 @@
 package be.kdg.integration3.pawth.config;
 
-import be.kdg.integration3.pawth.config.component.DailyCache;
+import be.kdg.integration3.pawth.config.component.tier.DailyCache;
 import org.springframework.cache.CacheManager;
 import org.springframework.cache.support.SimpleCacheManager;
 import org.springframework.context.annotation.Bean;

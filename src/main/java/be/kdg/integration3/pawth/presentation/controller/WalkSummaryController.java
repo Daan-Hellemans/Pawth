@@ -1,6 +1,6 @@
 package be.kdg.integration3.pawth.presentation.controller;
 
-import be.kdg.integration3.pawth.config.component.PawthTiersApplied;
+import be.kdg.integration3.pawth.config.component.tier.PawthTiersApplied;
 import be.kdg.integration3.pawth.presentation.viewmodel.WalkSummary;
 import be.kdg.integration3.pawth.service.route.WalkSummaryService;
 import be.kdg.integration3.pawth.service.tier.TierService;
