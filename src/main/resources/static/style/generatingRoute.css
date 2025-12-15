@@ -119,7 +119,6 @@ body {
 @media (max-width: 600px) {
     body {
         background-size: cover;
-        padding: 1rem 0.5rem;
     }
 
     .container {
