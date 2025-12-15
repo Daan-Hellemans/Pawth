@@ -71,6 +71,7 @@ body {
     text-decoration: none;
     font-weight: 500;
     transition: all 0.3s ease;
+    z-index: 1000;
 }
 
 .btn-primary {
@@ -108,10 +109,10 @@ body {
     left: -50%;
     width: 200%;
     height: 200%;
-    background: linear-gradient(45deg, var(--accent-soft) 0%, transparent 50%, var(--accent-soft) 100%);
+    background: linear-gradient(45deg, var(--accent-soft) 0%, transparent 50%, var(--card-text) 100%);
     opacity: 0.15;
     animation: sweep 6s linear infinite;
-    z-index: 1;
+    z-index: -1;
     border-radius: 50%;
 }
 
@@ -124,7 +125,7 @@ body {
     opacity: 0;
     animation: imageSlide 1s ease forwards 0.5s;
     position: relative;
-    z-index: 2;
+    z-index: -1;
 }
 
 /* Animations */
@@ -162,16 +163,18 @@ body {
     .hero-actions {
         justify-content: center;
         flex-direction: column; /* stack buttons vertically */
-        gap: 1rem;              /* maintain spacing */
+        gap: 1.5rem;              /* maintain spacing */
         width: 100%;            /* optional: full width */
         align-items: center;    /* center the buttons */
     }
 
-    .btn-primary,
-    .btn-secondary {
-        width: 80%;             /* optional: make them smaller for mobile */
-        max-width: 300px;       /* prevent them from being too wide */
-    }
+        .btn-primary,
+        .btn-secondary {
+            width: 80%;          /* make buttons wider */
+            max-width: 300px;    /* keep them from being too wide */
+            padding: 1rem 2rem;  /* increase vertical padding for easier tap */
+            font-size: 1.1rem;   /* slightly larger text */
+        }
 
     .hero-visual {
         margin-top: 2rem;
