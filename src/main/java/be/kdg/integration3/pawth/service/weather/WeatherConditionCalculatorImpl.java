@@ -33,7 +33,6 @@ public class WeatherConditionCalculatorImpl implements WeatherCalculatorService 
 
         List<WeatherRecord> allRecords = station.getRecords();
 
-        // Log all loaded weather records
         logger.info("Loaded {} weather records:", allRecords.size());
         for (WeatherRecord record : allRecords) {
             logger.info("Timestamp: {}, Temp: {}°C, Pressure: {} hPa, Humidity: {}%, UV: {}, AQ: {}",
@@ -76,7 +75,6 @@ public class WeatherConditionCalculatorImpl implements WeatherCalculatorService 
         int nRecords = Math.min(6, sortedRecords.size());
         List<WeatherRecord> last6 = sortedRecords.subList(0, nRecords);
 
-        // Reverse to oldest -> newest
         last6 = new ArrayList<>(last6);
         Collections.reverse(last6);
 
@@ -89,7 +87,6 @@ public class WeatherConditionCalculatorImpl implements WeatherCalculatorService 
             features[i + 12] = (float) r.getHumidityPercent();
         }
 
-        // Pad remaining records with last available
         WeatherRecord lastRecord = last6.get(nRecords - 1);
         for (int i = nRecords; i < 6; i++) {
             features[i] = (float) lastRecord.getTemperatureCelsius();
@@ -97,7 +94,6 @@ public class WeatherConditionCalculatorImpl implements WeatherCalculatorService 
             features[i + 12] = (float) lastRecord.getHumidityPercent();
         }
 
-        // Latest record timestamp & UV
         WeatherRecord latest = sortedRecords.get(0);
         LocalDateTime ts = latest.getTimestamp();
         features[18] = ts.getMonthValue();
@@ -106,12 +102,11 @@ public class WeatherConditionCalculatorImpl implements WeatherCalculatorService 
         features[21] = ts.getMinute();
         features[22] = (float) latest.getUvIndex();
 
-        // Changes over time (first vs last)
         WeatherRecord firstRecord = last6.get(0);
         features[23] = (float) (lastRecord.getPressureHPa() - firstRecord.getPressureHPa());
         features[24] = (float) (lastRecord.getTemperatureCelsius() - firstRecord.getTemperatureCelsius());
         features[25] = (float) (lastRecord.getHumidityPercent() - firstRecord.getHumidityPercent());
 
-        return features; // 1D array
+        return features;
     }
 }
