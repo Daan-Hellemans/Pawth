@@ -11,6 +11,7 @@ import be.kdg.integration3.pawth.service.achievements.AchievementsMonthlyService
 import be.kdg.integration3.pawth.service.achievements.AchievementsWalksService;
 import be.kdg.integration3.pawth.service.dog.DogService;
 import be.kdg.integration3.pawth.service.route.RouteService;
+import be.kdg.integration3.pawth.service.weather.RainPredictionService;
 import jakarta.servlet.http.HttpSession;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
@@ -34,17 +35,20 @@ public class RouteController {
     private final AchievementsMonthlyService achievementsMonthlyService;
     private final AchievementsWalksService achievementsWalksService;
     private final DogService dogService;
+    private final RainPredictionService rainPredictionService;
 
     public RouteController(RouteService routeService,
                            UserService userService,
                            AchievementsMonthlyService achievementsMonthlyService,
                            AchievementsWalksService achievementsWalksService,
-                           DogService dogService) {
+                           DogService dogService,
+                           RainPredictionService rainPredictionService) {
         this.routeService = routeService;
         this.userService = userService;
         this.achievementsMonthlyService = achievementsMonthlyService;
         this.achievementsWalksService = achievementsWalksService;
         this.dogService = dogService;
+        this.rainPredictionService = rainPredictionService;
     }
 
     @GetMapping("/generate")
@@ -84,7 +88,6 @@ public class RouteController {
         int multiplier = form.getDistanceUnit().equals("km") ? 1000 : 1;
         int distance = (int) (form.getDistanceAmount() * multiplier);
 
-        // EDITED: call dog-aware overload so preferences are applied
         GeneratedRoute route = routeService.generateRoute(
                 dogId,
                 form.getStartLatitude(),

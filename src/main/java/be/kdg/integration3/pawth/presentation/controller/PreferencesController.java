@@ -39,7 +39,6 @@ public class PreferencesController {
                 prefs != null && Boolean.TRUE.equals(prefs.getRemindersEnabled());
         model.addAttribute("remindersEnabled", remindersEnabled);
 
-        // Only true immediately after enabling reminders via redirect
         if (Boolean.TRUE.equals(remindersEnabledParam)) {
             model.addAttribute("remindersJustEnabled", true);
         }
@@ -71,10 +70,8 @@ public class PreferencesController {
         boolean isEnabledNow = Boolean.TRUE.equals(updated.getRemindersEnabled());
 
         if (!wasEnabledBefore && isEnabledNow) {
-            // Just turned reminders ON: show success + one-time browser notification
             return "redirect:/preferences?success=true&remindersEnabled=true";
         } else {
-            // Normal save, no special notification
             return "redirect:/preferences?success=true";
         }
     }

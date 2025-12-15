@@ -173,7 +173,6 @@ public class DashboardController {
                 : ResponseEntity.notFound().build();
     }
 
-    // Polling endpoint for scheduled reminders
     @GetMapping("/api/reminders/latest")
     @ResponseBody
     public ResponseEntity<String> latestReminder() {
