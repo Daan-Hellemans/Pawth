@@ -74,22 +74,22 @@ public class RouteController {
         return "generatingRoute";
     }
 
-    @PostMapping(value = "/generate", params = {"distanceAmount", "distanceUnit"})
+    @PostMapping(value = "/generate", params = {"startLatitude", "startLongitude", "dogId"})
     public String generateRoute(Model model,
                                 @ModelAttribute DistanceRouteForm form,
                                 @RequestParam(name = "dogId") Long dogId,
                                 HttpSession session) {
         log.info("Route generation requested with distance.");
 
-        int multiplier = form.getDistanceUnit().equals("km") ? 1000 : 1;
-        int distance = (int) (form.getDistanceAmount() * multiplier);
+//        int multiplier = form.getDistanceUnit().equals("km") ? 1000 : 1;
+//        int distance = (int) (form.getDistanceAmount() * multiplier);
 
         // EDITED: call dog-aware overload so preferences are applied
         GeneratedRoute route = routeService.generateRoute(
                 dogId,
                 form.getStartLatitude(),
                 form.getStartLongitude(),
-                distance
+                form.getDistanceAmount()
         );
 
         session.setAttribute("CURRENT_ROUTE", route);
