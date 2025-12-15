@@ -77,7 +77,7 @@ public class RouteController {
     @PostMapping(value = "/generate", params = {"distanceAmount", "distanceUnit"})
     public String generateRoute(Model model,
                                 @ModelAttribute DistanceRouteForm form,
-                                @RequestParam(required = false, name = "dogId") Long dogId,
+                                @RequestParam(name = "dogId") Long dogId,
                                 HttpSession session) {
         log.info("Route generation requested with distance.");
 
@@ -97,6 +97,7 @@ public class RouteController {
 
         model.addAttribute("form", form);
         model.addAttribute("route", route);
+        model.addAttribute("dogId", dogId);
         return "generatingRoute";
     }
 
