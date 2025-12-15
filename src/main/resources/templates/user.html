@@ -43,7 +43,7 @@
 
                     <div class="card-img">
                         <img id="mainUserAvatar"
-                             th:src="${userForm.profilePictureUrl != null ? userForm.profilePictureUrl : '/images/placeholder_user.jpg'}"
+                             th:src="${userForm.profilePictureUrl != null ? '/images/' + userForm.profilePictureUrl : '/images/placeholder_user.jpg'}"
                              alt="user avatar" class="avatar-img">
                         <button type="button" id="changeAvatarBtn"
                                 data-bs-toggle="modal" data-bs-target="#avatarModal"
