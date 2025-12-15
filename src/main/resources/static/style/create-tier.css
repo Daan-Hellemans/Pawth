@@ -49,7 +49,7 @@ form h4 {
 }
 
 .form-check-input:checked {
-    background-color: #057a48;
+    background-color: #5ea7a6;
 }
 
 /* Submit button */
@@ -59,7 +59,7 @@ form button[type="submit"] {
     padding: 0.45rem 1.2rem;
     border-radius: 999px;
     border: none;
-    background: #18343a;
+    background: #5ea7a6;
     color: #f9fafb;
     font-weight: 600;
     font-size: 0.95rem;

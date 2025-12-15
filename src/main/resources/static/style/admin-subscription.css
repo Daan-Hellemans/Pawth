@@ -67,7 +67,8 @@ h1 {
     padding: 6px 12px;
     border-radius: 8px;
     color: #ffffff !important;
-    background-color: #18343a;
+    background-color: #5ea7a6;
+    border-radius: 999px;
     text-decoration: none;
     font-size: 0.85rem;
     font-weight: 500;
@@ -75,7 +76,7 @@ h1 {
 }
 
 .btn:hover {
-    background-color: #1f6a45;
+    background-color: #45807f;
     transform: scale(0.97);
 }
 

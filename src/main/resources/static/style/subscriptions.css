@@ -59,7 +59,7 @@ h2 {
 
 /* Button styling remains */
 .btn, .btn-outline-primary {
-    border-radius: 8px;
+    border-radius: 999px;
     font-weight: 500;
     font-size: 0.9rem;
     transition: background 0.2s ease, transform 0.1s ease;
