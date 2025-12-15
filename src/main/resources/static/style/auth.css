@@ -4,7 +4,7 @@ body {
     background-image: url("../images/forest.jpeg");
     background-size: cover;
     background-repeat: no-repeat;
-    font-family: 'Roboto', Arial, sans-serif;
+    font-family: "Newsreader", serif;
     position: relative;
 }
 .logo {
