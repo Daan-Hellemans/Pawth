@@ -10,9 +10,9 @@ function renderWalkConditionPieChart(data) {
         "NOT_OPTIMAL": "Not optimal"
     };
     const colorMap = {
-        "EXCELLENT": "rgba(200,255,200,0.9)",
-        "ACCEPTABLE": "rgba(150,230,150,1)",
-        "NOT_OPTIMAL": "rgba(100,200,100,1)"
+        "EXCELLENT": "rgba(174,231,236,0.9)",
+        "ACCEPTABLE": "rgb(129,179,182)",
+        "NOT_OPTIMAL": "rgb(78,119,122)"
     };
 
     const labels = data.map(d => labelMap[d.condition]);
@@ -42,8 +42,24 @@ function renderWalkConditionPieChart(data) {
 }
 
 async function initConditionChart() {
+    const container = document.getElementById('chart-conditions'); // div that wraps the canvas + optional message
     const data = await fetchWalkConditionCounts(userId);
-    renderWalkConditionPieChart(data);
-};
+
+    const cleanData = (data || []).filter(d =>
+        d &&
+        typeof d.count === "number" &&
+        d.count > 0 &&
+        d.condition
+    );
+
+    if (!cleanData.length) {
+        // optional: if you follow the .no-data pattern from earlier
+        if (container) container.classList.add('no-data');
+        return; // nothing to draw
+    }
+
+    if (container) container.classList.remove('no-data');
+    renderWalkConditionPieChart(cleanData);
+}
 
 window.initConditionChart = initConditionChart;

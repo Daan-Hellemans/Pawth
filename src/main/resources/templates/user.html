@@ -6,8 +6,7 @@
 
 <head>
     <title th:text="${currentUser.username}">User</title>
-    <link rel="stylesheet" th:href="@{/style/dog-profile.css}">
-    <link rel="stylesheet" th:href="@{/style/add-new-dog.css}">
+    <link rel="stylesheet" th:href="@{/style/profile.css}">
     <script defer th:src="@{/js/user-profile.js}"></script>
 
     <script th:if="${remindersJustEnabled}" th:src="@{/js/reminders.js}"></script>
@@ -21,12 +20,12 @@
     </script>
 </head>
 
-<body th:with="navIndex=7">
+<body th:with="navIndex=4">
 <main layout:fragment="content">
     <div class="container pt-4">
 
         <div class="text-center mb-3">
-            <a th:href="@{/}" class="text-decoration-none text-white-50 small">
+            <a th:href="@{/}" class="back-button">
                 <i class="bi bi-arrow-left"></i> Home
             </a>
         </div>
@@ -40,14 +39,13 @@
                 th:text="${currentUser.name} + '\'s Profile'"></h2>
 
             <div class="d-flex justify-content-center">
-                <div class="dog-card-wrapper shadow-sm text-decoration-none text-dark mb-5 d-flex max-width-32 bg-paper rounded-3 overflow-hidden">
+                <div class="card-wrapper">
 
-                    <div class="dog-card-img position-relative col-5">
+                    <div class="card-img">
                         <img id="mainUserAvatar"
-                             th:src="${userForm.profilePictureUrl != null ? '/images/' + userForm.profilePictureUrl : '/images/placeholder_user.jpg'}"
-                             alt="user avatar" class="dog-avatar-img">
+                             th:src="${userForm.profilePictureUrl != null ? userForm.profilePictureUrl : '/images/placeholder_user.jpg'}"
+                             alt="user avatar" class="avatar-img">
                         <button type="button" id="changeAvatarBtn"
-                                class="btn btn-dark btn-sm position-absolute bottom-0 end-0 m-2 p-0 rounded-circle border-white border-1"
                                 data-bs-toggle="modal" data-bs-target="#avatarModal"
                                 data-bs-title="Change avatar">
                             <i class="bi bi-image fs-5 m-2"></i>
@@ -112,17 +110,14 @@
 
                             <div class="d-flex justify-content-end align-bottom gap-2">
                                 <button type="button" id="editBtn"
-                                        class="btn btn-primary btn-sm p-2"
                                         data-bs-title="Edit profile">
                                     <i class="bi bi-pencil-square fs-5"></i>
                                 </button>
                                 <a id="discardBtn" onclick="location.reload()"
-                                   class="btn btn-warning btn-sm p-2"
                                    data-bs-title="Discard changes">
-                                    <i class="bi bi-eraser fs-5 text-white"></i>
+                                    <i class="bi bi-eraser"></i>
                                 </a>
                                 <button type="submit" id="saveBtn"
-                                        class="btn btn-success btn-sm p-2"
                                         data-bs-title="Save changes">
                                     <i class="bi bi-floppy fs-5"></i>
                                 </button>
@@ -135,8 +130,7 @@
             <h3 class="display-6 mb-4 text-white text-center">Your Preferences</h3>
 
             <div class="d-flex justify-content-center">
-                <div class="bg-opacity-25 bg-white rounded-3 p-3 mb-5 max-width-32 m-0 my-auto"
-                     id="preferencesForm">
+                <div id="preferencesForm">
                     <div class="row g-2">
 
                         <div class="col-12">

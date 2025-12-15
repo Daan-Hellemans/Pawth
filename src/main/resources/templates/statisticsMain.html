@@ -18,7 +18,7 @@
         let userId = /*[[${userId}]]*/;
     </script>
 </head>
-<body th:with="navIndex=8">
+<body th:with="navIndex=5">
     <main layout:fragment="content">
         <div class="container">
             <div id="chart-buttons">
@@ -32,12 +32,15 @@
             <div id="charts">
                 <div class="chart-container" id="chart-heatmap">
                     <canvas id="heatmapChart"></canvas>
+                    <div class="no-data">No data available</div>
                 </div>
                 <div class="chart-container" id="chart-weather">
                     <canvas id="weatherDistanceChart"></canvas>
+                    <div class="no-data">No data available</div>
                 </div>
                 <div class="chart-container" id="chart-parkStreet">
                     <canvas id="parkStreetChart"></canvas>
+                    <div class="no-data">No data available</div>
                 </div>
                 <div class="chart-container" id="chart-goal">
                     <form>
@@ -49,9 +52,11 @@
                     </select>
                     </form>
                     <canvas id="distanceGoalChart"></canvas>
+                    <div class="no-data">No data available</div>
                 </div>
                 <div class="chart-container" id="chart-conditions">
                     <canvas id="conditionCountChart"></canvas>
+                    <div class="no-data">No data available</div>
                 </div>
             </div>
         </div>

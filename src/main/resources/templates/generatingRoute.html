@@ -11,64 +11,48 @@
     <script defer th:src="@{/js/generatingRoute.js}"></script>
     <meta name="_csrf" th:if="${_csrf}" th:content="${_csrf.token}" />
     <meta name="_csrf_header" th:if="${_csrf}" th:content="${_csrf.headerName}" />
+    <link rel="stylesheet" th:href="@{/style/routeInfo.css}">
 </head>
-<body th:with="navIndex=3">
+<body th:with="navIndex=2">
     <main layout:fragment="content">
         <script th:inline="javascript">
             /*<![CDATA[*/
             let route = /*[[${route}]]*/ null;
             /*]]>*/
         </script>
-        <div class="container d-flex flex-row align-items-start justify-content-start min-vh-100 w-100">
+        <div class="container d-flex align-items-start justify-content-start min-vh-100 w-100">
             <div id="map-preview">
+                <div id="map-background1"></div>
+                <div id="map-background2"></div>
                 <div id="map"></div>
                 <img th:src="@{/images/loading-map.jpg}" alt="Generating Map" id="map-image">
             </div>
 
-            <div class="paper-stack ms-5 mt-5">
+            <div class="paper-stack">
                 <div class="paper paper-1"></div>
                 <div class="paper paper-2"></div>
-                <div class="paper-3 d-flex flex-column justify-content-center align-items-center p-4">
-                    <form id="auto-route-form" th:action="@{/route/generate}" th:object="${form}" method="post">
-                        <input type="hidden" name="_csrf" th:if="${_csrf}" th:value="${_csrf.token}">
-                        <input type="hidden" th:field="*{startLatitude}" id="startLatitude">
-                        <input type="hidden" th:field="*{startLongitude}" id="startLongitude">
-                        <input type="hidden" th:field="*{distanceAmount}" id="distanceAmount">
-                        <input type="hidden" th:field="*{distanceUnit}" id="distanceUnit">
-                        <input type="hidden" name="dogId" th:value="${dogId}" id="dogId">
-                    </form>
-                        <p class="mb-4 py-2 px-4 text-center fw-normal">Generating Route...</p>
-                    <div id="lap-controls" class="mt-2" th:if="${route != null}">
-                        <label><input type="checkbox" id="show-first" checked> Lap 1</label>
-                        <label class="ms-3"><input type="checkbox" id="show-second" checked> Lap 2</label>
-                    </div>
-                    <div>
-                        <a class="text-secondary mt-3" th:href="@{/route/track}">
-                            Track walk
-                        </a>
-                    </div>
-                    <section class="d-none" id="after-walk">
-                        <input type="hidden" name="_csrf" th:if="${_csrf}" th:value="${_csrf.token}">
-
-                        <label>
-                            Satisfied with route?
-                            <input type="checkbox" id="isSatisfied" />
-                        </label>
-                        <br>
-                        <label>
-                            Conditions:
-                            <select id="conditions">
-                                <option value="EXCELLENT">Excellent</option>
-                                <option value="ACCEPTABLE">Acceptable</option>
-                                <option value="NOT_OPTIMAL">Not optimal</option>
-                            </select>
-                        </label>
-                        <label>
-                            Notes:
-                            <textarea id="notes"></textarea>
-                        </label>
-                        <button id="confirmWalkBtn">Confirm Walk</button>
-                    </section>
+                <div class="container-fluid">
+                    <div class="row justify-content-center">
+                        <div class="col-12 col-sm-10 col-md-8 col-lg-6">
+                            <div class="paper-3 d-flex flex-column justify-content-center align-items-center p-4">
+                                <form id="auto-route-form" th:action="@{/route/generate}" th:object="${form}" method="post">
+                                    <input type="hidden" name="_csrf" th:if="${_csrf}" th:value="${_csrf.token}">
+                                    <input type="hidden" th:field="*{startLatitude}" id="startLatitude">
+                                    <input type="hidden" th:field="*{startLongitude}" id="startLongitude">
+                                    <input type="hidden" th:field="*{distanceAmount}" id="distanceAmount">
+                                    <input type="hidden" th:field="*{distanceUnit}" id="distanceUnit">
+                                </form>
+                                <p class="generate-text mb-4 py-2 px-4">Generating Route...</p>
+                                <div id="lap-controls" class="mt-2" th:if="${route != null}">
+                                    <label><input type="checkbox" id="show-first" checked> Lap 1</label>
+                                    <label class="ms-3"><input type="checkbox" id="show-second" checked> Lap 2</label>
+                                </div>
+                                <div class="button-column">
+                                    <button type="button" class="refresh-button" id="refresh-route-btn">Refresh Route</button>
+                                    <a class="track-button" th:href="@{/route/track}">Track walk</a>
+                                </div>
+                            </div>
+                        </div>
                 </div>
             </div>
         </div>

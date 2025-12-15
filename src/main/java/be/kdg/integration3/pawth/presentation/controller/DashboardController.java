@@ -49,7 +49,7 @@ public class DashboardController {
         this.notificationService = notificationService;
     }
 
-    @GetMapping("/")
+    @GetMapping("/dash")
     public String home(Authentication authentication) {
         if (authentication != null && authentication.isAuthenticated()) {
             return "redirect:/dashboard";
