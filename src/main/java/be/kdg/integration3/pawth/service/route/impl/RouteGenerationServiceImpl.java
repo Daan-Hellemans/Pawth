@@ -5,6 +5,7 @@ import be.kdg.integration3.pawth.domain.route.generated.GeneratedRoute;
 import be.kdg.integration3.pawth.domain.route.generated.Point;
 import be.kdg.integration3.pawth.service.route.OSRMService;
 import be.kdg.integration3.pawth.service.route.RouteGenerationService;
+import be.kdg.integration3.pawth.util.InstructionClassifier;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -49,41 +50,13 @@ public class RouteGenerationServiceImpl implements RouteGenerationService {
     private void classifyStepTypes(GeneratedRoute route) {
         if (route.getFirstHalf() != null) {
             for (Point p : route.getFirstHalf()) {
-                String instruction = p.getInstruction();
-                if (instruction == null) continue;
-
-                String lower = instruction.toLowerCase();
-                boolean road =
-                        lower.contains("depart")
-                                || lower.contains("arrive")
-                                || lower.contains("straat")
-                                || lower.contains("vest")
-                                || lower.contains("weg")
-                                || lower.contains("laan")
-                                || lower.contains("road")
-                                || lower.contains("street")
-                                || lower.contains("avenue")
-                                || lower.contains("residential");
+                boolean road = InstructionClassifier.isRoadInstruction(p.getInstruction());
                 p.setStepType(road ? StepType.ROAD : StepType.PARK);
             }
         }
         if (route.getSecondHalf() != null) {
             for (Point p : route.getSecondHalf()) {
-                String instruction = p.getInstruction();
-                if (instruction == null) continue;
-
-                String lower = instruction.toLowerCase();
-                boolean road =
-                        lower.contains("depart")
-                                || lower.contains("arrive")
-                                || lower.contains("straat")
-                                || lower.contains("vest")
-                                || lower.contains("weg")
-                                || lower.contains("laan")
-                                || lower.contains("road")
-                                || lower.contains("street")
-                                || lower.contains("avenue")
-                                || lower.contains("residential");
+                boolean road = InstructionClassifier.isRoadInstruction(p.getInstruction());
                 p.setStepType(road ? StepType.ROAD : StepType.PARK);
             }
         }
