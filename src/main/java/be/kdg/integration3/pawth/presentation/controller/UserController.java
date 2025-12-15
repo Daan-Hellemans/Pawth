@@ -1,7 +1,7 @@
 package be.kdg.integration3.pawth.presentation.controller;
 
 import be.kdg.integration3.pawth.domain.badge.EarnedBadge;
-import be.kdg.integration3.pawth.config.component.PawthTiersApplied;
+import be.kdg.integration3.pawth.config.component.tier.PawthTiersApplied;
 import be.kdg.integration3.pawth.domain.preferences.UserPreferences;
 import be.kdg.integration3.pawth.domain.user.User;
 import be.kdg.integration3.pawth.presentation.viewmodel.FullUserForm;

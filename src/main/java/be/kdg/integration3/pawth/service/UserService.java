@@ -45,4 +45,6 @@ public interface UserService {
     List<EarnedBadge> getUserBadges(User user);
 
     EarnedBadge getEarnedBadge(Long userId, Long achievementId);
+
+    void setCurrentUserActive();
 }

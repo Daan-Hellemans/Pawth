@@ -263,4 +263,15 @@ public class UserServiceImpl implements UserService {
                 .orElse(null);
     }
 
+    @Override
+    @Transactional
+    public void setCurrentUserActive() {
+        try {
+            User user = getCurrentUser();
+            if (user.isActive()) return;
+            user.setActive(true);
+            userRepository.save(user);
+        } catch (Exception ignored) { }
+    }
+
 }

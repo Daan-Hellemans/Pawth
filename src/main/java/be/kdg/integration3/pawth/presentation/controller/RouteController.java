@@ -1,7 +1,7 @@
 package be.kdg.integration3.pawth.presentation.controller;
 
-import be.kdg.integration3.pawth.config.component.PawthLimitedFeature;
-import be.kdg.integration3.pawth.config.component.PawthTiersApplied;
+import be.kdg.integration3.pawth.config.component.tier.PawthLimitedFeature;
+import be.kdg.integration3.pawth.config.component.tier.PawthTiersApplied;
 import be.kdg.integration3.pawth.domain.dog.Dog;
 import be.kdg.integration3.pawth.domain.route.completed.*;
 import be.kdg.integration3.pawth.domain.route.generated.GeneratedRoute;

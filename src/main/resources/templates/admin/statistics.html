@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/layout}"
+      lang="en">
+<head>
+    <title>User Base</title>
+    <script defer th:src="@{/js/admin-statistics.js}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <main layout:fragment="content">
+        <div class="container bg-paper mb-5 p-4 rounded-2">
+
+            <h2 class="mb-4">User Statistics</h2>
+
+            <div class="mb-5">
+                <h4>Total users (Weekly)</h4>
+                <canvas id="usersChart"></canvas>
+            </div>
+
+            <div>
+                <h4>Active users (Intervals of 2h)</h4>
+                <canvas id="activityChart"></canvas>
+            </div>
+
+            <script th:inline="javascript">
+                const usersRecords = [[${usersRecords}]];
+                const activityRecords = [[${activityRecords}]];
+            </script>
+
+        </div>
+    </main>
+</body>
+</html>
