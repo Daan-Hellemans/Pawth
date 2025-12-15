@@ -14,6 +14,10 @@
     font-size: 1.20rem;
 }
 
+#distance-form .form-select-unit{
+    display: none;
+}
+
 #distance-form .button {
     display: inline-block;
     width: 50%;
