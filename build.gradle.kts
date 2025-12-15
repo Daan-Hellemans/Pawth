@@ -14,6 +14,7 @@ java {
     }
 }
 
+
 configurations {
     compileOnly {
         extendsFrom(configurations.annotationProcessor.get())
@@ -22,6 +23,9 @@ configurations {
 
 repositories {
     mavenCentral()
+    maven {
+        url = uri("https://jitpack.io")
+    }
 }
 
 dependencies {
@@ -39,7 +43,7 @@ dependencies {
     implementation("org.springframework.boot:spring-boot-starter-security")
     testImplementation("io.cucumber:cucumber-java:6.10.4")
     testImplementation("net.java.dev.jna:jna-platform:5.13.0")
-
+    implementation("com.github.openstreetmap:osmosis:0.48.3")
 }
 
 tasks.withType<Test> {
