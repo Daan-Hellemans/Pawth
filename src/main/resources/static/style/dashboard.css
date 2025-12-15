@@ -168,7 +168,7 @@ main > .container {
 }
 
 /* Logout button styling */
-.btn-logout {
+.btn-logout, .btn-activate {
     background-color: #5ea7a6; /* Bootstrap green */
     color: #ffffff !important;
     border: none;
@@ -178,14 +178,13 @@ main > .container {
     transition: background 0.2s ease, transform 0.1s ease;
 }
 
-.btn-logout:hover {
+.btn-logout:hover, .btn-activate:hover {
     background-color: #3d7776; /* darker green on hover */
 }
 
 .btn-logout:active {
     transform: scale(0.97);
 }
-
 
 /* Responsive adjustments */
 @media (max-width: 768px) {
@@ -229,5 +228,86 @@ main > .container {
     #badges-content .card {
         width: 100%;
         height: auto;
+    }
+}
+
+/* Filter/Sort menu */
+#sorting-list {
+    width: 100%;
+    max-width: 320px;
+    right: 0;
+    left: auto;
+    border: 3px solid #5ea7a6;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+/* Adjust button sizes in filter */
+#sorting-list .btn {
+    font-size: 0.85rem;
+    padding: 0.35rem 0.75rem;
+}
+
+#apply-sorting{
+    background-color: #5ea7a6;
+    color: #ffffff !important;
+}
+
+/* List items in filter */
+#sorting-list .list-group-item {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.9rem;
+}
+
+/* Mobile adjustments for filter */
+@media (max-width: 576px) {
+    /* Full width filter on very small screens */
+    #sorting-list {
+        max-width: 85%;
+        width: calc(100vw - 32px);
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+    }
+
+    /* Reduce padding */
+    #sorting-list {
+        padding: 0.75rem;
+    }
+
+    /* Smaller headings */
+    #sorting-list h6 {
+        font-size: 0.9rem;
+        margin: 0.5rem 0 0.25rem;
+    }
+
+    /* Stack or wrap buttons */
+    #sorting-list .text-center {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        justify-content: center;
+    }
+
+    #sorting-list .btn {
+        flex: 1 1 45%;
+        min-width: 100px;
+    }
+}
+
+/* Additional mobile fixes for search bar */
+@media (max-width: 576px) {
+    /* Make search section stack nicely */
+    #leaderboard-search-form .d-flex {
+        flex-wrap: wrap;
+    }
+
+    #toggle-sorting {
+        margin-bottom: 0.5rem;
+    }
+
+    .input-group {
+        width: 100%;
+        margin: 0 !important;
     }
 }
