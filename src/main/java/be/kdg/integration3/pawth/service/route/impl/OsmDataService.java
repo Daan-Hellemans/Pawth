@@ -6,8 +6,9 @@ import org.openstreetmap.osmosis.osmbinary.Osmformat;
 import org.openstreetmap.osmosis.osmbinary.file.BlockInputStream;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
-
-import java.io.FileInputStream;
+import org.springframework.core.io.ClassPathResource;
+import org.springframework.core.io.Resource;
+import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -37,7 +38,8 @@ public class OsmDataService {
 
     @PostConstruct
     public void loadOsm() throws Exception {
-        try (FileInputStream fin = new FileInputStream(osmFile)) {
+        Resource resource = new ClassPathResource(osmFile);
+        try (InputStream fin = resource.getInputStream()) {
             BlockInputStream bis = new BlockInputStream(fin, new BinaryParser() {
                 @Override
                 public void complete() {
