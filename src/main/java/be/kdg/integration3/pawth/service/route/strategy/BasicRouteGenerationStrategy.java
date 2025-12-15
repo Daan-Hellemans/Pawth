@@ -15,7 +15,8 @@ public class BasicRouteGenerationStrategy implements RouteGenerationStrategy {
     private final static double MIN_DIST_PCT = .15;
     private final static int ATTEMPTS = 10;
 
-    private Point movePoint(Point start, double dist, double degree) {
+    // CHANGED: protected so subclasses can reuse it
+    protected Point movePoint(Point start, double dist, double degree) {
         double lat1 = Math.toRadians(start.getLatitude());
         double lon1 = Math.toRadians(start.getLongitude());
 

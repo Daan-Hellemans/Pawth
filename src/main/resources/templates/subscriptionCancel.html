@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/layout}"
+      lang="en">
+<head>
+    <title>Cancel Subscription</title>
+</head>
+<body th:with="navIndex=9">
+<main layout:fragment="content">
+    <div class="container py-5 text-center">
+        <h1 class="mb-4 text-white">Cancel Your Subscription</h1>
+
+        <p class="text-white">
+            You are currently subscribed to:
+            <b th:text="${currentSubscription.tier.name}"></b>
+        </p>
+
+        <form th:action="@{/subscription/cancel}" method="post">
+            <button type="submit" class="btn btn-danger mt-3">
+                Confirm Cancellation
+            </button>
+        </form>
+
+        <a th:href="@{/subscription}" class="btn btn-secondary mt-2">Go Back</a>
+    </div>
+</main>
+</body>
+</html>

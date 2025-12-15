@@ -35,10 +35,8 @@ public class SubscriptionServiceImpl implements SubscriptionService {
     @Override
     @Transactional
     public void requestSubscription(Long userId, Long tierId) {
-        Tier tier = tierRepository.findById(tierId).orElseThrow(() -> new IllegalArgumentException("Tier not found: " + tierId));
-
         Subscription subscription = new Subscription();
-        subscription.setTier(tier);
+        subscription.setTier(null);
         subscription.setDuration(Duration.ofDays(30));
         subscription.setStartedOn(LocalDateTime.now());
         subscription.setPaid(false);
@@ -69,4 +67,40 @@ public class SubscriptionServiceImpl implements SubscriptionService {
     public void deleteSubscription(Long id) {
         subscriptionRepository.deleteById(id);
     }
+
+    @Override
+    @Transactional
+    public void cancelSubscription(Long userId) {
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new IllegalArgumentException("User not found: " + userId));
+        Tier defaultTier = tierRepository.findById(1L)
+                .orElseThrow(() -> new IllegalArgumentException("Default tier not found"));
+        Subscription subscription = new Subscription();
+        subscription.setTier(defaultTier);
+        subscription.setDuration(Duration.ofDays(30));
+        subscription.setStartedOn(LocalDateTime.now());
+        subscription.setPaid(false);
+        subscription.setUsers(List.of(user));
+        Subscription saved = subscriptionRepository.save(subscription);
+        userRepository.setSubscriptionForUser(userId, saved.getId());
+    }
+    @Override
+    public Subscription getCurrentSubscription(Long userId) {
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new IllegalArgumentException("User not found: " + userId));
+        Subscription subscription = user.getSubscription();
+        if (subscription == null) {
+            Tier defaultTier = tierRepository.findById(1L)
+                    .orElseThrow(() -> new IllegalArgumentException("Default tier not found"));
+            subscription = new Subscription();
+            subscription.setTier(defaultTier);
+            subscription.setDuration(Duration.ofDays(30));
+            subscription.setStartedOn(LocalDateTime.now());
+            subscription.setPaid(false);
+            subscription.setUsers(List.of(user));
+        }
+        return subscription;
+    }
+
+
 }

@@ -48,6 +48,13 @@
 <main layout:fragment="content">
     <div class="container d-flex flex-column align-items-center  p-3 rounded">
 
+        <div id="https-warning" class="alert alert-warning text-center d-none">
+            <i class="bi bi-exclamation-triangle-fill"></i>
+            <strong>Pawth requires HTTPS for GPS to work.</strong><br>
+            Please switch to:
+            <a href="https://10.134.178.170/dashboard" class="fw-bold">https://10.134.178.170/...</a>
+        </div>
+
         <div class="card mb-3">
             <div class="row g-0">
                 <div class="col-md-4">
@@ -78,7 +85,7 @@
                                 </p>
 
                                 <form th:action="@{/auth/logout}" method="post">
-                                    <button type="submit" class="btn btn-logout">Log out</button>
+                                    <button type="submit" class="btn btn-outline-dark">Log out</button>
                                 </form>
                             </div>
 
@@ -123,7 +130,7 @@
                                         <small class="me-2">Times</small>
                                         <div class="flex-grow-1">
                                             <div class="progress">
-                                                <div class="progress-bar bg-dark"
+                                                <div class="progress-bar bg-primary"
                                                      th:style="${'width: ' + weeklyProgress.timesPercent + '%'}">
                                                 </div>
                                             </div>

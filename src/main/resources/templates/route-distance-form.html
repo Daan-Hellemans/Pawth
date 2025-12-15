@@ -28,12 +28,17 @@
                 <div class="row justify-content-center">
                     <div class="col-12 col-sm-10 col-md-8 col-lg-6">
                         <div class="paper-3 d-flex flex-column justify-content-center align-items-center p-4">
-                            <h3>Start your walk</h3>
                             <form id="distance-form" th:action="@{/route/generate}" th:object="${form}" method="post">
                                 <input type="hidden" name="_csrf" th:if="${_csrf}" th:value="${_csrf.token}">
                                 <input type="hidden" th:field="*{startLatitude}" id="startLatitude">
                                 <input type="hidden" th:field="*{startLongitude}" id="startLongitude">
-
+                                <div id="https-warning" class="alert alert-warning text-center d-none">
+                                    <i class="bi bi-exclamation-triangle-fill"></i>
+                                    <strong>Pawth requires HTTPS for GPS to work.</strong><br>
+                                        Please switch to:
+                                    <a href="https://10.134.178.170/route/generate" class="fw-bold">https://10.134.178.170/...</a>
+                                </div>
+                                <h3>Start your walk</h3>
                                 <div  class="mb-3">
                                     <label for="dogId">Which dog walks this route?</label>
                                     <select id="dogId" name="dogId" class="form-select" required>
