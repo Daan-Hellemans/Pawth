@@ -1,5 +1,6 @@
 package be.kdg.integration3.pawth.service.route.impl;
 
+import be.kdg.integration3.pawth.domain.dog.Dog;
 import be.kdg.integration3.pawth.domain.route.completed.RouteConditions;
 import be.kdg.integration3.pawth.domain.route.completed.WalkedRoute;
 import be.kdg.integration3.pawth.domain.preferences.DogPreferences;
@@ -82,11 +83,8 @@ public class RouteServiceImpl implements RouteService {
     @Override
     @Transactional
     public GeneratedRoute generateRoute(Long dogId, double startLatitude, double startLongitude) {
-        int distance = 2950;
-        DogPreferences dogPreferences = dogService.getDogById(dogId).getPreferences();
-        switch (dogPreferences.getGoalType()) {
-            case METERS -> distance = dogPreferences.getWeeklyGoal();
-        }
+        Dog dog = dogService.getDogById(dogId);
+        int distance = dogService.getWalkDistanceFor(dog);
         return generateRoute(dogId, startLatitude, startLongitude, distance);
     }
 

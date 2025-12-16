@@ -26,4 +26,5 @@ public interface DogService {
     void save(Dog dog);
     WeeklyProgressViewModel getWeeklyProgressForUser(Long id);
     Long getOwnerIdByDogId(Long dogId);
+    int getWalkDistanceFor(Dog dog);
 }

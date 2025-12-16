@@ -28,6 +28,9 @@ public class WeatherDecorator extends RouteGeneratorDecorator {
     public GeneratedRoute generate(Point start, int targetDistance, RouteGenerationService generator) {
         User user = userService.getCurrentUser();
         WeatherStation station = user.getWeatherStation();
+        if (station == null)
+            return delegate.generate(start, targetDistance, generator);
+
         List<WeatherRecord> records = station.getRecords();
         RouteConditions routeCondition = weatherCalculator.getRouteConditions(records);
 

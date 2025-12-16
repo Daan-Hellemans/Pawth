@@ -8,8 +8,10 @@ import be.kdg.integration3.pawth.presentation.viewmodel.DogPreferencesForm;
 import be.kdg.integration3.pawth.presentation.viewmodel.FullDogForm;
 import be.kdg.integration3.pawth.presentation.viewmodel.WeeklyProgressViewModel;
 import be.kdg.integration3.pawth.repository.DogRepository;
+import be.kdg.integration3.pawth.repository.WalkedRouteRepository;
 import be.kdg.integration3.pawth.service.UserService;
 import jakarta.transaction.Transactional;
+import lombok.RequiredArgsConstructor;
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.support.PathMatchingResourcePatternResolver;
 import org.springframework.core.io.support.ResourcePatternResolver;
@@ -17,23 +19,23 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
+import java.math.BigDecimal;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.time.DayOfWeek;
 import java.time.Duration;
+import java.time.LocalDate;
 import java.util.*;
 import java.util.function.Function;
 
 @Service
+@RequiredArgsConstructor
 public class DogServiceImpl implements DogService {
 
     private final DogRepository dogRepository;
     private final UserService userService;
-
-    public DogServiceImpl(DogRepository dogRepository, UserService userService) {
-        this.dogRepository = dogRepository;
-        this.userService = userService;
-    }
+    private final WalkedRouteRepository walkedRouteRepository;
 
     @Override
     @Transactional
@@ -216,6 +218,39 @@ public class DogServiceImpl implements DogService {
     @Override
     public Long getOwnerIdByDogId(Long dogId) {
         return dogRepository.findOwnerIdById(dogId);
+    }
+
+    @Override
+    @Transactional
+    public int getWalkDistanceFor(Dog dog) {
+        DogPreferences prefs = dog.getPreferences();
+        int goal = prefs.getWeeklyGoal();
+        int daysLeft = 8 - LocalDate.now().getDayOfWeek().getValue();
+
+        return switch (prefs.getGoalType()) {
+            case METERS -> (goal - getDistanceForDog(dog)) / daysLeft;
+            case MINUTES -> (goal - (int) (getDurationForDog(dog) * 147.5)) / daysLeft;
+            case TIMES -> 1264 * (goal - getWalkCountForDog(dog));
+            case null -> 2950;
+        };
+    }
+
+    private int getDistanceForDog(Dog dog) {
+        return ((Number) dogRepository
+                .sumDistanceByDogIds(List.of(dog.getId()))
+                .getFirst()[1]).intValue();
+    }
+
+    private int getDurationForDog(Dog dog) {
+        return ((Number) dogRepository
+                .sumDurationByDogIds(List.of(dog.getId()))
+                .getFirst()[1]).intValue();
+    }
+
+    private int getWalkCountForDog(Dog dog) {
+        return ((Number) dogRepository
+                .countWalksByDogIds(List.of(dog.getId()))
+                .getFirst()[1]).intValue();
     }
 
     private void fillProgress(Long userId, GoalType goalType, Function<List<Long>, List<Object[]>> achievedFetcher, WeeklyProgressViewModel.Goal progress) {
