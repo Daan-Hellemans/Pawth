@@ -2,6 +2,7 @@ package be.kdg.integration3.pawth.service;
 
 import be.kdg.integration3.pawth.domain.badge.EarnedBadge;
 import be.kdg.integration3.pawth.domain.preferences.UserPreferences;
+import be.kdg.integration3.pawth.domain.subscription.Tier;
 import be.kdg.integration3.pawth.domain.user.User;
 import be.kdg.integration3.pawth.domain.weather.WeatherRecord;
 import be.kdg.integration3.pawth.exceptions.EmailTakenException;
@@ -270,6 +271,17 @@ public class UserServiceImpl implements UserService {
                 .filter(eb -> eb.getBadge().getId().equals(achievementId))
                 .findFirst()
                 .orElse(null);
+    }
+
+    @Override
+    @Transactional
+    public void setCurrentUserActive() {
+        try {
+            User user = getCurrentUser();
+            if (user.isActive()) return;
+            user.setActive(true);
+            userRepository.save(user);
+        } catch (Exception ignored) { }
     }
 
 }

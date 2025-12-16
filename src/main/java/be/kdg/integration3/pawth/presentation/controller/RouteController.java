@@ -1,5 +1,7 @@
 package be.kdg.integration3.pawth.presentation.controller;
 
+import be.kdg.integration3.pawth.config.component.tier.PawthLimitedFeature;
+import be.kdg.integration3.pawth.config.component.tier.PawthTiersApplied;
 import be.kdg.integration3.pawth.domain.dog.Dog;
 import be.kdg.integration3.pawth.domain.route.completed.*;
 import be.kdg.integration3.pawth.domain.route.generated.GeneratedRoute;
@@ -29,6 +31,7 @@ import java.util.stream.Collectors;
 @Slf4j
 @Controller()
 @RequestMapping("/route")
+@PawthTiersApplied
 public class RouteController {
 
     private final RouteService routeService;
@@ -66,6 +69,7 @@ public class RouteController {
     /** @deprecated */
     @Deprecated(since = "0.1", forRemoval = false)
     @PostMapping(value = "/generate", params = {"finishLatitude", "finishLongitude"})
+    @PawthLimitedFeature(value = "maxRoutes", cacheName = "dailyRouteGenerations")
     public String generateRoute(Model model, @ModelAttribute FinishRouteForm form) {
         log.info("Route generation requested with coordinates only.");
 
@@ -84,6 +88,7 @@ public class RouteController {
     /** @deprecated */
     @Deprecated(since = "3.0", forRemoval = true)
     @PostMapping(value = "/generate", params = {"distanceAmount", "distanceUnit"})
+    @PawthLimitedFeature(value = "maxRoutes", cacheName = "dailyRouteGenerations")
     public String generateRoute(Model model, @ModelAttribute DistanceRouteForm form, @RequestParam(name = "dogId") Long dogId, HttpSession session) {
         log.info("Route generation requested with distance.");
 
@@ -106,6 +111,7 @@ public class RouteController {
         return "generatingRoute";
     }
 
+    @PawthLimitedFeature(value = "maxRoutes", cacheName = "dailyRouteGenerations")
     @PostMapping(value = "/generate", params = {"startLatitude", "startLongitude", "dogId"})
     public String generateRoute(Model model, @ModelAttribute RouteForm form, @RequestParam(name = "dogId") Long dogId, HttpSession session) {
         log.info("Route generation requested (default)");
@@ -125,6 +131,7 @@ public class RouteController {
         return "generatingRoute";
     }
 
+    @PawthLimitedFeature(value = "maxWalks", cacheName = "dailyWalkGenerations")
     @PostMapping("/save")
     public ResponseEntity<?> save(@RequestBody WalkedRouteViewModel routeViewModel, HttpSession session) {
         WalkedRoute walkedRoute = new WalkedRoute();
@@ -193,6 +200,7 @@ public class RouteController {
         return "walkFeedback";
     }
 
+    @PawthLimitedFeature(value = "maxWalks", cacheName = "dailyWalkGenerations")
     @PostMapping("/walk/{id}/feedback")
     public String updateFeedback(@PathVariable("id") Long id,
                                  @RequestParam(required = false, name = "isSatisfied") Boolean isSatisfied,

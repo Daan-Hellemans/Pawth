@@ -48,7 +48,14 @@
                                         </option>
                                     </select>
                                 </div>
-                                <button type="submit" class="button">Generate route</button>
+                                <div th:if="${routesLeft != null}">
+                                    <small class="text-secondary">
+                                        <span th:text="${routesLeft}" th:classappend="${routesLeft == 0} ? 'text-danger fw-bold'"></span>
+                                        route(s) left
+                                    </small>
+                                </div>
+                                <button type="submit" class="button" th:classappend="${routesLeft != null and routesLeft == 0} ? 'disabled'">Generate route</button>
+                                <div th:replace="~{fragments/ads-presets :: ad-hor}"></div>
                             </form>
                         </div>
                     </div>

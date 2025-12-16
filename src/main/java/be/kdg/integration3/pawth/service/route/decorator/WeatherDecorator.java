@@ -8,6 +8,7 @@ import be.kdg.integration3.pawth.domain.weather.WeatherRecord;
 import be.kdg.integration3.pawth.domain.weather.WeatherStation;
 import be.kdg.integration3.pawth.service.UserService;
 import be.kdg.integration3.pawth.service.route.RouteGenerationService;
+import be.kdg.integration3.pawth.service.route.RouteGenerator;
 import be.kdg.integration3.pawth.service.weather.WeatherCalculatorService;
 import jakarta.transaction.Transactional;
 
