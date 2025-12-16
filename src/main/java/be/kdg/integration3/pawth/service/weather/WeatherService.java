@@ -8,7 +8,7 @@ import java.util.Optional;
 
 public interface WeatherService {
     WeatherRecord getLatestWeather(String uid);
-    boolean activateStation(String activationCode, User user);
+    boolean activateStation(String activationCode, double longitude, double latitude, User user);
     Optional<WeatherStation> findStationByActivationCode(String activationCode);
     Optional<WeatherStation> findStationByUser(User user);
     Optional<WeatherStation> findClosestStationByUser(User user, double lon, double lat);
