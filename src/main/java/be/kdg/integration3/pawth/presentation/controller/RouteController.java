@@ -200,7 +200,6 @@ public class RouteController {
         return "walkFeedback";
     }
 
-    @PawthLimitedFeature(value = "maxWalks", cacheName = "dailyWalkGenerations")
     @PostMapping("/walk/{id}/feedback")
     public String updateFeedback(@PathVariable("id") Long id,
                                  @RequestParam(required = false, name = "isSatisfied") Boolean isSatisfied,
