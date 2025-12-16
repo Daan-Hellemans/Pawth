@@ -1,4 +1,4 @@
-<div th:fragment="weather-tab" id="weather-content" class="flex-column gap-0">
+<div th:fragment="weather-tab" id="weather-content">
     <input type="hidden" id="deviceUidInput" th:value="${deviceUid}">
     <input type="hidden" id="userTimezoneInput" th:value="${userTimezone}">
 
@@ -16,8 +16,7 @@
             <p>Gas (Air Quality): <span id="gas"></span></p>
             <p>UV Index: <span id="uv"></span></p>
         </div>
+        <a th:if="${public}" type="button" id="openActivationFormBtn" class="w-100 text-center text-secondary fst-italic mb-2">Activate station?</a>
     </div>
-
-    <a th:if="${public}" type="button" id="openActivationFormBtn" class="w-100 text-center text-secondary fst-italic mt-3">Activate station?</a>
 
 </div>
