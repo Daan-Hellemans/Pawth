@@ -101,8 +101,8 @@ public class WeatherServiceSteps {
     public void i_activate_station(String code, String username) {
         testUser = new User();
         testUser.setUsername(username);
-
-        activationResult = weatherService.activateStation(code, testUser);
+        //TODO: Change this to allow for new parameters of activateStation
+        activationResult = weatherService.activateStation(code, 4.4025, 51.2194, testUser);
     }
 
     @Then("the activation result should be true")
