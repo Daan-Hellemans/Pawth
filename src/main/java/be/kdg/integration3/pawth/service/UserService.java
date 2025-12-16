@@ -1,6 +1,7 @@
 package be.kdg.integration3.pawth.service;
 
 import be.kdg.integration3.pawth.domain.badge.EarnedBadge;
+import be.kdg.integration3.pawth.domain.subscription.Tier;
 import be.kdg.integration3.pawth.domain.user.User;
 import be.kdg.integration3.pawth.presentation.viewmodel.FullUserForm;
 import jakarta.transaction.Transactional;
@@ -44,4 +45,6 @@ public interface UserService {
     List<EarnedBadge> getUserBadges(User user);
 
     EarnedBadge getEarnedBadge(Long userId, Long achievementId);
+
+    void setCurrentUserActive();
 }

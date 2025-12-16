@@ -1,7 +1,7 @@
 package be.kdg.integration3.pawth.presentation.controller;
 
+import be.kdg.integration3.pawth.config.component.tier.PawthTiersApplied;
 import be.kdg.integration3.pawth.domain.subscription.Tier;
-import be.kdg.integration3.pawth.domain.user.User;
 import be.kdg.integration3.pawth.domain.weather.WeatherStation;
 import be.kdg.integration3.pawth.service.SubscriptionService;
 import be.kdg.integration3.pawth.service.UserService;
@@ -12,11 +12,12 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
-import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 @Controller
 @RequestMapping("/subscription")
+@PawthTiersApplied
 public class SubscriptionController {
 
     private SubscriptionService subscriptionService;
@@ -30,8 +31,11 @@ public class SubscriptionController {
     @GetMapping()
     public String showSubscription(Model model) {
         List<Tier> tiers = subscriptionService.findAll();
+        Long userId = userService.getCurrentUser().getId();
+        tiers.sort(Comparator.comparingLong(Tier::getId));
         model.addAttribute("tiers", tiers);
         model.addAttribute("stationPrice", WeatherStation.PRICE);
+        model.addAttribute("currentSubscription", subscriptionService.getCurrentSubscription(userId));
         return "subscription";
     }
 
@@ -46,6 +50,7 @@ public class SubscriptionController {
     public String pendingPage() {
         return "subscriptionPending";
     }
+
     @GetMapping("/cancel")
     public String cancelSubscriptionPage(Model model) {
         Long userId = userService.getCurrentUser().getId();

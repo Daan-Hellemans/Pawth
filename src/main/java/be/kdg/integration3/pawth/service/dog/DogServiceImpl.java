@@ -3,18 +3,22 @@ package be.kdg.integration3.pawth.service.dog;
 import be.kdg.integration3.pawth.domain.dog.Dog;
 import be.kdg.integration3.pawth.domain.preferences.DogPreferences;
 import be.kdg.integration3.pawth.domain.preferences.GoalType;
+import be.kdg.integration3.pawth.domain.user.User;
 import be.kdg.integration3.pawth.presentation.viewmodel.DogForm;
 import be.kdg.integration3.pawth.presentation.viewmodel.DogPreferencesForm;
 import be.kdg.integration3.pawth.presentation.viewmodel.FullDogForm;
 import be.kdg.integration3.pawth.presentation.viewmodel.WeeklyProgressViewModel;
 import be.kdg.integration3.pawth.repository.DogRepository;
 import be.kdg.integration3.pawth.service.UserService;
+import be.kdg.integration3.pawth.service.tier.TierService;
 import jakarta.transaction.Transactional;
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.support.PathMatchingResourcePatternResolver;
 import org.springframework.core.io.support.ResourcePatternResolver;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -29,17 +33,23 @@ public class DogServiceImpl implements DogService {
 
     private final DogRepository dogRepository;
     private final UserService userService;
+    private final TierService tierService;
 
-    public DogServiceImpl(DogRepository dogRepository, UserService userService) {
+    public DogServiceImpl(DogRepository dogRepository, UserService userService, TierService tierService) {
         this.dogRepository = dogRepository;
         this.userService = userService;
+        this.tierService = tierService;
     }
 
     @Override
     @Transactional
     public Long addDog(DogForm form, MultipartFile customAvatar) {
+        User user = userService.getCurrentUser();
+        if (user.getDogs().size() >= tierService.getCurrentTier().getMaxDogs())
+            throw new ResponseStatusException(HttpStatus.TOO_MANY_REQUESTS, "Limit reached for dogs");
+
         Dog dog = new Dog();
-        dog.setUser(userService.getCurrentUser());
+        dog.setUser(user);
         dog.setPreferences(new DogPreferences());
 
         dog.setName(form.getName());

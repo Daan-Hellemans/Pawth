@@ -1,5 +1,6 @@
 package be.kdg.integration3.pawth.presentation.controller;
 
+import be.kdg.integration3.pawth.config.component.tier.PawthTiersApplied;
 import be.kdg.integration3.pawth.domain.order.Order;
 import be.kdg.integration3.pawth.repository.OrderRepository;
 import org.springframework.stereotype.Controller;
@@ -11,6 +12,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import java.time.LocalDateTime;
 
 @Controller
+@PawthTiersApplied
 public class OrderController {
 
     private final OrderRepository orderRepository;

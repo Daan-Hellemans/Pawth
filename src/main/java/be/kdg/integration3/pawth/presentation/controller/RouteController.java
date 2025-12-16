@@ -1,5 +1,7 @@
 package be.kdg.integration3.pawth.presentation.controller;
 
+import be.kdg.integration3.pawth.config.component.tier.PawthLimitedFeature;
+import be.kdg.integration3.pawth.config.component.tier.PawthTiersApplied;
 import be.kdg.integration3.pawth.domain.dog.Dog;
 import be.kdg.integration3.pawth.domain.route.completed.*;
 import be.kdg.integration3.pawth.domain.route.generated.GeneratedRoute;
@@ -28,6 +30,7 @@ import java.util.stream.Collectors;
 @Slf4j
 @Controller()
 @RequestMapping("/route")
+@PawthTiersApplied
 public class RouteController {
 
     private final RouteService routeService;
@@ -79,6 +82,7 @@ public class RouteController {
     }
 
     @PostMapping(value = "/generate", params = {"startLatitude", "startLongitude", "dogId"})
+    @PawthLimitedFeature(value = "maxRoutes", cacheName = "dailyRouteGenerations")
     public String generateRoute(Model model,
                                 @ModelAttribute DistanceRouteForm form,
                                 @RequestParam(name = "dogId") Long dogId,
@@ -104,6 +108,7 @@ public class RouteController {
         return "generatingRoute";
     }
 
+    @PawthLimitedFeature(value = "maxWalks", cacheName = "dailyWalkGenerations")
     @PostMapping("/save")
     public ResponseEntity<?> save(@RequestBody WalkedRouteViewModel routeViewModel, HttpSession session) {
         WalkedRoute walkedRoute = new WalkedRoute();
@@ -172,6 +177,7 @@ public class RouteController {
         return "walkFeedback";
     }
 
+    @PawthLimitedFeature(value = "maxWalks", cacheName = "dailyWalkGenerations")
     @PostMapping("/walk/{id}/feedback")
     public String updateFeedback(@PathVariable("id") Long id,
                                  @RequestParam(required = false, name = "isSatisfied") Boolean isSatisfied,

@@ -43,7 +43,7 @@
 
                     <div class="card-img">
                         <img id="mainUserAvatar"
-                             th:src="${userForm.profilePictureUrl != null ? userForm.profilePictureUrl : '/images/placeholder_user.jpg'}"
+                             th:src="${userForm.profilePictureUrl != null ? '/images/' + userForm.profilePictureUrl : '/images/placeholder_user.jpg'}"
                              alt="user avatar" class="avatar-img">
                         <button type="button" id="changeAvatarBtn"
                                 data-bs-toggle="modal" data-bs-target="#avatarModal"
@@ -159,7 +159,7 @@
                             </div>
                         </div>
 
-                        <div class="col-12">
+                        <div class="col-12" th:if="${currentTier.hasReminders}">
                             <div class="form-check form-switch p-3 bg-white rounded shadow-sm d-flex justify-content-between align-items-center">
                                 <label class="form-check-label m-0"
                                        for="remindersEnabled">Enable Daily Walk Reminders</label>
@@ -241,6 +241,8 @@
                 </form>
             </div>
         </div>
+
+        <div th:replace="~{fragments/ads-presets :: ad-hor}"></div>
 
     </div>
 </main>
