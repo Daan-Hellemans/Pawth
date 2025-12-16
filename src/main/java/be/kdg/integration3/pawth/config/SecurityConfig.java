@@ -13,7 +13,7 @@ import org.springframework.security.web.SecurityFilterChain;
 
 @Configuration
 @EnableWebSecurity
-@EnableMethodSecurity(prePostEnabled = true)
+@EnableMethodSecurity
 public class SecurityConfig {
 
     private final CustomUserDetailsService userDetailsService;
@@ -48,6 +48,7 @@ public class SecurityConfig {
                                     "/style/**",
                                     "/images/**"
                             ).permitAll()
+                            .requestMatchers("/admin/**").hasRole("ADMIN")
                             .requestMatchers("/tiers/**").hasRole("ADMIN")
                             .anyRequest().authenticated();
                 })
