@@ -32,7 +32,7 @@ public class UserPreferences {
     private Integer preferredDailyWalks;
 
     @Transient
-    public boolean isActive() {
+    public boolean isAppliable() {
         return Boolean.TRUE.equals(litRoutesPreferred)
                 || preferredDailyWalks != null
                 || reminderTime != null

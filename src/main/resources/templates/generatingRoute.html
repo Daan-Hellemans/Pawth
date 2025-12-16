@@ -39,8 +39,7 @@
                                     <input type="hidden" name="_csrf" th:if="${_csrf}" th:value="${_csrf.token}">
                                     <input type="hidden" th:field="*{startLatitude}" id="startLatitude">
                                     <input type="hidden" th:field="*{startLongitude}" id="startLongitude">
-                                    <input type="hidden" th:field="*{distanceAmount}" id="distanceAmount">
-                                    <input type="hidden" th:field="*{distanceUnit}" id="distanceUnit">
+                                    <input type="hidden" name="dogId" th:value="${dogId}" id="dogId">
                                 </form>
                                 <p class="generate-text mb-4 py-2 px-4">Generating Route...</p>
                                 <div id="lap-controls" class="mt-2" th:if="${route != null}">

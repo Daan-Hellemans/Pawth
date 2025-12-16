@@ -39,15 +39,6 @@
                                     <a href="https://10.134.178.170/route/generate" class="fw-bold">https://10.134.178.170/...</a>
                                 </div>
                                 <h3>Start your walk</h3>
-                                <div class="mb-2 hiding">
-                                    <input type="hidden" step="0.1" min="0.1" th:field="*{distanceAmount}" id="distanceAmount" class="form-control" disabled>
-                                </div>
-                                <div class="mb-3 hiding">
-                                    <select type="hidden" th:field="*{distanceUnit}" id="distanceUnit" class="form-select-unit" disabled>
-                                        <option value="m">Meters</option>
-                                        <option value="km">Kilometers</option>
-                                    </select>
-                                </div>
                                 <div  class="mb-3">
                                     <label for="dogId">Which dog walks this route?</label>
                                     <select id="dogId" name="dogId" class="form-select" required>

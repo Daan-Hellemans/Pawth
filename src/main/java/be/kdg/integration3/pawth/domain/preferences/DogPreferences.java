@@ -32,7 +32,7 @@ public class DogPreferences {
     private GoalType goalType = GoalType.METERS;
 
     @Transient
-    public boolean isActive() {
+    public boolean isAppliable() {
         return (routeStyle != null)
                 || maxDistance != null
                 || maxDuration != null
