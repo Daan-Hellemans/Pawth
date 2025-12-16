@@ -119,7 +119,7 @@ public class DashboardController {
             return "fragments/tabs/register-station-tab :: register-station-tab";
         }
 
-        boolean success = weatherService.activateStation(form.getActivationCode(), user);
+        boolean success = weatherService.activateStation(form.getActivationCode(), form.getLongitude(), form.getLatitude(), user);
 
         if (!success) {
             model.addAttribute("activationError", "Invalid activation code or station already linked.");
