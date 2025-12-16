@@ -46,14 +46,14 @@
                                     <label><input type="checkbox" id="show-first" checked> Lap 1</label>
                                     <label class="ms-3"><input type="checkbox" id="show-second" checked> Lap 2</label>
                                 </div>
-                                <div class="button-column">
+                                <div class="button-column gap-0">
                                     <div class="mt-2 text-center">
                                         <small class="text-secondary" th:if="${routesLeft != null and routesLeft - 1 != 0}">
                                             <span th:text="${routesLeft - 1}"></span>
                                             route(s) left
                                         </small>
                                     </div>
-                                    <button type="button" class="refresh-button" id="refresh-route-btn" th:classappend="${routesLeft != null and routesLeft - 1 != 0} ? '' : 'disabled'">Refresh Route</button>
+                                    <button type="button" class="refresh-button mb-5" id="refresh-route-btn" th:classappend="${routesLeft != null and routesLeft - 1 != 0} ? '' : 'disabled'">Refresh Route</button>
                                     <div class="mt-2 text-center">
                                         <small class="text-secondary" th:if="${walksLeft != null}">
                                             <span th:text="${walksLeft}" th:classappend="${walksLeft == 0} ? 'text-danger fw-bold'"></span>

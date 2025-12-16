@@ -11,6 +11,11 @@ import org.springframework.web.multipart.MultipartFile;
 import java.util.List;
 
 public interface DogService {
+
+    double AVERAGE_SPEED = (double) DogPreferences.DEFAULT_GOAL / 420;
+    int BASE_DISTANCE = DogPreferences.DEFAULT_GOAL / 49;
+    int DEFAULT_DISTANCE = DogPreferences.DEFAULT_GOAL / 21;
+
     Long addDog(DogForm dog, MultipartFile customAvatar);
     void updateDog(Long dogId, FullDogForm updatedDog);
     void removeDog(Long dogId);
@@ -27,4 +32,5 @@ public interface DogService {
     WeeklyProgressViewModel getWeeklyProgressForUser(Long id);
     Long getOwnerIdByDogId(Long dogId);
     int getWalkDistanceFor(Dog dog);
+
 }

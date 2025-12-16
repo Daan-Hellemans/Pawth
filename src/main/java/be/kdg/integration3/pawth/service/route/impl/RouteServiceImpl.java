@@ -85,6 +85,7 @@ public class RouteServiceImpl implements RouteService {
     public GeneratedRoute generateRoute(Long dogId, double startLatitude, double startLongitude) {
         Dog dog = dogService.getDogById(dogId);
         int distance = dogService.getWalkDistanceFor(dog);
+        if (distance < MIN_DISTANCE) distance = MIN_DISTANCE;
         return generateRoute(dogId, startLatitude, startLongitude, distance);
     }
 
@@ -117,8 +118,8 @@ public class RouteServiceImpl implements RouteService {
     }
 
     private boolean shouldUsePreferences(UserPreferences userPrefs, DogPreferences dogPrefs) {
-        return (dogPrefs != null && dogPrefs.isAppliable())
-                || (userPrefs != null && userPrefs.isAppliable());
+        return (dogPrefs != null && dogPrefs.isApplicable())
+                || (userPrefs != null && userPrefs.isApplicable());
     }
 
     @Override

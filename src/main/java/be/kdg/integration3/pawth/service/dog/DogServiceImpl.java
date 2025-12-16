@@ -238,9 +238,9 @@ public class DogServiceImpl implements DogService {
 
         return switch (prefs.getGoalType()) {
             case METERS -> (goal - getDistanceForDog(dog)) / daysLeft;
-            case MINUTES -> (goal - (int) (getDurationForDog(dog) * 147.5)) / daysLeft;
-            case TIMES -> 1264 * (goal - getWalkCountForDog(dog));
-            case null -> 2950;
+            case MINUTES -> (goal - (int) (getDurationForDog(dog) * AVERAGE_SPEED)) / daysLeft;
+            case TIMES -> BASE_DISTANCE * (goal - getWalkCountForDog(dog));
+            case null -> DEFAULT_DISTANCE;
         };
     }
 
