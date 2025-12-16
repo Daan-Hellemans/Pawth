@@ -21,7 +21,6 @@ import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -54,14 +53,6 @@ public class DashboardController {
         this.leaderboardService = leaderboardService;
         this.notificationService = notificationService;
         this.tierService = tierService;
-    }
-
-    @GetMapping("/dash")
-    public String home(Authentication authentication) {
-        if (authentication != null && authentication.isAuthenticated()) {
-            return "redirect:/dashboard";
-        }
-        return "redirect:/auth/login";
     }
 
     @GetMapping("/dashboard")
