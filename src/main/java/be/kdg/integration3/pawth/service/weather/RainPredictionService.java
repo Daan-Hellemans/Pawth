@@ -7,6 +7,8 @@ import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Service;
 
 import java.io.File;
+import java.io.FileOutputStream;
+import java.io.InputStream;
 import java.nio.FloatBuffer;
 import java.util.Arrays;
 import java.util.Map;
@@ -22,10 +24,15 @@ public class RainPredictionService {
     public RainPredictionService() throws Exception {
         env = OrtEnvironment.getEnvironment();
 
-        File modelFile = new ClassPathResource("model/rain_random_forest.onnx").getFile();
-        session = env.createSession(modelFile.getAbsolutePath(), new OrtSession.SessionOptions());
-
-        logger.info("ONNX model loaded from {}", modelFile.getAbsolutePath());
+        ClassPathResource modelResource = new ClassPathResource("model/rain_random_forest.onnx");
+        File tempFile = File.createTempFile("rain_model", ".onnx");
+        try (InputStream in = modelResource.getInputStream();
+             FileOutputStream out = new FileOutputStream(tempFile)) {
+            in.transferTo(out);
+        }
+        session = env.createSession(tempFile.getAbsolutePath(), new OrtSession.SessionOptions());
+        tempFile.deleteOnExit();
+        logger.info("ONNX model loaded from {}", tempFile.getAbsolutePath());
     }
 
     public float predictRainProbability(float[] features) throws OrtException {
