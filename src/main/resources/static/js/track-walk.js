@@ -266,19 +266,27 @@ function onLocation(position) {
         const last = positions[positions.length - 1];
 
         if (last && Number.isFinite(last.lat) && Number.isFinite(last.lng)) {
-            const dist = calculateDistance(last.lat, last.lng, lat, lng);            totalDistance += dist;
+            const dist = calculateDistance(last.lat, last.lng, lat, lng);
+            totalDistance += dist;
             distanceEl.textContent = Math.round(totalDistance) + " m";
         }
 
         distanceEl.textContent = Math.round(totalDistance) + " m";
     }
 
+    // Get step type and lighting info from closest planned point
+    const closestPlannedPoint = legPoints[closestIndex];
+    const stepType = closestPlannedPoint?.stepType || "ROAD";
+    const isLit = closestPlannedPoint?.isLit !== undefined ? closestPlannedPoint.isLit : true;
+
     const point = {
         lat,
         lng,
         timestamp: position.timestamp,
         leg: currentLeg,
-        cumulativeDistance: totalDistance || 0
+        cumulativeDistance: totalDistance || 0,
+        stepType: stepType,
+        isLit: isLit
     }
 
     positions.push(point);
@@ -297,14 +305,46 @@ function onLocation(position) {
     map.panTo(newPoint, { animate: true });
 }
 
-function startTracking() {
-    if (navigator.geolocation) {
-        watchId = navigator.geolocation.watchPosition(
-            onLocation,
-            console.error,
-            { enableHighAccuracy: true, maximumAge: 0, timeout: 5000 }
-        );
+function onLocationError(error) {
+    console.error('GPS Error:', error);
+
+    let message = '';
+    switch(error.code) {
+        case error.PERMISSION_DENIED:
+            message = "GPS permission denied. Please enable location access in your browser settings.";
+            break;
+        case error.POSITION_UNAVAILABLE:
+            message = "GPS position unavailable. Please check your device's location services.";
+            break;
+        case error.TIMEOUT:
+            message = "GPS timeout. Retrying...";
+            // Don't show alert for timeout, just retry
+            return;
+        default:
+            message = "GPS error occurred. Please try again.";
     }
+
+    alert(message);
+    stopTracking();
+
+    // Reset button states
+    mainBtn.textContent = '▶ Start';
+    mainBtn.classList.remove('btn-warning');
+    mainBtn.classList.add('btn-success');
+    isPaused = false;
+}
+
+function startTracking() {
+    if (!navigator.geolocation) {
+        alert("Geolocation is not supported by your browser. Please use a modern browser with GPS support.");
+        return;
+    }
+
+    watchId = navigator.geolocation.watchPosition(
+        onLocation,
+        onLocationError,
+        { enableHighAccuracy: true, maximumAge: 0, timeout: 5000 }
+    );
 
     timerInterval = setInterval(() => {
         totalSeconds++;
@@ -340,8 +380,8 @@ function buildLegsFromPositions(pos) {
         console.log("step");
         const steps = legPositions.map((p,idx) => ({
             distance: idx===0 ? 0 : p.cumulativeDistance - legPositions[idx-1].cumulativeDistance,
-            type: "ROAD",
-            isLit: true,
+            type: p.stepType || "ROAD",
+            isLit: p.isLit !== undefined ? p.isLit : true,
             latitude: p.lat,
             longitude: p.lng
         }));
@@ -413,13 +453,10 @@ legBtn.addEventListener('click', () => {
     if (currentLeg === 1) {
         stopTracking();
 
-        //document.getElementById("stepsLeg1").value = JSON.stringify(positions);
         currentLeg = 2;
         currentStepIndex = 0;
         legEl.textContent = "Leg 2 / 2";
 
-        buildLegsFromPositions(positions);
-        positions = [];
         completedPolyline.setLatLngs([]);
         activeRoute = plannedLeg2;
 
@@ -448,7 +485,6 @@ legBtn.addEventListener('click', () => {
     }
     else {
         stopTracking();
-
 
         const finishedAt = Date.now();
         buildLegsFromPositions(positions);

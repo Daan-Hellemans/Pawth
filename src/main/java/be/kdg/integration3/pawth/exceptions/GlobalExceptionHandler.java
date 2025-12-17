@@ -33,4 +33,13 @@ public class GlobalExceptionHandler {
         model.addAttribute("signupErrorMessage", ex.getMessage());
         return "login";
     }
+
+    @ExceptionHandler(RouteGenerationException.class)
+    public String handleRouteGenerationFailed(
+            RouteGenerationException ex,
+            Model model) {
+        model.addAttribute("routeError", true);
+        model.addAttribute("routeErrorMessage", ex.getMessage());
+        return "route-distance-form";
+    }
 }
