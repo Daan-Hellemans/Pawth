@@ -32,7 +32,7 @@ public class WalkingHistorySteps {
         WalkedRoute r1 = new WalkedRoute();
         WalkedRoute r2 = new WalkedRoute();
 
-        when(routeRepository.findByUser_Id(userId)).thenReturn(List.of(r1, r2));
+        when(routeRepository.findByUserIdOrderByStartedAtDesc(userId)).thenReturn(List.of(r1, r2));
     }
 
     @When("I request the walk history for user {int}")

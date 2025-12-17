@@ -3,6 +3,7 @@ package be.kdg.integration3.pawth.service;
 import be.kdg.integration3.pawth.domain.badge.EarnedBadge;
 import be.kdg.integration3.pawth.domain.subscription.Tier;
 import be.kdg.integration3.pawth.domain.user.User;
+import be.kdg.integration3.pawth.domain.weather.WeatherRecord;
 import be.kdg.integration3.pawth.presentation.viewmodel.FullUserForm;
 import jakarta.transaction.Transactional;
 import org.springframework.web.multipart.MultipartFile;
@@ -47,4 +48,5 @@ public interface UserService {
     EarnedBadge getEarnedBadge(Long userId, Long achievementId);
 
     void setCurrentUserActive();
+
 }
