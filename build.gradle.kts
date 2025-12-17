@@ -45,8 +45,6 @@ dependencies {
     testImplementation("net.java.dev.jna:jna-platform:5.13.0")
     implementation("com.github.openstreetmap:osmosis:0.48.3")
     implementation("org.openstreetmap.osmosis:osmosis-osm-binary:0.48.3")
-    implementation ("com.microsoft.onnxruntime:onnxruntime:1.18.0")
-
 }
 
 tasks.withType<Test> {
