@@ -13,7 +13,7 @@ import org.springframework.security.web.SecurityFilterChain;
 
 @Configuration
 @EnableWebSecurity
-@EnableMethodSecurity(prePostEnabled = true)
+@EnableMethodSecurity
 public class SecurityConfig {
 
     private final CustomUserDetailsService userDetailsService;
@@ -42,6 +42,7 @@ public class SecurityConfig {
                     auth
                             .requestMatchers(
                                     "/",
+                                    "/start",
                                     "/auth/**",
                                     "/js/**",
                                     "/script/**",

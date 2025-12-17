@@ -11,8 +11,13 @@ async function loadTabContent(tabId, url) {
         }
         container.innerHTML = await res.text();
 
-        if (tabId === "weather" && typeof initializeWeatherTab === "function") {
-            initializeWeatherTab();
+        if (tabId === "weather") {
+            if (typeof initializeWeatherTab === "function") {
+                initializeWeatherTab();
+            }
+            if (typeof initializeRegisterStationGps === "function") {
+                initializeRegisterStationGps();
+            }
         }
 
         if (tabId === "leaderboard") {

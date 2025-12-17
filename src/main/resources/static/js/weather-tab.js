@@ -6,7 +6,9 @@ function initializeWeatherTab() {
     const timezoneInput = document.getElementById("userTimezoneInput");
     const userTimezone = timezoneInput ? timezoneInput.value : undefined;
 
-    sendLocationOnce();
+    if (activationForm && !uidInput) {
+        sendLocationOnce();
+    }
 
     const activateBtn = document.getElementById("openActivationFormBtn");
     if (activateBtn) {
