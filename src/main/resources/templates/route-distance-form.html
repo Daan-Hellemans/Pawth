@@ -54,7 +54,7 @@
                                         route(s) left
                                     </small>
                                 </div>
-                                <button type="submit" class="button" th:classappend="${routesLeft != null and routesLeft == 0} ? 'disabled'">Generate route</button>
+                                <button type="submit" class="button" th:disabled="${routesLeft != null and routesLeft == 0}">Generate route</button>
                                 <div th:replace="~{fragments/ads-presets :: ad-hor}"></div>
                             </form>
                         </div>

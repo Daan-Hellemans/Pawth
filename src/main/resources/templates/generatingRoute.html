@@ -53,7 +53,7 @@
                                             route(s) left
                                         </small>
                                     </div>
-                                    <button type="button" class="refresh-button mb-5" id="refresh-route-btn" th:classappend="${routesLeft != null and routesLeft - 1 != 0} ? '' : 'disabled'">Refresh Route</button>
+                                    <button type="button" class="refresh-button mb-5" id="refresh-route-btn" th:hidden="!${routesLeft != null and routesLeft - 1 != 0}">Refresh Route</button>
                                     <div class="mt-2 text-center">
                                         <small class="text-secondary" th:if="${walksLeft != null}">
                                             <span th:text="${walksLeft}" th:classappend="${walksLeft == 0} ? 'text-danger fw-bold'"></span>

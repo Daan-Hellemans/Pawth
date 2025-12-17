@@ -245,21 +245,24 @@ public class DogServiceImpl implements DogService {
     }
 
     private int getDistanceForDog(Dog dog) {
-        return ((Number) dogRepository
-                .sumDistanceByDogIds(List.of(dog.getId()))
-                .getFirst()[1]).intValue();
+        List<Object[]> rows = dogRepository.sumDistanceByDogIds(List.of(dog.getId()));
+        if (rows == null || rows.isEmpty() || rows.get(0)[1] == null)
+            return 0;
+        return ((Number) rows.get(0)[1]).intValue();
     }
 
     private int getDurationForDog(Dog dog) {
-        return ((Number) dogRepository
-                .sumDurationByDogIds(List.of(dog.getId()))
-                .getFirst()[1]).intValue();
+        List<Object[]> rows = dogRepository.sumDurationByDogIds(List.of(dog.getId()));
+        if (rows == null || rows.isEmpty() || rows.get(0)[1] == null)
+            return 0;
+        return ((Number) rows.get(0)[1]).intValue();
     }
 
     private int getWalkCountForDog(Dog dog) {
-        return ((Number) dogRepository
-                .countWalksByDogIds(List.of(dog.getId()))
-                .getFirst()[1]).intValue();
+        List<Object[]> rows = dogRepository.countWalksByDogIds(List.of(dog.getId()));
+        if (rows == null || rows.isEmpty() || rows.get(0)[1] == null)
+            return 0;
+        return ((Number) rows.get(0)[1]).intValue();
     }
 
     private void fillProgress(Long userId, GoalType goalType, Function<List<Long>, List<Object[]>> achievedFetcher, WeeklyProgressViewModel.Goal progress) {
