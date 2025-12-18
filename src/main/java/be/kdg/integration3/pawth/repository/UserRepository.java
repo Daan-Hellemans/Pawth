@@ -43,4 +43,10 @@ public interface UserRepository extends JpaRepository<User, Long> {
     """)
     List<User> findAllWithReminderAt(@Param("time") LocalTime time);
 
+    long countByIsActiveTrue();
+
+    @Modifying
+    @Query("UPDATE User u SET u.isActive = false")
+    int setAllUsersInactive();
+
 }

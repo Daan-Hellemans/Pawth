@@ -36,7 +36,8 @@ public class SubscriptionServiceImpl implements SubscriptionService {
     @Transactional
     public void requestSubscription(Long userId, Long tierId) {
         Subscription subscription = new Subscription();
-        subscription.setTier(null);
+        subscription.setTier(tierRepository.findById(tierId)
+                .orElse(tierRepository.findById(1L).orElse(null)));
         subscription.setDuration(Duration.ofDays(30));
         subscription.setStartedOn(LocalDateTime.now());
         subscription.setPaid(false);
@@ -49,7 +50,7 @@ public class SubscriptionServiceImpl implements SubscriptionService {
 
     @Override
     public List<Subscription> findIsPaidFalse() {
-        return subscriptionRepository.findByIsPaidFalse();
+        return subscriptionRepository.findByIsPaidFalseOrderByStartedOnDesc();
     }
 
     @Override

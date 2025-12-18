@@ -6,6 +6,7 @@ import be.kdg.integration3.pawth.domain.user.User;
 import be.kdg.integration3.pawth.repository.achievements.AchievementsRepository;
 import be.kdg.integration3.pawth.repository.achievements.EarnedBadgeRepository;
 import be.kdg.integration3.pawth.repository.achievements.WalkRepository;
+import be.kdg.integration3.pawth.service.tier.TierService;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
@@ -15,17 +16,20 @@ public class AchievementsWalksImpl implements AchievementsWalksService {
     private final AchievementsRepository achievementRepository;
     private final EarnedBadgeRepository earnedBadgeRepository;
     private final WalkRepository walkRepository;
+    private final TierService tierService;
 
     public AchievementsWalksImpl(AchievementsRepository achievementRepository,
                                  EarnedBadgeRepository earnedBadgeRepository,
-                                 WalkRepository walkRepository) {
+                                 WalkRepository walkRepository, TierService tierService) {
         this.achievementRepository = achievementRepository;
         this.earnedBadgeRepository = earnedBadgeRepository;
         this.walkRepository = walkRepository;
+        this.tierService = tierService;
     }
 
     @Transactional
     public void unlockWalkAchievements(User user) {
+        if (!tierService.getCurrentTier().isHasBadges()) return;
 
         long totalWalks = walkRepository.countByUserId(user.getId());
 

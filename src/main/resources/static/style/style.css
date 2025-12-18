@@ -3,7 +3,7 @@ body {
     font-family: 'Arial', sans-serif;
     margin: 0;
     padding: 0;
-    background-color: #f8f9fa;
+    background-color: #2B322A;
     background-image: url("../images/wood-background.png");
 }
 
@@ -25,12 +25,20 @@ p {
     background-color: #f6f4f1 !important;
 }
 
+.max-width-12 {
+    max-width: 12em;
+}
+
 .max-width-24 {
     max-width: 24em;
 }
 
 .max-width-32 {
     max-width: 32em;
+}
+
+.max-width-96 {
+    max-width: 96em;
 }
 
 .bg-gold { background-color: #AF9500; }

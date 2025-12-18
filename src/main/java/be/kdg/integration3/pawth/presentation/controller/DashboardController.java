@@ -1,8 +1,10 @@
 package be.kdg.integration3.pawth.presentation.controller;
 
+import be.kdg.integration3.pawth.config.component.tier.PawthTiersApplied;
 import be.kdg.integration3.pawth.domain.badge.Achievement;
 import be.kdg.integration3.pawth.domain.badge.EarnedBadge;
 import be.kdg.integration3.pawth.domain.preferences.UserPreferences;
+import be.kdg.integration3.pawth.domain.subscription.Tier;
 import be.kdg.integration3.pawth.domain.user.LeaderboardRow;
 import be.kdg.integration3.pawth.domain.user.User;
 import be.kdg.integration3.pawth.domain.weather.WeatherRecord;
@@ -13,12 +15,12 @@ import be.kdg.integration3.pawth.service.NotificationService;
 import be.kdg.integration3.pawth.service.UserService;
 import be.kdg.integration3.pawth.service.dog.DogService;
 import be.kdg.integration3.pawth.service.leaderboard.LeaderboardService;
+import be.kdg.integration3.pawth.service.tier.TierService;
 import be.kdg.integration3.pawth.service.weather.WeatherService;
 import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -29,6 +31,7 @@ import java.util.Optional;
 
 @Slf4j
 @Controller
+@PawthTiersApplied
 public class DashboardController {
 
     private final WeatherService weatherService;
@@ -36,25 +39,20 @@ public class DashboardController {
     private final DogService dogService;
     private final LeaderboardService leaderboardService;
     private final NotificationService notificationService;
+    private final TierService tierService;
 
     public DashboardController(WeatherService weatherService,
                                UserService userService,
                                DogService dogService,
                                LeaderboardService leaderboardService,
-                               NotificationService notificationService) {
+                               NotificationService notificationService,
+                               TierService tierService) {
         this.weatherService = weatherService;
         this.userService = userService;
         this.dogService = dogService;
         this.leaderboardService = leaderboardService;
         this.notificationService = notificationService;
-    }
-
-    @GetMapping("/dash")
-    public String home(Authentication authentication) {
-        if (authentication != null && authentication.isAuthenticated()) {
-            return "redirect:/dashboard";
-        }
-        return "redirect:/auth/login";
+        this.tierService = tierService;
     }
 
     @GetMapping("/dashboard")
@@ -72,6 +70,7 @@ public class DashboardController {
         model.addAttribute("name", user.getName());
         model.addAttribute("bio", user.getBio());
         model.addAttribute("profilePicture", user.getProfilePictureUrl());
+        model.addAttribute("type", user.getUserType());
         model.addAttribute("dogCount", dogService.getCurrentUsersDogs().size());
 
         UserPreferences prefs = user.getPreferences();
@@ -86,16 +85,23 @@ public class DashboardController {
     }
 
     @GetMapping("/dashboard/weather")
-    public String weatherTab(Model model) {
+    public String weatherTab(Model model, @RequestParam(required = false, name = "lon") Double lon, @RequestParam(required = false, name = "lat") Double lat) {
         User user = userService.getCurrentUser();
-        Optional<WeatherStation> stationOptional = weatherService.findStationByUser(user);
+        Tier tier = tierService.getCurrentTier();
 
-        if (stationOptional.isEmpty()) {
+        Optional<WeatherStation> stationOpt = weatherService.findStationByUser(user);
+
+        if (stationOpt.isEmpty() && tier.isSeesWeather() && lon != null && lat != null) {
+            stationOpt = weatherService.findClosestStationByUser(user, lon, lat);
+            model.addAttribute("public", true);
+        }
+
+        if (stationOpt.isEmpty()) {
             model.addAttribute("activationForm", new ActivationForm());
             return "fragments/tabs/register-station-tab :: register-station-tab";
         }
 
-        WeatherStation station = stationOptional.get();
+        WeatherStation station = stationOpt.get();
         model.addAttribute("deviceUid", station.getDeviceUid());
         model.addAttribute("userTimezone", getUserTimezone(user));
 
@@ -115,7 +121,7 @@ public class DashboardController {
             return "fragments/tabs/register-station-tab :: register-station-tab";
         }
 
-        boolean success = weatherService.activateStation(form.getActivationCode(), user);
+        boolean success = weatherService.activateStation(form.getActivationCode(), form.getLongitude(), form.getLatitude(), user);
 
         if (!success) {
             model.addAttribute("activationError", "Invalid activation code or station already linked.");
@@ -158,6 +164,7 @@ public class DashboardController {
 
         List<Achievement> achievements = earnedBadges.stream()
                 .map(EarnedBadge::getBadge)
+                .filter(e -> tierService.getCurrentTier().isHasBadges())
                 .toList();
 
         model.addAttribute("achievements", achievements);

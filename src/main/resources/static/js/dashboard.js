@@ -1,8 +1,17 @@
+let weatherCoordinates = null;
+
 async function loadTabContent(tabId, url) {
     const container = document.getElementById(`${tabId}-content`);
     if (!container) return;
 
     try {
+        if (tabId === "weather" && weatherCoordinates) {
+            const urlObj = new URL(url, window.location.origin);
+            urlObj.searchParams.set("lat", weatherCoordinates.lat);
+            urlObj.searchParams.set("lon", weatherCoordinates.lon);
+            url = urlObj.toString();
+        }
+
         const res = await fetch(url);
 
         if (!res.ok) {
@@ -11,8 +20,13 @@ async function loadTabContent(tabId, url) {
         }
         container.innerHTML = await res.text();
 
-        if (tabId === "weather" && typeof initializeWeatherTab === "function") {
-            initializeWeatherTab();
+        if (tabId === "weather") {
+            if (typeof initializeWeatherTab === "function") {
+                initializeWeatherTab();
+            }
+            if (typeof initializeRegisterStationGps === "function") {
+                initializeRegisterStationGps();
+            }
         }
 
         if (tabId === "leaderboard") {

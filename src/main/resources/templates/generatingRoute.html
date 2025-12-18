@@ -39,17 +39,29 @@
                                     <input type="hidden" name="_csrf" th:if="${_csrf}" th:value="${_csrf.token}">
                                     <input type="hidden" th:field="*{startLatitude}" id="startLatitude">
                                     <input type="hidden" th:field="*{startLongitude}" id="startLongitude">
-                                    <input type="hidden" th:field="*{distanceAmount}" id="distanceAmount">
-                                    <input type="hidden" th:field="*{distanceUnit}" id="distanceUnit">
+                                    <input type="hidden" name="dogId" th:value="${dogId}" id="dogId">
                                 </form>
                                 <p class="generate-text mb-4 py-2 px-4">Generating Route...</p>
                                 <div id="lap-controls" class="mt-2" th:if="${route != null}">
                                     <label><input type="checkbox" id="show-first" checked> Lap 1</label>
                                     <label class="ms-3"><input type="checkbox" id="show-second" checked> Lap 2</label>
                                 </div>
-                                <div class="button-column">
-                                    <button type="button" class="refresh-button" id="refresh-route-btn">Refresh Route</button>
-                                    <a class="track-button" th:href="@{/route/track}">Track walk</a>
+                                <div class="button-column gap-0">
+                                    <div class="mt-2 text-center">
+                                        <small class="text-secondary" th:if="${routesLeft != null and routesLeft - 1 != 0}">
+                                            <span th:text="${routesLeft - 1}"></span>
+                                            route(s) left
+                                        </small>
+                                    </div>
+                                    <button type="button" class="refresh-button mb-5" id="refresh-route-btn" th:hidden="!${routesLeft != null and routesLeft - 1 != 0}">Refresh Route</button>
+                                    <div class="mt-2 text-center">
+                                        <small class="text-secondary" th:if="${walksLeft != null}">
+                                            <span th:text="${walksLeft}" th:classappend="${walksLeft == 0} ? 'text-danger fw-bold'"></span>
+                                            walk(s) left
+                                        </small>
+                                    </div>
+                                    <a class="track-button" th:href="@{/route/track}" th:disabled="${walksLeft == 0}">Track walk</a>
+                                    <div th:replace="~{fragments/ads-presets :: ad-hor}"></div>
                                 </div>
                             </div>
                         </div>

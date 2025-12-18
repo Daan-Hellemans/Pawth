@@ -20,6 +20,7 @@
         <table class="table table-borderless table-hover mb-0">
           <thead class="table-dark">
           <tr>
+            <th>User</th>
             <th>Tier</th>
             <th>Started</th>
             <th>Paid?</th>
@@ -28,6 +29,12 @@
           </thead>
           <tbody>
           <tr th:each="sub : ${subscriptions}">
+            <td>
+              <span th:each="user, iter : ${sub.users}"
+                    th:text="${user.username}"
+                    th:append="${!iter.last ? ', ' : ''}">
+              </span>
+            </td>
             <td th:text="${sub.tier.name}"></td>
             <td th:text="${sub.startedOn}"></td>
             <td th:text="${sub.paid}"></td>

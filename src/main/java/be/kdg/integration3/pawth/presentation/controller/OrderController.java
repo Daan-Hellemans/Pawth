@@ -1,5 +1,6 @@
 package be.kdg.integration3.pawth.presentation.controller;
 
+import be.kdg.integration3.pawth.config.component.tier.PawthTiersApplied;
 import be.kdg.integration3.pawth.domain.order.Order;
 import be.kdg.integration3.pawth.repository.OrderRepository;
 import lombok.extern.slf4j.Slf4j;
@@ -13,6 +14,7 @@ import java.time.LocalDateTime;
 
 @Slf4j
 @Controller
+@PawthTiersApplied
 public class OrderController {
 
     private final OrderRepository orderRepository;

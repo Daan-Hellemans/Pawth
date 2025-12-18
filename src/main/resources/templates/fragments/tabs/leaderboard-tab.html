@@ -62,7 +62,7 @@
              class="list-group-item list-group-item-alternating d-flex justify-content-start align-items-center"
              th:classappend="${iterStat.index} % 2 == 0 ? 'bg-paper-50' : ''">
             <!-- AVATAR -->
-            <img th:src="${entry.profilePicture == null} ? '/images/placeholder_user.jpg' : @{${entry.profilePicture}}"
+            <img th:src="${entry.profilePicture == null} ? '/images/placeholder_user.jpg' : @{'/images/' + ${entry.profilePicture}}"
                  alt="Profile" class="rounded-1" style="width: 3em; height: 3em; object-fit:cover;">
             <!-- INFORMATION: name, walks, dogs, etc -->
             <div class="ms-2">
@@ -76,7 +76,7 @@
                     <img src="/images/badge_icon.png" class="icon-inline ms-1" alt="Badge Icon">
                     <span th:text="${entry.badgeCount}"></span>
                 </small>
-                <span class="badge rounded-pill bg-info bg-gradient ms-1"
+                <span class="badge rounded-pill bg-info bg-gradient ms-1" th:if="${entry.tierName} != 'Pawr User'"
                       th:text="${entry.tierName}" th:classappend="${entry.tierName == 'Pawtastic'} ? 'text-primary-emphasis'"></span>
                 <p class="mb-0 small text-muted">
                     Total walks: <span th:text="${entry.totalWalks}"></span>

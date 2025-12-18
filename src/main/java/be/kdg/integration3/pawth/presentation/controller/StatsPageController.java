@@ -1,5 +1,6 @@
 package be.kdg.integration3.pawth.presentation.controller;
 
+import be.kdg.integration3.pawth.config.component.tier.PawthTiersApplied;
 import be.kdg.integration3.pawth.service.UserService;
 import be.kdg.integration3.pawth.service.WalkStatisticsService;
 import lombok.extern.slf4j.Slf4j;
@@ -10,11 +11,11 @@ import org.springframework.web.bind.annotation.RequestMapping;
 
 import java.sql.Timestamp;
 import java.time.LocalDate;
-import java.time.Month;
 
 @Slf4j
 @Controller
 @RequestMapping("/stats")
+@PawthTiersApplied
 public class StatsPageController {
     private WalkStatisticsService walkStatisticsService;
     private UserService userService;

@@ -5,6 +5,7 @@ import be.kdg.integration3.pawth.domain.route.completed.StepType;
 import be.kdg.integration3.pawth.domain.route.generated.GeneratedRoute;
 import be.kdg.integration3.pawth.domain.route.generated.Point;
 import be.kdg.integration3.pawth.service.route.RouteGenerationService;
+import be.kdg.integration3.pawth.service.route.RouteGenerator;
 import be.kdg.integration3.pawth.util.InstructionClassifier;
 
 import java.time.Duration;

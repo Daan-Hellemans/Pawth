@@ -1,5 +1,6 @@
 package be.kdg.integration3.pawth.presentation.controller;
 
+import be.kdg.integration3.pawth.config.component.tier.PawthTiersApplied;
 import be.kdg.integration3.pawth.domain.user.User;
 import be.kdg.integration3.pawth.service.UserService;
 import be.kdg.integration3.pawth.service.WalkHistoryService;
@@ -14,6 +15,7 @@ import java.util.List;
 @Slf4j
 @Controller
 @RequestMapping("/history")
+@PawthTiersApplied
 public class WalkHistoryController {
 
     private final WalkHistoryService service;
