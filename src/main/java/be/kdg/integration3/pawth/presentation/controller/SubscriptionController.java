@@ -5,6 +5,7 @@ import be.kdg.integration3.pawth.domain.subscription.Tier;
 import be.kdg.integration3.pawth.domain.weather.WeatherStation;
 import be.kdg.integration3.pawth.service.SubscriptionService;
 import be.kdg.integration3.pawth.service.UserService;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -15,6 +16,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import java.util.Comparator;
 import java.util.List;
 
+@Slf4j
 @Controller
 @RequestMapping("/subscription")
 @PawthTiersApplied
@@ -30,6 +32,7 @@ public class SubscriptionController {
 
     @GetMapping()
     public String showSubscription(Model model) {
+        log.info("Showing all tiers to user");
         List<Tier> tiers = subscriptionService.findAll();
         Long userId = userService.getCurrentUser().getId();
         tiers.sort(Comparator.comparingLong(Tier::getId));
@@ -43,6 +46,7 @@ public class SubscriptionController {
     public String requestSubscription(@PathVariable("tierId") Long tierId) {
         Long userId = userService.getCurrentUser().getId();
         subscriptionService.requestSubscription(userId, tierId);
+        log.info("User asked for a subscription");
         return "redirect:/subscription/pending";
     }
 
@@ -62,6 +66,7 @@ public class SubscriptionController {
     public String cancelSubscription() {
         Long userId = userService.getCurrentUser().getId();
         subscriptionService.cancelSubscription(userId);
+        log.info("User cancelled their subscription");
         return "redirect:/subscription";
     }
 }

@@ -59,6 +59,8 @@ public class DashboardController {
     public String dashboard(Model model) {
         User user = userService.getCurrentUser();
 
+        log.info("{} requested dashboard", user.getName());
+
         if (!model.containsAttribute("activationForm")) {
             model.addAttribute("activationForm", new ActivationForm());
         }
