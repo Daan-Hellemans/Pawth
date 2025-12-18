@@ -6,7 +6,13 @@ import jakarta.transaction.Transactional;
 import org.apache.logging.log4j.util.Strings;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
+import java.time.ZoneId;
+import java.time.ZoneOffset;
+import java.time.ZonedDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
+import java.util.Locale;
 
 @Service
 public class WalkHistoryServiceImpl implements WalkHistoryService {
@@ -31,5 +37,21 @@ public class WalkHistoryServiceImpl implements WalkHistoryService {
     @Transactional
     public void updateNote(Long walkId, String note) {
         routeRepository.updateNoteById(walkId, Strings.isBlank(note) ? null : note.trim());
+    }
+    @Override
+    public String formattedWalkDate(LocalDateTime utcDateTime, String userTimezone) {
+        if (utcDateTime == null || userTimezone == null) {
+            return "";
+        }
+        ZoneId userZone = ZoneId.of(userTimezone);
+
+        ZonedDateTime userDateTime = utcDateTime
+                .atZone(ZoneOffset.UTC)
+                .withZoneSameInstant(userZone);
+
+        DateTimeFormatter formatter =
+                DateTimeFormatter.ofPattern("dd MMM yyyy HH:mm", Locale.ENGLISH);
+
+        return userDateTime.format(formatter);
     }
 }
