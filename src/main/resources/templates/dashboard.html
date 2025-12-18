@@ -12,37 +12,7 @@
     <script defer th:src="@{/js/leaderboard-tab.js}"></script>
     <script defer th:src="@{/js/buttons-tab.js}"></script>
 
-
-    <script th:inline="javascript">
-        /*<![CDATA[*/
-        window.REMINDERS_ENABLED = /*[[${remindersEnabled}]]*/ false;
-        /*]]>*/
-    </script>
-
     <script th:if="${remindersEnabled}" th:src="@{/js/reminders.js}"></script>
-    <script th:if="${remindersEnabled}" th:inline="javascript">
-        /*<![CDATA[*/
-        async function checkScheduledReminder() {
-            console.log("Polling /api/reminders/latest...");
-            try {
-                const resp = await fetch('/api/reminders/latest', { cache: 'no-store' });
-                if (resp.status === 200) {
-                    const text = await resp.text();
-                    if (text) {
-                        showPawthReminder(text);
-                    }
-                }
-            } catch (e) {
-                console.error('Error checking reminder', e);
-            }
-        }
-
-        if (window.REMINDERS_ENABLED) {
-            setInterval(checkScheduledReminder, 30000);
-        }
-        /*]]>*/
-    </script>
-
     <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script> <!-- : used for the draggable items in the filter menu of the leaderboard -->
 </head>
 <body th:with="navIndex=1">

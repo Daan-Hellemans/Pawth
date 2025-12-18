@@ -1,11 +1,5 @@
-// reminders.js
-
 function showPawthReminder(message) {
     console.log("showPawthReminder called with:", message);
-
-    if (window.REMINDERS_ENABLED === false) {
-        return;
-    }
 
     if (!("Notification" in window)) {
         console.log("Notifications are not supported in this browser.");
@@ -24,10 +18,6 @@ function showPawthReminder(message) {
 }
 
 function enableNotifications() {
-    if (window.REMINDERS_ENABLED === false) {
-        return;
-    }
-
     if (!("Notification" in window)) {
         console.log("Notifications are not supported in this browser.");
         return;
@@ -37,3 +27,19 @@ function enableNotifications() {
         Notification.requestPermission();
     }
 }
+
+async function checkScheduledReminder() {
+    try {
+        const resp = await fetch('/api/reminders/latest', { cache: 'no-store' });
+        if (resp.status === 200) {
+            const text = await resp.text();
+            if (text) {
+                showPawthReminder(text);
+            }
+        }
+    } catch (e) {
+        console.error('Error checking reminder', e);
+    }
+}
+
+setInterval(checkScheduledReminder, 30000);
