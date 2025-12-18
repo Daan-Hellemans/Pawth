@@ -1,6 +1,9 @@
 package be.kdg.integration3.pawth.presentation.controller.admin;
 
 import be.kdg.integration3.pawth.domain.subscription.Subscription;
+import be.kdg.integration3.pawth.service.SubscriptionService;
+import org.springframework.security.access.prepost.PreAuthorize;
+import lombok.extern.slf4j.Slf4j;
 import be.kdg.integration3.pawth.domain.user.User;
 import be.kdg.integration3.pawth.domain.user.UserType;
 import be.kdg.integration3.pawth.service.subscriptions.SubscriptionService;
@@ -13,26 +16,21 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import java.util.List;
 
+@Slf4j
 @Controller
 @RequestMapping("/admin")
+@PreAuthorize("hasRole('ADMIN')")
 public class SubscriptionApprovalController {
 
-    private SubscriptionService subscriptionService;
-    private UserService userService;
+    private final SubscriptionService subscriptionService;
 
-    public SubscriptionApprovalController(SubscriptionService subscriptionService,
-                                          UserService userService) {
+    public SubscriptionApprovalController(SubscriptionService subscriptionService) {
         this.subscriptionService = subscriptionService;
-        this.userService = userService;
     }
 
     @GetMapping("/subscription")
     public String listPending(Model model){
-        User current = userService.getCurrentUser();
-        if (current == null || current.getUserType() != UserType.ADMIN) {
-            return "redirect:/error/403";
-        }
-
+        log.info("Pending subscriptions is being fetched by admin");
         List<Subscription> pending = subscriptionService.findIsPaidFalse();
         model.addAttribute("subscriptions", pending);
         return "admin/subscription";
@@ -40,13 +38,10 @@ public class SubscriptionApprovalController {
 
     @PostMapping("/subscription/{id}/confirm")
     public String confirm(@PathVariable("id") Long id){
-        User current = userService.getCurrentUser();
-        if (current == null || current.getUserType() != UserType.ADMIN) {
-            return "redirect:/error/403";
-        }
         Subscription subscription = subscriptionService.findById(id);
         subscription.setPaid(true);
         subscriptionService.modifyStatus(subscription);
+        log.info("Subscription #{} confirmed", id);
         return "redirect:/admin/subscription";
     }
 }

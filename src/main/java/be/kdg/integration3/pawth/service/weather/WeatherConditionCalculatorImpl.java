@@ -3,14 +3,12 @@ package be.kdg.integration3.pawth.service.weather;
 import be.kdg.integration3.pawth.domain.route.completed.RouteConditions;
 import be.kdg.integration3.pawth.domain.weather.WeatherRecord;
 import be.kdg.integration3.pawth.domain.weather.WeatherStation;
+import jakarta.transaction.Transactional;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Comparator;
-import java.util.List;
+import java.util.*;
 
 @Component
 public class WeatherConditionCalculatorImpl implements WeatherCalculatorService {
@@ -24,13 +22,11 @@ public class WeatherConditionCalculatorImpl implements WeatherCalculatorService 
     }
 
     @Override
-    public RouteConditions getRouteConditions(WeatherStation station) {
-        if (station == null || station.getRecords() == null || station.getRecords().isEmpty()) {
+    public RouteConditions getRouteConditions(List<WeatherRecord> allRecords) {
+        if (allRecords == null || allRecords.isEmpty()) {
             logger.info("No weather station data found. Returning ACCEPTABLE.");
             return RouteConditions.ACCEPTABLE;
         }
-
-        List<WeatherRecord> allRecords = station.getRecords();
 
         logger.info("Loaded {} weather records:", allRecords.size());
         for (WeatherRecord record : allRecords) {
@@ -46,7 +42,7 @@ public class WeatherConditionCalculatorImpl implements WeatherCalculatorService 
 
         try {
             float[] features = prepareFeatures(allRecords);
-            logger.info("Prepared feature array for ONNX model: {}", java.util.Arrays.toString(features));
+            logger.info("Prepared feature array for ONNX model: {}", Arrays.toString(features));
 
             float rainProbability = rainPredictionService.predictRainProbability(features);
 
@@ -66,6 +62,7 @@ public class WeatherConditionCalculatorImpl implements WeatherCalculatorService 
         }
     }
 
+    @Transactional
     private float[] prepareFeatures(List<WeatherRecord> records) {
         List<WeatherRecord> sortedRecords = records.stream()
                 .sorted(Comparator.comparing(WeatherRecord::getTimestamp).reversed())

@@ -16,6 +16,8 @@ import java.util.List;
 @Data
 public class Dog {
 
+    public static final String DEFAULT_AVATAR_URL = "dogs/presets/paw.jpg";
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -24,7 +26,7 @@ public class Dog {
     private String name;
 
     @Column(name = "avatar", length = 32)
-    private String avatarUrl = "dogs/presets/paw.jpg";
+    private String avatarUrl = DEFAULT_AVATAR_URL;
 
     @Column(length = 32)
     private String breed;

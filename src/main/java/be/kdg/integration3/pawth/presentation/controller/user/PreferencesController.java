@@ -7,11 +7,13 @@ import be.kdg.integration3.pawth.service.preferences.PreferencesService;
 import be.kdg.integration3.pawth.service.users.UserService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
+@Slf4j
 @Controller
 @RequiredArgsConstructor
 @RequestMapping("/preferences")
@@ -45,6 +47,8 @@ public class PreferencesController {
             model.addAttribute("remindersJustEnabled", true);
         }
 
+        log.info("User preferences fetched");
+
         return "user-preferences";
     }
 
@@ -63,6 +67,8 @@ public class PreferencesController {
             return "user-preferences";
         }
 
+        log.info("User preferences saved/updated");
+
         UserPreferences currentPrefs = userService.getCurrentUser().getPreferences();
         boolean wasEnabledBefore = currentPrefs != null && Boolean.TRUE.equals(currentPrefs.getRemindersEnabled());
 
@@ -72,6 +78,7 @@ public class PreferencesController {
         boolean isEnabledNow = Boolean.TRUE.equals(updated.getRemindersEnabled());
 
         if (!wasEnabledBefore && isEnabledNow) {
+            log.info("... and redirected with reminders");
             return "redirect:/preferences?success=true&remindersEnabled=true";
         } else {
             return "redirect:/preferences?success=true";

@@ -4,11 +4,13 @@ import be.kdg.integration3.pawth.config.component.tier.PawthTiersApplied;
 import be.kdg.integration3.pawth.presentation.viewmodel.route.WalkSummary;
 import be.kdg.integration3.pawth.service.route.WalkSummaryService;
 import be.kdg.integration3.pawth.service.tier.TierService;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 
+@Slf4j
 @Controller
 @PawthTiersApplied
 public class WalkSummaryController {
@@ -27,6 +29,7 @@ public class WalkSummaryController {
             return "redirect:/dashboard";
         WalkSummary summary = walkSummaryService.getWalkSummary(walkId);
         model.addAttribute("summary", summary);
+        log.info("Walk summary showing");
         return "walk-summary";
     }
 }

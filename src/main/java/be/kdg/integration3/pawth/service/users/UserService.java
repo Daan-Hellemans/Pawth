@@ -2,6 +2,8 @@ package be.kdg.integration3.pawth.service.users;
 
 import be.kdg.integration3.pawth.domain.badge.EarnedBadge;
 import be.kdg.integration3.pawth.domain.user.User;
+import be.kdg.integration3.pawth.domain.weather.WeatherRecord;
+import be.kdg.integration3.pawth.presentation.viewmodel.FullUserForm;
 import be.kdg.integration3.pawth.presentation.viewmodel.users.FullUserForm;
 import jakarta.transaction.Transactional;
 import org.springframework.web.multipart.MultipartFile;

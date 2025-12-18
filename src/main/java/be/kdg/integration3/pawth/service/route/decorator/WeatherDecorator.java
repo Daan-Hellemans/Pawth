@@ -4,12 +4,14 @@ import be.kdg.integration3.pawth.domain.route.completed.RouteConditions;
 import be.kdg.integration3.pawth.domain.route.generated.GeneratedRoute;
 import be.kdg.integration3.pawth.domain.route.generated.Point;
 import be.kdg.integration3.pawth.domain.user.User;
+import be.kdg.integration3.pawth.domain.weather.WeatherRecord;
 import be.kdg.integration3.pawth.domain.weather.WeatherStation;
 import be.kdg.integration3.pawth.service.users.UserService;
 import be.kdg.integration3.pawth.service.route.RouteGenerationService;
 import be.kdg.integration3.pawth.service.route.RouteGenerator;
 import be.kdg.integration3.pawth.service.weather.WeatherCalculatorService;
 import jakarta.transaction.Transactional;
+import java.util.List;
 
 public class WeatherDecorator extends RouteGeneratorDecorator {
     private final WeatherCalculatorService weatherCalculator;
@@ -26,7 +28,11 @@ public class WeatherDecorator extends RouteGeneratorDecorator {
     public GeneratedRoute generate(Point start, int targetDistance, RouteGenerationService generator) {
         User user = userService.getCurrentUser();
         WeatherStation station = user.getWeatherStation();
-        RouteConditions routeCondition = weatherCalculator.getRouteConditions(station);
+        if (station == null)
+            return delegate.generate(start, targetDistance, generator);
+
+        List<WeatherRecord> records = station.getRecords();
+        RouteConditions routeCondition = weatherCalculator.getRouteConditions(records);
 
         int adjustedTarget = switch (routeCondition) {
             case EXCELLENT -> (int) (targetDistance * 1.25);

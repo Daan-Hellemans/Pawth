@@ -5,7 +5,7 @@ import jakarta.validation.constraints.DecimalMin;
 import lombok.Data;
 
 @Data
-public abstract class RouteForm {
+public class RouteForm {
 
     @DecimalMin("-90.0")
     @DecimalMax("90.0")

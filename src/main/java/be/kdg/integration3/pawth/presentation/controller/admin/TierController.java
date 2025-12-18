@@ -23,12 +23,14 @@ public class TierController {
     @GetMapping("/all")
     public String showAllTiers(Model model) {
         model.addAttribute("tiers", tierService.getAllTiers());
+        log.info("Showing all tiers available");
         return "tiers/all-tiers";
     }
 
     @GetMapping("/create")
     public String showCreateTierForm(Model model) {
         model.addAttribute("tierForm", new TierForm());
+        log.info("Admin fetched create tier form");
         return "tiers/create-tier";
     }
 

@@ -212,9 +212,10 @@ main > .container {
         aspect-ratio: 1 / 1; /* keep square */
     }
 
-    /* Weather content stacked */
     #weather-content {
         flex-direction: column;
+        align-items: stretch;
+        gap: 0.5rem;
     }
 
     /* Tabs font/padding for small screens */
@@ -225,6 +226,11 @@ main > .container {
 
     /* Card + panel full width */
     .card,
+    #dashboardTabsContent,
+    #weatherCard {
+        max-width: 100% !important;
+        width: 100%;
+    }
     #dashboardTabsContent {
         max-width: 100%;
         width: 100%;

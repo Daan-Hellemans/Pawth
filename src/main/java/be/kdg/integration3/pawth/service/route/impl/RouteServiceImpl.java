@@ -1,11 +1,13 @@
 package be.kdg.integration3.pawth.service.route.impl;
 
+import be.kdg.integration3.pawth.domain.dog.Dog;
 import be.kdg.integration3.pawth.domain.route.completed.RouteConditions;
 import be.kdg.integration3.pawth.domain.route.completed.WalkedRoute;
 import be.kdg.integration3.pawth.domain.preferences.DogPreferences;
 import be.kdg.integration3.pawth.domain.preferences.UserPreferences;
 import be.kdg.integration3.pawth.domain.route.generated.Point;
 import be.kdg.integration3.pawth.domain.route.generated.GeneratedRoute;
+import be.kdg.integration3.pawth.service.dog.DogService;
 import be.kdg.integration3.pawth.repository.route.RouteRepository;
 import be.kdg.integration3.pawth.service.preferences.PreferencesService;
 import be.kdg.integration3.pawth.service.users.UserService;
@@ -26,17 +28,20 @@ public class RouteServiceImpl implements RouteService {
     private final RouteRepository routeRepository;
     private final PreferencesService preferencesService;
     private final UserService userService;
+    private final DogService dogService;
     private final RouteGeneratorFactory generatorFactory;
 
     public RouteServiceImpl(RouteGenerationService generator,
                             PreferencesService preferencesService,
                             RouteRepository routeRepository,
                             UserService userService,
+                            DogService dogService,
                             RouteGeneratorFactory generatorFactory) {
         this.generator = generator;
         this.routeRepository = routeRepository;
         this.preferencesService = preferencesService;
         this.userService = userService;
+        this.dogService = dogService;
         this.generatorFactory = generatorFactory;
     }
 
@@ -66,15 +71,21 @@ public class RouteServiceImpl implements RouteService {
         UserPreferences userPrefs = preferencesService.getUserPreferences();
         DogPreferences dogPrefs = preferencesService.getDogPreferences(dogId);
 
-        boolean usePreferences = shouldUsePreferences(userPrefs, dogPrefs);
-        boolean includeWeather = !usePreferences;
-
-        RouteGenerator routeGenerator = generatorFactory.createGenerator(userPrefs, dogPrefs, includeWeather);
+        RouteGenerator routeGenerator = generatorFactory.createGenerator(userPrefs, dogPrefs, true);
 
         log.info("Using generator {} for dog {} (distance {} m)",
                 routeGenerator.getClass().getSimpleName(), dogId, targetDistance);
 
         return routeGenerator.generate(start, targetDistance, generator);
+    }
+
+    @Override
+    @Transactional
+    public GeneratedRoute generateRoute(Long dogId, double startLatitude, double startLongitude) {
+        Dog dog = dogService.getDogById(dogId);
+        int distance = dogService.getWalkDistanceFor(dog);
+        if (distance < MIN_DISTANCE) distance = MIN_DISTANCE;
+        return generateRoute(dogId, startLatitude, startLongitude, distance);
     }
 
     @Override
@@ -106,8 +117,8 @@ public class RouteServiceImpl implements RouteService {
     }
 
     private boolean shouldUsePreferences(UserPreferences userPrefs, DogPreferences dogPrefs) {
-        return (dogPrefs != null && dogPrefs.isActive())
-                || (userPrefs != null && userPrefs.isActive());
+        return (dogPrefs != null && dogPrefs.isApplicable())
+                || (userPrefs != null && userPrefs.isApplicable());
     }
 
     @Override

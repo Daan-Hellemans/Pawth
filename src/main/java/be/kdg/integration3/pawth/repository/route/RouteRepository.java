@@ -10,7 +10,7 @@ import java.util.List;
 
 @Repository
 public interface RouteRepository extends JpaRepository<WalkedRoute, Integer> {
-    List<WalkedRoute> findByUser_Id(Integer userId);
+    List<WalkedRoute> findByUserIdOrderByStartedAtDesc(Integer userId);
 
     @Modifying
     @Query("UPDATE WalkedRoute wr SET wr.note = :note WHERE wr.id = :id")

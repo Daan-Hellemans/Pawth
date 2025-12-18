@@ -7,5 +7,5 @@ import java.util.List;
 
 @Repository
 public interface ReminderRepository extends JpaRepository<Reminder, Long> {
-    List<Reminder> findAllByUser_Id(Long userId);
+    List<Reminder> findAllByUserIdAndIsSentFalse(Long userId);
 }

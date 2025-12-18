@@ -13,11 +13,16 @@
 <body th:with="navIndex=3">
 <main layout:fragment="content">
 
-    <h1>Walk Details</h1>
+    <h1>
+        Walk Details
+        <a th:if="${currentTier.id} == 3" th:href="@{|/walks/${walk.id}/summary|}">
+            <i class="bi bi-info-circle-fill text-white-50"></i>
+        </a>
+    </h1>
 
     <ul class="list-group">
         <li class="list-group-item">
-            <strong>Date:</strong> <span th:text="${walk.formattedDate}"></span>
+            <strong>Date:</strong> <span th:text="${formattedDate}"></span>
         </li>
 
         <li class="list-group-item">

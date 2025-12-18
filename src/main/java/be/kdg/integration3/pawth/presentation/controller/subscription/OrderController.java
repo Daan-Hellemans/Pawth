@@ -2,6 +2,7 @@ package be.kdg.integration3.pawth.presentation.controller.subscription;
 
 import be.kdg.integration3.pawth.config.component.tier.PawthTiersApplied;
 import be.kdg.integration3.pawth.domain.order.Order;
+import lombok.extern.slf4j.Slf4j;
 import be.kdg.integration3.pawth.service.subscriptions.OrderService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -10,6 +11,7 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import java.time.LocalDateTime;
 
+@Slf4j
 @Controller
 @PawthTiersApplied
 public class OrderController {
@@ -33,6 +35,7 @@ public class OrderController {
         order.setCreatedAt(LocalDateTime.now());
         order.setPaid(false);
         orderService.saveOrder(order);
+        log.info("Weather station ordered by '{}'", order.getFullName());
         return "redirect:/order-confirmation";
     }
 

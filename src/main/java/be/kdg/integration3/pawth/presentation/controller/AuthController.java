@@ -3,11 +3,13 @@ package be.kdg.integration3.pawth.presentation.controller;
 import be.kdg.integration3.pawth.presentation.viewmodel.users.SignupForm;
 import be.kdg.integration3.pawth.service.users.UserService;
 import jakarta.validation.Valid;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
+@Slf4j
 @Controller
 @RequestMapping("/auth")
 public class AuthController {
@@ -31,6 +33,8 @@ public class AuthController {
             model.addAttribute("loginError", true);
             model.addAttribute("loginErrorMessage", "Invalid username or password");
         }
+
+        log.info("User fetched login page");
 
         return "login";
     }
@@ -70,6 +74,8 @@ public class AuthController {
 
         model.addAttribute("signupSuccess", true);
         model.addAttribute("signupForm", new SignupForm());
+
+        log.info("User signed up as '{}'", form.getUsername());
 
         return "login";
     }
