@@ -28,7 +28,7 @@
 
         <tbody>
         <tr th:each="walk : ${walks}">
-            <td data-label="Date" th:text="${walk.formattedDate}"></td>
+            <td data-label="Date" th:text="${walkDates[walk.id]}"></td>
             <td data-label="Duration" th:text="${walk.formattedDuration}"></td>
             <td data-label="Satisfied" th:text="${walk.isSatisfied == true ? 'Yes' : 'No'}"></td>
             <td data-label="Conditions" th:text="${walk.conditions}"></td>
@@ -41,6 +41,8 @@
         </tr>
         </tbody>
     </table>
+
+    <div th:replace="~{fragments/ads-presets :: ad-hor}"></div>
 
 </main>
 </body>

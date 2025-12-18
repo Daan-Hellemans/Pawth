@@ -9,6 +9,7 @@ import be.kdg.integration3.pawth.repository.ReminderRepository;
 import be.kdg.integration3.pawth.repository.achievements.AchievementsRepository;
 import be.kdg.integration3.pawth.repository.achievements.EarnedBadgeRepository;
 import be.kdg.integration3.pawth.repository.achievements.WalkRepository;
+import be.kdg.integration3.pawth.service.tier.TierService;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -22,20 +23,25 @@ public class AchievementsMonthlyImpl implements AchievementsMonthlyService {
     private final AchievementsRepository achievementRepository;
     private final EarnedBadgeRepository earnedBadgeRepository;
     private final WalkRepository walkRepository;
+    private final TierService tierService;
     private final ReminderRepository reminderRepository;
 
     public AchievementsMonthlyImpl(AchievementsRepository achievementRepository,
                                    EarnedBadgeRepository earnedBadgeRepository,
                                    WalkRepository walkRepository,
+                                   TierService tierService,
                                    ReminderRepository reminderRepository) {
         this.achievementRepository = achievementRepository;
         this.earnedBadgeRepository = earnedBadgeRepository;
         this.walkRepository = walkRepository;
+        this.tierService = tierService;
         this.reminderRepository = reminderRepository;
     }
 
     @Transactional
     public void unlockMonthlyWalkAchievements(User user) {
+        if (!tierService.getCurrentTier().isHasBadges()) return;
+
         List<WalkedRoute> walks = walkRepository.findByUserId(user.getId());
 
         walks.stream()

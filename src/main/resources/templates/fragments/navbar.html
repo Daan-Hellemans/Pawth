@@ -1,13 +1,16 @@
 <nav class="navbar navbar-expand-lg" th:fragment="navbar(index)">
     <div class="container-fluid">
-        <img th:src="@{/images/pawthicon.png}">
+        <a th:href="@{/start}">
+            <img th:src="@{/images/pawthicon.png}" alt="Pawth">
+        </a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
             <span class="navbar-toggler-icon"></span>
         </button>
         <div th:if="${userType} != null" class="collapse navbar-collapse justify-content-between" id="navbarCollapse">
             <div th:if="${userType.name()} == 'NORMAL'" class="navbar-nav">
-                <a th:href="@{/dash}" th:class="${index==1} ? 'nav-item nav-link active' : 'nav-item nav-link'">Home</a>
-                <a th:href="@{/route/generate}" th:class="${index==2} ? 'nav-item nav-link active' : 'nav-item nav-link'">Start Walk</a>
+                <a th:href="@{/}" th:class="${index==1} ? 'nav-item nav-link active' : 'nav-item nav-link'">Home</a>
+                <a th:href="@{/route/generate}"
+                   th:class="${index==2} ? 'nav-item nav-link active' : 'nav-item nav-link'">Start Walk</a>
                 <a th:href="@{/history}" th:class="${index==3} ? 'nav-item nav-link active' : 'nav-item nav-link'">History</a>
                 <a th:href="@{/user/profile}" th:class="${index==4} ? 'nav-item nav-link active' : 'nav-item nav-link'">Profile</a>
                 <a th:href="@{/dog/all-dogs}" th:class="${index==9} ? 'nav-item nav-link active' : 'nav-item nav-link'">Dogs</a>
@@ -15,10 +18,12 @@
                 <a th:href="@{/subscription}" th:class="${index==6} ? 'nav-item nav-link active' : 'nav-item nav-link'">Subscription</a>
             </div>
             <div th:if="${userType.name()} == 'ADMIN'" class="navbar-nav">
-                <a th:href="@{/dash}" th:class="${index==1} ? 'nav-item nav-link active' : 'nav-item nav-link'">Home</a>
+                <a th:href="@{/}" th:class="${index==1} ? 'nav-item nav-link active' : 'nav-item nav-link'">Home</a>
                 <a th:href="@{/user/profile}" th:class="${index==4} ? 'nav-item nav-link active' : 'nav-item nav-link'">Profile</a>
-                <a th:href="@{/admin/subscription}" th:class="${index==7} ? 'nav-item nav-link active' : 'nav-item nav-link'">Requests</a>
+                <a th:href="@{/admin/subscription}"
+                   th:class="${index==7} ? 'nav-item nav-link active' : 'nav-item nav-link'">Requests</a>
                 <a th:href="@{/tiers/all}" th:class="${index==8} ? 'nav-item nav-link active' : 'nav-item nav-link'">Packages</a>
+                <a th:href="@{/admin/statistics}" th:class="${index==10} ? 'nav-item nav-link active' : 'nav-item nav-link'">Userbase</a>
             </div>
         </div>
     </div>

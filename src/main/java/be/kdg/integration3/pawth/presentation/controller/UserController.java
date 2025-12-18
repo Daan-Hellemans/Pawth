@@ -1,6 +1,7 @@
 package be.kdg.integration3.pawth.presentation.controller;
 
 import be.kdg.integration3.pawth.domain.badge.EarnedBadge;
+import be.kdg.integration3.pawth.config.component.tier.PawthTiersApplied;
 import be.kdg.integration3.pawth.domain.preferences.UserPreferences;
 import be.kdg.integration3.pawth.domain.user.User;
 import be.kdg.integration3.pawth.presentation.viewmodel.FullUserForm;
@@ -20,6 +21,7 @@ import java.util.stream.Collectors;
 @Slf4j
 @Controller
 @RequestMapping("/user")
+@PawthTiersApplied
 public class UserController {
 
     private final UserService userService;
@@ -42,6 +44,8 @@ public class UserController {
         if (Boolean.TRUE.equals(remindersEnabledParam)) {
             model.addAttribute("remindersJustEnabled", true);
         }
+
+        log.info("Fetched user profile");
 
         return "user";
     }
@@ -76,6 +80,8 @@ public class UserController {
 
         userService.updateUserProfile(form);
 
+        log.info("User edited their profile");
+
         if (!wasEnabledBefore && isEnabledNow) {
             return "redirect:/user/profile?remindersEnabled=true";
         }
@@ -93,6 +99,7 @@ public class UserController {
     @PostMapping("/profile/regenerate-name")
     @ResponseBody
     public String regenerateRandomName() {
+        log.info("Requested a random name");
         return userService.regenerateRandomName();
     }
 
@@ -125,6 +132,8 @@ public class UserController {
         model.addAttribute("user", user);
         model.addAttribute("earnedBadge", earnedBadge);
         model.addAttribute("achievement", earnedBadge.getBadge());
+
+        log.info("User requested earned badge page for #{}", earnedBadge.getId());
 
         return "share-badge";
     }

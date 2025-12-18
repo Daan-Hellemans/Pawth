@@ -13,4 +13,5 @@ public interface TierService {
     List<Tier> getActiveTiers();
     Tier getTierById(Long id);
     TierForm getTierAsForm(Long id);
+    Tier getCurrentTier();
 }

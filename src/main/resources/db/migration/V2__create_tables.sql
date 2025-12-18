@@ -35,9 +35,9 @@ CREATE TABLE IF NOT EXISTS tier
     has_badges        BOOLEAN NOT NULL,
     has_details       BOOLEAN NOT NULL,
     has_reminders     BOOLEAN NOT NULL,
-    max_dogs          INTEGER NOT NULL,
-    max_routes        INTEGER NOT NULL,
-    max_walks         INTEGER NOT NULL,
+    max_dogs          INTEGER,
+    max_routes        INTEGER,
+    max_walks         INTEGER,
     PRIMARY KEY (id)
 );
 

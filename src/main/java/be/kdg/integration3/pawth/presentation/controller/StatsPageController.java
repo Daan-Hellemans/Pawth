@@ -1,7 +1,9 @@
 package be.kdg.integration3.pawth.presentation.controller;
 
+import be.kdg.integration3.pawth.config.component.tier.PawthTiersApplied;
 import be.kdg.integration3.pawth.service.UserService;
 import be.kdg.integration3.pawth.service.WalkStatisticsService;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -9,10 +11,11 @@ import org.springframework.web.bind.annotation.RequestMapping;
 
 import java.sql.Timestamp;
 import java.time.LocalDate;
-import java.time.Month;
 
+@Slf4j
 @Controller
 @RequestMapping("/stats")
+@PawthTiersApplied
 public class StatsPageController {
     private WalkStatisticsService walkStatisticsService;
     private UserService userService;
@@ -36,6 +39,7 @@ public class StatsPageController {
         }
         model.addAttribute("startDate", startDate);
         model.addAttribute("endDate", endDate);
+        log.info("Requested main stats page.");
         return "statisticsMain";
     }
 }

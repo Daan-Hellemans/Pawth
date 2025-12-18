@@ -10,8 +10,8 @@
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script defer th:src="@{/js/track-walk.js}"></script>
-<!--    <meta name="_csrf" th:if="${_csrf}" th:content="${_csrf.token}" />-->
-<!--    <meta name="_csrf_header" th:if="${_csrf}" th:content="${_csrf.headerName}" />-->
+    <meta name="_csrf" th:if="${_csrf}" th:content="${_csrf.token}" />
+    <meta name="_csrf_header" th:if="${_csrf}" th:content="${_csrf.headerName}" />
 </head>
 <body th:with="navIndex=2">
 <main layout:fragment="content">
@@ -19,6 +19,8 @@
     <script th:inline="javascript">
         const route = /*[[${route}]]*/ null;
     </script>
+
+    <div th:replace="~{fragments/ads-presets :: ad-hor}"></div>
 
     <div class="container d-flex justify-content-center align-items-start pt-2 pb-4">
         <div class="walk-card w-100 d-flex flex-column align-items-center">

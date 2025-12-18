@@ -5,7 +5,7 @@
       layout:decorate="~{layouts/layout}"
       lang="en">
 <head>
-    <title>Page Title - Pawth</title>
+    <title>Walk Feedback - Pawth</title>
     <link rel="stylesheet" th:href="@{/style/generatingRoute.css}">
     <link rel="stylesheet" th:href="@{/style/routeForm.css}">
     <link rel="stylesheet" th:href="@{/style/routeFeedback.css}">
@@ -48,6 +48,7 @@
                                 </label>
                                 <button class="button" id="confirmWalkBtn">Confirm Walk</button>
                             </form>
+                            <div th:replace="~{fragments/ads-presets :: ad-hor}"></div>
                         </div>
                     </div>
                 </div>
