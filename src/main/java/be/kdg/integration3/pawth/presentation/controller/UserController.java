@@ -45,6 +45,8 @@ public class UserController {
             model.addAttribute("remindersJustEnabled", true);
         }
 
+        log.info("Fetched user profile");
+
         return "user";
     }
 
@@ -78,6 +80,8 @@ public class UserController {
 
         userService.updateUserProfile(form);
 
+        log.info("User edited their profile");
+
         if (!wasEnabledBefore && isEnabledNow) {
             return "redirect:/user/profile?remindersEnabled=true";
         }
@@ -95,6 +99,7 @@ public class UserController {
     @PostMapping("/profile/regenerate-name")
     @ResponseBody
     public String regenerateRandomName() {
+        log.info("Requested a random name");
         return userService.regenerateRandomName();
     }
 
@@ -127,6 +132,8 @@ public class UserController {
         model.addAttribute("user", user);
         model.addAttribute("earnedBadge", earnedBadge);
         model.addAttribute("achievement", earnedBadge.getBadge());
+
+        log.info("User requested earned badge page for #{}", earnedBadge.getId());
 
         return "share-badge";
     }

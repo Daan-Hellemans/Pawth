@@ -29,6 +29,7 @@ public class DogController {
 
     @GetMapping(value = {"", "/all", "/all-dogs"})
     public String fetchDogs(Model model) {
+        log.info("User fetched dogs page");
         model.addAttribute("dogs", dogService.getCurrentUsersDogsSorted());
         return "dog/all-dogs";
     }
@@ -36,6 +37,7 @@ public class DogController {
     @GetMapping("/{id}")
     @PreAuthorize("@dogSecurity.canAccessDog(#id)")
     public String fetchDog(@P("id") @PathVariable("id") Long id, Model model) {
+        log.info("User request page of dog #{}", id);
         model.addAttribute("fullDog", dogService.getDogByIdWithPreferencesAsForm(id));
         model.addAttribute("dogId", id);
         model.addAttribute("avatars", dogService.getAvatarUrls());
@@ -44,6 +46,7 @@ public class DogController {
 
     @GetMapping(value = {"/add-new", "/add"})
     public String showDogForm(Model model) {
+        log.info("User fetched add dog page");
         model.addAttribute("avatars", dogService.getAvatarUrls());
         model.addAttribute("dog", new DogForm());
         return "dog/add-new";
@@ -59,12 +62,14 @@ public class DogController {
             return "dog/add-new";
         }
         Long id = dogService.addDog(form, customAvatar);
+        log.info("User added new dog");
         return "redirect:/dog/" + id + "/preferences#main";
     }
 
     @GetMapping("/{id}/preferences")
     @PreAuthorize("@dogSecurity.canAccessDog(#id)")
     public String showPreferencesForm(@P("id") @PathVariable("id") Long id, Model model) {
+        log.info("User fetched dog preferences page");
         model.addAttribute("preferences", new DogPreferencesForm());
         model.addAttribute("dogId", id);
         model.addAttribute("dogName", dogService.getDogById(id).getName());
@@ -82,6 +87,7 @@ public class DogController {
             return "dog/add-preferences";
         }
         dogService.addPreferences(id, form);
+        log.info("User saved dog preferences (#{})", id);
         return "redirect:/dog/all-dogs";
     }
 
@@ -97,6 +103,7 @@ public class DogController {
             return "dog/profile";
         }
         dogService.updateDog(id, form);
+        log.info("User updated dog #{}", id);
         return "redirect:/dog/" + id;
     }
 
@@ -106,6 +113,7 @@ public class DogController {
                                   @RequestParam(value = "avatarUrl", required = false) String avatarUrl,
                                   @RequestParam(value = "customAvatar", required = false) MultipartFile customAvatar, Model model) {
         dogService.updateDogAvatar(id, avatarUrl, customAvatar);
+        log.info("User updated dog avatar #{}", id);
         return "redirect:/dog/" + id;
     }
 
@@ -113,6 +121,7 @@ public class DogController {
     @PreAuthorize("@dogSecurity.canAccessDog(#id)")
     public String deleteDog(@P("id") @PathVariable("id") Long id) {
         dogService.removeDog(id);
+        log.info("User removed dog #{}", id);
         return "redirect:/dog/all-dogs";
     }
 

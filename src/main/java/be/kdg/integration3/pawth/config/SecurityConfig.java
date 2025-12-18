@@ -49,6 +49,7 @@ public class SecurityConfig {
                                     "/style/**",
                                     "/images/**"
                             ).permitAll()
+                            .requestMatchers("/admin/**").hasRole("ADMIN")
                             .requestMatchers("/tiers/**").hasRole("ADMIN")
                             .anyRequest().authenticated();
                 })
