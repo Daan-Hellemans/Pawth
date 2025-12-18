@@ -6,9 +6,9 @@ import be.kdg.integration3.pawth.domain.preferences.DogPreferences;
 import be.kdg.integration3.pawth.domain.preferences.UserPreferences;
 import be.kdg.integration3.pawth.domain.route.generated.Point;
 import be.kdg.integration3.pawth.domain.route.generated.GeneratedRoute;
-import be.kdg.integration3.pawth.repository.RouteRepository;
-import be.kdg.integration3.pawth.service.PreferencesService;
-import be.kdg.integration3.pawth.service.UserService;
+import be.kdg.integration3.pawth.repository.route.RouteRepository;
+import be.kdg.integration3.pawth.service.preferences.PreferencesService;
+import be.kdg.integration3.pawth.service.users.UserService;
 import be.kdg.integration3.pawth.service.route.RouteGenerationService;
 import be.kdg.integration3.pawth.service.route.RouteService;
 import be.kdg.integration3.pawth.service.route.RouteGenerator;
@@ -16,7 +16,6 @@ import be.kdg.integration3.pawth.service.route.RouteGeneratorFactory;
 import jakarta.transaction.Transactional;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
-
 import java.util.ArrayList;
 
 @Slf4j

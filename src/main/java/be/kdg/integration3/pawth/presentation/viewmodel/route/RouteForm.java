@@ -1,4 +1,5 @@
 package be.kdg.integration3.pawth.presentation.viewmodel.route;
+
 import jakarta.validation.constraints.DecimalMax;
 import jakarta.validation.constraints.DecimalMin;
 import lombok.Data;

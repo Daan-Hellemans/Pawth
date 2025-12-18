@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/layout}"
+      lang="en">
+<head>
+    <title>Track walk</title>
+    <link rel="stylesheet" th:href="@{/style/route/generatingRoute.css}"/>
+    <link rel="stylesheet" th:href="@{/style/route/track-walk.css}">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script defer th:src="@{/js/route/track-walk.js}"></script>
+<!--    <meta name="_csrf" th:if="${_csrf}" th:content="${_csrf.token}" />-->
+<!--    <meta name="_csrf_header" th:if="${_csrf}" th:content="${_csrf.headerName}" />-->
+</head>
+<body th:with="navIndex=2">
+<main layout:fragment="content">
+
+    <script th:inline="javascript">
+        const route = /*[[${route}]]*/ null;
+    </script>
+
+    <div th:replace="~{fragments/ads-presets :: ad-hor}"></div>
+
+    <div class="container d-flex justify-content-center align-items-start pt-2 pb-4">
+        <div class="walk-card w-100 d-flex flex-column align-items-center">
+
+            <!-- MAP CONTAINER -->
+            <div class="map-wrapper" id="map-preview">
+                <div id="live-instruction" class="fw-semibold">
+                    Waiting for GPS...
+                </div>
+
+                <div id="map"></div>
+
+                <div id="map-stats-bar">
+                    <div class="stat-value" id="distance">0 m</div>
+                    <div class="stat-value" id="time">00:00</div>
+                    <div class="stat-value" id="leg">Leg 1 / 2</div>
+                </div>
+            </div>
+
+            <!-- STATS + CONTROLS -->
+            <div class="d-flex flex-column gap-3 align-items-center w-100">
+                <!-- CONTROLS -->
+                <div class="d-flex justify-content-center gap-4">
+<!--                    <input type="hidden" name="_csrf" th:if="${_csrf}" th:value="${_csrf.token}">-->
+                    <button id="mainBtn">
+                        ▶ Start
+                    </button>
+
+                    <button id="legBtn" disabled>
+                        Next leg →
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

@@ -1,14 +1,12 @@
 package be.kdg.integration3.pawth.service;
 
 import be.kdg.integration3.pawth.domain.dog.Dog;
-import be.kdg.integration3.pawth.domain.dtos.*;
-import be.kdg.integration3.pawth.repository.WalkStatisticsRepository;
+import be.kdg.integration3.pawth.presentation.dtos.*;
+import be.kdg.integration3.pawth.repository.route.WalkStatisticsRepository;
 import org.springframework.stereotype.Service;
-
 import java.sql.Timestamp;
 import java.time.LocalDate;
 import java.util.List;
-
 import static java.time.temporal.ChronoUnit.DAYS;
 
 @Service
@@ -21,7 +19,7 @@ public class WalkStatisticsServiceImpl implements WalkStatisticsService {
     }
 
     @Override
-    public List<DailyDistanceDto> getDailyDistances(Long userId, LocalDate start, LocalDate end) {
+    public List<DailyDistanceDTO> getDailyDistances(Long userId, LocalDate start, LocalDate end) {
         return repo.findDailyDistances(userId, start, end);
     }
 
@@ -43,13 +41,13 @@ public class WalkStatisticsServiceImpl implements WalkStatisticsService {
         LocalDate startDate = dateRange[0].toLocalDateTime().toLocalDate();
         LocalDate endDate = dateRange[1].toLocalDateTime().toLocalDate().plusDays(1);
 
-        List<DailyDistanceDto> dailyDistances = getDailyDistances(userId, startDate, endDate);
+        List<DailyDistanceDTO> dailyDistances = getDailyDistances(userId, startDate, endDate);
 
         int totalDays = (int) DAYS.between(startDate, endDate);
         int weeks = (int) Math.ceil(totalDays / 7.0);
         double[][] heatmap = new double[weeks][7];
 
-        for (DailyDistanceDto dto : dailyDistances) {
+        for (DailyDistanceDTO dto : dailyDistances) {
             LocalDate date = dto.getDate();
             int daysSinceStart = (int) DAYS.between(startDate, date);
             int week = daysSinceStart / 7;
@@ -67,17 +65,17 @@ public class WalkStatisticsServiceImpl implements WalkStatisticsService {
     }
 
     @Override
-    public List<WeekDistanceComparisonDto> getDistanceParkVsStreet(Long userId) {
+    public List<WeekDistanceComparisonDTO> getDistanceParkVsStreet(Long userId) {
         return repo.getDistanceParkVsStreet(userId);
     }
 
     @Override
-    public List<WeeklyGoalProgressDto> getProgress(Long dogId) {
+    public List<WeeklyGoalProgressDTO> getProgress(Long dogId) {
         return repo.getWeeklyGoalProgress(dogId);
     }
 
     @Override
-    public List<WalkConditionCountDto> getWalkConditionCounts(Long userId) {
+    public List<WalkConditionCountDTO> getWalkConditionCounts(Long userId) {
         return repo.getConditionCounts(userId);
     }
 

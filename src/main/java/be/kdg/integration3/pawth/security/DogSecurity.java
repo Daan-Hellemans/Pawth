@@ -1,7 +1,7 @@
 package be.kdg.integration3.pawth.security;
 
 import be.kdg.integration3.pawth.service.dog.DogService;
-import be.kdg.integration3.pawth.service.UserService;
+import be.kdg.integration3.pawth.service.users.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 

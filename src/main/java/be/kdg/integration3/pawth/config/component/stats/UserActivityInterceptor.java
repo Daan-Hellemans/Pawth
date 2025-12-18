@@ -1,6 +1,6 @@
 package be.kdg.integration3.pawth.config.component.stats;
 
-import be.kdg.integration3.pawth.service.UserService;
+import be.kdg.integration3.pawth.service.users.UserService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;

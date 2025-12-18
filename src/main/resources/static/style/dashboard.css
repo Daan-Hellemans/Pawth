@@ -1,6 +1,6 @@
 /* Page background */
 body {
-    background: #2B322A url("../images/forest.jpeg") center/cover fixed no-repeat;
+    background: #2B322A url("../images/backgrounds/forest.jpeg") center/cover fixed no-repeat;
     margin: 0;
     min-height: 100vh;
 }

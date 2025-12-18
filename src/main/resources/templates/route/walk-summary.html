@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/layout}"
+      lang="en">
+<head>
+    <title>Walk Summary</title>
+    <link rel="stylesheet" th:href="@{/style/route/walkSummary.css}">
+</head>
+<body th:with="navIndex=2">
+<main layout:fragment="content">
+    <h1>Walk Summary</h1>
+    <div class="summary-box" th:if="${summary != null}">
+        <p><span class="label">Walk ID:</span> <span class="value" th:text="${summary.walkId}"></span></p>
+        <p><span class="label">Total Distance:</span> <span class="value" th:text="${summary.totalDistanceM} + ' meters'"></span> </p>
+        <p><span class="label">Duration:</span> <span class="value" th:text="${summary.durationS} + ' seconds'"></span></p>
+        <p><span class="label">Average Speed:</span> <span class="value" th:text="${summary.avgSpeedKmh} + ' km/h'"></span></p>
+    </div>
+    <p class="error" th:if="${summary == null}">No summary available for this walk.</p>
+    <a class="back-button" th:href="@{/dashboard}">← Go to dashboard</a>
+    <div th:replace="~{fragments/ads-presets :: ad-hor}"></div>
+</main>
+</body>
+</html>

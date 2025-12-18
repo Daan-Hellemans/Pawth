@@ -2,14 +2,13 @@ package be.kdg.integration3.pawth.config.component.stats;
 
 import be.kdg.integration3.pawth.domain.record.ActivityRecord;
 import be.kdg.integration3.pawth.domain.record.UsersRecord;
-import be.kdg.integration3.pawth.repository.ActivityRecordRepository;
+import be.kdg.integration3.pawth.repository.adminstats.ActivityRecordRepository;
 import be.kdg.integration3.pawth.repository.UserRepository;
-import be.kdg.integration3.pawth.repository.UsersRecordRepository;
+import be.kdg.integration3.pawth.repository.adminstats.UsersRecordRepository;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
-
 import java.time.LocalDateTime;
 
 @Component

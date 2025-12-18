@@ -10,7 +10,6 @@ import be.kdg.integration3.pawth.repository.achievements.WalkRepository;
 import be.kdg.integration3.pawth.service.tier.TierService;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
 import java.time.YearMonth;
 import java.util.List;
 

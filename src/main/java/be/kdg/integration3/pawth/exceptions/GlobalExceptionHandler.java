@@ -1,10 +1,8 @@
 package be.kdg.integration3.pawth.exceptions;
 
-
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
-
 
 @ControllerAdvice
 public class GlobalExceptionHandler {

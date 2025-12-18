@@ -2,7 +2,6 @@ package be.kdg.integration3.pawth.domain.order;
 
 import jakarta.persistence.*;
 import lombok.Data;
-
 import java.time.LocalDateTime;
 
 @Entity

@@ -2,7 +2,7 @@ package be.kdg.integration3.pawth;
 
 
 import be.kdg.integration3.pawth.domain.route.completed.WalkedRoute;
-import be.kdg.integration3.pawth.repository.RouteRepository;
+import be.kdg.integration3.pawth.repository.route.RouteRepository;
 import be.kdg.integration3.pawth.service.WalkHistoryServiceImpl;
 import io.cucumber.java.en.*;
 import org.mockito.ArgumentCaptor;

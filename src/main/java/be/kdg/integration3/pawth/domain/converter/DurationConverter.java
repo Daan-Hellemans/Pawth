@@ -2,7 +2,6 @@ package be.kdg.integration3.pawth.domain.converter;
 
 import jakarta.persistence.AttributeConverter;
 import jakarta.persistence.Converter;
-
 import java.math.BigDecimal;
 import java.time.Duration;
 

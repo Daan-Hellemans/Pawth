@@ -6,7 +6,6 @@ import be.kdg.integration3.pawth.domain.weather.WeatherStation;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
-
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -18,9 +17,9 @@ public class WeatherConditionCalculatorImpl implements WeatherCalculatorService 
 
     private static final Logger logger = LoggerFactory.getLogger(WeatherConditionCalculatorImpl.class);
 
-    private final RainPredictionService rainPredictionService;
+    private final RainPredictionServiceImpl rainPredictionService;
 
-    public WeatherConditionCalculatorImpl(RainPredictionService rainPredictionService) {
+    public WeatherConditionCalculatorImpl(RainPredictionServiceImpl rainPredictionService) {
         this.rainPredictionService = rainPredictionService;
     }
 

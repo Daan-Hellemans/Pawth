@@ -1,7 +1,6 @@
 package be.kdg.integration3.pawth.domain.route.generated;
 
 import lombok.Data;
-
 import java.util.ArrayList;
 import java.util.List;
 
