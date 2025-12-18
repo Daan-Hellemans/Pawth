@@ -10,8 +10,8 @@
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script defer th:src="@{/js/track-walk.js}"></script>
-<!--    <meta name="_csrf" th:if="${_csrf}" th:content="${_csrf.token}" />-->
-<!--    <meta name="_csrf_header" th:if="${_csrf}" th:content="${_csrf.headerName}" />-->
+    <meta name="_csrf" th:if="${_csrf}" th:content="${_csrf.token}" />
+    <meta name="_csrf_header" th:if="${_csrf}" th:content="${_csrf.headerName}" />
 </head>
 <body th:with="navIndex=2">
 <main layout:fragment="content">

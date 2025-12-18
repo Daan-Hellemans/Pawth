@@ -33,11 +33,11 @@ public class RouteGeneratorFactory {
             generator = new WeatherDecorator(generator, weatherCalculator, userService);
         }
 
-        if (dogPrefs != null && dogPrefs.isActive()) {
+        if (dogPrefs != null && dogPrefs.isApplicable()) {
             generator = new DogDecorator(generator, dogPrefs);
         }
 
-        if (userPrefs != null && userPrefs.isActive()) {
+        if (userPrefs != null && userPrefs.isApplicable()) {
             generator = new PreferencesDecorator(generator, userPrefs);
         }
 

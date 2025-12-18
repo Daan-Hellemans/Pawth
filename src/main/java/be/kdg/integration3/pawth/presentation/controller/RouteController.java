@@ -8,6 +8,7 @@ import be.kdg.integration3.pawth.domain.route.generated.GeneratedRoute;
 import be.kdg.integration3.pawth.presentation.viewmodel.WalkedRouteViewModel;
 import be.kdg.integration3.pawth.presentation.viewmodel.route.DistanceRouteForm;
 import be.kdg.integration3.pawth.presentation.viewmodel.route.FinishRouteForm;
+import be.kdg.integration3.pawth.presentation.viewmodel.route.RouteForm;
 import be.kdg.integration3.pawth.service.UserService;
 import be.kdg.integration3.pawth.service.achievements.AchievementsMonthlyService;
 import be.kdg.integration3.pawth.service.achievements.AchievementsWalksService;
@@ -65,7 +66,10 @@ public class RouteController {
         return "route-distance-form";
     }
 
+    /** @deprecated */
+    @Deprecated(since = "0.1", forRemoval = false)
     @PostMapping(value = "/generate", params = {"finishLatitude", "finishLongitude"})
+    @PawthLimitedFeature(value = "maxRoutes", cacheName = "dailyRouteGenerations")
     public String generateRoute(Model model, @ModelAttribute FinishRouteForm form) {
         log.info("Route generation requested with coordinates only.");
 
@@ -81,26 +85,45 @@ public class RouteController {
         return "generatingRoute";
     }
 
-    @PostMapping(value = "/generate", params = {"startLatitude", "startLongitude", "dogId"})
+    /** @deprecated */
+    @Deprecated(since = "3.0", forRemoval = true)
+    @PostMapping(value = "/generate", params = {"distanceAmount", "distanceUnit"})
     @PawthLimitedFeature(value = "maxRoutes", cacheName = "dailyRouteGenerations")
-    public String generateRoute(Model model,
-                                @ModelAttribute DistanceRouteForm form,
-                                @RequestParam(name = "dogId") Long dogId,
-                                HttpSession session) {
+    public String generateRoute(Model model, @ModelAttribute DistanceRouteForm form, @RequestParam(name = "dogId") Long dogId, HttpSession session) {
         log.info("Route generation requested with distance.");
 
-//        int multiplier = form.getDistanceUnit().equals("km") ? 1000 : 1;
-//        int distance = (int) (form.getDistanceAmount() * multiplier);
+        int multiplier = form.getDistanceUnit().equals("km") ? 1000 : 1;
+        int distance = (int) (form.getDistanceAmount() * multiplier);
 
         GeneratedRoute route = routeService.generateRoute(
                 dogId,
                 form.getStartLatitude(),
                 form.getStartLongitude(),
-                form.getDistanceAmount()
+                distance
         );
 
         session.setAttribute("CURRENT_ROUTE", route);
         session.setAttribute("CURRENT_DOG_ID", dogId);
+
+        model.addAttribute("form", form);
+        model.addAttribute("route", route);
+        model.addAttribute("dogId", dogId);
+        return "generatingRoute";
+    }
+
+    @PawthLimitedFeature(value = "maxRoutes", cacheName = "dailyRouteGenerations")
+    @PostMapping(value = "/generate", params = {"startLatitude", "startLongitude", "dogId"})
+    public String generateRoute(Model model, @ModelAttribute RouteForm form, @RequestParam(name = "dogId") Long dogId, HttpSession session) {
+        log.info("Route generation requested (default)");
+
+        GeneratedRoute route = routeService.generateRoute(
+                dogId,
+                form.getStartLatitude(),
+                form.getStartLongitude()
+        );
+
+        session.setAttribute("CURRENT_ROUTE", route);
+        session.setAttribute("CURRENT_DOG_IDS", dogId);
 
         model.addAttribute("form", form);
         model.addAttribute("route", route);
@@ -177,7 +200,6 @@ public class RouteController {
         return "walkFeedback";
     }
 
-    @PawthLimitedFeature(value = "maxWalks", cacheName = "dailyWalkGenerations")
     @PostMapping("/walk/{id}/feedback")
     public String updateFeedback(@PathVariable("id") Long id,
                                  @RequestParam(required = false, name = "isSatisfied") Boolean isSatisfied,

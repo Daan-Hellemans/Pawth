@@ -1,3 +1,6 @@
+const csrfToken = document.querySelector('meta[name="_csrf"]')?.content;
+const csrfHeader = document.querySelector('meta[name="_csrf_header"]')?.content;
+
 // extract legs from GeneratedRoute
 const plannedLeg1 = route && route.firstHalf
     ? route.firstHalf.map(p => [p.latitude, p.longitude])
@@ -261,8 +264,12 @@ function onLocation(position) {
 
     if (positions.length > 0) {
         const last = positions[positions.length - 1];
-        const dist = calculateDistance(last[0], last[1], lat, lng);
-        totalDistance += dist;
+
+        if (last && Number.isFinite(last.lat) && Number.isFinite(last.lng)) {
+            const dist = calculateDistance(last.lat, last.lng, lat, lng);            totalDistance += dist;
+            distanceEl.textContent = Math.round(totalDistance) + " m";
+        }
+
         distanceEl.textContent = Math.round(totalDistance) + " m";
     }
 
@@ -346,23 +353,31 @@ function buildLegsFromPositions(pos) {
 }
 
 function saveWalk(walk) {
+    const headers = {
+        "Content-Type": "application/json"
+    };
+
+    if (csrfToken && csrfHeader) {
+        headers[csrfHeader] = csrfToken;
+    }
+
     fetch("/route/save", {
-        method: 'POST',
-        headers: {
-            'Content-type': 'application/json'
-        },
+        method: "POST",
+        headers,
         body: JSON.stringify(walk)
-    }).then( response => {
-        if(response.ok) {
-            return response.json();
-        } else {
-            throw new Error("failed to save walk");
-        }
-    }).then( data => {
-        window.location.href=`/route/walk/${data.walkId}`;
-    }).catch(error => {
-        alert("Error: " + error.message);
     })
+        .then(response => {
+            if (!response.ok) {
+                throw new Error("Failed to save walk");
+            }
+            return response.json();
+        })
+        .then(data => {
+            window.location.href = `/route/walk/${data.walkId}`;
+        })
+        .catch(error => {
+            alert("Error: " + error.message);
+        });
 }
 
 // --- BUTTONS ---
