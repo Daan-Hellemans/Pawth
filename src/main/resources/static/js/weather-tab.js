@@ -21,6 +21,9 @@ function initializeWeatherTab() {
                 if (res.ok) {
                     container.innerHTML = await res.text();
                     initializeWeatherTab();
+                    if (typeof initializeRegisterStationGps === "function") {
+                        initializeRegisterStationGps();
+                    }
                 }
             } catch (e) {
                 console.error("Failed to load activation form", e);
@@ -72,7 +75,18 @@ function sendLocationOnce() {
             });
 
             if (res.ok) {
-                document.getElementById("weather-content").innerHTML = await res.text();
+                const content = await res.text();
+                document.getElementById("weather-content").innerHTML = content;
+
+                if (content.includes('id="weatherCard"')) {
+                    if (typeof weatherCoordinates !== 'undefined') {
+                        weatherCoordinates = {
+                            lat: pos.coords.latitude,
+                            lon: pos.coords.longitude
+                        };
+                    }
+                }
+
                 initializeWeatherTab();
             }
         } catch (e) {
@@ -93,8 +107,9 @@ async function refreshWeather(deviceUid, userTimezone) {
         document.getElementById("weatherCard").style.display = "block";
         document.getElementById("temp").textContent = `${data.temperatureCelsius.toFixed(2)} °C`;
         document.getElementById("hum").textContent = `${data.humidityPercent.toFixed(2)} %`;
-        document.getElementById("press").textContent = `${data.pressureHPa.toFixed(2)} hPa`;
-        document.getElementById("gas").textContent = data.aqIndex;
+        document.getElementById("press").textContent = `${data.pressureHPa.toFixed(0)} hPa`;
+        document.getElementById("gas").textContent = data.aqLabel;
+        document.getElementById("gas").title = `AQI ${data.aqIndex}`;
         document.getElementById("uv").textContent = data.uvIndex;
 
         const date = new Date(data.timestamp);

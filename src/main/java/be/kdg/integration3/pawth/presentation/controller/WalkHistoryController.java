@@ -6,6 +6,7 @@ import be.kdg.integration3.pawth.domain.user.User;
 import be.kdg.integration3.pawth.service.UserService;
 import be.kdg.integration3.pawth.service.WalkHistoryService;
 import be.kdg.integration3.pawth.domain.route.completed.WalkedRoute;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.stereotype.Controller;
@@ -20,6 +21,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.stream.Collectors;
 
+@Slf4j
 @Controller
 @RequestMapping("/history")
 @PawthTiersApplied
@@ -47,6 +49,7 @@ public class WalkHistoryController {
 
         model.addAttribute("walks", walks);
         model.addAttribute("walkDates", formattedDates);
+        log.info("Showing walk history");
         return "history";
     }
 
@@ -74,7 +77,7 @@ public class WalkHistoryController {
         model.addAttribute("walk", walk);
         model.addAttribute("formattedDate", formattedDate);
 
-
+        log.info("Showing walk details from history");
         return "walk-details";
     }
 

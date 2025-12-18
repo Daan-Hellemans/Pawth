@@ -12,6 +12,9 @@ import java.time.Duration;
 @Data
 public class DogPreferences {
 
+    public static final int DEFAULT_GOAL = 61950;
+    public static final GoalType DEFAULT_GOAL_TYPE = GoalType.METERS;
+
     @Enumerated(EnumType.STRING)
     @Column(name = "route_style", columnDefinition = "step_type_enum")
     @JdbcTypeCode(SqlTypes.NAMED_ENUM)
@@ -24,15 +27,15 @@ public class DogPreferences {
     private Duration maxDuration;
 
     @Column(name = "weekly_goal", nullable = false)
-    private int weeklyGoal = 61950;
+    private int weeklyGoal = DEFAULT_GOAL;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "goal_type", nullable = false, columnDefinition = "goal_type_enum")
     @JdbcTypeCode(SqlTypes.NAMED_ENUM)
-    private GoalType goalType = GoalType.METERS;
+    private GoalType goalType = DEFAULT_GOAL_TYPE;
 
     @Transient
-    public boolean isActive() {
+    public boolean isApplicable() {
         return (routeStyle != null)
                 || maxDistance != null
                 || maxDuration != null

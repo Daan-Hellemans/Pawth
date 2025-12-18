@@ -25,7 +25,7 @@ public class WalkHistoryServiceImpl implements WalkHistoryService {
 
     @Override
     public List<WalkedRoute> getWalkHistory(Integer userId) {
-        return routeRepository.findByUser_Id(userId);
+        return routeRepository.findByUserIdOrderByStartedAtDesc(userId);
     }
 
     @Override
