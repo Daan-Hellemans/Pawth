@@ -8,7 +8,6 @@ import org.hibernate.annotations.Immutable;
 import java.time.LocalTime;
 
 @Entity
-@Immutable
 @Table(name = "vw_reminder")
 @Data
 public class Reminder {

@@ -49,15 +49,17 @@ public class ReminderService {
         }
     }
 
-    @Scheduled(cron = "0 */5 * * * *")
     @Transactional
     public void sendNotifications() {
-        Long id = userService.getCurrentUser().getId();
-        List<Reminder> reminders = reminderRepository.findAllByUserIdAndIsSentFalse(id);
-        for (Reminder reminder : reminders) {
-            notificationService.sendReminder(id, reminder.getHeading() + " " + reminder.getContent());
-            reminder.setIsSent(true);
-            reminderRepository.save(reminder);
-        }
+        try {
+            Long id = userService.getCurrentUser().getId();
+            List<Reminder> reminders = reminderRepository.findAllByUserIdAndIsSentFalse(id);
+            for (Reminder reminder : reminders) {
+                notificationService.sendReminder(id, reminder.getHeading() + " " + reminder.getContent());
+                reminder.setIsSent(true);
+                reminderRepository.save(reminder);
+            }
+        } catch (NullPointerException npe) { /* skip unauthenticated */ }
     }
+
 }
