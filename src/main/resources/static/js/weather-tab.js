@@ -109,6 +109,7 @@ async function refreshWeather(deviceUid, userTimezone) {
         document.getElementById("hum").textContent = `${data.humidityPercent.toFixed(2)} %`;
         document.getElementById("press").textContent = `${data.pressureHPa.toFixed(0)} hPa`;
         document.getElementById("gas").textContent = data.aqLabel;
+        document.getElementById("gas").title = `AQI ${data.aqIndex}`;
         document.getElementById("uv").textContent = data.uvIndex;
 
         const date = new Date(data.timestamp);
