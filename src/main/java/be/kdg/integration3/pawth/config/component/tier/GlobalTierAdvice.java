@@ -2,6 +2,7 @@ package be.kdg.integration3.pawth.config.component.tier;
 
 import be.kdg.integration3.pawth.domain.subscription.Tier;
 import be.kdg.integration3.pawth.domain.user.User;
+import be.kdg.integration3.pawth.exceptions.UserNotFoundException;
 import be.kdg.integration3.pawth.service.UserService;
 import be.kdg.integration3.pawth.service.tier.TierService;
 import lombok.RequiredArgsConstructor;
@@ -41,11 +42,15 @@ public class GlobalTierAdvice {
         Cache cache = cacheManager.getCache(cacheName);
         if (cache == null) return tierLimit;
 
-        User user = userService.getCurrentUser();
-        Cache.ValueWrapper wrapper = cache.get(user.getId());
-        int count = (wrapper != null && wrapper.get() instanceof Integer i) ? i : 0;
+        try {
+            User user = userService.getCurrentUser();
+            Cache.ValueWrapper wrapper = cache.get(user.getId());
+            int count = (wrapper != null && wrapper.get() instanceof Integer i) ? i : 0;
 
-        return Math.max(tierLimit - count, 0);
+            return Math.max(tierLimit - count, 0);
+        } catch (UserNotFoundException e) {
+            return tierLimit;
+        }
     }
 
 }
