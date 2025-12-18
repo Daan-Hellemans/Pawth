@@ -27,7 +27,7 @@ public class OrderController {
         Order order = new Order();
         order.setPaid(false);
         model.addAttribute("order", order);
-        return "order";
+        return "subscriptions/order";
     }
 
     @PostMapping("/order-station")
@@ -41,7 +41,7 @@ public class OrderController {
 
     @GetMapping("/order-confirmation")
     public String showOrderConfirmation() {
-        return "order-confirmation";
+        return "subscriptions/order-confirmation";
     }
 
 }

@@ -62,7 +62,7 @@ public class RouteController {
         List<Dog> dogs = dogService.getCurrentUsersDogs();
         model.addAttribute("dogs", dogs);
 
-        return "route-distance-form";
+        return "route/route-distance-form";
     }
 
     /** @deprecated */
@@ -81,7 +81,7 @@ public class RouteController {
 
         model.addAttribute("form", form);
         model.addAttribute("route", route);
-        return "generatingRoute";
+        return "generating-route";
     }
 
     /** @deprecated */
@@ -107,7 +107,7 @@ public class RouteController {
         model.addAttribute("form", form);
         model.addAttribute("route", route);
         model.addAttribute("dogId", dogId);
-        return "generatingRoute";
+        return "generating-route";
     }
 
     @PawthLimitedFeature(value = "maxRoutes", cacheName = "dailyRouteGenerations")
@@ -127,7 +127,7 @@ public class RouteController {
         model.addAttribute("form", form);
         model.addAttribute("route", route);
         model.addAttribute("dogId", dogId);
-        return "generatingRoute";
+        return "generating-route";
     }
 
     @PawthLimitedFeature(value = "maxWalks", cacheName = "dailyWalkGenerations")
@@ -146,8 +146,14 @@ public class RouteController {
         } else {
             walkedRoute.setConditions(RouteConditions.valueOf(routeViewModel.getConditions()));
         }
-        walkedRoute.setLatitude(routeViewModel.getLatitude());
-        walkedRoute.setLongitude(routeViewModel.getLongitude());
+        if(routeViewModel.getLatitude() != null || routeViewModel.getLongitude() != null) {
+            walkedRoute.setLatitude(routeViewModel.getLatitude());
+            walkedRoute.setLongitude(routeViewModel.getLongitude());
+        } else {
+            walkedRoute.setLatitude(51.1993385);
+            walkedRoute.setLongitude(4.3801327);
+        }
+
 
         if (routeViewModel.getLegs() != null) {
             List<Leg> legs = routeViewModel.getLegs().stream().map(legVM -> {
@@ -192,13 +198,13 @@ public class RouteController {
         if (route == null)
             return "redirect:/route/generate";
         model.addAttribute("route", route);
-        return "track-walk";
+        return "route/track-walk";
     }
 
     @GetMapping("/walk/{id}")
     public String showWalkFeedback(@PathVariable("id") Long id, Model model) {
         model.addAttribute("walkId", id);
-        return "walkFeedback";
+        return "walk-feedback";
     }
 
     @PostMapping("/walk/{id}/feedback")

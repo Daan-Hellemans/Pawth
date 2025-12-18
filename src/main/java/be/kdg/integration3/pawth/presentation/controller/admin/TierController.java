@@ -24,14 +24,14 @@ public class TierController {
     public String showAllTiers(Model model) {
         model.addAttribute("tiers", tierService.getAllTiers());
         log.info("Showing all tiers available");
-        return "tiers/all-tiers";
+        return "admin/tiers/all-tiers";
     }
 
     @GetMapping("/create")
     public String showCreateTierForm(Model model) {
         model.addAttribute("tierForm", new TierForm());
         log.info("Admin fetched create tier form");
-        return "tiers/create-tier";
+        return "admin/tiers/create-tier";
     }
 
     @PostMapping("/create")
@@ -39,7 +39,7 @@ public class TierController {
                             BindingResult result, Model model) {
         if (result.hasErrors()) {
             model.addAttribute("tierForm", tierForm);
-            return "tiers/create-tier";
+            return "admin/tiers/create-tier";
         }
 
         Long tierId = tierService.createTier(tierForm);
@@ -53,7 +53,7 @@ public class TierController {
         TierForm tierForm = tierService.getTierAsForm(id);
         model.addAttribute("tierForm", tierForm);
         model.addAttribute("tierId", id);
-        return "tiers/edit-tier";
+        return "admin/tiers/edit-tier";
     }
 
     @PostMapping("/edit/{id}")
@@ -63,7 +63,7 @@ public class TierController {
         if (result.hasErrors()) {
             model.addAttribute("tierForm", tierForm);
             model.addAttribute("tierId", id);
-            return "tiers/edit-tier";
+            return "admin/tiers/edit-tier";
         }
 
         tierService.updateTier(id, tierForm);

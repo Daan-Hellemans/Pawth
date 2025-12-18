@@ -92,7 +92,6 @@ public class RouteServiceImpl implements RouteService {
     @Transactional
     public WalkedRoute findById(Long id) {
         WalkedRoute wr = routeRepository.findById(id);
-        // Initialize legs and steps (lazy collections)
         wr.getLegs().size();
         wr.getLegs().forEach(leg -> leg.getSteps().size());
         return wr;
@@ -124,8 +123,8 @@ public class RouteServiceImpl implements RouteService {
     @Override
     @Transactional
     public WalkedRoute saveRoute(WalkedRoute route) {
-        // For now associate all current user's dogs
-        route.setDogs(new ArrayList<>(userService.getCurrentUser().getDogs()));
+//        // For now associate all current user's dogs
+//        route.setDogs(new ArrayList<>(userService.getCurrentUser().getDogs()));
         return routeRepository.save(route);
     }
 }

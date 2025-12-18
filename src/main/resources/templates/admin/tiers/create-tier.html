@@ -12,7 +12,7 @@
     <div class="container">
         <h1>Create New Package Tier</h1>
 
-        <form th:action="@{/templates/admin/tiers/create}" th:object="${tierForm}" method="post" class="mt-3">
+        <form th:action="@{/tiers/create}" th:object="${tierForm}" method="post" class="mt-3">
 
             <input type="hidden" name="_csrf" th:if="${_csrf}" th:value="${_csrf.token}"/>
             <div class="mb-3">

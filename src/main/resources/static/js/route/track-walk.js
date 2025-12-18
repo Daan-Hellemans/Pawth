@@ -325,6 +325,7 @@ function stopTracking() {
 
 function buildLegsFromPositions(pos) {
     const legMap = new Map();
+    const builtLegs = [];
 
     pos.forEach(p => {
         const legIndex = p.leg || 1;
@@ -340,8 +341,8 @@ function buildLegsFromPositions(pos) {
         console.log("step");
         const steps = legPositions.map((p,idx) => ({
             distance: idx===0 ? 0 : p.cumulativeDistance - legPositions[idx-1].cumulativeDistance,
-            type: "ROAD",
-            isLit: true,
+            type: p.stepType || "ROAD",
+            isLit: p.stepType === "ROAD",
             latitude: p.lat,
             longitude: p.lng
         }));
@@ -413,7 +414,6 @@ legBtn.addEventListener('click', () => {
     if (currentLeg === 1) {
         stopTracking();
 
-        //document.getElementById("stepsLeg1").value = JSON.stringify(positions);
         currentLeg = 2;
         currentStepIndex = 0;
         legEl.textContent = "Leg 2 / 2";

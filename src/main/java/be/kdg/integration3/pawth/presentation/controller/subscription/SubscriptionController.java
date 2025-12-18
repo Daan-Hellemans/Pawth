@@ -38,7 +38,7 @@ public class SubscriptionController {
         model.addAttribute("tiers", tiers);
         model.addAttribute("stationPrice", WeatherStation.PRICE);
         model.addAttribute("currentSubscription", subscriptionService.getCurrentSubscription(userId));
-        return "subscription";
+        return "subscriptions/subscription";
     }
 
     @PostMapping("/request/{tierId}")
@@ -51,14 +51,14 @@ public class SubscriptionController {
 
     @GetMapping("/pending")
     public String pendingPage() {
-        return "subscriptionPending";
+        return "subscription-pending";
     }
 
     @GetMapping("/cancel")
     public String cancelSubscriptionPage(Model model) {
         Long userId = userService.getCurrentUser().getId();
         model.addAttribute("currentSubscription", subscriptionService.getCurrentSubscription(userId));
-        return "subscriptionCancel";
+        return "subscription-cancel";
     }
 
     @PostMapping("/cancel")

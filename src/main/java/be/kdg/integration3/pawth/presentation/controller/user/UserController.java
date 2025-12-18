@@ -46,7 +46,7 @@ public class UserController {
 
         log.info("Fetched user profile");
 
-        return "user";
+        return "users/user";
     }
 
     @PostMapping("/profile/edit")
@@ -69,7 +69,7 @@ public class UserController {
             model.addAttribute("timezones", getEuropeanTimezones());
             model.addAttribute("userForm", form);
 
-            return "user";
+            return "users/user";
         }
 
         UserPreferences existingPrefs = userService.getCurrentUser().getPreferences();

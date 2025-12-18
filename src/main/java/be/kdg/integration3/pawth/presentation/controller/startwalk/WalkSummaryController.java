@@ -30,6 +30,6 @@ public class WalkSummaryController {
         WalkSummary summary = walkSummaryService.getWalkSummary(walkId);
         model.addAttribute("summary", summary);
         log.info("Walk summary showing");
-        return "walk-summary";
+        return "route/walk-summary";
     }
 }

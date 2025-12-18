@@ -49,7 +49,7 @@ public class PreferencesController {
 
         log.info("User preferences fetched");
 
-        return "user-preferences";
+        return "users/user-preferences";
     }
 
     @PostMapping
@@ -64,7 +64,7 @@ public class PreferencesController {
         }
 
         if (result.hasErrors()) {
-            return "user-preferences";
+            return "users/user-preferences";
         }
 
         log.info("User preferences saved/updated");

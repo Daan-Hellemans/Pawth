@@ -39,7 +39,7 @@ public class StatsPageController {
         model.addAttribute("startDate", startDate);
         model.addAttribute("endDate", endDate);
         log.info("Requested main stats page.");
-        return "statisticsMain";
+        return "statistics-main";
     }
 }
 

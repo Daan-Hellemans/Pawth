@@ -5,7 +5,7 @@
       lang="en">
 
 <head>
-    <title>All Tiers - Pawth</title>
+    <title>All Tiers</title>
     <link rel="stylesheet" th:href="@{/style/history/history.css}">
     <link rel="stylesheet" th:href="@{/style/admin/all-tiers.css}">
 </head>
@@ -17,7 +17,7 @@
         <h1>Package Tiers</h1>
 
         <div class="mb-3">
-            <a class="btn" th:href="@{/templates/admin/tiers/create}">Create New Tier</a>
+            <a class="btn" th:href="@{/tiers/create}">Create New Tier</a>
         </div>
 
         <table id="table">
@@ -62,11 +62,11 @@
 
                 <td data-label="Actions">
                     <a class="btn"
-                       th:href="@{/templates/admin/tiers/edit/{id}(id=${tier.id})}">
+                       th:href="@{/tiers/edit/{id}(id=${tier.id})}">
                         <i class="bi bi-pencil-square fs-5"></i>
                     </a>
 
-                    <form th:action="@{/templates/admin/tiers/delete/{id}(id=${tier.id})}"
+                    <form th:action="@{/tiers/delete/{id}(id=${tier.id})}"
                           method="post"
                           style="display:inline;">
                         <button class="btn"

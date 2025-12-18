@@ -1,13 +1,9 @@
 package be.kdg.integration3.pawth.presentation.controller.admin;
 
 import be.kdg.integration3.pawth.domain.subscription.Subscription;
-import be.kdg.integration3.pawth.service.SubscriptionService;
 import org.springframework.security.access.prepost.PreAuthorize;
 import lombok.extern.slf4j.Slf4j;
-import be.kdg.integration3.pawth.domain.user.User;
-import be.kdg.integration3.pawth.domain.user.UserType;
 import be.kdg.integration3.pawth.service.subscriptions.SubscriptionService;
-import be.kdg.integration3.pawth.service.users.UserService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
