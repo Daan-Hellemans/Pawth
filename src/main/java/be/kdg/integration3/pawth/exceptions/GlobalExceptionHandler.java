@@ -1,9 +1,13 @@
 package be.kdg.integration3.pawth.exceptions;
 
+
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.ui.Model;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
+
+import java.util.NoSuchElementException;
 
 @Slf4j
 @ControllerAdvice
@@ -36,6 +40,29 @@ public class GlobalExceptionHandler {
         model.addAttribute("signupErrorMessage", ex.getMessage());
         return "login";
     }
+    @ExceptionHandler(NoSuchElementException.class)
+    public String handleNoSuchElement(NoSuchElementException ex) {
+        log.warn("Resource not found: {}", ex.getMessage());
+        return "redirect:/error/404";
+    }
+
+    @ExceptionHandler(IllegalArgumentException.class)
+    public String handleIllegalArgument(IllegalArgumentException ex, Model model) {
+        log.warn("Illegal argument: {}", ex.getMessage());
+        model.addAttribute("error", ex.getMessage());
+        return "error";
+    }
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public String handleValidationErrors(MethodArgumentNotValidException ex, Model model) {
+        String errorMessage = ex.getBindingResult().getFieldErrors().stream()
+                .map(err -> err.getField() + ": " + err.getDefaultMessage())
+                .reduce("", (a,b) -> a + "; " + b);
+        log.warn("Validation error: {}", errorMessage);
+        model.addAttribute("signupError", true);
+        model.addAttribute("signupErrorMessage", errorMessage);
+        return "login";
+    }
+
 
     @ExceptionHandler(RouteGenerationException.class)
     public String handleRouteGenerationFailed(

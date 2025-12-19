@@ -28,7 +28,7 @@ public class WeatherServiceSteps {
     private WeatherRecord resultWeather;
 
     @Given("a weather station exists with device UID {string}")
-    public void a_station_exists_with_uid(String uid) {
+    public void aStationExistsWithUid(String uid) {
         weatherRepository = mock(WeatherRepository.class);
         weatherStationRepository = mock(WeatherStationRepository.class);
         weatherService = new WeatherServiceImpl(weatherRepository, weatherStationRepository);
@@ -41,7 +41,7 @@ public class WeatherServiceSteps {
     }
 
     @Given("the station has a latest weather record with temperature {int}")
-    public void the_station_has_latest_weather(int temp) {
+    public void theStationHasLatestWeather(int temp) {
         weatherRecord = new WeatherRecord();
         weatherRecord.setTemperatureCelsius(temp);
         weatherRecord.setTimestamp(LocalDateTime.now());
@@ -51,19 +51,19 @@ public class WeatherServiceSteps {
     }
 
     @When("I request the latest weather for device UID {string}")
-    public void i_request_latest_weather(String uid) {
+    public void iRequestLatestWeather(String uid) {
         resultWeather = weatherService.getLatestWeather(uid);
     }
 
     @Then("the returned temperature should be {int}")
-    public void temperature_should_be(int expected) {
+    public void temperatureShouldBe(int expected) {
         assertThat(resultWeather).isNotNull();
         assertThat(resultWeather.getTemperatureCelsius()).isEqualTo(expected);
     }
 
 
     @Given("a weather station exists with activation code {string}")
-    public void station_exists_with_activation_code(String code) {
+    public void stationExistsWithActivationCode(String code) {
         weatherRepository = mock(WeatherRepository.class);
         weatherStationRepository = mock(WeatherStationRepository.class);
         weatherService = new WeatherServiceImpl(weatherRepository, weatherStationRepository);
@@ -76,12 +76,12 @@ public class WeatherServiceSteps {
     }
 
     @Given("the station is not yet registered")
-    public void the_station_not_registered() {
+    public void stationNotRegistered() {
         station.setRegisteredUser(null);
     }
 
     @Given("no weather station exists with activation code {string}")
-    public void no_station_with_activation_code(String code) {
+    public void noStationWithActivationCode(String code) {
         weatherRepository = mock(WeatherRepository.class);
         weatherStationRepository = mock(WeatherStationRepository.class);
         weatherService = new WeatherServiceImpl(weatherRepository, weatherStationRepository);
@@ -91,28 +91,27 @@ public class WeatherServiceSteps {
     }
 
     @Given("the station is already registered by user {string}")
-    public void station_already_registered(String username) {
+    public void stationAlreadyRegistered(String username) {
         User existingUser = new User();
         existingUser.setUsername(username);
         station.setRegisteredUser(existingUser);
     }
 
-    @When("I activate the station with code {string} for user {string}")
-    public void i_activate_station(String code, String username) {
+    @When("I activate the station with code {string} for user {string} at latitude {double} and longitude {double}")
+    public void iActivateStation(String code, String username, double latitude, double longitude) {
         testUser = new User();
         testUser.setUsername(username);
-        //TODO: Change this to allow for new parameters of activateStation
-        activationResult = weatherService.activateStation(code, 4.4025, 51.2194, testUser);
+        activationResult = weatherService.activateStation(code, longitude, latitude, testUser);
     }
 
     @Then("the activation result should be true")
-    public void activation_true() {
+    public void activationTrue() {
         assertThat(activationResult).isTrue();
         verify(weatherStationRepository, times(1)).save(station);
     }
 
     @Then("the activation result should be false")
-    public void activation_false() {
+    public void activationFalse() {
         assertThat(activationResult).isFalse();
         verify(weatherStationRepository, never()).save(Mockito.any());
     }
