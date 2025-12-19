@@ -49,25 +49,40 @@ spring.datasource.password=Hi5Labs
 
 ## Dependencies
 
-The project uses the following non-standard libraries and services:
-
-- **Spring Boot Web / Spring MVC**  
-  Used to expose REST endpoints and render the dashboard, and to call external APIs via `RestTemplate`.
-
-- **Spring Data JPA (Hibernate)**  
-  Used to map domain entities (`Weather`, `WeatherStation`) to PostgreSQL tables and to write repository interfaces like `WeatherRepository` and `WeatherStationRepository` instead of raw SQL.
-
-- **PostgreSQL JDBC driver**  
-  Required for connecting the Spring Boot application to the PostgreSQL database that stores weather readings and station metadata.
-
-- **Lombok**  
-  Used for annotations such as `@Data` on entities to generate getters, setters, and boilerplate methods, improving readability and reducing code size.
-
-- **OpenWeather One Call API 3.0** (external service)  
-  Used to retrieve current and forecast weather data for validating sensor readings and enhancing route logic.
-
-- **Thymeleaf**  
-  Used to render the web dashboard that shows the latest weather readings retrieved from the database.
+### Libraries
+- **Spring Boot Web / Spring MVC**
+Exposes REST endpoints, renders the dashboard, and calls external APIs via RestTemplate.
+- **Spring Data JPA (Hibernate)**
+Maps domain entities (Weather, WeatherStation) to PostgreSQL tables and provides repository interfaces like WeatherRepository and WeatherStationRepository for database operations without raw SQL.
+- **PostgreSQL JDBC Driver**
+Enables connection to the PostgreSQL database storing weather readings and station metadata.
+- **Lombok**
+Generates getters, setters, and other boilerplate code via annotations such as @Data to improve readability and reduce manual coding.
+- **Thymeleaf & Thymeleaf Layout Dialect**
+Renders web pages and supports reusable layouts for a consistent frontend design.
+- **Indriya (tech.units:indriya:2.2)**
+Handles unit conversions and measurements (e.g., temperature, pressure).
+- **Osmosis (com.github.openstreetmap:osmosis:0.48.3)**
+Tools for processing OpenStreetMap data for route management.
+- **ONNX Runtime (com.microsoft.onnxruntime:onnxruntime:1.18.0)**
+Supports AI inference using ONNX models.
+- **Validation & Security**
+  - spring-boot-starter-validation for validating incoming requests
+  - spring-boot-starter-security for authentication and authorization
+- **Testing Libraries**
+  - spring-boot-starter-test for JUnit testing
+  - io.cucumber:cucumber-java:6.10.4 for behavior-driven development tests
+  - net.java.dev.jna:jna-platform:5.13.0 for native access in tests
+  - junit-platform-launcher for JUnit runtime
+## Plugins
+- **java**
+  Standard Java plugin.
+- **org.springframework.boot** 
+  Spring Boot plugin for building and running the app.
+- **io.spring.dependency-management**
+  Manages Spring dependencies automatically.
+- **annotationProcessor (Lombok)**
+  Enables Lombok annotations to be processed at compile time.
 
 ---
 
