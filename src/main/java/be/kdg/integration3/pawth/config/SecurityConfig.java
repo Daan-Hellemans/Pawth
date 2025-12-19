@@ -43,6 +43,7 @@ public class SecurityConfig {
                             .requestMatchers(
                                     "/",
                                     "/start",
+                                    "/team",
                                     "/auth/**",
                                     "/js/**",
                                     "/script/**",
