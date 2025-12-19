@@ -28,6 +28,9 @@ public class WebConfig implements WebMvcConfigurer {
 
         registry.addResourceHandler("/images/dogs/**")
                 .addResourceLocations("file:uploads/images/dogs/");
+
+        registry.addResourceHandler("/images/users/presets/**")
+                .addResourceLocations("classpath:/static/images/users/presets/");
     }
 
     @Override

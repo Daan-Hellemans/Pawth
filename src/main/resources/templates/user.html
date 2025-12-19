@@ -5,7 +5,7 @@
       lang="en">
 
 <head>
-    <title th:text="${currentUser.username}">User</title>
+    <title th:text="${currentUser.name}">User</title>
     <link rel="stylesheet" th:href="@{/style/profile.css}">
     <script defer th:src="@{/js/user-profile.js}"></script>
 
@@ -43,7 +43,7 @@
 
                     <div class="card-img">
                         <img id="mainUserAvatar"
-                             th:src="${userForm.profilePictureUrl != null ? '/images/' + userForm.profilePictureUrl : '/images/placeholder_user.jpg'}"
+                             th:src="${userForm.profilePictureUrl != null ? '/images/' + userForm.profilePictureUrl : '/images/users/presets/default.jpg'}"
                              alt="user avatar" class="avatar-img">
                         <button type="button" id="changeAvatarBtn"
                                 data-bs-toggle="modal" data-bs-target="#avatarModal"
@@ -217,18 +217,11 @@
                             <div class="d-flex flex-wrap justify-content-center gap-3">
                                 <img th:each="avatar : ${avatars}"
                                      th:src="@{/images/{path}(path=${avatar})}"
-                                     th:attr="data-avatar=@{/images/{path}(path=${avatar})},data-avatar-value=${avatar},
-                                              data-bs-title=${#strings.replace(avatar, 'users/presets/', '')}"
+                                     th:attr="data-avatar=@{/images/{path}(path=${avatar})},data-avatar-value=${avatar}"
                                      class="rounded-circle border avatar-option" alt="Avatar Preset"
                                      onclick="selectAvatar(this)" />
                             </div>
                             <input type="hidden" id="avatarUrlInput" name="avatarUrl">
-                        </div>
-
-                        <div class="mb-2 px-2 text-center">
-                            <label class="form-label fw-semibold">Or upload your own:</label>
-                            <input type="file" id="customAvatarInput" name="customAvatar"
-                                   accept="image/*" class="form-control">
                         </div>
 
                         <div class="modal-footer d-flex flex-column">
