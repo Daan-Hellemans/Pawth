@@ -22,11 +22,6 @@ public class WeatherConditionCalculatorImpl implements WeatherCalculatorService 
     }
 
     @Override
-    public RouteConditions getRouteConditions(WeatherStation station) {
-        return null;
-    }
-
-    @Override
     public RouteConditions getRouteConditions(List<WeatherRecord> allRecords) {
         if (allRecords == null || allRecords.isEmpty()) {
             logger.info("No weather station data found. Returning ACCEPTABLE.");

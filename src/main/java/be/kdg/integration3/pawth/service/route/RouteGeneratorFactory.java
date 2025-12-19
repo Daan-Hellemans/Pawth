@@ -47,8 +47,4 @@ public class RouteGeneratorFactory {
     public RouteGenerator createWeatherOnlyGenerator() {
         return new WeatherDecorator(baseGenerator, weatherCalculator, userService);
     }
-
-    public RouteGenerator createBasicGenerator() {
-        return baseGenerator;
-    }
 }

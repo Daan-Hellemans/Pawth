@@ -41,7 +41,6 @@
                 <strong>Note:</strong>
             </label>
 
-            <!-- READ-ONLY -->
             <div id="note-view" class="d-inline">
                 <span th:if="${walk.note != null and !walk.note.isEmpty()}" th:text="${walk.note}"></span>
                 <em th:if="${walk.note == null or walk.note.isEmpty()}" class="text-muted">No note added.</em>
@@ -51,7 +50,6 @@
                 <i class="bi bi-pencil-square m-0 fs-6"></i>
             </button>
 
-            <!-- WRITE-ONLY -->
             <form method="post" class="d-flex flex-column gap-2 mt-1 d-none" id="note-form"
                   th:action="@{/history/{id}/edit-note(id=${walk.id})}">
 

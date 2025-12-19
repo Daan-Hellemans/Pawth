@@ -6,7 +6,6 @@
 <head>
     <title th:text="${fullDog.name}">Dog</title>
     <link rel="stylesheet" th:href="@{/style/dogs/dog-profile.css}">
-<!--    <link rel="stylesheet" th:href="@{/style/add-new-dog.css}">-->
     <script defer th:src="@{/js/dogs/dog-profile.js}"></script>
     <link rel="stylesheet" th:href="@{/style/profile.css}">
 </head>
@@ -14,7 +13,6 @@
 <main layout:fragment="content">
     <div class="container pt-4">
 
-        <!-- RETURN BACK LINK -->
         <div class="text-center mb-3">
             <a th:href="@{/dog/all-dogs}" class="back-button">
                 <i class="bi bi-arrow-left"></i> Back to all
@@ -23,17 +21,14 @@
 
         <form th:action="@{'/dog/' + ${dogId} + '/edit'}" method="post" th:object="${fullDog}">
 
-            <!-- CSRF TOKEN + AUTOMATIC EDIT MODE -->
             <input type="hidden" name="_csrf" th:if="${_csrf}" th:value="${_csrf.token}">
             <script th:if="${#fields.hasAnyErrors()}">window.hasFormErrors = true;</script>
 
             <h2 class="display-6 mb-4 text-center text-white" th:text="${fullDog.name} + '\'s Profile'"></h2>
 
-            <!-- TOP CARD: DOG'S PERSONAL INFO -->
             <div class="d-flex justify-content-center">
                 <div class="dog-card-wrapper shadow-sm text-decoration-none text-dark mb-5 d-flex max-width-32 bg-paper rounded-3 overflow-hidden">
 
-                    <!-- AVATAR IMAGE -->
                     <div class="dog-card-img position-relative col-5">
                         <img id="mainDogAvatar" th:src="${fullDog.avatarUrl != null ? '/images/' + fullDog.avatarUrl : '/images/dogs/presets/paw.jpg'}"
                              alt="dog avatar" class="dog-avatar-img">
@@ -48,28 +43,24 @@
                     <div class="flex-grow-1 p-2 bg-paper d-flex flex-column col-7">
                         <div id="editDogForm" class="card-body text-secondary mb-0">
 
-                            <!-- NAME -->
                             <div class="form-floating mb-2">
                                 <input type="text" th:field="*{name}" maxlength="32" placeholder="Name" class="form-control" id="name" required disabled>
                                 <label for="name">Name <span class="text-danger">*</span></label>
                                 <div class="text-danger small" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
                             </div>
 
-                            <!-- BREED -->
                             <div class="form-floating mb-2">
                                 <input type="text" th:field="*{breed}" maxlength="32" placeholder="Breed" class="form-control" id="breed" disabled>
                                 <label for="breed">Breed</label>
                                 <div class="text-danger small" th:if="${#fields.hasErrors('breed')}" th:errors="*{breed}"></div>
                             </div>
 
-                            <!-- WEIGHT -->
                             <div class="form-floating mb-2">
                                 <input type="number" step="0.1" th:field="*{weight}" min="0.1" max="300" placeholder="Weight" class="form-control" id="weight" disabled>
                                 <label for="weight">Weight <span class="text-secondary">(kg)</span></label>
                                 <div class="text-danger small" th:if="${#fields.hasErrors('weight')}" th:errors="*{weight}"></div>
                             </div>
 
-                            <!-- SEX -->
                             <div class="form-floating mb-2">
                                 <select th:field="*{sex}" class="form-select" id="sex" disabled>
                                     <option value="" selected>–</option>
@@ -81,21 +72,18 @@
                                 <div class="text-danger small" th:if="${#fields.hasErrors('sex')}" th:errors="*{sex}"></div>
                             </div>
 
-                            <!-- AGE (READ-ONLY) -->
                             <div class="form-floating mb-2" id="ageWrapper">
                                 <input type="text" class="form-control" id="age" disabled
                                        th:value="${fullDog.birthdate != null ? T(java.time.Period).between(fullDog.birthdate, T(java.time.LocalDate).now()).getYears() : '—'} + ' y.o.'">
                                 <label for="age">Age</label>
                             </div>
 
-                            <!-- BIRTHDATE (WRITE-ONLY) -->
                             <div class="form-floating mb-2 d-none" id="birthdateWrapper">
                                 <input type="date" class="form-control" th:field="*{birthdate}" placeholder="Birthdate" id="birthdate">
                                 <label for="birthdate">Birthdate</label>
                                 <div class="text-danger small" th:if="${#fields.hasErrors('birthdate')}" th:errors="*{birthdate}"></div>
                             </div>
 
-                            <!-- CONTROL BUTTONS -->
                             <div class="d-flex justify-content-end align-bottom gap-2">
 
                                 <button type="button" id="editBtn"
@@ -130,12 +118,10 @@
                 th:text="${fullDog.sex == null ? 'Its' : (fullDog.sex.name() == 'M' ? 'His' : (fullDog.sex.name() == 'F' ? 'Her' : 'Their'))} + ' Preferences'">
             </h3>
 
-            <!-- BOTTOM CARD: DOG'S WALK PREFERENCES -->
             <div class="d-flex justify-content-center">
                 <div class="rounded-3 p-3 mb-5 max-width-32 m-0 my-auto" id="preferencesForm">
                     <div class="row g-2">
 
-                        <!-- WEEKLY GOAL (READ-ONLY) -->
                         <div class="col-12" id="weeklyGoalView">
                             <div class="form-floating">
                                 <input class="form-control" id="weekly-goal-whole" disabled
@@ -144,7 +130,6 @@
                             </div>
                         </div>
 
-                        <!-- WEEKLY GOAL (WRITE-ONLY) -->
                         <div class="col-12 d-none" id="weeklyGoalEdit">
                             <div class="input-group">
                                 <div class="form-floating">
@@ -165,7 +150,6 @@
                             <div class="text-danger small" th:if="${#fields.hasErrors('goalType')}" th:errors="*{goalType}"></div>
                         </div>
 
-                        <!-- ROUTE STYLE -->
                         <div class="col-12">
                             <div class="form-floating">
                                 <select class="form-select" th:field="*{routeStyle}" id="route-style" disabled>
@@ -179,7 +163,6 @@
                             </div>
                         </div>
 
-                        <!-- MAX DISTANCE -->
                         <div class="col-12 col-md-6">
                             <div class="input-group">
                                 <div class="form-floating flex-grow-1">
@@ -191,7 +174,6 @@
                             <div class="text-danger small" th:if="${#fields.hasErrors('maxDistance')}" th:errors="*{maxDistance}"></div>
                         </div>
 
-                        <!-- MAX DURATION -->
                         <div class="col-12 col-md-6">
                             <div class="input-group">
                                 <div class="form-floating flex-grow-1">
@@ -213,7 +195,6 @@
 
     </div>
 
-    <!-- DELETE CONFIRMATION -->
     <div class="modal fade" id="confirmDeleteModal" tabindex="-1" aria-labelledby="confirmDeleteLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
@@ -235,7 +216,6 @@
         </div>
     </div>
 
-    <!-- AVATAR MODAL (POP-UP) -->
     <div class="modal fade" id="avatarModal" tabindex="-1">
         <div class="modal-dialog modal-dialog-centered">
             <form th:action="@{'/dog/' + ${dogId} + '/edit-avatar'}" method="post" enctype="multipart/form-data">

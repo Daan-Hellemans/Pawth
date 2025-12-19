@@ -9,7 +9,6 @@ import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 import java.time.Duration;
 import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 import java.util.List;
 
 @Entity
@@ -64,10 +63,4 @@ public class WalkedRoute {
         long seconds = totalSeconds % 60;
         return String.format("%02d:%02d:%02d", hours, minutes, seconds);
     }
-
-    public String getFormattedDate() {
-        if (startedAt == null) return "";
-        return startedAt.format(DateTimeFormatter.ofPattern("dd MMM yyyy HH:mm"));
-    }
-
 }

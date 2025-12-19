@@ -18,7 +18,6 @@ import be.kdg.integration3.pawth.service.route.RouteGeneratorFactory;
 import jakarta.transaction.Transactional;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
-import java.util.ArrayList;
 
 @Slf4j
 @Service
@@ -115,16 +114,9 @@ public class RouteServiceImpl implements RouteService {
         routeRepository.save(route);
     }
 
-    private boolean shouldUsePreferences(UserPreferences userPrefs, DogPreferences dogPrefs) {
-        return (dogPrefs != null && dogPrefs.isApplicable())
-                || (userPrefs != null && userPrefs.isApplicable());
-    }
-
     @Override
     @Transactional
     public WalkedRoute saveRoute(WalkedRoute route) {
-//        // For now associate all current user's dogs
-//        route.setDogs(new ArrayList<>(userService.getCurrentUser().getDogs()));
         return routeRepository.save(route);
     }
 }

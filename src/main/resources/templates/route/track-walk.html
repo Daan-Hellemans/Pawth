@@ -25,7 +25,6 @@
     <div class="container d-flex justify-content-center align-items-start pt-2 pb-4">
         <div class="walk-card w-100 d-flex flex-column align-items-center">
 
-            <!-- MAP CONTAINER -->
             <div class="map-wrapper" id="map-preview">
                 <div id="live-instruction" class="fw-semibold">
                     Waiting for GPS...
@@ -40,9 +39,7 @@
                 </div>
             </div>
 
-            <!-- STATS + CONTROLS -->
             <div class="d-flex flex-column gap-3 align-items-center w-100">
-                <!-- CONTROLS -->
                 <div class="d-flex justify-content-center gap-4">
                     <input type="hidden" name="_csrf" th:if="${_csrf}" th:value="${_csrf.token}">
                     <button id="mainBtn">

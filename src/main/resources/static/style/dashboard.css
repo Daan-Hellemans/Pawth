@@ -233,6 +233,7 @@ main > .container {
     border: 3px solid #5ea7a6;
     max-height: 80vh;
     overflow-y: auto;
+    z-index: 67;
 }
 
 #sorting-list .btn {

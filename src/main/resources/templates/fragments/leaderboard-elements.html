@@ -1,4 +1,3 @@
-<!-- PAGINATION (provide 'page' & 'totalPages') -->
 <nav th:fragment="page-nav">
     <ul class="pagination mb-2">
         <li class="page-item" th:classappend="${page} == 0 ? 'disabled' : ''">
@@ -21,7 +20,6 @@
     </ul>
 </nav>
 
-<!-- SORT ORDER TOGGLE BUTTONS: numerical, alphabetical, lifeline -->
 <div th:fragment="sort-num">
     <button type="button" class="btn btn-secondary-outline px-1 py-0 sort-toggle" data-sort="desc">
         <i class="bi bi-sort-down"></i>
@@ -38,7 +36,6 @@
     </button>
 </div>
 
-<!-- SORT FILTER FIELDS/CARDS (draggable) -->
 <ol>
     <li th:fragment="list-item(id, sortType, title)" th:id="|li-${id}|" class="list-group-item p-1 px-2 d-inline-flex align-items-center gap-1">
         <span class="order-number badge bg-warning"></span>

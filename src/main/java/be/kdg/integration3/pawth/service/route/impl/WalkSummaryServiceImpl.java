@@ -1,7 +1,8 @@
-package be.kdg.integration3.pawth.service.route;
+package be.kdg.integration3.pawth.service.route.impl;
 
 import be.kdg.integration3.pawth.presentation.viewmodel.route.WalkSummary;
 import be.kdg.integration3.pawth.repository.route.WalkedRouteRepository;
+import be.kdg.integration3.pawth.service.route.WalkSummaryService;
 import org.springframework.stereotype.Service;
 import java.util.List;
 

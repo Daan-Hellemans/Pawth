@@ -81,7 +81,7 @@ public class RouteController {
 
         model.addAttribute("form", form);
         model.addAttribute("route", route);
-        return "generating-route";
+        return "route/generating-route";
     }
 
     /** @deprecated */
@@ -107,7 +107,7 @@ public class RouteController {
         model.addAttribute("form", form);
         model.addAttribute("route", route);
         model.addAttribute("dogId", dogId);
-        return "generating-route";
+        return "route/generating-route";
     }
 
     @PawthLimitedFeature(value = "maxRoutes", cacheName = "dailyRouteGenerations")
@@ -127,7 +127,7 @@ public class RouteController {
         model.addAttribute("form", form);
         model.addAttribute("route", route);
         model.addAttribute("dogId", dogId);
-        return "generating-route";
+        return "route/generating-route";
     }
 
     @PawthLimitedFeature(value = "maxWalks", cacheName = "dailyWalkGenerations")
@@ -204,7 +204,7 @@ public class RouteController {
     @GetMapping("/walk/{id}")
     public String showWalkFeedback(@PathVariable("id") Long id, Model model) {
         model.addAttribute("walkId", id);
-        return "walk-feedback";
+        return "route/walk-feedback";
     }
 
     @PostMapping("/walk/{id}/feedback")

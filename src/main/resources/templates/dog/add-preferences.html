@@ -13,7 +13,6 @@
 <main layout:fragment="content">
     <div class="container min-vh-100 d-flex flex-column align-items-center justify-content-start pt-4" id="main">
 
-        <!-- SKIP PREFERENCES LINK -->
         <div class="text-center mb-3">
             <a th:href="@{/dog/all-dogs}" class="skip-button">
                 Skip <i class="bi bi-arrow-right"></i>
@@ -26,14 +25,12 @@
         <form th:action="@{'/dog/' + ${dogId} + '/preferences'}" th:object="${preferences}"
               method="post" class="mx-auto w-100 d-flex flex-column align-items-center max-width-24">
 
-            <!-- CSRF TOKEN -->
             <input type="hidden" name="_csrf" th:if="${_csrf}" th:value="${_csrf.token}">
 
             <div class="alert alert-danger mb-4 rounded" th:if="${#fields.hasAnyErrors()}">
                 Please correct the highlighted errors.
             </div>
 
-            <!-- WEEKLY GOAL + ITS TYPE -->
             <div class="row g-2 input-group mb-4 w-100">
                 <div class="form-floating px-0">
                     <input type="number" class="form-control" th:field="*{weeklyGoal}"
@@ -52,7 +49,6 @@
                 <div class="text-danger small" th:if="${#fields.hasErrors('goalType')}" th:errors="*{goalType}"></div>
             </div>
 
-            <!-- ROUTE STYLE -->
             <div class="form-floating mb-4 w-100">
                 <select class="form-select" th:field="*{routeStyle}" id="route-style">
                     <option value="" selected>—</option>
@@ -64,21 +60,18 @@
                 <div class="text-danger small" th:if="${#fields.hasErrors('routeStyle')}" th:errors="*{routeStyle}"></div>
             </div>
 
-            <!-- MAX DISTANCE -->
             <div class="form-floating mb-4 w-100">
                 <input type="number" class="form-control" min="0" max="141600" th:field="*{maxDistance}" placeholder="Max distance" id="max-distance">
                 <label for="max-distance">Max distance <span class="text-secondary">(in meters)</span></label>
                 <div class="text-danger small" th:if="${#fields.hasErrors('maxDistance')}" th:errors="*{maxDistance}"></div>
             </div>
 
-            <!-- MAX DURATION -->
             <div class="form-floating mb-4 w-100">
                 <input type="number" class="form-control" min="0" max="1440" th:field="*{maxDuration}" placeholder="Max duration" id="max-duration">
                 <label for="max-duration">Max duration <span class="text-secondary">(minutes)</span></label>
                 <div class="text-danger small" th:if="${#fields.hasErrors('maxDuration')}" th:errors="*{maxDuration}"></div>
             </div>
 
-            <!-- SUBMIT FORM 2/2 -->
             <button type="submit" class="btn btn-light rounded-pill px-5 py-2 fw-semibold mb-4">
                 Save
             </button>

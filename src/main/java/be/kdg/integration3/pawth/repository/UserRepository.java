@@ -18,14 +18,6 @@ public interface UserRepository extends JpaRepository<User, Long> {
     boolean existsByUsername(String username);
     boolean existsByEmail(String email);
 
-    @Query("""
-                SELECT u FROM User u
-                LEFT JOIN FETCH u.weatherStation ws
-                LEFT JOIN FETCH ws.records
-                WHERE u.username = :username
-            """)
-    Optional<User> findUserWithWeatherAndRecords(@Param("username") String username);
-
     @Modifying
     @Query(value= """
         UPDATE vw_user_profile

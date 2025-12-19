@@ -63,11 +63,6 @@ public class SubscriptionServiceImpl implements SubscriptionService {
         subscriptionRepository.modifyStatus(subscription.getId());
     }
 
-    @Transactional
-    public void deleteSubscription(Long id) {
-        subscriptionRepository.deleteById(id);
-    }
-
     @Override
     @Transactional
     public void cancelSubscription(Long userId) {
@@ -84,6 +79,7 @@ public class SubscriptionServiceImpl implements SubscriptionService {
         Subscription saved = subscriptionRepository.save(subscription);
         userRepository.setSubscriptionForUser(userId, saved.getId());
     }
+
     @Override
     public Subscription getCurrentSubscription(Long userId) {
         User user = userRepository.findById(userId)
@@ -101,6 +97,5 @@ public class SubscriptionServiceImpl implements SubscriptionService {
         }
         return subscription;
     }
-
 
 }
