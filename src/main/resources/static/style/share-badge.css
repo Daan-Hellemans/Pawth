@@ -1,0 +1,8 @@
+.achievement-image-container {
+    margin: 1rem 0;
+}
+
+.achievement-image {
+    max-width: 200px;
+    height: auto;
+}

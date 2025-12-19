@@ -53,10 +53,10 @@
                                     See public weather, just in case.
                                 </li>
                                 <li class="list-group-item py-1" th:if="${!tier.adsRequired}">
-                                    <span class="icon-stack position-relative d-inline-block" style="width: 1em; height: 1em">
-                                        <i class="bi bi-badge-ad-fill text-secondary position-absolute top-0 start-0"></i>
-                                        <i class="bi bi-slash-lg text-danger position-absolute top-0 start-0"></i>
-                                    </span>
+    <span class="icon-stack no-ads-icon">
+        <i class="bi bi-badge-ad-fill text-secondary"></i>
+        <i class="bi bi-slash-lg text-danger"></i>
+    </span>
                                     No ads!
                                 </li>
                                 <li class="list-group-item py-1" th:if="${tier.maxRoutes == 1}" title="Only 1 route per day!">

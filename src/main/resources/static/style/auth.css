@@ -187,3 +187,57 @@ input[type="text"], input[type="password"] {
     }
 }
 
+.form-check.form-switch {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 18px;
+}
+
+.form-check.form-switch .form-check-input {
+    width: 2rem;
+    height: 1rem;
+    border-radius: 1rem;
+    border: 1px solid #243634;
+    background-color: #47625f;
+    position: relative;
+    appearance: none;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.form-check.form-switch .form-check-input:checked {
+    background-color: #243634;
+}
+
+.form-check.form-switch .form-check-input::before {
+    content: '';
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    width: 0.85rem;
+    height: 0.85rem;
+    border-radius: 50%;
+    background-color: #ffffff;
+}
+
+.form-check.form-switch .form-check-input:checked::before {
+    transform: translateX(1rem);
+}
+
+.form-check.form-switch label {
+    cursor: pointer;
+    user-select: none;
+    font-size: 0.95rem;
+    color: #333;
+}
+
+.signup-title {
+    font-size: 1.6rem;
+}
+
+.password-info {
+    font-size: 0.9rem;
+    color: #555;
+    margin-top: 4px;
+}
