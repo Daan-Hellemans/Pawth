@@ -4,200 +4,211 @@
 
 - **Team name**: Hi5Labs
 - **Team members**:
-    - Alexandra Petre
-    - Ana-Maria Constantin
-    - Daan Hellemans
-    - Teodor Patsov
-    - Vivian Kinner
+  - Alexandra Petre
+  - Ana-Maria Constantin
+  - Daan Hellemans
+  - Teodor Patsov
+  - Vivian Kinner
 
 ---
 
 ## Installation & Configuration
 
+### IMPORTANT INFORMATION
+- This application requires access to the **KdG network (on-campus or via VPN)**.
+- By default, the application uses **HTTPS (port 443)** to ensure that GPS works. You may access it on port 80, but functionality will be limited.
+
+### Network Requirements
+
+- **Server IP**: `10.134.178.170`
+- **Services requiring network access**:
+  - Database: PostgreSQL at `10.134.178.170:5432`
+  - OSRM Routing: `10.134.178.170:5000`
+  - Web application: `https://10.134.178.170:443`
+
 ### Prerequisites
 
-- Java 17 or higher installed and configured in `JAVA_HOME` (server uses OpenJDK 17).
-- PostgreSQL database available (default port `5432`).
+- **Java 21** or higher installed (project uses Java 21).
+- PostgreSQL database (default port `5432`).
 - Git client and access to the project repository.
-- Maven or Gradle (depending on your build setup).
-- Access to the Pawth database credentials (user `pawthuser`).
+- Gradle (project uses Gradle with Kotlin DSL).
 
-### Backend (Spring Boot)
+### Local Setup
 
-1. Clone the Spring Boot repository:
+To run Pawth locally, you can follow these steps:
+
+1. Clone the repository:
 ```bash
-git clone https://gitlab.com/kdg-ti/integration-2.1/25-26/team-20-pawth/spring-boot.git
+git clone <repository-url>
 cd Pawth
-   ```
-2. Configure the database in `application.properties`:
-```bash
+```
+
+2. Configure the database in `src/main/resources/application.properties`:
+```properties
 spring.datasource.driver-class-name=org.postgresql.Driver
-spring.datasource.url=jdbc:postgresql://10.134.178.170:5432/pawth
-spring.datasource.username=pawthuser
-spring.datasource.password=Hi5Labs
-   ```
+spring.datasource.url=<DATABASE_URL>
+spring.datasource.username=<DATABASE_USER>
+spring.datasource.password=<DATABASE_PASSWORD>
+```
+
 3. Build and run:
 ```bash
 ./gradlew bootRun
-   ```
+```
 
 4. Access the application in the browser:
+- Web application: `https://localhost:443/`
 
-- Web Home page: `https://10.134.178.170/start`
+---
+
+## Automated Deployment (Server)
+
+The application is automatically built and deployed daily at 4:00 AM on the KdG Linux Server (10.134.178.170) using a scheduled build script.
+
+
+### What the Build Script Does
+
+1. **Clones latest code** from GitLab repository
+   ```bash
+   git clone git@gitlab.com:kdg-ti/integration-2.1/25-26/team-20-pawth/spring-boot.git
+   ```
+
+2. **Builds the application**
+   ```bash
+   ./gradlew clean build
+   ```
+
+3. **Copies JAR file** to deployment location
+   ```bash
+   cp build/libs/Pawth-0.0.1-SNAPSHOT.jar /opt/pawth/pawth.jar
+   ```
+
+4. **Restarts the service** via systemd
+   ```bash
+   sudo systemctl restart pawth
+   ```
 
 ---
 
 ## Dependencies
 
-### Libraries
-- **Spring Boot Web / Spring MVC**
-Exposes REST endpoints, renders the dashboard, and calls external APIs via RestTemplate.
-- **Spring Data JPA (Hibernate)**
-Maps domain entities (Weather, WeatherStation) to PostgreSQL tables and provides repository interfaces like WeatherRepository and WeatherStationRepository for database operations without raw SQL.
-- **PostgreSQL JDBC Driver**
-Enables connection to the PostgreSQL database storing weather readings and station metadata.
-- **Lombok**
-Generates getters, setters, and other boilerplate code via annotations such as @Data to improve readability and reduce manual coding.
-- **Thymeleaf & Thymeleaf Layout Dialect**
-Renders web pages and supports reusable layouts for a consistent frontend design.
-- **Indriya (tech.units:indriya:2.2)**
-Handles unit conversions and measurements (e.g., temperature, pressure).
-- **Osmosis (com.github.openstreetmap:osmosis:0.48.3)**
-Tools for processing OpenStreetMap data for route management.
-- **ONNX Runtime (com.microsoft.onnxruntime:onnxruntime:1.18.0)**
-Supports AI inference using ONNX models.
-- **Validation & Security**
-  - spring-boot-starter-validation for validating incoming requests
-  - spring-boot-starter-security for authentication and authorization
-- **Testing Libraries**
-  - spring-boot-starter-test for JUnit testing
-  - io.cucumber:cucumber-java:6.10.4 for behavior-driven development tests
-  - net.java.dev.jna:jna-platform:5.13.0 for native access in tests
-  - junit-platform-launcher for JUnit runtime
+### Core Framework
+- **Spring Boot 3.5.6**
+  Main application framework providing dependency injection, auto-configuration, and embedded web server.
 
-## Plugins
-- **java**
-  Standard Java plugin.
-- **org.springframework.boot** 
-  Spring Boot plugin for building and running the app.
-- **io.spring.dependency-management**
-  Manages Spring dependencies automatically.
-- **annotationProcessor (Lombok)**
-  Enables Lombok annotations to be processed at compile time.
+- **Spring Boot Starter Web**
+  Provides Spring MVC for building REST controllers and web applications. Includes embedded Tomcat server.
+
+- **Spring Boot Starter Data JPA (Hibernate)**
+  Object-Relational Mapping (ORM) framework that maps Java domain entities (User, Dog, WalkedRoute, WeatherRecord, etc.) to PostgreSQL tables. Provides repository interfaces for database operations without writing SQL.
+
+- **Spring Boot Starter Security**
+  Handles user authentication and authorization, session management, password encryption (BCrypt), and CSRF protection.
+
+- **Spring Boot Starter Validation**
+  Bean validation using Jakarta Validation API for validating form inputs and DTOs with annotations like `@NotNull`, `@Size`, `@Email`.
+
+### Database
+
+- **PostgreSQL JDBC Driver**
+  Enables connection to the PostgreSQL database storing user profiles, dogs, routes, weather data, subscriptions, and achievements.
+
+### View Layer
+
+- **Thymeleaf**
+  Server-side HTML templating engine for rendering dynamic web pages with data from Spring controllers.
+
+- **Thymeleaf Layout Dialect**
+  Enables template inheritance and reusable layouts (headers, footers, navigation) across web pages for consistent UI design.
+
+### Geospatial & Routing
+
+- **OpenStreetMap Osmosis (0.48.3)**
+  Tools for processing OpenStreetMap data (`.osm.pbf` files) to extract walking paths, parks, and route data for generating dog walking routes in Antwerp.
+
+### Machine Learning
+
+- **ONNX Runtime (1.18.0)**
+  Inference engine for running pre-trained ONNX machine learning models. Used for rain prediction based on weather sensor data to determine optimal walking conditions.
+
+### Utilities
+
+- **Lombok**
+  Annotation processor that generates boilerplate code (getters, setters, constructors, builders) at compile time via annotations like `@Data`, `@Getter`, `@Setter`, reducing manual coding and improving readability.
+
+### Testing
+
+- **Spring Boot Starter Test**
+  Comprehensive testing framework including JUnit 5, Mockito, AssertJ, and Spring Test utilities for unit and integration testing.
+
+- **Cucumber Java (6.10.4)**
+  Behavior-Driven Development (BDD) testing framework using Gherkin syntax (Given/When/Then) for writing human-readable acceptance tests.
+
+- **JNA Platform (5.13.0)**
+  Java Native Access library providing platform-specific native integration needed by certain testing tools.
 
 ---
 
 ## Interface with Other Systems
 
-### Arduino Weather Station
+### Arduino Weather Station Integration
 
-The system integrates with an Arduino-based weather station through a separate data collector and REST interface.
+The Pawth system integrates with Arduino-based weather stations to provide real-time environmental data for route generation and walking condition assessment. You can find more information in the [Arduino Repository](https://gitlab.com/kdg-ti/integration-2.1/25-26/team-20-pawth/arduino). The measurements are saved in the database using our [Python data collector](https://gitlab.com/kdg-ti/integration-2.1/25-26/team-20-pawth/data-collector).
 
-- **Hardware**: Arduino Uno with sensors for temperature, humidity, air pressure, air quality, UV index.
-- **Connectivity**:
-- Uses an ESP Wi-Fi module controlled via AT commands (`SoftwareSerial`) to connect to the local Wi-Fi network.
-- The Arduino sends periodic HTTP requests with measured sensor values to the data collector.
+#### Data Flow
 
-### Data Collector (Intermediate Service)
+1. **Weather Station Registration**
+  - Each weather station has a unique `device_uid` and `activation_code`
+  - Users register their station through the web interface at `/dashboard` (Register Station tab)
+  - Registration associates the station with the user account and records GPS coordinates
 
-- Implemented as a separate service that receives HTTP POSTs from the Arduino.
-- Validates incoming data (MAC address, sensor values) and writes records to the PostgreSQL `weatherrecords` table.
-- Automatically sets a timestamp (`measuredat`) when the reading is stored.
+2. **Data Collection**
+  - Arduino sends HTTP POST requests to the data collector service every 10 minutes
+  - Payload includes: Device UID, Activation Code, Temperature (°C), Humidity (%), Pressure (hPa), Air Quality Index, UV index
+  - Data collector validates the request and inserts records into the `weather_record` table with automatic timestamp
 
-### Spring Boot Backend
-**Reading ingestion**:
-- Spring Data JPA maps the `weatherrecords` and `weatherstations` tables to the `Weather` and `WeatherStation` entities.
-- Repositories such as `WeatherRepository` and `WeatherStationRepository` provide methods like `findTopByStationOrderByTimestampDesc` and `findByMac`.
+3. **Spring Boot Integration**
+  - **Entities**: `WeatherStation` and `WeatherRecord` (JPA entities mapped to database tables)
+  - **Repositories**: `WeatherStationRepository`, `WeatherRepository` (Spring Data JPA)
+  - **Service Layer**: `WeatherServiceImpl` provides:
+    - `getLatestWeather(deviceUid)`: Retrieves most recent weather reading for a station
+    - `activateStation(code, lon, lat, user)`: Registers a new weather station
+  - **Controllers**:
+    - `DashboardController` displays weather dashboard with latest readings
+    - Weather data accessible via REST endpoints for JSON responses
 
-**API / Web UI**:
-- Service layer (`WeatherServiceImpl`) exposes `getLatestWeather(mac)` to retrieve the most recent reading for a given station.
-- A controller and Thymeleaf view render the dashboard showing the latest temperature, humidity, air pressure, air quality, and UV index.
+4. **Route Generation Integration**
+  - Weather data feeds into `WeatherConditionCalculator`
+  - ONNX rain prediction model analyzes sensor data to forecast precipitation probability
+  - Route conditions calculated as: `EXCELLENT`, `ACCEPTABLE`, or `NOT_OPTIMAL`
+  - `RouteGeneratorFactory` uses weather conditions to adjust route suggestions
 
-### External Weather API
+### External APIs
 
-- The backend calls the OpenWeather One Call 3.0 API for:
-- Comparing Arduino sensor data against a reliable external source.
-- Potentially using forecast data in route generation.
-
----
-
-## Backend Model & Code
-
-### Data Model
-
-The Spring Boot backend uses **JPA entities** to represent the domain and map to the PostgreSQL tables.
-
-- **WeatherStation**  
-  Represents a physical Arduino weather station. Fields include:
-    - `id` – unique database identifier
-    - `mac` – MAC address of the station
-    - `latitude`, `longitude` – coordinates of the station
-    - One‑to‑many relationship with `Weather` readings 
-
-- **Weather**  
-  Represents a single weather measurement recorded by a station. Fields include:
-    - `id` – unique database identifier
-    - `station` – `ManyToOne` reference to `WeatherStation`
-    - `temperatureCelsius`, `humidityPercent`, `pressureHPa`, `aqIndex`, `uvIndex`
-    - `timestamp` – time at which the reading was measured 
+#### OSRM (Open Source Routing Machine)
+- **URL**: `http://10.134.178.170:5000`
+- **Purpose**: Calculates actual walking routes between GPS coordinates
+- **Integration**: `OSRMService` sends routing requests and processes GeoJSON responses
+- **Used for**: Generating turn-by-turn walking directions with distance and duration estimates
 
 ---
 
-### Repositories
+## Features
 
-Spring Data JPA repositories handle database access using the model classes. 
-
-- **WeatherRepository** (`JpaRepository<Weather, Long>`)
-    - `List<Weather> findAll()`
-    - `Optional<Weather> findTopByStationOrderByTimestampDesc(WeatherStation station)`  latest reading for a station
-
-- **WeatherStationRepository** (`JpaRepository<WeatherStation, Long>`)
-    - `Optional<WeatherStation> findByMac(String mac)`  find station by MAC address 
-
-Standard `JpaRepository` methods like `save`, `findById`, and `deleteById` are also available. 
-
----
-
-### Service Layer
-
-The **service layer** contains the backend logic that uses the model and repositories. 
-
-- **WeatherServiceImpl**
-    - Depends on `WeatherRepository` and `WeatherStationRepository`
-    - Implements `Weather getLatestWeather(String mac)` by:
-        1. Looking up the `WeatherStation` for the given MAC address.
-        2. Using `findTopByStationOrderByTimestampDesc` to get the most recent `Weather` reading.
-        3. Returning the `Weather` entity (the model) to the caller.
+- **Dog Profile Management**: Create and manage multiple dog profiles with custom preferences
+- **Intelligent Route Generation**: AI-powered route suggestions based on:
+  - Dog preferences (distance, duration, terrain type)
+  - Weather conditions (real-time sensor data + rain prediction)
+  - *Planned: User preferences (lit routes, daily walk frequency)*
+- **Walk Tracking**: Record completed walks with GPS tracking and satisfaction ratings
+- **Achievement System**: Earn badges based on walks finished
+- **Leaderboard**: Compete with other users on walk statistics
+- **Subscription Tiers**: Three tiers with increasing features (free, €1.99/month, €3.49/month)
+- **Weather Dashboard**: Real-time environmental data from personal weather stations
+- **Statistics**: Detailed walk history, progress tracking, and analytics
 
 ---
 
-### Controller Layer
+## Tracer Bullet Documentation
 
-The **controller layer** exposes the data from the model through HTTP endpoints and a Thymeleaf view. 
-
-- **WeatherDashboardController**
-    - `GET /dashboard`:
-        - Accepts an optional `mac` parameter.
-        - Calls `weatherService.getLatestWeather(mac)` and adds the returned `Weather` object to the `Model`.
-        - Returns the `dashboard` Thymeleaf template, which reads the model attributes to show temperature, humidity, pressure, air quality, and UV index.
-    - `GET /api/latest?mac=...`:
-        - Returns the latest `Weather` as JSON using `ResponseEntity<Weather>`.
-
-Controllers stay thin: they just handle HTTP, call the service, and pass `Weather` / `WeatherStation` model objects to the view or JSON response.
-
----
-
-### Flow Summary
-
-1. Arduino sends weather data to the **data collector**, which writes rows into `weatherstations` and `weatherrecords`. 
-2. The Spring Boot backend uses the **model** (`Weather`, `WeatherStation`) and **repositories** to read this data from PostgreSQL. 
-3. `WeatherServiceImpl` retrieves the latest reading for a station using the MAC address.
-4. `WeatherDashboardController` exposes this model data via `/dashboard` (HTML) and `/api/latest` (JSON), so the frontend can display the current weather.
-
-
-## Tracer Bullet
-[Google Drive](https://docs.google.com/document/d/1lCvnoyYZ7OoYeSUH5PFuiGYX4aW5wKfS__pMNQ2IXK4/edit?usp=sharing)
-
-
-
-
+[Google Drive - Tracer Bullet Document](https://docs.google.com/document/d/1lCvnoyYZ7OoYeSUH5PFuiGYX4aW5wKfS__pMNQ2IXK4/edit?usp=sharing)
