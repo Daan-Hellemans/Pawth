@@ -54,7 +54,7 @@
              class="list-group-item list-group-item-alternating d-flex justify-content-start align-items-center"
              th:classappend="${iterStat.index} % 2 == 0 ? 'bg-paper-50' : ''">
             <img th:src="${entry.profilePicture == null} ? '/images/users/presets/default.jpg' : @{'/images/' + ${entry.profilePicture}}"
-                 alt="Profile" class="rounded-1">
+                 alt="Profile" class="rounded-1" style="width: 3em; height: 3em; object-fit:cover;">
             <div class="ms-2">
                 <strong th:classappend="${entry.name == currentUser} ? 'fst-italic' : ''">
                     <span th:text="${page * 10 + iterStat.index + 1} + '. '"></span>

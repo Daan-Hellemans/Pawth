@@ -2,8 +2,8 @@ package be.kdg.integration3.pawth.presentation.controller;
 
 import be.kdg.integration3.pawth.config.component.tier.PawthTiersApplied;
 import be.kdg.integration3.pawth.domain.user.LeaderboardRow;
-import be.kdg.integration3.pawth.service.UserService;
 import be.kdg.integration3.pawth.service.leaderboard.LeaderboardService;
+import be.kdg.integration3.pawth.service.users.UserService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Controller;

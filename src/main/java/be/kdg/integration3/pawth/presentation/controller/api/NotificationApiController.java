@@ -2,8 +2,8 @@ package be.kdg.integration3.pawth.presentation.controller.api;
 
 import be.kdg.integration3.pawth.config.component.tier.PawthTiersApplied;
 import be.kdg.integration3.pawth.domain.user.User;
-import be.kdg.integration3.pawth.service.NotificationService;
-import be.kdg.integration3.pawth.service.UserService;
+import be.kdg.integration3.pawth.service.preferences.NotificationService;
+import be.kdg.integration3.pawth.service.users.UserService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
