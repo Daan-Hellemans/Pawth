@@ -105,6 +105,80 @@ The system integrates with an Arduino-based weather station through a separate d
 
 ---
 
+## Backend Model & Code
+
+### Data Model
+
+The Spring Boot backend uses **JPA entities** to represent the domain and map to the PostgreSQL tables.
+
+- **WeatherStation**  
+  Represents a physical Arduino weather station. Fields include:
+    - `id` – unique database identifier
+    - `mac` – MAC address of the station
+    - `latitude`, `longitude` – coordinates of the station
+    - One‑to‑many relationship with `Weather` readings 
+
+- **Weather**  
+  Represents a single weather measurement recorded by a station. Fields include:
+    - `id` – unique database identifier
+    - `station` – `ManyToOne` reference to `WeatherStation`
+    - `temperatureCelsius`, `humidityPercent`, `pressureHPa`, `aqIndex`, `uvIndex`
+    - `timestamp` – time at which the reading was measured 
+
+---
+
+### Repositories
+
+Spring Data JPA repositories handle database access using the model classes. 
+
+- **WeatherRepository** (`JpaRepository<Weather, Long>`)
+    - `List<Weather> findAll()`
+    - `Optional<Weather> findTopByStationOrderByTimestampDesc(WeatherStation station)`  latest reading for a station
+
+- **WeatherStationRepository** (`JpaRepository<WeatherStation, Long>`)
+    - `Optional<WeatherStation> findByMac(String mac)`  find station by MAC address 
+
+Standard `JpaRepository` methods like `save`, `findById`, and `deleteById` are also available. 
+
+---
+
+### Service Layer
+
+The **service layer** contains the backend logic that uses the model and repositories. 
+
+- **WeatherServiceImpl**
+    - Depends on `WeatherRepository` and `WeatherStationRepository`
+    - Implements `Weather getLatestWeather(String mac)` by:
+        1. Looking up the `WeatherStation` for the given MAC address.
+        2. Using `findTopByStationOrderByTimestampDesc` to get the most recent `Weather` reading.
+        3. Returning the `Weather` entity (the model) to the caller.
+
+---
+
+### Controller Layer
+
+The **controller layer** exposes the data from the model through HTTP endpoints and a Thymeleaf view. 
+
+- **WeatherDashboardController**
+    - `GET /dashboard`:
+        - Accepts an optional `mac` parameter.
+        - Calls `weatherService.getLatestWeather(mac)` and adds the returned `Weather` object to the `Model`.
+        - Returns the `dashboard` Thymeleaf template, which reads the model attributes to show temperature, humidity, pressure, air quality, and UV index.
+    - `GET /api/latest?mac=...`:
+        - Returns the latest `Weather` as JSON using `ResponseEntity<Weather>`.
+
+Controllers stay thin: they just handle HTTP, call the service, and pass `Weather` / `WeatherStation` model objects to the view or JSON response.
+
+---
+
+### Flow Summary
+
+1. Arduino sends weather data to the **data collector**, which writes rows into `weatherstations` and `weatherrecords`. 
+2. The Spring Boot backend uses the **model** (`Weather`, `WeatherStation`) and **repositories** to read this data from PostgreSQL. 
+3. `WeatherServiceImpl` retrieves the latest reading for a station using the MAC address.
+4. `WeatherDashboardController` exposes this model data via `/dashboard` (HTML) and `/api/latest` (JSON), so the frontend can display the current weather.
+
+
 ## Tracer Bullet
 [Google Drive](https://docs.google.com/document/d/1lCvnoyYZ7OoYeSUH5PFuiGYX4aW5wKfS__pMNQ2IXK4/edit?usp=sharing)
 
