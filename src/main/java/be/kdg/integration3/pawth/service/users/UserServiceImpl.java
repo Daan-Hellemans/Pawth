@@ -1,5 +1,6 @@
 package be.kdg.integration3.pawth.service.users;
 
+import be.kdg.integration3.pawth.domain.badge.Achievement;
 import be.kdg.integration3.pawth.domain.badge.EarnedBadge;
 import be.kdg.integration3.pawth.domain.preferences.UserPreferences;
 import be.kdg.integration3.pawth.domain.user.User;
@@ -10,11 +11,14 @@ import be.kdg.integration3.pawth.presentation.viewmodel.users.FullUserForm;
 import be.kdg.integration3.pawth.repository.UserRepository;
 import be.kdg.integration3.pawth.repository.achievements.EarnedBadgeRepository;
 import be.kdg.integration3.pawth.service.AnonymizerService;
+import be.kdg.integration3.pawth.service.tier.TierService;
 import jakarta.transaction.Transactional;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.support.PathMatchingResourcePatternResolver;
 import org.springframework.core.io.support.ResourcePatternResolver;
+import org.springframework.context.annotation.Lazy;
+import org.springframework.core.io.ClassPathResource;
 import org.springframework.security.authentication.AnonymousAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -22,6 +26,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
+import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -36,13 +41,16 @@ public class UserServiceImpl implements UserService {
     private final PasswordEncoder passwordEncoder;
     private final AnonymizerService anonymizerService;
     private final EarnedBadgeRepository earnedBadgeRepository;
+    private final TierService tierService;
 
     public UserServiceImpl(UserRepository userRepository, PasswordEncoder passwordEncoder,
-                          AnonymizerService anonymizerService, EarnedBadgeRepository earnedBadgeRepository) {
+                          AnonymizerService anonymizerService, EarnedBadgeRepository earnedBadgeRepository,
+                          @Lazy TierService tierService) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
         this.anonymizerService = anonymizerService;
         this.earnedBadgeRepository = earnedBadgeRepository;
+        this.tierService = tierService;
     }
 
     @Override
@@ -277,6 +285,25 @@ public class UserServiceImpl implements UserService {
                 .filter(eb -> eb.getBadge().getId().equals(achievementId))
                 .findFirst()
                 .orElse(null);
+    }
+
+    @Override
+    public List<Achievement> getUserAchievements(User user) {
+        if (user == null) {
+            log.debug("User is null, returning empty achievements list");
+            return List.of();
+        }
+
+        List<EarnedBadge> earnedBadges = getUserBadges(user);
+
+        if (!tierService.getCurrentTier().isHasBadges()) {
+            log.debug("User {} tier does not have badges feature", user.getUsername());
+            return List.of();
+        }
+
+        return earnedBadges.stream()
+                .map(EarnedBadge::getBadge)
+                .toList();
     }
 
     @Override

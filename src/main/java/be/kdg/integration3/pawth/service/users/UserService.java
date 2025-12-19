@@ -1,10 +1,12 @@
 package be.kdg.integration3.pawth.service.users;
 
+import be.kdg.integration3.pawth.domain.badge.Achievement;
 import be.kdg.integration3.pawth.domain.badge.EarnedBadge;
 import be.kdg.integration3.pawth.domain.user.User;
 import be.kdg.integration3.pawth.presentation.viewmodel.users.FullUserForm;
 import jakarta.transaction.Transactional;
 import org.springframework.web.multipart.MultipartFile;
+
 import java.util.List;
 
 public interface UserService {
@@ -33,5 +35,8 @@ public interface UserService {
     List<String> getAvatarUrls();
     List<EarnedBadge> getUserBadges(User user);
     EarnedBadge getEarnedBadge(Long userId, Long achievementId);
+
+    List<Achievement> getUserAchievements(User user);
+
     void setCurrentUserActive();
 }
