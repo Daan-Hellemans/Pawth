@@ -6,10 +6,10 @@
 <head>
     <title>Dashboard</title>
     <link rel="stylesheet" th:href="@{/style/dashboard.css}">
-    <script defer th:src="@{/js/dashboard.js}"></script>
-    <script defer th:src="@{/js/weather-tab.js}"></script>
-    <script defer th:src="@{/js/register-station.js}"></script>
-    <script defer th:src="@{/js/leaderboard-tab.js}"></script>
+    <script defer th:src="@{/js/tabs/dashboard.js}"></script>
+    <script defer th:src="@{/js/tabs/weather-tab.js}"></script>
+    <script defer th:src="@{/js/tabs/register-station.js}"></script>
+    <script defer th:src="@{/js/tabs/leaderboard-tab.js}"></script>
     <script defer th:src="@{/js/buttons-tab.js}"></script>
 
     <script th:if="${remindersEnabled}" th:src="@{/js/reminders.js}"></script>
@@ -20,7 +20,6 @@
     <div class="container d-flex flex-column align-items-center  p-3 rounded">
         <div class="dashboard-wrapper d-flex w-100 max-width-96">
 
-            <!-- LEFT VERTICAL ADS (hidden on smaller width) -->
             <div class="d-none d-md-flex flex-column align-items-start">
                 <div th:replace="~{fragments/ads-presets :: ad-ver}"></div>
                 <div th:replace="~{fragments/ads-presets :: ad-ver}"></div>

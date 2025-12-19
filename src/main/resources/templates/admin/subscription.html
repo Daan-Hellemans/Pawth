@@ -6,10 +6,10 @@
 
 <head>
   <title>Pending Subscriptions</title>
-  <link rel="stylesheet" th:href="@{/style/admin-subscription.css}">
+  <link rel="stylesheet" th:href="@{/style/admin/admin-subscription.css}">
 </head>
 
-<body th:with="navIndex=7"> <!-- set navIndex to highlight menu -->
+<body th:with="navIndex=7">
 <main layout:fragment="content">
   <div class="container py-4">
 
@@ -29,15 +29,15 @@
           </thead>
           <tbody>
           <tr th:each="sub : ${subscriptions}">
-            <td>
+            <td data-label="User">
               <span th:each="user, iter : ${sub.users}"
                     th:text="${user.username}"
                     th:append="${!iter.last ? ', ' : ''}">
               </span>
             </td>
-            <td th:text="${sub.tier.name}"></td>
-            <td th:text="${sub.startedOn}"></td>
-            <td th:text="${sub.paid}"></td>
+            <td data-label="Tier" th:text="${sub.tier.name}"></td>
+            <td data-label="Started" th:text="${sub.startedOn}"></td>
+            <td data-label="Paid?" th:text="${sub.paid}"></td>
             <td>
               <form th:action="@{'/admin/subscription/' + ${sub.id} + '/confirm'}" method="post">
                 <button type="submit" class="btn btn-success btn-sm w-100">Confirm</button>

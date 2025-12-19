@@ -3,10 +3,9 @@ package be.kdg.integration3.pawth.service.weather;
 import be.kdg.integration3.pawth.domain.user.User;
 import be.kdg.integration3.pawth.domain.weather.WeatherRecord;
 import be.kdg.integration3.pawth.domain.weather.WeatherStation;
-import be.kdg.integration3.pawth.repository.WeatherRepository;
-import be.kdg.integration3.pawth.repository.WeatherStationRepository;
+import be.kdg.integration3.pawth.repository.weather.WeatherRepository;
+import be.kdg.integration3.pawth.repository.weather.WeatherStationRepository;
 import org.springframework.stereotype.Service;
-
 import java.time.LocalDateTime;
 import java.util.Optional;
 

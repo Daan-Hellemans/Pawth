@@ -1,11 +1,10 @@
 package be.kdg.integration3.pawth.service;
 
 import be.kdg.integration3.pawth.domain.route.completed.WalkedRoute;
-import be.kdg.integration3.pawth.repository.RouteRepository;
+import be.kdg.integration3.pawth.repository.route.RouteRepository;
 import jakarta.transaction.Transactional;
 import org.apache.logging.log4j.util.Strings;
 import org.springframework.stereotype.Service;
-
 import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.time.ZoneOffset;

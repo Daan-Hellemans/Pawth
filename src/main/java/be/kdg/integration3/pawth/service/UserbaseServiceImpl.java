@@ -2,11 +2,10 @@ package be.kdg.integration3.pawth.service;
 
 import be.kdg.integration3.pawth.domain.record.ActivityRecord;
 import be.kdg.integration3.pawth.domain.record.UsersRecord;
-import be.kdg.integration3.pawth.repository.ActivityRecordRepository;
-import be.kdg.integration3.pawth.repository.UsersRecordRepository;
+import be.kdg.integration3.pawth.repository.adminstats.ActivityRecordRepository;
+import be.kdg.integration3.pawth.repository.adminstats.UsersRecordRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-
 import java.util.List;
 
 @Service

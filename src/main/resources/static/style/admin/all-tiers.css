@@ -1,0 +1,23 @@
+@media (max-width: 768px) {
+    #table td[data-label="Actions"]::before {
+        content: "";
+        width: auto;
+        margin-right: 0;
+    }
+
+    #table td[data-label="Actions"] {
+        flex-direction: row;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    #table td[data-label="Actions"] .btn {
+        width: 4rem;
+    }
+
+    #table td[data-label="Actions"] form {
+        display: block;
+        margin: 0;
+    }
+}

@@ -4,11 +4,10 @@ import be.kdg.integration3.pawth.domain.subscription.Subscription;
 import be.kdg.integration3.pawth.domain.subscription.Tier;
 import be.kdg.integration3.pawth.domain.user.User;
 import be.kdg.integration3.pawth.presentation.viewmodel.TierForm;
-import be.kdg.integration3.pawth.repository.TierRepository;
-import be.kdg.integration3.pawth.service.UserService;
+import be.kdg.integration3.pawth.repository.subscriptions.TierRepository;
+import be.kdg.integration3.pawth.service.users.UserService;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
-
 import java.time.LocalDateTime;
 import java.util.List;
 

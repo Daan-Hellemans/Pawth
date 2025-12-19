@@ -3,21 +3,14 @@ package be.kdg.integration3.pawth.presentation.controller;
 import be.kdg.integration3.pawth.config.component.tier.PawthTiersApplied;
 import be.kdg.integration3.pawth.domain.route.completed.RouteConditions;
 import be.kdg.integration3.pawth.domain.user.User;
-import be.kdg.integration3.pawth.service.UserService;
+import be.kdg.integration3.pawth.service.users.UserService;
 import be.kdg.integration3.pawth.service.WalkHistoryService;
 import be.kdg.integration3.pawth.domain.route.completed.WalkedRoute;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.stereotype.Controller;
-
-import java.time.LocalDateTime;
-import java.time.ZoneId;
-import java.time.ZoneOffset;
-import java.time.ZonedDateTime;
-import java.time.format.DateTimeFormatter;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import java.util.stream.Collectors;
 
@@ -34,6 +27,7 @@ public class WalkHistoryController {
         this.service = service;
         this.userService = userService;
     }
+
     @GetMapping
     public String history(Model model) {
         User user = userService.getCurrentUser();
@@ -50,7 +44,7 @@ public class WalkHistoryController {
         model.addAttribute("walks", walks);
         model.addAttribute("walkDates", formattedDates);
         log.info("Showing walk history");
-        return "history";
+        return "history/history";
     }
 
     @GetMapping("/{id}")
@@ -78,7 +72,7 @@ public class WalkHistoryController {
         model.addAttribute("formattedDate", formattedDate);
 
         log.info("Showing walk details from history");
-        return "walk-details";
+        return "history/walk-details";
     }
 
     @PostMapping(value = {"/{id}/edit-note", "/{id}/edit/note"})

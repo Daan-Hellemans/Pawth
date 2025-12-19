@@ -3,7 +3,7 @@ package be.kdg.integration3.pawth.config.component.tier;
 import be.kdg.integration3.pawth.domain.subscription.Tier;
 import be.kdg.integration3.pawth.domain.user.User;
 import be.kdg.integration3.pawth.exceptions.UserNotFoundException;
-import be.kdg.integration3.pawth.service.UserService;
+import be.kdg.integration3.pawth.service.users.UserService;
 import be.kdg.integration3.pawth.service.tier.TierService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.cache.Cache;

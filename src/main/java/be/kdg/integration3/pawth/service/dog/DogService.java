@@ -2,12 +2,11 @@ package be.kdg.integration3.pawth.service.dog;
 
 import be.kdg.integration3.pawth.domain.dog.Dog;
 import be.kdg.integration3.pawth.domain.preferences.DogPreferences;
-import be.kdg.integration3.pawth.presentation.viewmodel.DogForm;
-import be.kdg.integration3.pawth.presentation.viewmodel.DogPreferencesForm;
-import be.kdg.integration3.pawth.presentation.viewmodel.FullDogForm;
+import be.kdg.integration3.pawth.presentation.viewmodel.dogs.DogForm;
+import be.kdg.integration3.pawth.presentation.viewmodel.dogs.DogPreferencesForm;
+import be.kdg.integration3.pawth.presentation.viewmodel.dogs.FullDogForm;
 import be.kdg.integration3.pawth.presentation.viewmodel.WeeklyProgressViewModel;
 import org.springframework.web.multipart.MultipartFile;
-
 import java.util.List;
 
 public interface DogService {

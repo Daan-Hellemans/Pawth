@@ -11,8 +11,8 @@ import be.kdg.integration3.pawth.domain.weather.WeatherRecord;
 import be.kdg.integration3.pawth.domain.weather.WeatherStation;
 import be.kdg.integration3.pawth.presentation.viewmodel.ActivationForm;
 import be.kdg.integration3.pawth.presentation.viewmodel.WeeklyProgressViewModel;
-import be.kdg.integration3.pawth.service.NotificationService;
-import be.kdg.integration3.pawth.service.UserService;
+import be.kdg.integration3.pawth.service.preferences.NotificationService;
+import be.kdg.integration3.pawth.service.users.UserService;
 import be.kdg.integration3.pawth.service.dog.DogService;
 import be.kdg.integration3.pawth.service.leaderboard.LeaderboardService;
 import be.kdg.integration3.pawth.service.tier.TierService;
@@ -25,7 +25,6 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
-
 import java.util.List;
 import java.util.Optional;
 

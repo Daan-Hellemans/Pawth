@@ -3,7 +3,6 @@ package be.kdg.integration3.pawth.domain.badge;
 import jakarta.persistence.*;
 import lombok.Data;
 import org.hibernate.annotations.Immutable;
-
 import java.time.YearMonth;
 import java.util.List;
 

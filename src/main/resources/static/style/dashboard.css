@@ -1,11 +1,9 @@
-/* Page background */
 body {
-    background: #2B322A url("../images/forest.jpeg") center/cover fixed no-repeat;
+    background: #2B322A url("../images/backgrounds/forest.jpeg") center/cover fixed no-repeat;
     margin: 0;
     min-height: 100vh;
 }
 
-/* Main container */
 main > .container {
     margin-top: 24px;
     margin-bottom: 24px;
@@ -15,7 +13,6 @@ main > .container {
     width: 100%;
 }
 
-/* Card (Profile / Leaderboard / Badges) */
 .card {
     border-radius: 24px;
     border: none;
@@ -27,36 +24,31 @@ main > .container {
     flex-direction: column;
 }
 
-/* Card body padding */
 .card .card-body {
     padding: 18px 20px;
     display: flex;
     flex-direction: column;
-    flex: 1; /* fill card height */
-    justify-content: space-between; /* push buttons/content to bottom */
+    flex: 1;
+    justify-content: space-between;
 }
 
-/* Profile card color */
 .profile-card .card {
     background-color: #f8f5f2;
 }
 
-/* Leaderboard cards color */
 #leaderboard-content .card {
     background-color: #f8f5f2;
 }
 
-/* Badge cards color */
 #badges-content .card {
-    background-color: #f3e9dd; /* different lighter green */
+    background-color: #f3e9dd;
 }
 
-/* Profile picture */
 .card .profile-picture {
     width: 100%;
-    aspect-ratio: 1 / 1;       /* keep square ratio */
-    object-fit: cover;         /* crop nicely */
-    border-radius: 24px 0 0 24px; /* desktop rounded left */
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 24px 0 0 24px;
 }
 
 .card .col-md-4 {
@@ -71,7 +63,6 @@ main > .container {
     object-fit: cover;
 }
 
-/* Dog icon fixed size */
 .icon-inline {
     width: 18px !important;
     height: 18px !important;
@@ -80,7 +71,6 @@ main > .container {
     flex-shrink: 0;
 }
 
-/* Tabs container */
 #dashboardTabs {
     display: flex;
     justify-content: center;
@@ -91,14 +81,13 @@ main > .container {
     margin-bottom: 0;
 }
 
-/* Tab buttons */
 #dashboardTabs .nav-link {
     flex: 1 1 auto;
     text-align: center;
     padding: 6px 12px;
     min-width: 80px;
     max-width: 200px;
-    border-radius: 999px; /* full pill */
+    border-radius: 999px;
     white-space: nowrap;
     border: none;
     background-color: #f8f5f2;
@@ -106,13 +95,11 @@ main > .container {
     font-weight: 500;
 }
 
-/* Active tab highlight */
 #dashboardTabs .nav-link.active {
     background-color: #f3e9dd;
     box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
 }
 
-/* Large panel under tabs (Weather / Leaderboard / Badges) */
 #dashboardTabsContent {
     background-color: #f8f5f2;
     border-radius: 32px;
@@ -125,7 +112,6 @@ main > .container {
     flex-direction: column;
 }
 
-/* Weather content */
 #weather-content {
     display: flex;
     flex-direction: row;
@@ -144,7 +130,6 @@ main > .container {
     line-height: 1.4;
 }
 
-/* Weather icon placeholder */
 .weather-icon-large {
     width: 170px;
     height: 170px;
@@ -155,7 +140,6 @@ main > .container {
     justify-content: center;
 }
 
-/* Leaderboard / badges containers */
 #leaderboard-content,
 #badges-content {
     display: flex;
@@ -179,9 +163,8 @@ main > .container {
     justify-content: space-between;
 }
 
-/* Logout button styling */
 .btn-logout, .btn-activate {
-    background-color: #5ea7a6; /* Bootstrap green */
+    background-color: #5ea7a6;
     color: #ffffff !important;
     border: none;
     border-radius: 999px;
@@ -191,25 +174,22 @@ main > .container {
 }
 
 .btn-logout:hover, .btn-activate:hover {
-    background-color: #3d7776; /* darker green on hover */
+    background-color: #3d7776;
 }
 
 .btn-logout:active {
     transform: scale(0.97);
 }
 
-/* Responsive adjustments */
 @media (max-width: 768px) {
-    /* Stack card image + text vertically */
     .card .row {
         flex-direction: column;
     }
 
-    /* Profile picture for mobile */
     .card .profile-picture {
         border-radius: 24px 24px 0 0;
         width: 100%;
-        aspect-ratio: 1 / 1; /* keep square */
+        aspect-ratio: 1 / 1;
     }
 
     #weather-content {
@@ -218,25 +198,23 @@ main > .container {
         gap: 0.5rem;
     }
 
-    /* Tabs font/padding for small screens */
     #dashboardTabs .nav-link {
         font-size: 14px;
         padding: 4px 8px;
     }
 
-    /* Card + panel full width */
     .card,
     #dashboardTabsContent,
     #weatherCard {
         max-width: 100% !important;
         width: 100%;
     }
+
     #dashboardTabsContent {
         max-width: 100%;
         width: 100%;
     }
 
-    /* Badge/Leaderboard stack */
     #leaderboard-content,
     #badges-content {
         flex-direction: column;
@@ -249,18 +227,15 @@ main > .container {
     }
 }
 
-/* Filter/Sort menu */
 #sorting-list {
     width: 100%;
     max-width: 320px;
-    right: 0;
-    left: auto;
     border: 3px solid #5ea7a6;
     max-height: 80vh;
     overflow-y: auto;
+    z-index: 67;
 }
 
-/* Adjust button sizes in filter */
 #sorting-list .btn {
     font-size: 0.85rem;
     padding: 0.35rem 0.75rem;
@@ -271,35 +246,29 @@ main > .container {
     color: #ffffff !important;
 }
 
-/* List items in filter */
 #sorting-list .list-group-item {
     padding: 0.5rem 0.75rem;
     font-size: 0.9rem;
 }
 
-/* Mobile adjustments for filter */
 @media (max-width: 576px) {
-    /* Full width filter on very small screens */
     #sorting-list {
-        max-width: 85%;
+        max-width: 80%;
         width: calc(100vw - 32px);
         left: 50%;
         right: auto;
         transform: translateX(-50%);
     }
 
-    /* Reduce padding */
     #sorting-list {
         padding: 0.75rem;
     }
 
-    /* Smaller headings */
     #sorting-list h6 {
         font-size: 0.9rem;
         margin: 0.5rem 0 0.25rem;
     }
 
-    /* Stack or wrap buttons */
     #sorting-list .text-center {
         display: flex;
         flex-wrap: wrap;
@@ -313,9 +282,7 @@ main > .container {
     }
 }
 
-/* Additional mobile fixes for search bar */
 @media (max-width: 576px) {
-    /* Make search section stack nicely */
     #leaderboard-search-form .d-flex {
         flex-wrap: wrap;
     }

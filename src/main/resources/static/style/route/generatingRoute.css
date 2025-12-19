@@ -1,0 +1,159 @@
+body {
+    background-image: url("../../images/backgrounds/wood-background.png");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    box-sizing: border-box;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.container {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 8rem;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-inline: 1.5rem;
+}
+
+#map-preview {
+    width: 40vw;
+    max-width: 520px;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    position: relative;
+    z-index: 5;
+}
+
+.paper-stack {
+    position: relative;
+    width: 28vw;
+    max-width: 420px;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    z-index: 10;
+}
+
+#map-background1, #map-background2, #map-image, #map {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+}
+
+#map-background1 {
+    background-color: #c3c3c3;
+    z-index: 0;
+    left: 2%;
+    top: 2%;
+}
+
+#map-background2 {
+    background-color: #ece8e3;
+    z-index: 1;
+    left: 4%;
+    top: 4%;
+}
+
+#map-image, #map {
+    z-index: 2;
+    top: 6%;
+    left: 6%;
+}
+
+#map {
+    z-index: 21;
+    box-shadow: 0 1vw 2vw rgba(0,0,0,0.11);
+    overflow: hidden;
+    background: white;
+}
+
+.paper-1, .paper-2, .paper-3 {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    box-shadow: 0 1vw 2vw rgba(0,0,0,0.11);
+}
+
+.paper-1 { background-color: #D9D9D9;  z-index: 1; top: 2%; right: 0; }
+.paper-2 { background-color: #ECE8E3; z-index: 2; top: 4%; right: 2%; }
+.paper-3 {
+    background-color: #F6F9F4;
+    z-index: 3;
+    top: 6%;
+    right: 4%;
+    box-shadow: 0 1vw 2vw rgba(0,0,0,0.13);
+    padding: 1.5rem 1.25rem;
+}
+
+@media (min-width: 992px) {
+    #map-preview {
+        width: 55%;
+        max-width: none;
+    }
+
+    .paper-stack {
+        width: 45%;
+        max-width: none;
+    }
+}
+
+@media (max-width: 900px) {
+    .container {
+        flex-direction: column;
+        align-items: center;
+        gap: 3rem;
+    }
+
+    #map-preview,
+    .paper-stack {
+        width: 90vw;
+        max-width: 600px;
+    }
+}
+
+@media (max-width: 600px) {
+    body {
+        background-size: cover;
+    }
+
+    .container {
+        flex-direction: column;
+        gap: 2rem;
+    }
+
+    #map-preview,
+    .paper-stack {
+        width: 100%;
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 400px) {
+    .container {
+        padding-inline: 0.5rem;
+        gap: 1.5rem;
+    }
+
+    #map-preview,
+    .paper-stack {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    #map-preview{
+        margin: 0.6rem -0.7rem;
+    }
+
+    .paper-stack{
+        margin: 0.7rem 0.4rem;
+    }
+
+    .paper-3 {
+        padding: 1rem 0.75rem;
+    }
+}

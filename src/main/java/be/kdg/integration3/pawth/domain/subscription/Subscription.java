@@ -3,8 +3,6 @@ package be.kdg.integration3.pawth.domain.subscription;
 import be.kdg.integration3.pawth.domain.user.User;
 import jakarta.persistence.*;
 import lombok.Data;
-import org.hibernate.annotations.Immutable;
-
 import java.time.Duration;
 import java.time.LocalDateTime;
 import java.util.List;

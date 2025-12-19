@@ -1,7 +1,6 @@
 package be.kdg.integration3.pawth.config.component.tier;
 
 import org.springframework.cache.concurrent.ConcurrentMapCache;
-
 import java.time.LocalDate;
 
 /** A custom cached map where each record is reset each day */

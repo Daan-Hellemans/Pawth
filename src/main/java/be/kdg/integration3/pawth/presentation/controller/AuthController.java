@@ -1,7 +1,7 @@
 package be.kdg.integration3.pawth.presentation.controller;
 
-import be.kdg.integration3.pawth.presentation.viewmodel.SignupForm;
-import be.kdg.integration3.pawth.service.UserService;
+import be.kdg.integration3.pawth.presentation.viewmodel.users.SignupForm;
+import be.kdg.integration3.pawth.service.users.UserService;
 import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Controller;

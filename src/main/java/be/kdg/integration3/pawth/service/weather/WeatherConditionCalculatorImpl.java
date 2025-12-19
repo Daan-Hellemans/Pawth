@@ -7,7 +7,6 @@ import jakarta.transaction.Transactional;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
-
 import java.time.LocalDateTime;
 import java.util.*;
 
@@ -16,9 +15,9 @@ public class WeatherConditionCalculatorImpl implements WeatherCalculatorService 
 
     private static final Logger logger = LoggerFactory.getLogger(WeatherConditionCalculatorImpl.class);
 
-    private final RainPredictionService rainPredictionService;
+    private final RainPredictionServiceImpl rainPredictionService;
 
-    public WeatherConditionCalculatorImpl(RainPredictionService rainPredictionService) {
+    public WeatherConditionCalculatorImpl(RainPredictionServiceImpl rainPredictionService) {
         this.rainPredictionService = rainPredictionService;
     }
 
@@ -64,7 +63,7 @@ public class WeatherConditionCalculatorImpl implements WeatherCalculatorService 
     }
 
     @Transactional
-    private float[] prepareFeatures(List<WeatherRecord> records) {
+    protected float[] prepareFeatures(List<WeatherRecord> records) {
         List<WeatherRecord> sortedRecords = records.stream()
                 .sorted(Comparator.comparing(WeatherRecord::getTimestamp).reversed())
                 .toList();

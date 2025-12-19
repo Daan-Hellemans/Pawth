@@ -1,17 +1,14 @@
 <div th:fragment="leaderboard-tab" class="container">
     <div class="row">
-        <!-- HEADING (on the left) -->
         <div class="col-sm-6 col-12 mt-auto">
             <h2 class="mb-2 text-center">Leaderboard</h2>
             <h5 class="mb-3 text-center text-body-secondary" th:text="${weekRange}">Week</h5>
         </div>
-        <!-- QUERY OPTIONS: SEARCH + FILTER (on the right) -->
         <div class="col-12 col-sm-6 mt-auto">
             <div th:insert="~{fragments/leaderboard-elements :: page-nav}"
                  class="pe-sm-2 d-flex justify-content-center">
             </div>
             <form id="leaderboard-search-form" class="col mb-2">
-                <!-- SEARCH BAR -->
                 <div class="d-flex">
                     <button type="button" id="toggle-sorting" class="btn btn-outline-secondary border-0 rounded-5 text-nowrap">
                         <i class="bi bi-filter-square-fill"></i>
@@ -25,11 +22,9 @@
                         </button>
                     </div>
                 </div>
-                <!-- FILTER/SORT MENU -->
-                <div class="card bg-paper-50 px-2 py-1 mt-1 position-absolute shadow d-none" id="sorting-list" style="z-index: 67">
+                <div class="card bg-paper-50 px-2 py-1 mt-1 position-absolute shadow d-none" id="sorting-list">
                     <input type="hidden" id="leaderboard-sort" th:value="${sortQuery}">
                     <h6 class="text-center text-secondary my-1">Sort by:</h6>
-                    <!-- ORDER BY: -->
                     <ul id="sort-list" class="list-group mb-2">
                         <li th:replace="~{fragments/leaderboard-elements :: list-item(1, sort-num, 'Points')}"></li>
                         <li th:replace="~{fragments/leaderboard-elements :: list-item(2, sort-num, 'Total walks')}"></li>
@@ -41,8 +36,7 @@
                         <li th:replace="~{fragments/leaderboard-elements :: list-item(8, sort-alpha, 'Display name')}"></li>
                     </ul>
                     <h6 class="text-center text-secondary mb-1">Ignore:</h6>
-                    <ul id="ignore-list" class="list-group mb-1"> <!-- empty by default, get loaded dynamically --> </ul>
-                    <!-- SUBMIT FORM BUTTONS -->
+                    <ul id="ignore-list" class="list-group mb-1">  </ul>
                     <div class="my-1 text-center">
                         <button type="button" class="btn btn-secondary p-1 px-2 me-1" id="apply-sorting">
                             Apply <i class="bi bi-funnel"></i>
@@ -55,21 +49,17 @@
             </form>
         </div>
     </div>
-    <!-- ACTUAL LEADERBOARD -->
     <div class="list-group">
-        <!-- 1 ROW = 1 ENTRY -->
         <div th:each="entry, iterStat : ${entries}"
              class="list-group-item list-group-item-alternating d-flex justify-content-start align-items-center"
              th:classappend="${iterStat.index} % 2 == 0 ? 'bg-paper-50' : ''">
-            <!-- AVATAR -->
             <img th:src="${entry.profilePicture == null} ? '/images/placeholder_user.jpg' : @{'/images/' + ${entry.profilePicture}}"
-                 alt="Profile" class="rounded-1" style="width: 3em; height: 3em; object-fit:cover;">
-            <!-- INFORMATION: name, walks, dogs, etc -->
+                 alt="Profile" class="rounded-1">
             <div class="ms-2">
                 <strong th:classappend="${entry.name == currentUser} ? 'fst-italic' : ''">
                     <span th:text="${page * 10 + iterStat.index + 1} + '. '"></span>
                     <span data-name th:attr="data-name=${entry.name}" th:text="${entry.name}"></span>
-                </strong><sup th:if="${entry.isActive}" class="text-success"><sup><i class="bi bi-circle-fill" style="font-size: .75em"></i></sup></sup>
+                </strong><sup th:if="${entry.isActive}" class="text-success"><sup><i class="bi bi-circle-fill"></i></sup></sup>
                 <small class="text-body-secondary">
                     <img src="/images/dog_icon.svg" class="icon-inline ms-1" alt="Dog Icon">
                     <span th:text="${entry.dogCount}"></span>
@@ -83,7 +73,6 @@
                     (This week: <span th:text="${entry.weeklyWalks}"></span>)
                 </p>
             </div>
-            <!-- POINTS: the sum of all of the user's dog's walked routes that week -->
             <span class="badge rounded-pill ms-auto"
                   th:classappend="${page != 0} ? 'bg-secondary' :
                                   (${iterStat.index == 0} ? 'bg-gold' :
@@ -93,7 +82,6 @@
             </span>
         </div>
     </div>
-    <!-- PAGINATION -->
     <div class="d-flex justify-content-center mt-2"
          th:insert="~{fragments/leaderboard-elements :: page-nav}">
     </div>
