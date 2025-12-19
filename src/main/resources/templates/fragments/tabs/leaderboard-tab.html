@@ -53,7 +53,7 @@
         <div th:each="entry, iterStat : ${entries}"
              class="list-group-item list-group-item-alternating d-flex justify-content-start align-items-center"
              th:classappend="${iterStat.index} % 2 == 0 ? 'bg-paper-50' : ''">
-            <img th:src="${entry.profilePicture == null} ? '/images/placeholder_user.jpg' : @{'/images/' + ${entry.profilePicture}}"
+            <img th:src="${entry.profilePicture == null} ? '/images/users/presets/default.jpg' : @{'/images/' + ${entry.profilePicture}}"
                  alt="Profile" class="rounded-1">
             <div class="ms-2">
                 <strong th:classappend="${entry.name == currentUser} ? 'fst-italic' : ''">

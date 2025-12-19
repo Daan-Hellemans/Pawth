@@ -12,14 +12,16 @@ import be.kdg.integration3.pawth.repository.achievements.EarnedBadgeRepository;
 import be.kdg.integration3.pawth.service.AnonymizerService;
 import jakarta.transaction.Transactional;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.core.io.ClassPathResource;
+import org.springframework.core.io.Resource;
+import org.springframework.core.io.support.PathMatchingResourcePatternResolver;
+import org.springframework.core.io.support.ResourcePatternResolver;
 import org.springframework.security.authentication.AnonymousAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
-import java.io.File;
+
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -176,11 +178,10 @@ public class UserServiceImpl implements UserService {
     @Override
     public List<String> getAvatarUrls() {
         try {
-            File folder = new ClassPathResource("static/images/users/presets").getFile();
-            return Arrays.stream(Objects.requireNonNull(folder.listFiles()))
-                    .filter(File::isFile)
-                    .map(file -> "users/presets/" + file.getName())
-                    .toList();
+            ResourcePatternResolver resolver = new PathMatchingResourcePatternResolver();
+            Resource[] resources = resolver.getResources("classpath:static/images/users/presets/*");
+            return Arrays.stream(resources).map(Resource::getFilename).filter(Objects::nonNull)
+                    .map(name -> "users/presets/" + name).toList();
         } catch (IOException e) {
             return List.of();
         }

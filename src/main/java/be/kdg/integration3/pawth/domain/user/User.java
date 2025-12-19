@@ -40,7 +40,7 @@ public class User {
     private String passwordHash;
 
     @Column(name = "profile_picture", length = 32)
-    private String profilePictureUrl = "/images/placeholder_user.jpg";
+    private String profilePictureUrl = "users/presets/default.jpg";
 
     @Column(nullable = false, length = 128)
     private String name;
