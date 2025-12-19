@@ -89,15 +89,16 @@
                             </div>
 
                             <div class="form-floating mb-2">
-                                <textarea th:field="*{bio}" maxlength="128"
-                                          placeholder="Bio" class="form-control"
-                                          id="bio" disabled style="height: 100px"></textarea>
+    <textarea th:field="*{bio}" maxlength="128"
+              placeholder="Bio" class="form-control bio-textarea"
+              id="bio" disabled></textarea>
                                 <label for="bio">Bio</label>
                                 <div class="text-danger small"
                                      th:if="${#fields.hasErrors('bio')}"
-                                     th:errors="*{bio}"></div>
-                            </div>
+                                     th:errors="*{bio}">
 
+                                </div>
+                            </div>
                             <div class="form-floating mb-2 d-none" id="passwordWrapper">
                                 <input type="password" th:field="*{newPassword}"
                                        placeholder="New Password" class="form-control"

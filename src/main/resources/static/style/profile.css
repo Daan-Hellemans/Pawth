@@ -275,3 +275,7 @@ textarea[disabled] {
         font-size: 1.4rem;
     }
 }
+
+.bio-textarea {
+    height: 100px;
+}

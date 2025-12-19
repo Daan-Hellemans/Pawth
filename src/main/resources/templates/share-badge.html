@@ -7,6 +7,7 @@
 <head>
     <title th:text="|${user.name} earned ${achievement.description}|">Badge Achievement</title>
     <script defer th:src="@{/js/share-badge.js}"></script>
+    <link rel="stylesheet" th:href="@{/style/share-badge.css}">
 </head>
 <body>
 <main layout:fragment="content">
@@ -16,11 +17,10 @@
                     <h2 th:text="${user.name}">User</h2>
                     <p class="text-muted mb-0">earned this achievement</p>
 
-                    <div class="my-4">
+                    <div class="my-4 achievement-image-container">
                         <img th:src="${achievement.imageUrl}"
                              th:alt="${achievement.description}"
-                             class="img-fluid"
-                             style="max-width: 200px; height: auto;">
+                             class="achievement-image img-fluid">
                     </div>
 
                     <h3 th:text="${achievement.description}" class="mb-2">Achievement Name</h3>

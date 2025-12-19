@@ -74,6 +74,7 @@ Supports AI inference using ONNX models.
   - io.cucumber:cucumber-java:6.10.4 for behavior-driven development tests
   - net.java.dev.jna:jna-platform:5.13.0 for native access in tests
   - junit-platform-launcher for JUnit runtime
+
 ## Plugins
 - **java**
   Standard Java plugin.

@@ -128,3 +128,16 @@ section {
         padding: 8px 12px;
     }
 }
+
+.icon-stack.no-ads-icon {
+    position: relative;
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+}
+
+.icon-stack.no-ads-icon i {
+    position: absolute;
+    top: 0;
+    left: 0;
+}
