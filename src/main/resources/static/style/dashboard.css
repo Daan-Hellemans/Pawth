@@ -253,8 +253,6 @@ main > .container {
 #sorting-list {
     width: 100%;
     max-width: 320px;
-    right: 0;
-    left: auto;
     border: 3px solid #5ea7a6;
     max-height: 80vh;
     overflow-y: auto;
@@ -281,7 +279,7 @@ main > .container {
 @media (max-width: 576px) {
     /* Full width filter on very small screens */
     #sorting-list {
-        max-width: 85%;
+        max-width: 80%;
         width: calc(100vw - 32px);
         left: 50%;
         right: auto;

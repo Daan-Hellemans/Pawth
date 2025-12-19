@@ -51,14 +51,14 @@ public class SubscriptionController {
 
     @GetMapping("/pending")
     public String pendingPage() {
-        return "subscription-pending";
+        return "subscriptions/subscription-pending";
     }
 
     @GetMapping("/cancel")
     public String cancelSubscriptionPage(Model model) {
         Long userId = userService.getCurrentUser().getId();
         model.addAttribute("currentSubscription", subscriptionService.getCurrentSubscription(userId));
-        return "subscription-cancel";
+        return "subscriptions/subscription-cancel";
     }
 
     @PostMapping("/cancel")
