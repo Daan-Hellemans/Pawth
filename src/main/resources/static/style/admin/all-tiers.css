@@ -5,7 +5,6 @@
         margin-right: 0;
     }
 
-
     #table td[data-label="Actions"] {
         flex-direction: row;
         justify-content: flex-end;
@@ -17,7 +16,6 @@
         width: 4rem;
     }
 
-    /* Make the inline delete form behave like a block so it aligns with the edit button */
     #table td[data-label="Actions"] form {
         display: block;
         margin: 0;

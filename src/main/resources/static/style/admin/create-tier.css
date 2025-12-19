@@ -9,7 +9,6 @@ h1 {
     margin-bottom: 1.5rem;
 }
 
-/* Form card */
 form {
     background: #f3f4f6;
     border-radius: 12px;
@@ -18,7 +17,6 @@ form {
     color: #111827;
 }
 
-/* Inputs and labels */
 form .form-label {
     font-weight: 600;
     margin-bottom: 0.25rem;
@@ -52,7 +50,6 @@ form h4 {
     background-color: #5ea7a6;
 }
 
-/* Submit button */
 form button[type="submit"] {
     margin-top: 1.25rem;
     display: inline-block;

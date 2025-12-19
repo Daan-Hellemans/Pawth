@@ -87,7 +87,7 @@ h1 {
     }
 
     #table thead {
-        display: none; /* hide header on mobile */
+        display: none;
     }
 
     #table tbody tr {
@@ -101,13 +101,12 @@ h1 {
     #table td {
         display: flex;
         justify-content: space-between;
-        align-items: center; /* vertically center content */
+        align-items: center;
         padding: 8px 10px;
         border-bottom: none;
         text-align: left;
     }
 
-    /* show label for each cell on mobile */
     #table td::before {
         content: attr(data-label);
         font-weight: 600;
@@ -115,7 +114,6 @@ h1 {
         width: 50%;
     }
 
-    /* Make button half width and right-aligned */
     #table td:last-child {
         justify-content: flex-end;
     }
@@ -127,6 +125,6 @@ h1 {
     }
 
     #table {
-        background: #142729; /* lighter color on mobile */
+        background: #142729;
     }
 }

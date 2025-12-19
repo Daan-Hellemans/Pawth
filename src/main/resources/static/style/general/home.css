@@ -6,7 +6,6 @@
     --card-text: #f5f0e9;
 }
 
-/* Reset */
 * {
     margin: 0;
     padding: 0;
@@ -20,7 +19,6 @@ body {
     min-height: 100vh;
 }
 
-/* Hero layout */
 .hero {
     display: grid;
     grid-template-columns: 1.2fr 1fr;
@@ -30,7 +28,6 @@ body {
     overflow: hidden;
 }
 
-/* Content */
 .hero-content {
     animation: fadeSlide 1s ease forwards;
 }
@@ -58,7 +55,6 @@ body {
     margin-bottom: 2.5rem;
 }
 
-/* Buttons */
 .hero-actions {
     display: flex;
     gap: 1rem;
@@ -94,7 +90,6 @@ body {
     color: var(--bg-deep);
 }
 
-/* Visual side */
 .hero-visual {
     position: relative;
     display: flex;
@@ -102,7 +97,6 @@ body {
     align-items: center;
 }
 
-/* Animated gradient sweep behind image */
 .gradient-sweep {
     position: absolute;
     top: -50%;
@@ -116,7 +110,6 @@ body {
     border-radius: 50%;
 }
 
-/* Image on top */
 .hero-image {
     max-width: 100%;
     border-radius: 20px;
@@ -128,7 +121,6 @@ body {
     z-index: -1;
 }
 
-/* Animations */
 @keyframes fadeSlide {
     from {
         opacity: 0;
@@ -152,7 +144,6 @@ body {
     100% { transform: rotate(360deg); }
 }
 
-/* Responsive */
 @media (max-width: 900px) {
     .hero {
         grid-template-columns: 1fr;
@@ -162,18 +153,18 @@ body {
 
     .hero-actions {
         justify-content: center;
-        flex-direction: column; /* stack buttons vertically */
-        gap: 1.5rem;              /* maintain spacing */
-        width: 100%;            /* optional: full width */
-        align-items: center;    /* center the buttons */
+        flex-direction: column;
+        gap: 1.5rem;
+        width: 100%;
+        align-items: center;
     }
 
         .btn-primary,
         .btn-secondary {
-            width: 80%;          /* make buttons wider */
-            max-width: 300px;    /* keep them from being too wide */
-            padding: 1rem 2rem;  /* increase vertical padding for easier tap */
-            font-size: 1.1rem;   /* slightly larger text */
+            width: 80%;
+            max-width: 300px;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
         }
 
     .hero-visual {

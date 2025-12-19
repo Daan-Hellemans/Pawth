@@ -243,7 +243,6 @@ textarea[disabled] {
         padding: 0.9rem 1.1rem 1.2rem;
     }
 
-    /* Inputs full width and easier to tap */
     #editUserForm .form-floating > .form-control,
     #editUserForm .form-floating > .form-select,
     #editUserForm textarea.form-control {
@@ -252,7 +251,6 @@ textarea[disabled] {
         padding-bottom: 0.9rem;
     }
 
-    /* Buttons wrap instead of squeezing */
     #editUserForm .d-flex.justify-content-end {
         justify-content: center;
         flex-wrap: wrap;
@@ -266,7 +264,6 @@ textarea[disabled] {
 }
 
 @media (max-width: 480px) {
-    /* Slightly larger text on very small phones */
     #editUserForm {
         font-size: 1rem;
     }

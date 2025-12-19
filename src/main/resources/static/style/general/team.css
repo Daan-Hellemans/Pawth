@@ -1,4 +1,3 @@
-/* ===== Page background ===== */
 body {
     background-image: url("../../images/backgrounds/forest.jpeg");
     background-size: cover;
@@ -6,14 +5,12 @@ body {
     background-repeat: no-repeat;
 }
 
-/* ===== Wrapper ===== */
 .team-wrapper {
     max-width: 1100px;
     margin: 0 auto;
     padding: 2rem 1rem 3rem;
 }
 
-/* ===== Header ===== */
 .team-header {
     text-align: center;
     margin-bottom: 2.5rem;
@@ -31,7 +28,6 @@ body {
     color: #e0e4ea;
 }
 
-/* ===== Grid ===== */
 .team-grid {
     display: grid;
     grid-template-columns: repeat(3, 280px);
@@ -39,7 +35,6 @@ body {
     justify-content: center;
 }
 
-/* ===== Card ===== */
 .team-card {
     width: 280px;
     background: #ede8e0;
@@ -53,7 +48,6 @@ body {
     align-items: center;
 }
 
-/* ===== Avatar ===== */
 .team-avatar {
     width: 96px;
     height: 96px;
@@ -64,12 +58,11 @@ body {
 }
 
 .team-avatar img {
-    width: 90%; /* smaller avatar */
+    width: 90%;
     height: auto;
     object-fit: cover;
 }
 
-/* ===== Text ===== */
 .team-name {
     font-size: 1.1rem;
     margin-bottom: 0.25rem;
@@ -92,8 +85,8 @@ body {
 }
 
 .mission-card {
-    background: #2E8B8B;      /* forest teal */
-    color: #ffffff;            /* white text */
+    background: #2E8B8B;
+    color: #ffffff;
     box-shadow: 0 4px 20px rgba(46, 139, 139, 0.3);
 }
 
@@ -106,18 +99,16 @@ body {
 }
 
 .mission-card img {
-    width: 90%; /* smaller avatar */
+    width: 90%;
     height: auto;
 }
 
-/* ===== Tablet ===== */
 @media (max-width: 900px) {
     .team-grid {
         grid-template-columns: repeat(2, 280px);
     }
 }
 
-/* ===== Mobile ===== */
 @media (max-width: 600px) {
     .team-grid {
         grid-template-columns: 1fr;

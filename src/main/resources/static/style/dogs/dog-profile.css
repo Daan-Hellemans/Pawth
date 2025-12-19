@@ -50,7 +50,6 @@
     color: #f3e9dd;
 }
 
-/* Form inputs on dog page: reuse profile look */
 #editDogForm .form-floating > .form-control,
 #editDogForm .form-floating > .form-select,
 #editDogForm textarea.form-control {
@@ -65,7 +64,6 @@
     color: #6c757d;
 }
 
-/* Disabled same as profile */
 #editDogForm .form-control[disabled],
 #editDogForm .form-select[disabled],
 #editDogForm textarea[disabled] {
@@ -103,7 +101,6 @@
     }
 }
 
-/* Outer wrapper: same shape and size as user preferences card */
 #preferencesForm {
     display: flex;
     flex-direction: column;
@@ -118,7 +115,7 @@
     padding: 1rem 1.25rem;
     box-sizing: border-box;
 }
-/* Floating inputs inside the dog preferences card */
+
 #preferencesForm .form-floating > .form-control,
 #preferencesForm .form-floating > .form-select {
     background-color: rgba(255, 255, 255, 0.96);
@@ -132,7 +129,6 @@
     color: #6c757d;
 }
 
-/* Disabled state identical to user profile */
 #preferencesForm .form-control[disabled],
 #preferencesForm .form-select[disabled] {
     background-color: #f3f4f7;
@@ -140,16 +136,15 @@
     opacity: 1;
 }
 
-/* Text inside helper / error messages */
 #preferencesForm .text-danger.small {
     margin-top: 0.15rem;
 }
 
-/* Input-group addons (m, min) to fit the card */
 #preferencesForm .input-group-text {
     background-color: #f3e9dd;
     border-color: rgba(0, 0, 0, 0.09);
 }
+
 @media (max-width: 768px) {
     #preferencesForm {
         max-width: 100%;
