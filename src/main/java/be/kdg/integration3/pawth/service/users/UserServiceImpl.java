@@ -10,7 +10,6 @@ import be.kdg.integration3.pawth.exceptions.UsernameTakenException;
 import be.kdg.integration3.pawth.presentation.viewmodel.users.FullUserForm;
 import be.kdg.integration3.pawth.repository.UserRepository;
 import be.kdg.integration3.pawth.repository.achievements.EarnedBadgeRepository;
-import be.kdg.integration3.pawth.service.AnonymizerService;
 import be.kdg.integration3.pawth.service.tier.TierService;
 import jakarta.transaction.Transactional;
 import lombok.extern.slf4j.Slf4j;
@@ -18,7 +17,6 @@ import org.springframework.core.io.Resource;
 import org.springframework.core.io.support.PathMatchingResourcePatternResolver;
 import org.springframework.core.io.support.ResourcePatternResolver;
 import org.springframework.context.annotation.Lazy;
-import org.springframework.core.io.ClassPathResource;
 import org.springframework.security.authentication.AnonymousAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -26,7 +24,6 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
-import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -44,8 +41,8 @@ public class UserServiceImpl implements UserService {
     private final TierService tierService;
 
     public UserServiceImpl(UserRepository userRepository, PasswordEncoder passwordEncoder,
-                          AnonymizerService anonymizerService, EarnedBadgeRepository earnedBadgeRepository,
-                          @Lazy TierService tierService) {
+                           AnonymizerService anonymizerService, EarnedBadgeRepository earnedBadgeRepository,
+                           @Lazy TierService tierService) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
         this.anonymizerService = anonymizerService;
@@ -57,7 +54,7 @@ public class UserServiceImpl implements UserService {
     public User getCurrentUser() {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         if (authentication == null || !authentication.isAuthenticated()
-                || authentication instanceof AnonymousAuthenticationToken) {
+            || authentication instanceof AnonymousAuthenticationToken) {
             throw new UserNotFoundException("anonymousUser");
         }
         String username = authentication.getName();
@@ -102,16 +99,6 @@ public class UserServiceImpl implements UserService {
         } while (userRepository.findByName(name).isPresent());
         log.info("Generated name after {} attempt(s)", attempt);
         return name;
-    }
-
-    @Override
-    public User findByUsername(String username) {
-        return userRepository.findByUsername(username).orElse(null);
-    }
-
-    @Override
-    public User findByName(String name) {
-        return userRepository.findByName(name).orElse(null);
     }
 
     @Override
@@ -314,7 +301,8 @@ public class UserServiceImpl implements UserService {
             if (user.isActive()) return;
             user.setActive(true);
             userRepository.save(user);
-        } catch (Exception ignored) { }
+        } catch (Exception ignored) {
+        }
     }
 
 }

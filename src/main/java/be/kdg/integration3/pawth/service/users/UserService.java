@@ -11,13 +11,17 @@ import java.util.List;
 
 public interface UserService {
     User getCurrentUser();
+
     void registerUser(String username, String email, String password, String name, String timezone);
+
     String generateUniqueAnonymousName();
-    User findByUsername(String username);
-    User findByName(String name);
+
     User findById(Long id);
+
     boolean existsByUsername(String username);
+
     boolean existsByEmail(String email);
+
     void save(User user);
 
     @Transactional
@@ -33,7 +37,9 @@ public interface UserService {
     String regenerateRandomName();
 
     List<String> getAvatarUrls();
+
     List<EarnedBadge> getUserBadges(User user);
+
     EarnedBadge getEarnedBadge(Long userId, Long achievementId);
 
     List<Achievement> getUserAchievements(User user);
