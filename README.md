@@ -20,7 +20,7 @@
 - PostgreSQL database available (default port `5432`).
 - Git client and access to the project repository.
 - Maven or Gradle (depending on your build setup).
-- Access to the Pawth database credentials (e.g. user `pawthuser`).
+- Access to the Pawth database credentials (user `pawthuser`).
 
 ### Backend (Spring Boot)
 
