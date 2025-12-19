@@ -1,4 +1,113 @@
 # Pawth
 
-## Tracer Bullet documentation 
+## Team
+
+- **Team name**: Hi5Labs
+- **Team members**:
+    - Alexandra Petre
+    - Ana-Maria Constantin
+    - Daan Hellemans
+    - Teodor Patsov
+    - Vivian Kinner
+
+---
+
+## Installation & Configuration
+
+### Prerequisites
+
+- Java 17 or higher installed and configured in `JAVA_HOME` (server uses OpenJDK 17).
+- PostgreSQL database available (default port `5432`).
+- Git client and access to the project repository.
+- Maven or Gradle (depending on your build setup).
+- Access to the Pawth database credentials (e.g. user `pawthuser`).
+
+### Backend (Spring Boot)
+
+1. Clone the Spring Boot repository:
+```bash
+git clone https://gitlab.com/kdg-ti/integration-2.1/25-26/team-20-pawth/spring-boot.git
+cd Pawth
+   ```
+2. Configure the database in `application.properties`:
+```bash
+spring.datasource.driver-class-name=org.postgresql.Driver
+spring.datasource.url=jdbc:postgresql://10.134.178.170:5432/pawth
+spring.datasource.username=pawthuser
+spring.datasource.password=Hi5Labs
+   ```
+3. Build and run:
+```bash
+./gradlew bootRun
+   ```
+
+4. Access the application in the browser:
+
+- Web Home page: `https://10.134.178.170/start`
+
+---
+
+## Dependencies
+
+The project uses the following non-standard libraries and services:
+
+- **Spring Boot Web / Spring MVC**  
+  Used to expose REST endpoints and render the dashboard, and to call external APIs via `RestTemplate`.
+
+- **Spring Data JPA (Hibernate)**  
+  Used to map domain entities (`Weather`, `WeatherStation`) to PostgreSQL tables and to write repository interfaces like `WeatherRepository` and `WeatherStationRepository` instead of raw SQL.
+
+- **PostgreSQL JDBC driver**  
+  Required for connecting the Spring Boot application to the PostgreSQL database that stores weather readings and station metadata.
+
+- **Lombok**  
+  Used for annotations such as `@Data` on entities to generate getters, setters, and boilerplate methods, improving readability and reducing code size.
+
+- **OpenWeather One Call API 3.0** (external service)  
+  Used to retrieve current and forecast weather data for validating sensor readings and enhancing route logic.
+
+- **Thymeleaf**  
+  Used to render the web dashboard that shows the latest weather readings retrieved from the database.
+
+---
+
+## Interface with Other Systems
+
+### Arduino Weather Station
+
+The system integrates with an Arduino-based weather station through a separate data collector and REST interface.
+
+- **Hardware**: Arduino Uno with sensors for temperature, humidity, air pressure, air quality, UV index.
+- **Connectivity**:
+- Uses an ESP Wi-Fi module controlled via AT commands (`SoftwareSerial`) to connect to the local Wi-Fi network.
+- The Arduino sends periodic HTTP requests with measured sensor values to the data collector.
+
+### Data Collector (Intermediate Service)
+
+- Implemented as a separate service that receives HTTP POSTs from the Arduino.
+- Validates incoming data (MAC address, sensor values) and writes records to the PostgreSQL `weatherrecords` table.
+- Automatically sets a timestamp (`measuredat`) when the reading is stored.
+
+### Spring Boot Backend
+**Reading ingestion**:
+- Spring Data JPA maps the `weatherrecords` and `weatherstations` tables to the `Weather` and `WeatherStation` entities.
+- Repositories such as `WeatherRepository` and `WeatherStationRepository` provide methods like `findTopByStationOrderByTimestampDesc` and `findByMac`.
+
+**API / Web UI**:
+- Service layer (`WeatherServiceImpl`) exposes `getLatestWeather(mac)` to retrieve the most recent reading for a given station.
+- A controller and Thymeleaf view render the dashboard showing the latest temperature, humidity, air pressure, air quality, and UV index.
+
+### External Weather API
+
+- The backend calls the OpenWeather One Call 3.0 API for:
+- Comparing Arduino sensor data against a reliable external source.
+- Potentially using forecast data in route generation.
+
+---
+
+## Tracer Bullet
 [Google Drive](https://docs.google.com/document/d/1lCvnoyYZ7OoYeSUH5PFuiGYX4aW5wKfS__pMNQ2IXK4/edit?usp=sharing)
+
+
+
+
