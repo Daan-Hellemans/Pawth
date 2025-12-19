@@ -19,6 +19,9 @@ import jakarta.transaction.Transactional;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Slf4j
 @Service
 public class RouteServiceImpl implements RouteService {
@@ -116,7 +119,13 @@ public class RouteServiceImpl implements RouteService {
 
     @Override
     @Transactional
-    public WalkedRoute saveRoute(WalkedRoute route) {
+    public WalkedRoute saveRoute(WalkedRoute route, Long dogId) {
+        if (dogId != null) {
+            Dog dog = dogService.getDogById(dogId);
+            route.setDogs(List.of(dog));
+        } else {
+            route.setDogs(new ArrayList<>(userService.getCurrentUser().getDogs()));
+        }
         return routeRepository.save(route);
     }
 }

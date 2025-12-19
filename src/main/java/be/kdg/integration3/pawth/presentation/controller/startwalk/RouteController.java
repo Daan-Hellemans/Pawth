@@ -122,7 +122,7 @@ public class RouteController {
         );
 
         session.setAttribute("CURRENT_ROUTE", route);
-        session.setAttribute("CURRENT_DOG_IDS", dogId);
+        session.setAttribute("CURRENT_DOG_ID", dogId);
 
         model.addAttribute("form", form);
         model.addAttribute("route", route);
@@ -144,7 +144,12 @@ public class RouteController {
         if (routeViewModel.getConditions() == null || routeViewModel.getConditions().isEmpty()) {
             walkedRoute.setConditions(null);
         } else {
-            walkedRoute.setConditions(RouteConditions.valueOf(routeViewModel.getConditions()));
+            try {
+                walkedRoute.setConditions(RouteConditions.valueOf(routeViewModel.getConditions()));
+            } catch (IllegalArgumentException e) {
+                log.warn("Invalid route condition '{}', setting to null", routeViewModel.getConditions());
+                walkedRoute.setConditions(null);
+            }
         }
         if(routeViewModel.getLatitude() != null || routeViewModel.getLongitude() != null) {
             walkedRoute.setLatitude(routeViewModel.getLatitude());
@@ -165,7 +170,17 @@ public class RouteController {
                         Step step = new Step();
                         step.setLeg(leg);
                         step.setDistance(stepVM.getDistance());
-                        step.setType(StepType.valueOf(stepVM.getType().toUpperCase()));
+
+                        // Safely parse StepType with fallback to ROAD
+                        StepType stepType;
+                        try {
+                            stepType = StepType.valueOf(stepVM.getType().toUpperCase());
+                        } catch (IllegalArgumentException | NullPointerException e) {
+                            log.warn("Invalid step type '{}', defaulting to ROAD", stepVM.getType());
+                            stepType = StepType.ROAD;
+                        }
+                        step.setType(stepType);
+
                         step.setIsLit(stepVM.getIsLit());
                         step.setLatitude(stepVM.getLatitude());
                         step.setLongitude(stepVM.getLongitude());
@@ -179,7 +194,8 @@ public class RouteController {
             walkedRoute.setLegs(legs);
         }
 
-        WalkedRoute saved = routeService.saveRoute(walkedRoute);
+        Long dogId = (Long) session.getAttribute("CURRENT_DOG_ID");
+        WalkedRoute saved = routeService.saveRoute(walkedRoute, dogId);
 
         achievementsMonthlyService.unlockMonthlyWalkAchievements(saved.getUser());
         achievementsWalksService.unlockWalkAchievements(saved.getUser());

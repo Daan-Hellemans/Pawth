@@ -32,6 +32,10 @@
                                 <input type="hidden" name="_csrf" th:if="${_csrf}" th:value="${_csrf.token}">
                                 <input type="hidden" th:field="*{startLatitude}" id="startLatitude">
                                 <input type="hidden" th:field="*{startLongitude}" id="startLongitude">
+                                <div th:if="${routeError}" class="alert alert-danger text-center">
+                                    <i class="bi bi-exclamation-triangle-fill"></i>
+                                    <strong th:text="${routeErrorMessage}">Route generation failed</strong>
+                                </div>
                                 <div id="https-warning" class="alert alert-warning text-center d-none">
                                     <i class="bi bi-exclamation-triangle-fill"></i>
                                     <strong>Pawth requires HTTPS for GPS to work.</strong><br>
