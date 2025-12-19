@@ -4,16 +4,16 @@ import be.kdg.integration3.pawth.domain.user.User;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
-import org.springframework.transaction.annotation.Transactional;
-
 import java.time.LocalDateTime;
 import java.util.List;
 
 @Entity
 @Table(name = "vw_weather_station")
 @Data
+@EqualsAndHashCode(onlyExplicitlyIncluded = true)
 public class WeatherStation {
 
     @Id

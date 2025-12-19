@@ -1,22 +1,26 @@
 package be.kdg.integration3.pawth.service.route.impl;
 
+import be.kdg.integration3.pawth.domain.dog.Dog;
+import be.kdg.integration3.pawth.domain.route.completed.RouteConditions;
 import be.kdg.integration3.pawth.domain.route.completed.WalkedRoute;
 import be.kdg.integration3.pawth.domain.preferences.DogPreferences;
 import be.kdg.integration3.pawth.domain.preferences.UserPreferences;
 import be.kdg.integration3.pawth.domain.route.generated.Point;
 import be.kdg.integration3.pawth.domain.route.generated.GeneratedRoute;
-import be.kdg.integration3.pawth.repository.RouteRepository;
-import be.kdg.integration3.pawth.service.PreferencesService;
-import be.kdg.integration3.pawth.service.UserService;
+import be.kdg.integration3.pawth.service.dog.DogService;
+import be.kdg.integration3.pawth.repository.route.RouteRepository;
+import be.kdg.integration3.pawth.service.preferences.PreferencesService;
+import be.kdg.integration3.pawth.service.users.UserService;
 import be.kdg.integration3.pawth.service.route.RouteGenerationService;
 import be.kdg.integration3.pawth.service.route.RouteService;
+import be.kdg.integration3.pawth.service.route.RouteGenerator;
+import be.kdg.integration3.pawth.service.route.RouteGeneratorFactory;
 import jakarta.transaction.Transactional;
-import be.kdg.integration3.pawth.service.route.strategy.RouteGenerationStrategy;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
+import java.util.List;
 
 @Slf4j
 @Service
@@ -25,28 +29,27 @@ public class RouteServiceImpl implements RouteService {
     private final RouteGenerationService generator;
     private final RouteRepository routeRepository;
     private final PreferencesService preferencesService;
-    private final RouteGenerationStrategy basicStrategy;
-    private final RouteGenerationStrategy preferentialStrategy;
-    private final RouteGenerationStrategy weatherStrategy;
     private final UserService userService;
+    private final DogService dogService;
+    private final RouteGeneratorFactory generatorFactory;
 
     public RouteServiceImpl(RouteGenerationService generator,
                             PreferencesService preferencesService,
-                            @Qualifier("basicRouteStrategy") RouteGenerationStrategy basicStrategy,
-                            @Qualifier("preferentialRouteStrategy") RouteGenerationStrategy preferentialStrategy,
-                            @Qualifier("weatherRouteStrategy" ) RouteGenerationStrategy weatherStrategy,
-                            RouteRepository routeRepository, UserService userService) {
+                            RouteRepository routeRepository,
+                            UserService userService,
+                            DogService dogService,
+                            RouteGeneratorFactory generatorFactory) {
         this.generator = generator;
         this.routeRepository = routeRepository;
         this.preferencesService = preferencesService;
-        this.basicStrategy = basicStrategy;
-        this.preferentialStrategy = preferentialStrategy;
-        this.weatherStrategy = weatherStrategy;
         this.userService = userService;
+        this.dogService = dogService;
+        this.generatorFactory = generatorFactory;
     }
 
     @Override
-    public GeneratedRoute generateRoute(double startLatitude, double startLongitude, double finishLatitude, double finishLongitude) {
+    public GeneratedRoute generateRoute(double startLatitude, double startLongitude,
+                                        double finishLatitude, double finishLongitude) {
         Point start = new Point(startLatitude, startLongitude);
         Point finish = new Point(finishLatitude, finishLongitude);
         return generator.generateRoute(start, finish);
@@ -55,37 +58,74 @@ public class RouteServiceImpl implements RouteService {
     @Override
     public GeneratedRoute generateRoute(double startLatitude, double startLongitude, int targetDistance) {
         Point start = new Point(startLatitude, startLongitude);
-        return weatherStrategy.generate(start, targetDistance, generator, null, null);
+        RouteGenerator routeGenerator = generatorFactory.createWeatherOnlyGenerator();
+        return routeGenerator.generate(start, targetDistance, generator);
     }
 
     @Override
-    public GeneratedRoute generateRoute(Long dogId, double startLatitude, double startLongitude, int targetDistance) {
+    public GeneratedRoute generateRoute(Long dogId,
+                                        double startLatitude,
+                                        double startLongitude,
+                                        int targetDistance) {
+
         Point start = new Point(startLatitude, startLongitude);
 
         UserPreferences userPrefs = preferencesService.getUserPreferences();
         DogPreferences dogPrefs = preferencesService.getDogPreferences(dogId);
 
-        boolean usePreferences = shouldUsePreferences(userPrefs, dogPrefs);
+        RouteGenerator routeGenerator = generatorFactory.createGenerator(userPrefs, dogPrefs, true);
 
-        RouteGenerationStrategy strategy = usePreferences ? preferentialStrategy : weatherStrategy;
+        log.info("Using generator {} for dog {} (distance {} m)",
+                routeGenerator.getClass().getSimpleName(), dogId, targetDistance);
 
-        log.info("Using strategy: {}", strategy.getClass().getSimpleName());
-
-        return strategy.generate(start, targetDistance, generator, userPrefs, dogPrefs);
+        return routeGenerator.generate(start, targetDistance, generator);
     }
-
-
-    private boolean shouldUsePreferences(UserPreferences userPrefs, DogPreferences dogPrefs) {
-        return (dogPrefs != null && dogPrefs.isActive())
-                || (userPrefs != null && userPrefs.isActive());
-    }
-
 
     @Override
     @Transactional
-    public WalkedRoute saveRoute(WalkedRoute route) {
-        route.setDogs(new ArrayList<>(userService.getCurrentUser().getDogs())); // TODO: Actually be able to choose which ones
-        return routeRepository.save(route);
+    public GeneratedRoute generateRoute(Long dogId, double startLatitude, double startLongitude) {
+        Dog dog = dogService.getDogById(dogId);
+        int distance = dogService.getWalkDistanceFor(dog);
+        if (distance < MIN_DISTANCE) distance = MIN_DISTANCE;
+        return generateRoute(dogId, startLatitude, startLongitude, distance);
     }
 
+    @Override
+    @Transactional
+    public WalkedRoute findById(Long id) {
+        WalkedRoute wr = routeRepository.findById(id);
+        wr.getLegs().size();
+        wr.getLegs().forEach(leg -> leg.getSteps().size());
+        return wr;
+    }
+
+    @Override
+    @Transactional
+    public void updateFeedback(Long id, Boolean isSatisfied, String conditions, String note) {
+        WalkedRoute route = routeRepository.findById(id);
+
+        if(isSatisfied != null){
+            route.setIsSatisfied(isSatisfied);
+        } else {
+            route.setIsSatisfied(false);
+        }
+        if (conditions != null) {
+            route.setConditions(RouteConditions.valueOf(conditions));
+        }
+        route.setNote(note);
+
+        routeRepository.save(route);
+    }
+
+    @Override
+    @Transactional
+    public WalkedRoute saveRoute(WalkedRoute route, Long dogId) {
+        if (dogId != null) {
+            Dog dog = dogService.getDogById(dogId);
+            route.setDogs(List.of(dog));
+        } else {
+            route.setDogs(new ArrayList<>(userService.getCurrentUser().getDogs()));
+        }
+        return routeRepository.save(route);
+    }
 }

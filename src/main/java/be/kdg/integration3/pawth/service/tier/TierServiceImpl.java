@@ -1,19 +1,24 @@
 package be.kdg.integration3.pawth.service.tier;
 
+import be.kdg.integration3.pawth.domain.subscription.Subscription;
 import be.kdg.integration3.pawth.domain.subscription.Tier;
+import be.kdg.integration3.pawth.domain.user.User;
 import be.kdg.integration3.pawth.presentation.viewmodel.TierForm;
-import be.kdg.integration3.pawth.repository.TierRepository;
+import be.kdg.integration3.pawth.repository.subscriptions.TierRepository;
+import be.kdg.integration3.pawth.service.users.UserService;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
-
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
 public class TierServiceImpl implements TierService {
 
+    private final UserService userService;
     private final TierRepository tierRepository;
 
-    public TierServiceImpl(TierRepository tierRepository) {
+    public TierServiceImpl(UserService userService, TierRepository tierRepository) {
+        this.userService = userService;
         this.tierRepository = tierRepository;
     }
 
@@ -80,6 +85,20 @@ public class TierServiceImpl implements TierService {
         TierForm form = new TierForm();
         map(tier, form);
         return form;
+    }
+
+    @Override
+    @Transactional
+    public Tier getCurrentTier() {
+        User user = userService.getCurrentUser();
+        Subscription sub = user.getSubscription();
+        if (sub == null || !sub.isPaid()) return defaultTier();
+        boolean active = LocalDateTime.now().isBefore(sub.getStartedOn().plus(sub.getDuration()));
+        return active ? sub.getTier() : defaultTier();
+    }
+
+    private Tier defaultTier() {
+        return tierRepository.findById(TierRepository.DEFAULT_TIER_ID).orElse(null);
     }
 
     @SuppressWarnings("Duplicates")

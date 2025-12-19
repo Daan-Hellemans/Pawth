@@ -1,17 +1,23 @@
 package be.kdg.integration3.pawth.presentation.controller;
 
+import be.kdg.integration3.pawth.config.component.tier.PawthTiersApplied;
+import be.kdg.integration3.pawth.domain.route.completed.RouteConditions;
 import be.kdg.integration3.pawth.domain.user.User;
-import be.kdg.integration3.pawth.service.UserService;
+import be.kdg.integration3.pawth.service.users.UserService;
 import be.kdg.integration3.pawth.service.WalkHistoryService;
 import be.kdg.integration3.pawth.domain.route.completed.WalkedRoute;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.stereotype.Controller;
-
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
+@Slf4j
 @Controller
 @RequestMapping("/history")
+@PawthTiersApplied
 public class WalkHistoryController {
 
     private final WalkHistoryService service;
@@ -27,17 +33,46 @@ public class WalkHistoryController {
         User user = userService.getCurrentUser();
         List<WalkedRoute> walks = service.getWalkHistory(user.getId().intValue());
 
+        String userTimezone = user.getPreferences().getTimezoneCode();
+
+        Map<Long, String> formattedDates = walks.stream()
+                .collect(Collectors.toMap(
+                        WalkedRoute::getId,
+                        walk -> service.formattedWalkDate(walk.getStartedAt(), userTimezone)
+                ));
+
         model.addAttribute("walks", walks);
-        return "history";
+        model.addAttribute("walkDates", formattedDates);
+        log.info("Showing walk history");
+        return "history/history";
     }
 
     @GetMapping("/{id}")
     public String walkDetails(@PathVariable("id") int id, Model model) {
 
         WalkedRoute walk = service.getWalkById(id);
-        model.addAttribute("walk", walk);
 
-        return "walk-details";
+        if (walk.getConditions() == null) {
+            walk.setConditions(RouteConditions.ACCEPTABLE);
+        }
+        if (walk.getNote() == null) {
+            walk.setNote("");
+        }
+        model.addAttribute("walk", walk);
+        if (walk.getIsSatisfied() == null) {
+            walk.setIsSatisfied(false);
+        }
+        String userTimezone = userService.getCurrentUser()
+                .getPreferences()
+                .getTimezoneCode();
+
+        String formattedDate = service.formattedWalkDate(walk.getStartedAt(), userTimezone);
+
+        model.addAttribute("walk", walk);
+        model.addAttribute("formattedDate", formattedDate);
+
+        log.info("Showing walk details from history");
+        return "history/walk-details";
     }
 
     @PostMapping(value = {"/{id}/edit-note", "/{id}/edit/note"})

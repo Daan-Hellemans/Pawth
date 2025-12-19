@@ -1,12 +1,5 @@
-window.addEventListener('DOMContentLoaded', () => {
-    if (window.__PAWTH_REMINDER_SHOWN__) {
-        return;
-    }
-    window.__PAWTH_REMINDER_SHOWN__ = true;
-
-    if (window.REMINDERS_ENABLED === false) {
-        return;
-    }
+function showPawthReminder(message) {
+    console.log("showPawthReminder called with:", message);
 
     if (!("Notification" in window)) {
         console.log("Notifications are not supported in this browser.");
@@ -14,15 +7,17 @@ window.addEventListener('DOMContentLoaded', () => {
     }
 
     if (Notification.permission === "granted") {
-        new Notification("Pawth", { body: "Time to walk your dog! (test reminder)" });
+        new Notification("Pawth", { body: message });
+    } else if (Notification.permission === "default") {
+        Notification.requestPermission().then(permission => {
+            if (permission === "granted") {
+                new Notification("Pawth", { body: message });
+            }
+        });
     }
-}, { once: true });
+}
 
 function enableNotifications() {
-    if (window.REMINDERS_ENABLED === false) {
-        return;
-    }
-
     if (!("Notification" in window)) {
         console.log("Notifications are not supported in this browser.");
         return;
@@ -32,3 +27,19 @@ function enableNotifications() {
         Notification.requestPermission();
     }
 }
+
+async function checkScheduledReminder() {
+    try {
+        const resp = await fetch('/api/reminders/latest', { cache: 'no-store' });
+        if (resp.status === 200) {
+            const text = await resp.text();
+            if (text) {
+                showPawthReminder(text);
+            }
+        }
+    } catch (e) {
+        console.error('Error checking reminder', e);
+    }
+}
+
+setInterval(checkScheduledReminder, 30000);

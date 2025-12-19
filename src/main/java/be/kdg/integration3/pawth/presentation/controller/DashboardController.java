@@ -1,56 +1,39 @@
 package be.kdg.integration3.pawth.presentation.controller;
 
-import be.kdg.integration3.pawth.domain.badge.Achievement;
-import be.kdg.integration3.pawth.domain.badge.EarnedBadge;
-import be.kdg.integration3.pawth.domain.preferences.UserPreferences;
+import be.kdg.integration3.pawth.config.component.tier.PawthTiersApplied;
 import be.kdg.integration3.pawth.domain.user.User;
-import be.kdg.integration3.pawth.domain.weather.WeatherRecord;
-import be.kdg.integration3.pawth.domain.weather.WeatherStation;
 import be.kdg.integration3.pawth.presentation.viewmodel.ActivationForm;
 import be.kdg.integration3.pawth.presentation.viewmodel.WeeklyProgressViewModel;
+import be.kdg.integration3.pawth.service.preferences.PreferencesService;
+import be.kdg.integration3.pawth.service.users.UserService;
 import be.kdg.integration3.pawth.service.dog.DogService;
-import be.kdg.integration3.pawth.repository.achievements.EarnedBadgeRepository;
-import be.kdg.integration3.pawth.service.UserService;
-import be.kdg.integration3.pawth.service.weather.WeatherService;
-import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.http.ResponseEntity;
-import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
-import java.util.Optional;
 
 @Slf4j
 @Controller
+@PawthTiersApplied
 public class DashboardController {
 
-    private final WeatherService weatherService;
     private final UserService userService;
     private final DogService dogService;
-    private final EarnedBadgeRepository earnedBadgeRepository;
+    private final PreferencesService preferencesService;
 
-    public DashboardController(WeatherService weatherService, UserService userService, DogService dogService, EarnedBadgeRepository earnedBadgeRepository) {
-        this.weatherService = weatherService;
+    public DashboardController(UserService userService,
+                               DogService dogService,
+                               PreferencesService preferencesService) {
         this.userService = userService;
         this.dogService = dogService;
-        this.earnedBadgeRepository = earnedBadgeRepository;
-    }
-
-    @GetMapping("/")
-    public String home(Authentication authentication) {
-        if (authentication != null && authentication.isAuthenticated()) {
-            return "redirect:/dashboard";
-        }
-        return "redirect:/auth/login";
+        this.preferencesService = preferencesService;
     }
 
     @GetMapping("/dashboard")
     public String dashboard(Model model) {
         User user = userService.getCurrentUser();
+
+        log.info("{} requested dashboard", user.getName());
 
         if (!model.containsAttribute("activationForm")) {
             model.addAttribute("activationForm", new ActivationForm());
@@ -61,106 +44,15 @@ public class DashboardController {
         model.addAttribute("name", user.getName());
         model.addAttribute("bio", user.getBio());
         model.addAttribute("profilePicture", user.getProfilePictureUrl());
+        model.addAttribute("type", user.getUserType());
         model.addAttribute("dogCount", dogService.getCurrentUsersDogs().size());
-
-        UserPreferences prefs = user.getPreferences();
-        boolean remindersEnabled =
-                prefs != null && Boolean.TRUE.equals(prefs.getRemindersEnabled());
-        model.addAttribute("remindersEnabled", remindersEnabled);
+        model.addAttribute("remindersEnabled", preferencesService.areRemindersEnabled(user));
 
         WeeklyProgressViewModel progress = dogService.getWeeklyProgressForUser(user.getId());
         model.addAttribute("weeklyProgress", progress);
 
+        log.info("Dashboard rendered for user: {}", user.getUsername());
+
         return "dashboard";
-    }
-
-    @GetMapping("/dashboard/weather")
-    public String weatherTab(Model model) {
-        User user = userService.getCurrentUser();
-        Optional<WeatherStation> stationOptional = weatherService.findStationByUser(user);
-
-        if (stationOptional.isEmpty()) {
-            model.addAttribute("activationForm", new ActivationForm());
-            return "fragments/tabs/register-station-tab :: register-station-tab";
-        }
-
-        WeatherStation station = stationOptional.get();
-        model.addAttribute("deviceUid", station.getDeviceUid());
-        model.addAttribute("userTimezone", getUserTimezone(user));
-
-        return "fragments/tabs/weather-tab :: weather-tab";
-    }
-
-    @PostMapping("/dashboard/weather/activate")
-    public String activate(
-            @Valid @ModelAttribute("activationForm") ActivationForm form,
-            BindingResult result,
-            Model model) {
-
-        User user = userService.getCurrentUser();
-        model.addAttribute("activationForm", form);
-
-        if (result.hasErrors()) {
-            return "fragments/tabs/register-station-tab :: register-station-tab";
-        }
-
-        boolean success = weatherService.activateStation(form.getActivationCode(), user);
-
-        if (!success) {
-            model.addAttribute("activationError", "Invalid activation code or station already linked.");
-            return "fragments/tabs/register-station-tab :: register-station-tab";
-        }
-        Optional<WeatherStation> stationOptional = weatherService.findStationByUser(user);
-        stationOptional.ifPresent(station -> model.addAttribute("deviceUid", station.getDeviceUid()));
-
-        return "fragments/tabs/weather-tab :: weather-tab";
-    }
-
-    @GetMapping("/dashboard/leaderboard")
-    public String leaderboardTab(Model model) {
-        model.addAttribute("leaders", List.of(
-                new Leader("Alice", 150),
-                new Leader("Bob", 130),
-                new Leader("Charlie", 120)
-        ));
-        return "fragments/tabs/leaderboard-tab :: leaderboard-tab";
-    }
-
-    @GetMapping("/dashboard/badges")
-    public String badgesTab(Model model) {
-        User user = userService.getCurrentUser();
-
-        if (user == null) {
-            model.addAttribute("achievements", List.of());
-            return "fragments/tabs/badges-tab :: badges-tab";
-        }
-
-        List<EarnedBadge> earnedBadges = earnedBadgeRepository.findAllByUserId(user.getId());
-
-        List<Achievement> achievements = earnedBadges.stream()
-                .map(EarnedBadge::getBadge)
-                .toList();
-
-        model.addAttribute("achievements", achievements);
-
-        return "fragments/tabs/badges-tab :: badges-tab";
-    }
-
-    @GetMapping("/dashboard/latest")
-    @ResponseBody
-    public ResponseEntity<WeatherRecord> getLatestWeather(@RequestParam("deviceUid") String deviceUid) {
-        WeatherRecord weather = weatherService.getLatestWeather(deviceUid);
-        return (weather != null)
-                ? ResponseEntity.ok(weather)
-                : ResponseEntity.notFound().build();
-    }
-
-    record Leader(String username, int points) {}
-
-    private String getUserTimezone(User user) {
-        if (user.getPreferences() != null && user.getPreferences().getTimezoneCode() != null) {
-            return user.getPreferences().getTimezoneCode();
-        }
-        return "UTC";
     }
 }

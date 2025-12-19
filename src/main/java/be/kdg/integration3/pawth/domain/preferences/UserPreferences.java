@@ -4,7 +4,6 @@ import jakarta.persistence.*;
 import lombok.Data;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
-
 import java.time.LocalTime;
 
 @Embeddable
@@ -32,7 +31,7 @@ public class UserPreferences {
     private Integer preferredDailyWalks;
 
     @Transient
-    public boolean isActive() {
+    public boolean isApplicable() {
         return Boolean.TRUE.equals(litRoutesPreferred)
                 || preferredDailyWalks != null
                 || reminderTime != null

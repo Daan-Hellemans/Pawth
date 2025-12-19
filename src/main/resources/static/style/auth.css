@@ -1,38 +1,38 @@
 body {
     margin: 0;
     min-height: 100vh;
-    background: #243634;
-    font-family: 'Roboto', Arial, sans-serif;
+    background-image: url("../images/backgrounds/forest.jpeg");
+    background-size: cover;
+    background-repeat: no-repeat;
+    font-family: 'Arial', sans-serif;
     position: relative;
+
 }
-.logo {
-    position: absolute;
-    top: 40px;
-    left: 60px;
-    text-align: left;
-}
-.logo img {
-    width: 110px;
-}
+
 .center-container {
-    width: 480px;
-    position: absolute;
-    top: 90px;
-    right: 60px;
+    width: 40%;
+    margin-left: auto;
+    margin-right: 0;
+    margin-bottom: 10%;
+    position: relative;
+    top: 50px;
     background: #ede8e0;
     border-radius: 8px;
     padding: 36px 32px 24px 32px;
     box-shadow: 0 4px 30px rgba(40,60,60,0.25);
 }
+
 .title {
     text-align: center;
     font-size: 2rem;
     font-weight: bold;
     margin-bottom: 32px;
 }
+
 .form-group {
     margin-bottom: 18px;
 }
+
 input[type="text"], input[type="password"] {
     width: 100%;
     padding: 8px;
@@ -41,6 +41,7 @@ input[type="text"], input[type="password"] {
     border: 1px solid #ccc;
     font-size: 1rem;
 }
+
 .btn {
     width: 100%;
     background: #191616;
@@ -53,11 +54,13 @@ input[type="text"], input[type="password"] {
     font-size: 1rem;
     cursor: pointer;
 }
+
 .divider {
     text-align: center;
     margin: 32px 0 24px 0;
     position: relative;
 }
+
 .divider span {
     background: #ede8e0;
     position: relative;
@@ -65,6 +68,7 @@ input[type="text"], input[type="password"] {
     padding: 0 16px;
     font-weight: bold;
 }
+
 .divider:before {
     content: "";
     position: absolute;
@@ -75,6 +79,7 @@ input[type="text"], input[type="password"] {
     background: #c5c4bb;
     z-index: 1;
 }
+
 .footer-links {
     position: absolute;
     bottom: 30px;
@@ -84,14 +89,155 @@ input[type="text"], input[type="password"] {
     color: #eee;
     font-size: 0.95rem;
 }
+
 .footer-links a {
     color: #eee;
     margin: 0 10px;
     text-decoration: none;
     font-weight: 500;
 }
+
 .error-message {
     color: #e74c3c;
     font-size: 0.98rem;
     margin-bottom: 12px;
+}
+
+@media (max-width: 768px) {
+    body {
+        background-position: center;
+        background-size: cover;
+    }
+
+    .logo {
+        top: 60px;
+        left: 20px;
+    }
+
+    .logo img {
+        width: 85px;
+    }
+
+    .center-container {
+        width: 88%;
+        right: 50%;
+        transform: translateX(50%);
+        top: 50px;
+        padding: 28px 22px 20px 22px;
+        margin-bottom: 50%;
+    }
+
+    .title {
+        font-size: 1.6rem;
+        margin-bottom: 24px;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+        font-size: 0.95rem;
+        padding: 10px;
+    }
+
+    .btn {
+        padding: 12px;
+        font-size: 1rem;
+    }
+
+    .divider {
+        margin: 24px 0 20px 0;
+    }
+
+    .divider span {
+        padding: 0 12px;
+    }
+
+    .footer-links {
+        position: static;
+        margin-top: 40px;
+        padding-bottom: 20px;
+        font-size: 0.9rem;
+    }
+
+    .footer-links a {
+        margin: 0 6px;
+    }
+}
+
+@media (max-width: 480px) {
+    .center-container {
+        top: 50px;
+        padding: 24px 18px 18px 18px;
+    }
+
+    .title {
+        font-size: 1.4rem;
+    }
+
+    .logo {
+        top: 60px;
+        left: 15px;
+    }
+
+    .logo img {
+        width: 70px;
+    }
+
+    .footer-links {
+        font-size: 0.85rem;
+    }
+}
+
+.form-check.form-switch {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 18px;
+}
+
+.form-check.form-switch .form-check-input {
+    width: 2rem;
+    height: 1rem;
+    border-radius: 1rem;
+    border: 1px solid #243634;
+    background-color: #47625f;
+    position: relative;
+    appearance: none;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.form-check.form-switch .form-check-input:checked {
+    background-color: #243634;
+}
+
+.form-check.form-switch .form-check-input::before {
+    content: '';
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    width: 0.85rem;
+    height: 0.85rem;
+    border-radius: 50%;
+    background-color: #ffffff;
+}
+
+.form-check.form-switch .form-check-input:checked::before {
+    transform: translateX(1rem);
+}
+
+.form-check.form-switch label {
+    cursor: pointer;
+    user-select: none;
+    font-size: 0.95rem;
+    color: #333;
+}
+
+.signup-title {
+    font-size: 1.6rem;
+}
+
+.password-info {
+    font-size: 0.9rem;
+    color: #555;
+    margin-top: 4px;
 }

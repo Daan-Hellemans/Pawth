@@ -1,38 +1,52 @@
 package be.kdg.integration3.pawth.service.route.impl;
 
 import be.kdg.integration3.pawth.domain.route.generated.Point;
+import be.kdg.integration3.pawth.exceptions.RouteGenerationException;
 import be.kdg.integration3.pawth.service.route.OSRMService;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
+import org.springframework.web.client.RestClientException;
 import org.springframework.web.client.RestTemplate;
 import org.thymeleaf.util.StringUtils;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
+@Slf4j
 @Service
 public class OSRMServiceImpl implements OSRMService {
 
     @Value("${osrm.url}")
     private String osrmUrl;
 
+    private final RestTemplate restTemplate;
+
+    public OSRMServiceImpl(RestTemplate restTemplate) {
+        this.restTemplate = restTemplate;
+    }
+
     @Override
     public String fetchRoute(Point start, Point finish) {
-        RestTemplate restTemplate = new RestTemplate();
-        String url = String.format(Locale.US,
-                "%s/route/v1/foot/%f,%f;%f,%f?%s",
-                osrmUrl,
-                start.getLongitude(),
-                start.getLatitude(),
-                finish.getLongitude(),
-                finish.getLatitude(),
-                "steps=true&overview=full&geometries=geojson"
-        );
-        return restTemplate.getForObject(url, String.class);
+        try {
+            String url = String.format(Locale.US,
+                    "%s/route/v1/foot/%f,%f;%f,%f?%s",
+                    osrmUrl,
+                    start.getLongitude(),
+                    start.getLatitude(),
+                    finish.getLongitude(),
+                    finish.getLatitude(),
+                    "steps=true&overview=full&geometries=geojson"
+            );
+            log.debug("Fetching route from OSRM: {}", url);
+            return restTemplate.getForObject(url, String.class);
+        } catch (RestClientException e) {
+            log.error("Failed to fetch route from OSRM", e);
+            throw new RouteGenerationException("Unable to connect to routing service. Please try again later.");
+        }
     }
 
     @Override

@@ -1,93 +1,214 @@
-# Spring Boot
+# Pawth
 
+## Team
 
+- **Team name**: Hi5Labs
+- **Team members**:
+  - Alexandra Petre
+  - Ana-Maria Constantin
+  - Daan Hellemans
+  - Teodor Patsov
+  - Vivian Kinner
 
-## Getting started
+---
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+## Installation & Configuration
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+### IMPORTANT INFORMATION
+- This application requires access to the **KdG network (on-campus or via VPN)**.
+- By default, the application uses **HTTPS (port 443)** to ensure that GPS works. You may access it on port 80, but functionality will be limited.
 
-## Add your files
+### Network Requirements
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+- **Server IP**: `10.134.178.170`
+- **Services requiring network access**:
+  - Database: PostgreSQL at `10.134.178.170:5432`
+  - OSRM Routing: `10.134.178.170:5000`
+  - Web application: `https://10.134.178.170:443`
 
+### Prerequisites
+
+- **Java 21** or higher installed (project uses Java 21).
+- PostgreSQL database (default port `5432`).
+- Git client and access to the project repository.
+- Gradle (project uses Gradle with Kotlin DSL).
+
+### Local Setup
+
+To run Pawth locally, you can follow these steps:
+
+1. Clone the repository:
+```bash
+git clone <repository-url>
+cd Pawth
 ```
-cd existing_repo
-git remote add origin https://gitlab.com/kdg-ti/integration-2.1/25-26/team-20-pawth/spring-boot.git
-git branch -M main
-git push -uf origin main
+
+2. Configure the database in `src/main/resources/application.properties`:
+```properties
+spring.datasource.driver-class-name=org.postgresql.Driver
+spring.datasource.url=<DATABASE_URL>
+spring.datasource.username=<DATABASE_USER>
+spring.datasource.password=<DATABASE_PASSWORD>
 ```
 
-## Integrate with your tools
+3. Build and run:
+```bash
+./gradlew bootRun
+```
 
-- [ ] [Set up project integrations](https://gitlab.com/kdg-ti/integration-2.1/25-26/team-20-pawth/spring-boot/-/settings/integrations)
+4. Access the application in the browser:
+- Web application: `https://localhost:443/`
 
-## Collaborate with your team
+---
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+## Automated Deployment (Server)
 
-## Test and Deploy
+The application is automatically built and deployed daily at 4:00 AM on the KdG Linux Server (10.134.178.170) using a scheduled build script.
 
-Use the built-in continuous integration in GitLab.
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+### What the Build Script Does
 
-***
+1. **Clones latest code** from GitLab repository
+   ```bash
+   git clone git@gitlab.com:kdg-ti/integration-2.1/25-26/team-20-pawth/spring-boot.git
+   ```
 
-# Editing this README
+2. **Builds the application**
+   ```bash
+   ./gradlew clean build
+   ```
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+3. **Copies JAR file** to deployment location
+   ```bash
+   cp build/libs/Pawth-0.0.1-SNAPSHOT.jar /opt/pawth/pawth.jar
+   ```
 
-## Suggestions for a good README
+4. **Restarts the service** via systemd
+   ```bash
+   sudo systemctl restart pawth
+   ```
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+---
 
-## Name
-Choose a self-explaining name for your project.
+## Dependencies
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+### Core Framework
+- **Spring Boot 3.5.6**
+  Main application framework providing dependency injection, auto-configuration, and embedded web server.
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+- **Spring Boot Starter Web**
+  Provides Spring MVC for building REST controllers and web applications. Includes embedded Tomcat server.
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+- **Spring Boot Starter Data JPA (Hibernate)**
+  Object-Relational Mapping (ORM) framework that maps Java domain entities (User, Dog, WalkedRoute, WeatherRecord, etc.) to PostgreSQL tables. Provides repository interfaces for database operations without writing SQL.
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+- **Spring Boot Starter Security**
+  Handles user authentication and authorization, session management, password encryption (BCrypt), and CSRF protection.
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+- **Spring Boot Starter Validation**
+  Bean validation using Jakarta Validation API for validating form inputs and DTOs with annotations like `@NotNull`, `@Size`, `@Email`.
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+### Database
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+- **PostgreSQL JDBC Driver**
+  Enables connection to the PostgreSQL database storing user profiles, dogs, routes, weather data, subscriptions, and achievements.
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+### View Layer
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+- **Thymeleaf**
+  Server-side HTML templating engine for rendering dynamic web pages with data from Spring controllers.
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+- **Thymeleaf Layout Dialect**
+  Enables template inheritance and reusable layouts (headers, footers, navigation) across web pages for consistent UI design.
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+### Geospatial & Routing
 
-## License
-For open source projects, say how it is licensed.
+- **OpenStreetMap Osmosis (0.48.3)**
+  Tools for processing OpenStreetMap data (`.osm.pbf` files) to extract walking paths, parks, and route data for generating dog walking routes in Antwerp.
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+### Machine Learning
+
+- **ONNX Runtime (1.18.0)**
+  Inference engine for running pre-trained ONNX machine learning models. Used for rain prediction based on weather sensor data to determine optimal walking conditions.
+
+### Utilities
+
+- **Lombok**
+  Annotation processor that generates boilerplate code (getters, setters, constructors, builders) at compile time via annotations like `@Data`, `@Getter`, `@Setter`, reducing manual coding and improving readability.
+
+### Testing
+
+- **Spring Boot Starter Test**
+  Comprehensive testing framework including JUnit 5, Mockito, AssertJ, and Spring Test utilities for unit and integration testing.
+
+- **Cucumber Java (6.10.4)**
+  Behavior-Driven Development (BDD) testing framework using Gherkin syntax (Given/When/Then) for writing human-readable acceptance tests.
+
+- **JNA Platform (5.13.0)**
+  Java Native Access library providing platform-specific native integration needed by certain testing tools.
+
+---
+
+## Interface with Other Systems
+
+### Arduino Weather Station Integration
+
+The Pawth system integrates with Arduino-based weather stations to provide real-time environmental data for route generation and walking condition assessment. You can find more information in the [Arduino Repository](https://gitlab.com/kdg-ti/integration-2.1/25-26/team-20-pawth/arduino). The measurements are saved in the database using our [Python data collector](https://gitlab.com/kdg-ti/integration-2.1/25-26/team-20-pawth/data-collector).
+
+#### Data Flow
+
+1. **Weather Station Registration**
+  - Each weather station has a unique `device_uid` and `activation_code`
+  - Users register their station through the web interface at `/dashboard` (Register Station tab)
+  - Registration associates the station with the user account and records GPS coordinates
+
+2. **Data Collection**
+  - Arduino sends HTTP POST requests to the data collector service every 10 minutes
+  - Payload includes: Device UID, Activation Code, Temperature (°C), Humidity (%), Pressure (hPa), Air Quality Index, UV index
+  - Data collector validates the request and inserts records into the `weather_record` table with automatic timestamp
+
+3. **Spring Boot Integration**
+  - **Entities**: `WeatherStation` and `WeatherRecord` (JPA entities mapped to database tables)
+  - **Repositories**: `WeatherStationRepository`, `WeatherRepository` (Spring Data JPA)
+  - **Service Layer**: `WeatherServiceImpl` provides:
+    - `getLatestWeather(deviceUid)`: Retrieves most recent weather reading for a station
+    - `activateStation(code, lon, lat, user)`: Registers a new weather station
+  - **Controllers**:
+    - `DashboardController` displays weather dashboard with latest readings
+    - Weather data accessible via REST endpoints for JSON responses
+
+4. **Route Generation Integration**
+  - Weather data feeds into `WeatherConditionCalculator`
+  - ONNX rain prediction model analyzes sensor data to forecast precipitation probability
+  - Route conditions calculated as: `EXCELLENT`, `ACCEPTABLE`, or `NOT_OPTIMAL`
+  - `RouteGeneratorFactory` uses weather conditions to adjust route suggestions
+
+### External APIs
+
+#### OSRM (Open Source Routing Machine)
+- **URL**: `http://10.134.178.170:5000`
+- **Purpose**: Calculates actual walking routes between GPS coordinates
+- **Integration**: `OSRMService` sends routing requests and processes GeoJSON responses
+- **Used for**: Generating turn-by-turn walking directions with distance and duration estimates
+
+---
+
+## Features
+
+- **Dog Profile Management**: Create and manage multiple dog profiles with custom preferences
+- **Intelligent Route Generation**: AI-powered route suggestions based on:
+  - Dog preferences (distance, duration, terrain type)
+  - Weather conditions (real-time sensor data + rain prediction)
+  - *Planned: User preferences (lit routes, daily walk frequency)*
+- **Walk Tracking**: Record completed walks with GPS tracking and satisfaction ratings
+- **Achievement System**: Earn badges based on walks finished
+- **Leaderboard**: Compete with other users on walk statistics
+- **Subscription Tiers**: Three tiers with increasing features (free, €1.99/month, €3.49/month)
+- **Weather Dashboard**: Real-time environmental data from personal weather stations
+- **Statistics**: Detailed walk history, progress tracking, and analytics
+
+---
+
+## Tracer Bullet Documentation
+
+[Google Drive - Tracer Bullet Document](https://docs.google.com/document/d/1lCvnoyYZ7OoYeSUH5PFuiGYX4aW5wKfS__pMNQ2IXK4/edit?usp=sharing)

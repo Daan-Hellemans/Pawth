@@ -1,0 +1,17 @@
+.footer {
+    font-size: 1rem;
+    background: transparent;
+    width: 100%;
+    text-align: center;
+    margin-top: 2rem;
+    margin-bottom: 1.5rem;
+}
+
+.footer a {
+    color: #7fa7df;
+    text-decoration: none;
+}
+
+.footer p{
+    color: #c5c4bb;
+}

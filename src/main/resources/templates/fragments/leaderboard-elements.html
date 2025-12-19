@@ -1,0 +1,46 @@
+<nav th:fragment="page-nav">
+    <ul class="pagination mb-2">
+        <li class="page-item" th:classappend="${page} == 0 ? 'disabled' : ''">
+            <a class="page-link" href="#" th:data-page="${page} - 1"
+               th:classappend="${page} == 0 ? ' disabled' : ''">
+                <i class="bi bi-chevron-left fw-bold"></i>
+            </a>
+        </li>
+        <li class="page-item disabled">
+            <a class="page-link">
+                Page <span th:text="${page} + 1"></span> of <span th:text="${totalPages}"></span>
+            </a>
+        </li>
+        <li class="page-item" th:classappend="${page} + 1 == ${totalPages} ? 'disabled' : ''">
+            <a class="page-link" href="#" th:data-page="${page} + 1"
+               th:classappend="${page} + 1 == totalPages ? ' disabled' : ''">
+                <i class="bi bi-chevron-right fw-bold"></i>
+            </a>
+        </li>
+    </ul>
+</nav>
+
+<div th:fragment="sort-num">
+    <button type="button" class="btn btn-secondary-outline px-1 py-0 sort-toggle" data-sort="desc">
+        <i class="bi bi-sort-down"></i>
+    </button>
+</div>
+<div th:fragment="sort-alpha">
+    <button type="button" class="btn btn-secondary-outline px-1 py-0 sort-toggle" data-sort="desc-alpha">
+        <i class="bi bi-sort-alpha-down-alt"></i>
+    </button>
+</div>
+<div th:fragment="sort-other">
+    <button type="button" class="btn btn-secondary-outline px-1 py-0 sort-toggle" data-sort="activity">
+        <i class="bi bi-activity"></i>
+    </button>
+</div>
+
+<ol>
+    <li th:fragment="list-item(id, sortType, title)" th:id="|li-${id}|" class="list-group-item p-1 px-2 d-inline-flex align-items-center gap-1">
+        <span class="order-number badge bg-warning"></span>
+        <span th:replace="~{this :: ${sortType}}"></span>
+        <span th:text="${title}"></span>
+        <i class="bi bi-list ms-auto bg-secondary-subtle bg-gradient rounded-1"></i>
+    </li>
+</ol>

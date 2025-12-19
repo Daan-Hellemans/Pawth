@@ -4,11 +4,9 @@ import be.kdg.integration3.pawth.domain.user.User;
 import jakarta.persistence.*;
 import lombok.Data;
 import org.hibernate.annotations.Immutable;
-
 import java.time.LocalTime;
 
 @Entity
-@Immutable
 @Table(name = "vw_reminder")
 @Data
 public class Reminder {

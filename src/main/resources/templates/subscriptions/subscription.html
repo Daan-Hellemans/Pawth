@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/layout}"
+      lang="en">
+<head>
+    <title>Subscriptions</title>
+    <link rel="stylesheet" th:href="@{/style/subscriptions.css}">
+</head>
+<body th:with="navIndex=6">
+<main layout:fragment="content">
+    <div class="container py-5">
+        <h1 class="mb-4 text-center text-light">Buy your Mini Weather Station</h1>
+        <section>
+            <div class="card mb-5 mx-auto shadow-sm">
+                <div class="card-body">
+                    <h2 class="card-title mb-2">Mini Weather Station</h2>
+                    <p class="card-text text-muted mb-3">
+                        With our mini weather station you can keep up with localized and concurrent weather data.
+                        Not only that, but our route generation can use it to suggest the ultimate routes for you.
+                        As an alternative you can subscribe to the <strong class="text-secondary">'Pawtastic'</strong> tier.
+                    </p>
+                    <div class="mb-2">
+                        <b>Price:</b>
+                        <span class="ms-2" th:text="'€' + ${stationPrice} + ' one-time'"></span>
+                    </div>
+                    <a th:href="@{/order-station}" class="btn btn-primary w-100" id="buy-device-btn"> Buy Device </a>                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2 class="mb-4 text-center text-light">Choose your subscription</h2>
+            <div class="row justify-content-center">
+                <div class="col-md-4 mb-4" th:each="tier : ${tiers}">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body" th:with="subscribed=${currentTier.id == tier.id}">
+                            <h3 class="card-title mb-1">
+                                <span th:text="${tier.name}">Tier Name</span>
+                                <span th:if="${subscribed}">(Current)</span>
+                                <span th:if="${currentSubscription != null and currentSubscription.tier.id == tier.id and currentSubscription.isPaid == false}">(Pending)</span>
+                            </h3>
+                            <div class="mb-2" th:if="${tier.price} > 0">
+                                <b th:if="${!subscribed}" th:text="'€' + ${tier.price} + ' / month'">€X / month</b>
+                                <b th:if="${subscribed}" th:text="${T(java.time.temporal.ChronoUnit).DAYS.between(T(java.time.LocalDateTime).now(), currentSubscription.startedOn.plus(currentSubscription.duration)) + 1} + ' day(s) left'"></b>
+                            </div>
+                            <div class="mb-2" th:if="${tier.price} <= 0">
+                                <b>FREE</b>
+                            </div>
+                            <p class="card-text mb-2" th:text="${tier.description}">Tier features and offers.</p>
+                            <ul class="list-group list-group-flush mb-3">
+                                <li class="list-group-item py-1" th:if="${tier.seesWeather}">
+                                    <i class="bi bi-globe2 text-primary-emphasis"></i>
+                                    See public weather, just in case.
+                                </li>
+                                <li class="list-group-item py-1" th:if="${!tier.adsRequired}">
+    <span class="icon-stack no-ads-icon">
+        <i class="bi bi-badge-ad-fill text-secondary"></i>
+        <i class="bi bi-slash-lg text-danger"></i>
+    </span>
+                                    No ads!
+                                </li>
+                                <li class="list-group-item py-1" th:if="${tier.maxRoutes == 1}" title="Only 1 route per day!">
+                                    <i class="bi bi-sign-turn-slight-right text-warning-emphasis"></i>
+                                    Generate a route!
+                                </li>
+                                <li class="list-group-item py-1" th:if="${tier.maxRoutes > 1}">
+                                    <i class="bi bi-sign-turn-slight-right-fill text-warning-emphasis"></i>
+                                    Generate up to <strong th:text="${tier.maxRoutes}"></strong> routes!
+                                </li>
+                                <li class="list-group-item py-1" th:if="${tier.maxWalks} == 1" title="Only 1 walk per day!">
+                                    <i class="bi bi-pin-map text-success-emphasis"></i>
+                                    Track a walk every day!
+                                </li>
+                                <li class="list-group-item py-1" th:if="${tier.maxWalks} != null and ${tier.maxWalks} > 1">
+                                    <i class="bi bi-pin-map-fill text-success-emphasis"></i>
+                                    Track walks up to <strong th:text="${tier.maxWalks}"></strong> times a day!
+                                </li>
+                                <li class="list-group-item py-1" th:if="${tier.maxWalks} == null">
+                                    <i class="bi bi-pin-map-fill text-success-emphasis"></i>
+                                    <strong>Unlimited</strong> walks every day!
+                                </li>
+                                <li class="list-group-item py-1">
+                                    <img src="/images/dog_icon.svg" class="icon-inline" alt="Dog Icon">
+                                    You can register up to <strong th:text="${tier.maxDogs}"></strong> dogs!
+                                </li>
+                                <li class="list-group-item py-1" th:if="${tier.hasBadges}">
+                                    <img src="/images/badge_icon.png" class="icon-inline" alt="Badge Icon">
+                                    Achievements and <em>shareable</em> badges unlocked!
+                                </li>
+                                <li class="list-group-item py-1" th:if="${tier.hasBadges}">
+                                    <i class="bi bi-app-indicator text-danger-emphasis"></i>
+                                    Reminders can be enabled!
+                                </li>
+                                <li class="list-group-item py-1" th:if="${tier.hasDetails}">
+                                    <i class="bi bi-list-ul"></i>
+                                    Walks details after every walk!
+                                </li>
+                                <li class="list-group-item py-1" th:if="${tier.canCustomize}">
+                                    <i class="bi bi-palette2"></i>
+                                    Full freedom to customize everything!
+                                </li>
+                            </ul>
+                            <form th:action="@{'/subscription/request/' + ${tier.id}}" method="post">
+                                <button type="submit" class="btn btn-outline-primary w-100" th:classappend="${currentTier.id == tier.id} ? 'disabled'">
+                                    Choose this tier
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div th:replace="~{fragments/ads-presets :: ad-hor}"></div>
+
+        <div class="text-center my-4" th:if="${currentTier.id != 1}">
+            <a th:href="@{/subscription/cancel}" class="btn btn-sm btn-outline-danger opacity-80">
+                Cancel Subscription
+            </a>
+        </div>
+    </div>
+</main>
+</body>
+</html>

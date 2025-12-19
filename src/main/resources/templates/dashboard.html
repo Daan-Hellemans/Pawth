@@ -1,150 +1,184 @@
 <!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/layout}"
+      lang="en">
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" th:href="@{/style/dashboard.css}">
+    <script defer th:src="@{/js/tabs/dashboard.js}"></script>
+    <script defer th:src="@{/js/tabs/weather-tab.js}"></script>
+    <script defer th:src="@{/js/tabs/register-station.js}"></script>
+    <script defer th:src="@{/js/tabs/leaderboard-tab.js}"></script>
+    <script defer th:src="@{/js/buttons-tab.js}"></script>
 
-<html xmlns:th="http://www.thymeleaf.org" lang="en">
-<head th:fragment="head">
-    <title>Dashboard - Pawth</title>
-
-    <script defer th:src="@{/js/dashboard.js}"></script>
-    <script defer th:src="@{/js/weather-tab.js}"></script>
-
-    <script th:inline="javascript">
-        /*<![CDATA[*/
-        window.REMINDERS_ENABLED = /*[[${remindersEnabled}]]*/ false;
-        /*]]>*/
-    </script>
-
-    <script defer th:if="${remindersEnabled}" th:src="@{/js/reminders.js}"></script>
+    <script th:if="${remindersEnabled}" th:src="@{/js/reminders.js}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script> <!-- : used for the draggable items in the filter menu of the leaderboard -->
 </head>
-<body th:replace="~{layouts/layout :: layout(~{::content}, ~{::head})}">
-<div th:fragment="content">
-    <div class="container d-flex flex-column align-items-center bg-paper p-3 rounded">
+<body th:with="navIndex=1">
+<main layout:fragment="content">
+    <div class="container d-flex flex-column align-items-center  p-3 rounded">
+        <div class="dashboard-wrapper d-flex w-100 max-width-96">
 
+            <div class="d-none d-md-flex flex-column align-items-start">
+                <div th:replace="~{fragments/ads-presets :: ad-ver}"></div>
+                <div th:replace="~{fragments/ads-presets :: ad-ver}"></div>
+            </div>
 
-        <div class="card mb-3" style="max-width: 540px;">
-            <div class="row g-0">
-                <div class="col-md-4">
-                    <img th:src="${profilePicture != null ? profilePicture : '/images/placeholder_user.jpg'}"
-                         class="img-fluid rounded-start"
-                         alt="User image">
+            <div class="flex-grow-1 d-flex flex-column align-items-center">
+
+                <div id="https-warning" class="alert alert-warning text-center d-none">
+                    <i class="bi bi-exclamation-triangle-fill"></i>
+                    <strong>Pawth requires HTTPS for GPS to work.</strong><br>
+                    Please switch to:
+                    <a href="https://10.134.178.170/dashboard" class="fw-bold">https://10.134.178.170/...</a>
                 </div>
-                <div class="col-md-8">
-                    <div class="card-body">
-                        <h5 class="card-title mb-0" th:text="${name}">Name</h5>
-                        <p class="card-text">
-                            <small class="text-body-secondary" th:text="${email}">user@name.com</small>
-                        </p>
-                        <p class="card-text" th:text="${bio}">This is a description written by the user.</p>
 
-                        <div class="d-flex flex-wrap gap-3 align-items-start mt-2">
-
-                            <!-- LEFT GROUP: dogs + logout -->
-                            <div class="d-flex flex-column gap-2">
-                                <p class="card-text mb-0">
-                                    <small class="text-body-secondary">
-                                        <img src="/images/dog_icon.svg" class="icon-inline" alt="Dog Icon">
-                                        <a th:href="@{/dog/all-dogs}">
-                                            <span th:text="${dogCount} + ' dog' + (${dogCount} == 1 ? '' : 's')">Two dogs</span>
-                                        </a>
-                                    </small>
+                <div class="card mb-3">
+                    <div class="row g-0">
+                        <div class="col-md-4">
+                            <img th:src="${profilePicture != null ? '/images/' + profilePicture : '/images/users/presets/default.jpg'}"
+                                 class="img-fluid rounded-start"
+                                 alt="User image">
+                        </div>
+                        <div class="col-md-8">
+                            <div class="card-body">
+                                <h5 class="card-title mb-0">
+                                    <span th:text="${name}">Name</span>
+                                    <i class="bi bi-lock" th:if="${type == type.ADMIN}"></i>
+                                    <sup class="fst-italic fw-bold" style="font-variant: small-caps"
+                                         th:if="${type != type.ADMIN}"
+                                         th:text="${currentTier.getName().toLowerCase()}"
+                                         th:classappend="${currentTier.getId()} == 2 ? 'text-info' : (${currentTier.getId()} == 3 ? 'text-info-emphasis' : 'text-secondary')">
+                                    </sup>
+                                </h5>
+                                <p class="card-text">
+                                    <small class="text-body-secondary" th:text="${email}">user@name.com</small>
                                 </p>
+                                <p class="card-text" th:text="${bio}">This is a description written by the user.</p>
 
-                                <form th:action="@{/auth/logout}" method="post">
-                                    <button type="submit" class="btn btn-outline-dark">Log out</button>
-                                </form>
-                            </div>
+                                <div class="d-flex flex-wrap gap-3 align-items-start mt-2">
 
-                            <!-- RIGHT GROUP: weekly goals -->
-                            <div th:if="${weeklyProgress != null}" class="flex-grow-1 ms-md-3">
+                                    <div class="d-flex flex-column gap-2">
+                                        <p class="card-text mb-0">
+                                            <small class="text-body-secondary">
+                                                <img src="/images/dog_icon.svg" class="icon-inline" alt="Dog Icon">
+                                                <a th:href="@{/dog/all-dogs}">
+                                                    <span th:text="${dogCount} + ' dog' + (${dogCount} == 1 ? '' : 's')">
+                                                        Two dogs
+                                                    </span>
+                                                </a>
+                                            </small>
+                                        </p>
 
-                                <!-- DISTANCE BAR -->
-                                <div th:if="${weeklyProgress.hasDistance()}">
-                                    <div class="d-flex align-items-center">
-                                        <small class="me-2">Distance</small>
-                                        <div class="flex-grow-1">
-                                            <div class="progress">
-                                                <div class="progress-bar bg-success" th:style="${'width: ' + weeklyProgress.distancePercent + '%'}"></div>
-                                            </div>
-                                        </div>
-                                        <small class="ms-2 text-nowrap"
-                                               th:text="${weeklyProgress.distance.achieved + ' / ' + weeklyProgress.distance.target}">
-                                            0 / 0
-                                        </small>
+                                        <form th:action="@{/auth/logout}" method="post">
+                                                <button type="submit" class="btn btn-outline-dark">Log out</button>
+                                        </form>
                                     </div>
-                                </div>
 
-                                <!-- DURATION BAR -->
-                                <div th:if="${weeklyProgress.hasDuration()}" class="mt-1">
-                                    <div class="d-flex align-items-center">
-                                        <small class="me-2">Duration</small>
-                                        <div class="flex-grow-1">
-                                            <div class="progress">
-                                                <div class="progress-bar bg-warning" th:style="${'width: ' + weeklyProgress.durationPercent + '%'}"></div>
+                                    <div th:if="${weeklyProgress != null}" class="flex-grow-1 ms-md-3">
+
+                                        <div th:if="${weeklyProgress.hasDistance()}">
+                                            <div class="d-flex align-items-center">
+                                                <small class="me-2">Distance</small>
+                                                <div class="flex-grow-1">
+                                                    <div class="progress">
+                                                        <div class="progress-bar bg-success"
+                                                             th:style="${'width: ' + weeklyProgress.distancePercent + '%'}">
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <small class="ms-2 text-nowrap"
+                                                       th:text="${weeklyProgress.distance.achieved + ' / ' + weeklyProgress.distance.target}">
+                                                    0 / 0
+                                                </small>
                                             </div>
                                         </div>
-                                        <small class="ms-2 text-nowrap"
-                                               th:text="${weeklyProgress.duration.achieved + ' / ' + weeklyProgress.duration.target}">
-                                            0 / 0
-                                        </small>
+
+                                        <div th:if="${weeklyProgress.hasDuration()}" class="mt-1">
+                                            <div class="d-flex align-items-center">
+                                                <small class="me-2">Duration</small>
+                                                <div class="flex-grow-1">
+                                                    <div class="progress">
+                                                        <div class="progress-bar bg-warning"
+                                                             th:style="${'width: ' + weeklyProgress.durationPercent + '%'}">
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <small class="ms-2 text-nowrap"
+                                                       th:text="${weeklyProgress.duration.achieved + ' / ' + weeklyProgress.duration.target}">
+                                                    0 / 0
+                                                </small>
+                                            </div>
+                                        </div>
+
+                                        <div th:if="${weeklyProgress.hasTimes()}" class="mt-1">
+                                            <div class="d-flex align-items-center">
+                                                <small class="me-2">Times</small>
+                                                <div class="flex-grow-1">
+                                                    <div class="progress">
+                                                        <div class="progress-bar bg-primary"
+                                                             th:style="${'width: ' + weeklyProgress.timesPercent + '%'}">
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <small class="ms-2 text-nowrap"
+                                                       th:text="${weeklyProgress.times.achieved + ' / ' + weeklyProgress.times.target}">
+                                                    0 / 0
+                                                </small>
+                                        </div>
                                     </div>
-                                </div>
 
-                                <!-- TIMES BAR -->
-                                <div th:if="${weeklyProgress.hasTimes()}" class="mt-1">
-                                    <div class="d-flex align-items-center">
-                                        <small class="me-2">Times</small>
-                                        <div class="flex-grow-1">
-                                            <div class="progress">
-                                                <div class="progress-bar bg-primary" th:style="${'width: ' + weeklyProgress.timesPercent + '%'}"></div>
-                                            </div>
-                                        </div>
-                                        <small class="ms-2 text-nowrap"
-                                               th:text="${weeklyProgress.times.achieved + ' / ' + weeklyProgress.times.target}">
-                                            0 / 0
-                                        </small>
                                     </div>
                                 </div>
 
                             </div>
                         </div>
-
                     </div>
                 </div>
-            </div>
-        </div>
 
-        <ul class="nav nav-tabs" id="dashboardTabs" role="tablist">
-            <li class="nav-item">
-                <button class="nav-link active" id="weather-tab"
-                        data-bs-toggle="tab" data-bs-target="#weather-pane"
-                        type="button" role="tab">Weather
-                </button>
-            </li>
-            <li class="nav-item">
-                <button class="nav-link" id="leaderboard-tab"
-                        data-bs-toggle="tab" data-bs-target="#leaderboard-pane"
-                        type="button" role="tab">Leaderboard
-                </button>
-            </li>
-            <li class="nav-item">
-                <button class="nav-link" id="badges-tab"
-                        data-bs-toggle="tab" data-bs-target="#badges-pane"
-                        type="button" role="tab">Badges
-                </button>
-            </li>
-        </ul>
+                <ul class="nav nav-tabs" id="dashboardTabs" role="tablist">
+                    <li class="nav-item">
+                        <button class="nav-link active" id="weather-tab"
+                                data-bs-toggle="tab" data-bs-target="#weather-pane"
+                                type="button" role="tab">Weather
+                        </button>
+                    </li>
+                    <li class="nav-item">
+                        <button class="nav-link" id="leaderboard-tab"
+                                data-bs-toggle="tab" data-bs-target="#leaderboard-pane"
+                                type="button" role="tab">Leaderboard
+                        </button>
+                    </li>
+                    <li class="nav-item">
+                        <button class="nav-link" id="badges-tab"
+                                data-bs-toggle="tab" data-bs-target="#badges-pane"
+                                type="button" role="tab" th:disabled="${!currentTier.hasBadges}">Badges
+                        </button>
+                    </li>
+                </ul>
 
-        <div class="tab-content mt-3" id="dashboardTabsContent" style="width:100%; max-width:600px;">
-            <div class="tab-pane fade show active" id="weather-pane" role="tabpanel">
-                <div id="weather-content">Loading...</div>
-            </div>
-            <div class="tab-pane fade" id="leaderboard-pane" role="tabpanel">
-                <div id="leaderboard-content">Loading...</div>
-            </div>
-            <div class="tab-pane fade" id="badges-pane" role="tabpanel">
-                <div id="badges-content">Loading...</div>
+                <div class="tab-content mt-3" id="dashboardTabsContent">
+                    <div class="tab-pane fade show active" id="weather-pane" role="tabpanel">
+                        <div id="weather-content">Loading...</div>
+                    </div>
+                    <div class="tab-pane fade" id="leaderboard-pane" role="tabpanel">
+                        <div id="leaderboard-content">
+                            <div class="text-center">
+                                <span class="spinner-border spinner-border mx-auto"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-pane fade" id="badges-pane" role="tabpanel">
+                        <div id="badges-content">Loading...</div>
+                    </div>
+                </div>
+
+                <div th:replace="~{fragments/ads-presets :: ad-hor}"></div>
+
             </div>
         </div>
     </div>
-</div>
+</main>
 </body>
 </html>

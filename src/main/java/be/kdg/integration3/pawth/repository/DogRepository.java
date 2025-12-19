@@ -6,7 +6,6 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
-
 import java.util.List;
 
 @Repository
@@ -55,4 +54,6 @@ public interface DogRepository extends JpaRepository<Dog, Long> {
             """, nativeQuery = true)
     List<Object[]> sumDurationByDogIds(@Param("dogIds") List<Long> dogIds);
 
+    @Query(value = "SELECT d.user_id FROM vw_dog_profile d WHERE d.id = :id", nativeQuery = true)
+    Long findOwnerIdById(@Param("id") Long id);
 }

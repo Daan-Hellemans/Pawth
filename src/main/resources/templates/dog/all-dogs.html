@@ -1,17 +1,19 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" lang="en">
-<head th:fragment="head">
-    <title>Your Dogs - Pawth</title>
-    <link rel="stylesheet" th:href="@{/style/all-dogs.css}">
-    <script defer th:src="@{/js/all-dogs.js}"></script>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/layout}"
+      lang="en">
+<head>
+    <title>Your Dogs</title>
+    <link rel="stylesheet" th:href="@{/style/dogs/all-dogs.css}">
+    <script defer th:src="@{/js/dogs/all-dogs.js}"></script>
 </head>
-<body th:replace="~{layouts/layout :: layout(~{::content}, ~{::head})}">
-<div th:fragment="content">
+<body th:with="navIndex=9">
+<main layout:fragment="content">
     <div class="container-fluid py-4">
 
-        <!-- RETURN BACK LINK -->
         <div class="text-center mb-3">
-            <a th:href="@{/dashboard}" class="text-decoration-none text-white-50 small">
+            <a th:href="@{/dashboard}" class="back-button">
                 <i class="bi bi-arrow-left"></i> Back to dashboard
             </a>
         </div>
@@ -20,7 +22,6 @@
 
         <div class="row align-items-start">
 
-            <!-- DOGS SELECTOR -->
             <div class="col-12 col-md-2 mb-4 d-flex d-md-block justify-content-center">
 
                 <div class="dog-selector d-flex flex-row flex-md-column gap-3 px-2">
@@ -32,14 +33,17 @@
                              class="dog-avatar-img" alt="Avatar">
                     </button>
 
-                    <a th:href="@{/dog/add-new#main}" class="text-white h1 text-decoration-none font-weight-light add-dog-btn">
+                    <a th:href="@{/dog/add-new#main}" th:if="${dogs} != null and ${dogs.size()} < ${currentTier.maxDogs}" class="text-white h1 text-decoration-none font-weight-light add-dog-btn">
                         <i class="bi bi-plus-lg"></i>
                     </a>
+
+                    <p th:if="!(${dogs} != null and ${dogs.size()} < ${currentTier.maxDogs})" class="text-danger">
+                        Max dogs!
+                    </p>
 
                 </div>
             </div>
 
-            <!-- CAROUSEL & DOG CARDS -->
             <div class="col-12 col-md-10 d-flex justify-content-center align-items-start">
 
                 <div id="dogCardsCarousel" class="carousel slide w-100 d-flex justify-content-center" data-bs-ride="false">
@@ -86,14 +90,6 @@
                                                 <span th:if="${dog.sex == null}">&mdash;</span>
                                             </p>
 
-                                            <!--<div class="d-flex justify-content-between mt-3">
-                                                <button type="button" class="btn btn-outline-danger btn-sm"
-                                                        data-bs-toggle="modal" data-bs-target="#confirmDeleteModal"
-                                                        th:attr="data-dog-id=${dog.id}">
-                                                    Remove <i class="bi bi-trash"></i>
-                                                </button>
-                                            </div>-->
-
                                         </div>
                                     </div>
                                     <em>
@@ -120,9 +116,9 @@
                 </div>
             </div>
         </div>
+        <div th:replace="~{fragments/ads-presets :: ad-hor}"></div>
     </div>
 
-    <!-- DELETE CONFIRMATION -->
     <div class="modal fade" id="confirmDeleteModal" tabindex="-1" aria-labelledby="confirmDeleteLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
@@ -143,7 +139,7 @@
             </div>
         </div>
     </div>
-</div>
+</main>
 
 </body>
 

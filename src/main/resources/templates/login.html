@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" lang="en">
-
-<th:block th:fragment="head">
-    <title>Pawth - Login & Signup</title>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/layout}"
+      lang="en">
+<head>
+    <title>Login & Signup</title>
     <link rel="stylesheet" th:href="@{/style/auth.css}">
-</th:block>
-
-<body th:replace="~{layouts/layout :: layout(~{::content}, ~{::head})}">
-<div th:fragment="content">
+</head>
+<body th:with="navIndex=0">
+<main layout:fragment="content">
     <div class="container">
         <div class="logo">
-            <img th:src="@{/images/pawth-logo.png}" alt="Pawth Logo">
         </div>
         <div class="center-container">
             <div th:if="${param.logout}">
@@ -31,7 +31,7 @@
                     <input type="password" name="password" placeholder="Password" required>
                 </div>
                 <div class="form-check form-switch">
-                    <input type="checkbox" class="form-check-input" name="remember-me" id="remember-me" checked style="border-color: #243634; background-color: #47625f;">
+                    <input type="checkbox" class="form-check-input" name="remember-me" id="remember-me" >
                     <label for="remember-me">Remember me</label>
                 </div>
                 <button type="submit" class="btn">Login</button>
@@ -39,7 +39,7 @@
 
             <div class="divider"><span>Or</span></div>
 
-            <div class="title" style="font-size:1.6rem;">Sign up</div>
+            <div class="title">Sign up</div>
             <div th:if="${signupSuccess}" class="alert alert-success">
                 Account created successfully! Please log in.
             </div>
@@ -61,7 +61,7 @@
                     <div th:if="${#fields.hasErrors('password')}" class="error-message">
                         <span th:errors="*{password}"></span>
                     </div>
-                    <div style="font-size:0.9rem;color:#555;">
+                    <div class="password-info">
                         Make sure your password is at least 8 characters.
                     </div>
                 </div>
@@ -73,10 +73,8 @@
                 </div>
                 <button type="submit" class="btn">Sign up</button>
             </form>
-
         </div>
     </div>
-</div>
-
+</main>
 </body>
 </html>

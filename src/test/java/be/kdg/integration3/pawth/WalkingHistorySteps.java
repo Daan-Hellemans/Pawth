@@ -2,7 +2,7 @@ package be.kdg.integration3.pawth;
 
 
 import be.kdg.integration3.pawth.domain.route.completed.WalkedRoute;
-import be.kdg.integration3.pawth.repository.RouteRepository;
+import be.kdg.integration3.pawth.repository.route.RouteRepository;
 import be.kdg.integration3.pawth.service.WalkHistoryServiceImpl;
 import io.cucumber.java.en.*;
 import org.mockito.ArgumentCaptor;
@@ -32,7 +32,7 @@ public class WalkingHistorySteps {
         WalkedRoute r1 = new WalkedRoute();
         WalkedRoute r2 = new WalkedRoute();
 
-        when(routeRepository.findByUser_Id(userId)).thenReturn(List.of(r1, r2));
+        when(routeRepository.findByUserIdOrderByStartedAtDesc(userId)).thenReturn(List.of(r1, r2));
     }
 
     @When("I request the walk history for user {int}")

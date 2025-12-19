@@ -1,0 +1,50 @@
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap');
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #2B322A;
+    background-image: url("../../images/backgrounds/wood-background.png");
+}
+
+p {
+    font-family: 'Arial', sans-serif;
+}
+
+.icon-inline {
+    height: 1.2em;
+    width: auto;
+    vertical-align: middle;
+}
+
+.bg-paper {
+    background-color: #ece8e2 !important;
+}
+
+.bg-paper-50 {
+    background-color: #f6f4f1 !important;
+}
+
+.max-width-12 {
+    max-width: 12em;
+}
+
+.max-width-24 {
+    max-width: 24em;
+}
+
+.max-width-32 {
+    max-width: 32em;
+}
+
+.max-width-96 {
+    max-width: 96em;
+}
+
+.bg-gold { background-color: #AF9500; }
+.bg-silver { background-color: #B4B4B4; }
+.bg-bronze { background-color: #6A3805; }
+
+.bg-sweet-grey { background-color: #D9D9D9; }
+.bg-baby-grey { background-color: #A29C9D; }
+.bg-iroko { background-color: #473120; }

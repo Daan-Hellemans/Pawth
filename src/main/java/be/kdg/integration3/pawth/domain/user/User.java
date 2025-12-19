@@ -11,15 +11,16 @@ import be.kdg.integration3.pawth.domain.weather.WeatherStation;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
-
 import java.time.LocalDateTime;
 import java.util.List;
 
 @Entity
 @Table(name = "vw_user_profile")
 @Data
+@EqualsAndHashCode(onlyExplicitlyIncluded = true)
 public class User {
 
     /* ATTRIBUTES */
@@ -39,9 +40,9 @@ public class User {
     private String passwordHash;
 
     @Column(name = "profile_picture", length = 32)
-    private String profilePictureUrl = "/images/placeholder_user.jpg";
+    private String profilePictureUrl = "users/presets/default.jpg";
 
-    @Column(length = 128)
+    @Column(nullable = false, length = 128)
     private String name;
 
     @Column(columnDefinition = "TEXT")

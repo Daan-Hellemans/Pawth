@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/layout}"
+      lang="en">
+<head>
+    <title>Home</title>
+    <link rel="stylesheet" th:href="@{/style/general/home.css}">
+</head>
+<body>
+<main layout:fragment="content">
+    <section class="hero">
+        <div class="hero-content">
+            <span class="hero-tag">Your Dog’s Adventure Companion</span>
+            <h1>Pawth App: Track, Explore, Connect
+            </h1>
+            <p>
+                Pawth makes every walk smarter and safer.
+                Plan routes, track your dog’s activity,
+                check real-time weather alerts, and join
+                a community of fellow dog lovers. Stay informed,
+                motivated, and connected - all in one intuitive app.
+            </p>
+            <div class="hero-actions">
+                <a href="auth/login" class="btn-primary">Get Started</a>
+
+                <a href="team" class="btn-secondary">Developers</a>
+
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="gradient-sweep"></div>
+            <img th:src="@{/images/phone.png}" alt="Weather Station" class="hero-image">
+        </div>
+    </section>
+</main>
+</body>
+</html>

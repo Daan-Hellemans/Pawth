@@ -3,10 +3,10 @@ package be.kdg.integration3.pawth.service.weather;
 import be.kdg.integration3.pawth.domain.user.User;
 import be.kdg.integration3.pawth.domain.weather.WeatherRecord;
 import be.kdg.integration3.pawth.domain.weather.WeatherStation;
-import be.kdg.integration3.pawth.repository.WeatherRepository;
-import be.kdg.integration3.pawth.repository.WeatherStationRepository;
+import be.kdg.integration3.pawth.repository.weather.WeatherRepository;
+import be.kdg.integration3.pawth.repository.weather.WeatherStationRepository;
 import org.springframework.stereotype.Service;
-
+import java.time.LocalDateTime;
 import java.util.Optional;
 
 @Service
@@ -29,7 +29,7 @@ public class WeatherServiceImpl implements WeatherService {
     }
 
     @Override
-    public boolean activateStation(String activationCode, User user) {
+    public boolean activateStation(String activationCode, double longitude, double latitude, User user) {
         Optional<WeatherStation> stationOptional = weatherStationRepository.findByActivationCode(activationCode);
 
         if (stationOptional.isEmpty()) {
@@ -43,6 +43,9 @@ public class WeatherServiceImpl implements WeatherService {
         }
 
         station.setRegisteredUser(user);
+        station.setRegisteredOn(LocalDateTime.now());
+        station.setLongitude(longitude);
+        station.setLatitude(latitude);
         weatherStationRepository.save(station);
         return true;
     }
@@ -56,4 +59,10 @@ public class WeatherServiceImpl implements WeatherService {
     public Optional<WeatherStation> findStationByUser(User user) {
         return weatherStationRepository.findByRegisteredUser(user);
     }
+
+    @Override
+    public Optional<WeatherStation> findClosestStationByUser(User user, double lon, double lat) {
+        return weatherStationRepository.findClosestRunningStation(lat, lon);
+    }
+
 }

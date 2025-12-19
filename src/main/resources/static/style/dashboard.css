@@ -1,0 +1,298 @@
+body {
+    background: #2B322A url("../images/backgrounds/forest.jpeg") center/cover fixed no-repeat;
+    margin: 0;
+    min-height: 100vh;
+}
+
+main > .container {
+    margin-top: 24px;
+    margin-bottom: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+.card {
+    border-radius: 24px;
+    border: none;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.18);
+    width: 100%;
+    max-width: 600px;
+    margin-bottom: 24px;
+    display: flex;
+    flex-direction: column;
+}
+
+.card .card-body {
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    justify-content: space-between;
+}
+
+.profile-card .card {
+    background-color: #f8f5f2;
+}
+
+#leaderboard-content .card {
+    background-color: #f8f5f2;
+}
+
+#badges-content .card {
+    background-color: #f3e9dd;
+}
+
+.card .profile-picture {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 24px 0 0 24px;
+}
+
+.card .col-md-4 {
+    overflow: hidden;
+    border-radius: 24px 0 0 24px;
+}
+
+.card .col-md-4 img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.icon-inline {
+    width: 18px !important;
+    height: 18px !important;
+    margin-right: 4px;
+    vertical-align: text-bottom;
+    flex-shrink: 0;
+}
+
+#dashboardTabs {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: nowrap;
+    border-bottom: none;
+    margin-top: 10px;
+    margin-bottom: 0;
+}
+
+#dashboardTabs .nav-link {
+    flex: 1 1 auto;
+    text-align: center;
+    padding: 6px 12px;
+    min-width: 80px;
+    max-width: 200px;
+    border-radius: 999px;
+    white-space: nowrap;
+    border: none;
+    background-color: #f8f5f2;
+    color: #333;
+    font-weight: 500;
+}
+
+#dashboardTabs .nav-link.active {
+    background-color: #f3e9dd;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+}
+
+#dashboardTabsContent {
+    background-color: #f8f5f2;
+    border-radius: 32px;
+    padding: 24px 28px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    width: 100%;
+    max-width: 600px;
+    margin-bottom: 32px;
+    display: flex;
+    flex-direction: column;
+}
+
+#weather-content {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 32px;
+    justify-content: center;
+}
+
+#weather-content .temperature-main {
+    font-size: 64px;
+    font-weight: 700;
+}
+
+#weather-content .weather-details {
+    font-size: 18px;
+    line-height: 1.4;
+}
+
+.weather-icon-large {
+    width: 170px;
+    height: 170px;
+    border-radius: 24px;
+    background-color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#leaderboard-content,
+#badges-content {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+#leaderboard-content .card,
+#badges-content .card {
+    flex: 1 1 150px;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+#leaderboard-content .card .card-body,
+#badges-content .card .card-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.btn-logout, .btn-activate {
+    background-color: #5ea7a6;
+    color: #ffffff !important;
+    border: none;
+    border-radius: 999px;
+    padding: 8px 16px;
+    font-weight: 500;
+    transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.btn-logout:hover, .btn-activate:hover {
+    background-color: #3d7776;
+}
+
+.btn-logout:active {
+    transform: scale(0.97);
+}
+
+@media (max-width: 768px) {
+    .card .row {
+        flex-direction: column;
+    }
+
+    .card .profile-picture {
+        border-radius: 24px 24px 0 0;
+        width: 100%;
+        aspect-ratio: 1 / 1;
+    }
+
+    #weather-content {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.5rem;
+    }
+
+    #dashboardTabs .nav-link {
+        font-size: 14px;
+        padding: 4px 8px;
+    }
+
+    .card,
+    #dashboardTabsContent,
+    #weatherCard {
+        max-width: 100% !important;
+        width: 100%;
+    }
+
+    #dashboardTabsContent {
+        max-width: 100%;
+        width: 100%;
+    }
+
+    #leaderboard-content,
+    #badges-content {
+        flex-direction: column;
+    }
+
+    #leaderboard-content .card,
+    #badges-content .card {
+        width: 100%;
+        height: auto;
+    }
+}
+
+#sorting-list {
+    width: 100%;
+    max-width: 320px;
+    border: 3px solid #5ea7a6;
+    max-height: 80vh;
+    overflow-y: auto;
+    z-index: 67;
+}
+
+#sorting-list .btn {
+    font-size: 0.85rem;
+    padding: 0.35rem 0.75rem;
+}
+
+#apply-sorting{
+    background-color: #5ea7a6;
+    color: #ffffff !important;
+}
+
+#sorting-list .list-group-item {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.9rem;
+}
+
+@media (max-width: 576px) {
+    #sorting-list {
+        max-width: 80%;
+        width: calc(100vw - 32px);
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+    }
+
+    #sorting-list {
+        padding: 0.75rem;
+    }
+
+    #sorting-list h6 {
+        font-size: 0.9rem;
+        margin: 0.5rem 0 0.25rem;
+    }
+
+    #sorting-list .text-center {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        justify-content: center;
+    }
+
+    #sorting-list .btn {
+        flex: 1 1 45%;
+        min-width: 100px;
+    }
+}
+
+@media (max-width: 576px) {
+    #leaderboard-search-form .d-flex {
+        flex-wrap: wrap;
+    }
+
+    #toggle-sorting {
+        margin-bottom: 0.5rem;
+    }
+
+    .input-group {
+        width: 100%;
+        margin: 0 !important;
+    }
+}
