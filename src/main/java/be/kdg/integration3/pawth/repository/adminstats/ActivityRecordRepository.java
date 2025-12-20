@@ -7,5 +7,5 @@ import java.util.List;
 
 @Repository
 public interface ActivityRecordRepository extends JpaRepository<ActivityRecord, Long> {
-    List<ActivityRecord> findTop18ByOrderByCapturedOn();
+    List<ActivityRecord> findTop18ByOrderByCapturedOnDesc();
 }
