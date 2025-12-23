@@ -2,8 +2,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const usersLabels = usersRecords.map(r =>
         new Date(r.capturedOn).toLocaleDateString()
-    );
-    const usersData = usersRecords.map(r => r.usersAmount);
+    ).reverse();
+    const usersData = usersRecords.map(r => r.usersAmount).reverse();
 
     new Chart(document.getElementById('usersChart'), {
         type: 'line',
@@ -28,8 +28,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const activityLabels = activityRecords.map(r =>
         new Date(r.capturedOn).toLocaleString()
-    );
-    const activityData = activityRecords.map(r => r.usersAmount);
+    ).reverse();
+    const activityData = activityRecords.map(r => r.usersAmount).reverse();
 
     new Chart(document.getElementById('activityChart'), {
         type: 'bar',

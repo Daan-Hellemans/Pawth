@@ -17,12 +17,12 @@ public class UserbaseServiceImpl implements UserbaseService {
 
     @Override
     public List<UsersRecord> getLatestUsersRecords() {
-        return usersRecordRepository.findTop18ByOrderByCapturedOn();
+        return usersRecordRepository.findTop18ByOrderByCapturedOnDesc();
     }
 
     @Override
     public List<ActivityRecord> getLatestActivityRecords() {
-        return activityRecordRepository.findTop18ByOrderByCapturedOn();
+        return activityRecordRepository.findTop18ByOrderByCapturedOnDesc();
     }
 
 }
