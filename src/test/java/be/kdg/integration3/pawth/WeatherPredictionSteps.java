@@ -4,6 +4,7 @@ package be.kdg.integration3.pawth;
 import be.kdg.integration3.pawth.domain.route.completed.RouteConditions;
 import be.kdg.integration3.pawth.domain.weather.WeatherRecord;
 import be.kdg.integration3.pawth.service.weather.RainPredictionService;
+import be.kdg.integration3.pawth.service.weather.RainPredictionServiceImpl;
 import be.kdg.integration3.pawth.service.weather.WeatherConditionCalculatorImpl;
 import be.kdg.integration3.pawth.service.weather.WeatherCalculatorService;
 import io.cucumber.java.en.*;
@@ -18,14 +19,14 @@ import static org.mockito.Mockito.*;
 
 public class WeatherPredictionSteps {
 
-    private RainPredictionService rainService;
+    private RainPredictionServiceImpl rainService;
     private WeatherCalculatorService calculator;
     private List<WeatherRecord> records;
     private RouteConditions result;
 
     @Given("I have weather records with temperature {int}, pressure {int}, humidity {int}")
     public void iHaveWeatherRecords(int temp, int pressure, int humidity) throws Exception {
-        rainService = mock(RainPredictionService.class);
+        rainService = mock(RainPredictionServiceImpl.class);
         calculator = new WeatherConditionCalculatorImpl(rainService);
 
         WeatherRecord record = new WeatherRecord();
@@ -48,7 +49,7 @@ public class WeatherPredictionSteps {
 
     @Given("I have no weather records")
     public void iHaveNoWeatherRecords() throws Exception {
-        rainService = mock(RainPredictionService.class);
+        rainService = mock(RainPredictionServiceImpl.class);
         calculator = new WeatherConditionCalculatorImpl(rainService);
         records = new ArrayList<>();
     }
